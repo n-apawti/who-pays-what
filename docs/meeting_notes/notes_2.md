@@ -52,15 +52,23 @@ Discuss more about the git assignment and how to use it later
 
 
 >Summarize action points: Who , what , when?
-
+Zev and Mert: user class
+Nathaniel: event class
+Lars and Viggo: expense class
+Luca: SceneBuilder program make UI for some of the pages
+finish Code of Conduct
+help with git assignment
+Luca chair for next time
+Mert minute taker
 
 >Feedback round: What went well and what can be improved next time?
-
+The meeting went well, maybe everyone talking the same amount of time
+Went 3 minutes over the limit, but we managed to discuss everything
 
 >Planned meeting duration != actual duration? Where/why did you mis -estimate?
-
+Approximately how it was planned
 
 >Question round: Does anyone have anything to add before the meeting closes?
-
+For next time, meet after lunch break and work together until the meeting
 
 Closure
