@@ -14,15 +14,41 @@ No
 we can find more info on brightspace
 deadline for git assignment end of this week - there is a repair option
 
->Talking Points: (Inform/ brainstorm/ decision-making/ discuss)
+>Talking Points: (Inform/ brainstorm/ decision-making/ discuss) :
 
 >>Discuss our progress on the Code of Conduct
+already 2250 words, needed to be converted to format
+check all points that are graded to be included in the code of conduct
+for luca's part also decribe all the assignment(not only the final product), also how teamwork needs to happen, check the rubric
+for team values, some ideas: respect, honesty, determination
+finish it until sunday, then format it to latex
 
 >>Create a planning for until the end of week 3
+code of conduct until sunday
+design the classes: expense, user
+make a class diagram for the classes
+Zev : user class until end of the week
+Luca: SceneBuilder program make UI for some of the pages
+Nathaniel: event class
+Lars: expense class
+make the checkstyle
 
 >>Discuss our coding style rules
+split methods into smaller methods if you can
+use tab
+method use Kerninghan and Ritchie style(brace on the same line)
+camelCase for variables
+PascalCase for classes
+if we can use private variables, use them, make getters and setters
+use correct annotations
+use javadoc
+not long lines
+not more than 5 parameters in class signature
+after 3 if-else statements, use switch
 
 >>Ensure everyone understands Git
+Yes
+Discuss more about the git assignment and how to use it later
 
 
 >Summarize action points: Who , what , when?
