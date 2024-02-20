@@ -1,15 +1,18 @@
 This is meeting 2
 
 >Check -in: How is everyone doing?
+Everyone did Git assignment, except Viggo
 
 >Announcements by the team:
-
+No
 
 >Approval of the agenda - Does anyone have any additions?
-
+No
 
 >Announcements by the TA:
-
+100 lines of code per person per week
+we can find more info on brightspace
+deadline for git assignment end of this week - there is a repair option
 
 >Talking Points: (Inform/ brainstorm/ decision-making/ discuss)
 
