@@ -33,7 +33,11 @@ public class Participant {
     @GeneratedValue(strategy = GenerationType.AUTO)
     public long id;
 
-    public String name;
+    private String name;
+    private String email;
+    private String iban;
+    private String bic;
+
 
     @SuppressWarnings("unused")
 //    private Participant() {
@@ -50,6 +54,34 @@ public class Participant {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getIban() {
+        return iban;
+    }
+
+    public void setIban(String iban) {
+        this.iban = iban;
+    }
+
+    public String getBic() {
+        return this.bic;
+    }
+
+    public void setBic(String bic) {
+        this.bic = bic;
     }
 
     @Override
