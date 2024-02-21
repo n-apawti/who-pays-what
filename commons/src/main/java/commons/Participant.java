@@ -34,6 +34,7 @@ public class Participant {
     public long id;
 
     public String name;
+
     @SuppressWarnings("unused")
 //    private Participant() {
 //        // for object mapper
@@ -47,9 +48,10 @@ public class Participant {
 
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
+
     @Override
     public boolean equals(Object obj) {
         return EqualsBuilder.reflectionEquals(this, obj);
