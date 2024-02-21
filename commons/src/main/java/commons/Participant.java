@@ -33,20 +33,23 @@ public class Participant {
     @GeneratedValue(strategy = GenerationType.AUTO)
     public long id;
 
-    public String firstName;
+    public String name;
     @SuppressWarnings("unused")
 //    private Participant() {
 //        // for object mapper
 //    }
 
     public Participant(String name) {
-        this.firstName = firstName;
+        this.name = name;
     }
 
     public Participant() {
 
     }
 
+    public String getName(){
+        return name;
+    }
     @Override
     public boolean equals(Object obj) {
         return EqualsBuilder.reflectionEquals(this, obj);
