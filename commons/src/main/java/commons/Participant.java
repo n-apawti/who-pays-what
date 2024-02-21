@@ -34,5 +34,31 @@ public class Participant {
     public long id;
 
     public String firstName;
+    @SuppressWarnings("unused")
+//    private Participant() {
+//        // for object mapper
+//    }
 
+    public Participant(String name) {
+        this.firstName = firstName;
+    }
+
+    public Participant() {
+
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return EqualsBuilder.reflectionEquals(this, obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return HashCodeBuilder.reflectionHashCode(this);
+    }
+
+    @Override
+    public String toString() {
+        return ToStringBuilder.reflectionToString(this, MULTI_LINE_STYLE);
+    }
 }
