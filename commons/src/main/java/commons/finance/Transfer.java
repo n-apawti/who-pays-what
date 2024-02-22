@@ -11,8 +11,8 @@ public class Transfer extends Transaction {
     /**
      * Constructor for a transfer object
      *
-     * @param money     money involved in an expense
-     * @param payer
+     * @param money     money involved in a transfer
+     * @param payer     payer involved in a transfer
      * @param date      date of a transfer
      * @param type      type of transfer
      * @param receiver  participant that receives the money in the transfer
