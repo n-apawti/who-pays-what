@@ -10,7 +10,8 @@ public class Money {
 
     /**
      * Constructor for the money object
-     * @param amount the amount of money
+     *
+     * @param amount   the amount of money
      * @param currency the currency of money
      */
     public Money(double amount, Enum<CurrencyEnum> currency) {
@@ -20,6 +21,7 @@ public class Money {
 
     /**
      * Getter for the amount of money
+     *
      * @return the amount of money
      */
     public double getAmount() {
@@ -28,6 +30,7 @@ public class Money {
 
     /**
      * Setter for the amount of money
+     *
      * @param amount the amount of money
      */
     public void setAmount(double amount) {
@@ -36,6 +39,7 @@ public class Money {
 
     /**
      * Getter for the currency of money
+     *
      * @return the currency of money
      */
     public Enum<CurrencyEnum> getCurrency() {
@@ -44,6 +48,7 @@ public class Money {
 
     /**
      * Setter for the currency of money
+     *
      * @param currency the currency of money
      */
     public void setCurrency(Enum<CurrencyEnum> currency) {
@@ -52,6 +57,7 @@ public class Money {
 
     /**
      * Equals-method for money object
+     *
      * @param o money object to compare with
      * @return equality as boolean
      */
@@ -65,6 +71,7 @@ public class Money {
 
     /**
      * Hashcode for money object
+     *
      * @return hashcode
      */
     @Override
@@ -74,6 +81,7 @@ public class Money {
 
     /**
      * toString for money object
+     *
      * @return String for money object
      */
     @Override
