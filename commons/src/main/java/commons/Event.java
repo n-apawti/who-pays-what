@@ -56,4 +56,60 @@ public class Event {
     public List<Expense> getExpenses() {
         return expenses;
     }
+
+    /**
+     * a method to add a new expense to the list of expenses
+     * @param newExpense the expense that will be added to the list
+     */
+    public void addExpense(Expense newExpense) {
+        this.expenses.add(newExpense);
+    }
+
+    /**
+     *  a method to remove an Expense to the list
+     * @param oldExpense the expense that will be removed
+     */
+    public void removeExpense(Expense oldExpense){
+        this.expenses.remove(oldExpense);
+    }
+
+    /**
+     * a setter to set the list of expenses
+     * @param expenses a list of expenses
+     */
+    public void setExpenses(List<Expense> expenses) {
+        this.expenses = expenses;
+    }
+
+    /**
+     *  a setter to change/edit the event name
+     * @param eventName the new event name
+     */
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    /**
+     *  a method to add a new participant to the list
+     * @param newParticipant the new participant to be added
+     */
+    public  void addParticipant(Participant newParticipant){
+        this.participants.add(newParticipant);
+    }
+
+    /**
+     * a method to remove a participant from the list
+     * @param oldParticipant the participant that will be removed
+     */
+    public  void removeParticipant(Participant oldParticipant){
+        this.participants.remove(oldParticipant);
+    }
+
+    /**
+     * a setter for the participant list
+     * @param participants the new list of participants
+     */
+    public void setParticipants(List<Participant> participants) {
+        this.participants = participants;
+    }
 }
