@@ -11,10 +11,10 @@ public class Expense extends Transaction {
     private ArrayList<Participant> beneficiaries;
 
     /**
-     * Constructor for expense object
+     * Constructor for an expense object
      *
      * @param money         money involved in an expense
-     * @param payer         payer involved ina an expense
+     * @param payer         payer involved in an expense
      * @param date          date of an expense
      * @param type          type of expense
      * @param beneficiaries people who are paying afterward in an expense
@@ -43,7 +43,7 @@ public class Expense extends Transaction {
     }
 
     /**
-     * Equals-method for expense object
+     * Equals-method for an expense object
      *
      * @param o expense object to compare with
      * @return equality for expense object
