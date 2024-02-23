@@ -12,18 +12,17 @@ import java.util.Map;
 
 public class Event {
     private String eventName;
-    private String inviteCode;
+    private int inviteCode; //We will have to make sure this is unique for every Event by using a database
     private List<Participant> participants;
     private List<Expense> expenses;
 
     /**
      * this is the constructor for the even class
      * @param eventName the name of the event which should be unique
-     * @param inviteCode a invite code which other users can use to join the event
      */
-    public Event(String eventName, String inviteCode) {
+    public Event(String eventName) {
         this.eventName = eventName;
-        this.inviteCode = inviteCode;
+        this.inviteCode = 10000 + (int) (Math.random() * 89999);
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
     }
