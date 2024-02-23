@@ -47,6 +47,10 @@ public class Participant {
         this.bic = bic;
     }
 
+    public Participant() {
+
+    }
+
     /**
      * getter for the name
      * @return name

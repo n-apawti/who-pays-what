@@ -39,10 +39,6 @@ public class Quote {
 	private Person person;
 	private String quote;
 
-	@SuppressWarnings("unused")
-	private Quote() {
-		// for object mappers
-	}
 	/**
 	 * Constructor for the quote
 	 * @param person
@@ -52,6 +48,13 @@ public class Quote {
 		this.person = person;
 		this.quote = quote;
 	}
+	/**
+	 * Constructor for the quote
+	 */
+	public Quote() {
+
+	}
+
 	/**
 	 * Method to get the id
 	 * @return id

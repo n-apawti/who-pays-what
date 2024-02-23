@@ -36,10 +36,6 @@ public class Person {
 	private String lastName;
 
 
-	@SuppressWarnings("unused")
-	private Person() {
-		// for object mapper
-	}
 	/**
 	 * Constructor for the person
 	 * @param firstName
@@ -49,6 +45,13 @@ public class Person {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
+	/**
+	 * Constructor for the person
+	 */
+	public Person() {
+
+	}
+
 	/**
 	 * Method to get the id
 	 * @return id
