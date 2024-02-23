@@ -243,11 +243,11 @@ public class Event {
      * @return a map containing the tags with the expense
      */
     public Map<String, Double> expensePerTag() {
-        Map<String, Double> statistcs = new HashMap<>();
-        statistcs.put("food", 0.0);
-        statistcs.put("travel", 0.0);
-        statistcs.put("entrance fees", 0.0);
-        statistcs.put("other", 0.0);
+        Map<String, Double> statistics = new HashMap<>();
+        statistics.put("food", 0.0);
+        statistics.put("travel", 0.0);
+        statistics.put("entrance fees", 0.0);
+        statistics.put("other", 0.0);
         if (!expenses.isEmpty()) {
             Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
             for (Expense expense : expenses) {
@@ -259,21 +259,21 @@ public class Event {
                 switch (expenseType) {
 
                     case ExpenseTypeEnum.FOOD:
-                        statistcs.replace("food", money + statistcs.get("food"));
+                        statistics.replace("food", money + statistics.get("food"));
                         break;
                     case ExpenseTypeEnum.TRAVEL:
-                        statistcs.replace("travel", money + statistcs.get("travel"));
+                        statistics.replace("travel", money + statistics.get("travel"));
                         break;
                     case ExpenseTypeEnum.ENTRANCE_FEES:
-                        statistcs.replace("entrance fees", money + statistcs.get("entrance fees"));
+                        statistics.replace("entrance fees", money + statistics.get("entrance fees"));
                         break;
                     default:
-                        statistcs.replace("other", money + statistcs.get("other"));
+                        statistics.replace("other", money + statistics.get("other"));
                 }
             }
 
         }
-        return statistcs;
+        return statistics;
     }
 
     /**
