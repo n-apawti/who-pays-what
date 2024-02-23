@@ -20,7 +20,8 @@ public class Event {
      */
     public Event(String eventName) {
         this.eventName = eventName;
-        this.inviteCode = 10000 + (int) (Math.random() * 89999); //We will have to make sure this is unique for every Event by using a database
+        this.inviteCode = 10000 + (int) (Math.random() * 89999);
+        //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
     }
@@ -179,7 +180,8 @@ public class Event {
     /**
      * method to calculate how much money each person has spent
      *
-     * @return a map which contains each participant as a key and the amount of spent money as a value
+     * @return a map which contains each participant as a key
+     * and the amount of spent money as a value
      */
     public Map<Participant, Double> calculateIndividualExpenses() {
         Map<Participant, Double> individualExpenses = new HashMap<>();
@@ -222,7 +224,8 @@ public class Event {
                         //We need to convert the currency to each other
                     }
                     if (expense.getBeneficiaries().contains(participant)) {
-                        totalOwed += expense.getMoney().getAmount() / expense.getBeneficiaries().size();
+                        totalOwed += expense.getMoney().getAmount() /
+                                expense.getBeneficiaries().size();
                     } else if (expense.getPayer().equals(participant)) {
                         totalOwing += expense.getMoney().getAmount();
                     }
@@ -265,7 +268,8 @@ public class Event {
                         statistics.replace("travel", money + statistics.get("travel"));
                         break;
                     case ExpenseTypeEnum.ENTRANCE_FEES:
-                        statistics.replace("entrance fees", money + statistics.get("entrance fees"));
+                        statistics.replace("entrance fees", money +
+                                statistics.get("entrance fees"));
                         break;
                     default:
                         statistics.replace("other", money + statistics.get("other"));
@@ -277,8 +281,9 @@ public class Event {
     }
 
     /**
-     * method to find if two Event objects are the same
-     * return boolean indicating whether the two objects are the same
+     * method to check equality
+     * @param obj
+     * @return true if equal
      */
     public boolean equals(Object obj) {
         return inviteCode == ((Event) obj).inviteCode;

@@ -23,6 +23,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class Config {
 
+    /**
+     * Method to create a new Random object
+     * @return Random object
+     */
     @Bean
     public Random getRandom() {
         return new Random();
