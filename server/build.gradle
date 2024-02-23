@@ -14,4 +14,5 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	runtimeOnly 'com.h2database:h2'
 	implementation project(":commons")
+	implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
 }
