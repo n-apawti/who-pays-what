@@ -112,6 +112,37 @@ public class Event {
     }
 
     /**
+     * method to get a List of Expenses made from a specific participant
+     * @param participant the participant that made the expenses
+     * @return List<Expense> a list of expenses
+     */
+    public List<Expense> individualExpensesMade(Participant participant){
+        List<Expense> transactions = new ArrayList<>();
+        for(Expense expense : expenses){
+            if(expense.getPayer().equals(participant)){
+                transactions.add(expense);
+            }
+        }
+        return transactions;
+    }
+
+    /**
+     * method to get a List of Expenses including specific participant
+     * @param participant the participant that's included in the expenses
+     * @return List<Expense> a list of expenses
+     */
+    public List<Expense> individualAllExpenses(Participant participant){
+        List<Expense> transactions = new ArrayList<>();
+        for(Expense expense : expenses){
+            if(expense.getPayer().equals(participant) ||
+                    expense.getBeneficiaries().contains(participant)){
+                transactions.add(expense);
+            }
+        }
+        return transactions;
+    }
+
+    /**
      * method to calculate the total expense of everyone combined
      * @return the total money that is spent as a double
      */
