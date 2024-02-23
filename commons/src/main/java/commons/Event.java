@@ -3,11 +3,7 @@ package commons;
 import commons.finance.Expense;
 import commons.finance.ExpenseTypeEnum;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import java.util.*;
 
 
 public class Event {
@@ -39,7 +35,7 @@ public class Event {
      * a getter with the invite code
      * @return the invite code as a String
      */
-    public String getInviteCode() {
+    public int getInviteCode() {
         return inviteCode;
     }
 
@@ -196,5 +192,21 @@ public class Event {
 
         }
         return statitcs;
+    }
+
+    /**
+     * method to find if two Event objects are the same
+     * return boolean indicating whether the two objects are the same
+     */
+    public boolean equals(Object obj) {
+        return inviteCode == ((Event) obj).inviteCode;
+    }
+
+    /**
+     * method to get the hash code of the object
+     * @return a unique int hash code
+     */
+    public int hashCode() {
+        return Objects.hash(inviteCode);
     }
 }
