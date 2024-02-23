@@ -28,34 +28,90 @@ import jakarta.persistence.Id;
 
 @Entity
 public class Person {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	public long id;
+	private long id;
 
-	public String firstName;
-	public String lastName;
+	private String firstName;
+	private String lastName;
+
 
 	@SuppressWarnings("unused")
 	private Person() {
 		// for object mapper
 	}
-
+	/**
+	 * Constructor for the person
+	 * @param firstName
+	 * @param lastName
+	 */
 	public Person(String firstName, String lastName) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
-
+	/**
+	 * Method to get the id
+	 * @return id
+	 */
+	public long getId() {
+		return id;
+	}
+	/**
+	 * Method to set the id
+	 * @param id
+	 */
+	public void setId(long id) {
+		this.id = id;
+	}
+	/**
+	 * Method to get the first name
+	 * @return first name
+	 */
+	public String getFirstName() {
+		return firstName;
+	}
+	/**
+	 * Method to set the first name
+	 * @param firstName
+	 */
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+	/**
+	 * Method to get the last name
+	 * @return last name
+	 */
+	public String getLastName() {
+		return lastName;
+	}
+	/**
+	 * Method to set the last name
+	 * @param lastName
+	 */
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+	/**
+	 * Method to check if two objects are equal
+	 * @param obj
+	 * @return boolean
+	 */
 	@Override
 	public boolean equals(Object obj) {
 		return EqualsBuilder.reflectionEquals(this, obj);
 	}
-
+	/**
+	 * Method to get the hash code
+	 * @return hash code
+	 */
 	@Override
 	public int hashCode() {
 		return HashCodeBuilder.reflectionHashCode(this);
 	}
-
+	/**
+	 * Method to get the string representation of the object
+	 * @return string representation
+	 */
 	@Override
 	public String toString() {
 		return ToStringBuilder.reflectionToString(this, MULTI_LINE_STYLE);

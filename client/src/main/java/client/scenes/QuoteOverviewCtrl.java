@@ -45,24 +45,39 @@ public class QuoteOverviewCtrl implements Initializable {
     private TableColumn<Quote, String> colLastName;
     @FXML
     private TableColumn<Quote, String> colQuote;
-
+    /**
+     * Constructor for QuoteOverviewCtrl
+     * @param server
+     * @param mainCtrl
+     */
     @Inject
     public QuoteOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
-
+    /**
+     * Method to initialize the controller
+     * @param location
+     * @param resources
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        colFirstName.setCellValueFactory(q -> new SimpleStringProperty(q.getValue().person.firstName));
-        colLastName.setCellValueFactory(q -> new SimpleStringProperty(q.getValue().person.lastName));
-        colQuote.setCellValueFactory(q -> new SimpleStringProperty(q.getValue().quote));
+        colFirstName.setCellValueFactory(q -> new SimpleStringProperty(
+                q.getValue().getPerson().getFirstName()));
+        colLastName.setCellValueFactory(q -> new SimpleStringProperty(
+                q.getValue().getPerson().getLastName()));
+        colQuote.setCellValueFactory(q -> new SimpleStringProperty(
+                q.getValue().getQuote()));
     }
-
+    /**
+     * Method to add a quote
+     */
     public void addQuote() {
         mainCtrl.showAdd();
     }
-
+    /**
+     * Method to refresh the table
+     */
     public void refresh() {
         var quotes = server.getQuotes();
         data = FXCollections.observableList(quotes);

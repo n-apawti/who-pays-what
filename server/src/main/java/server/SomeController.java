@@ -8,7 +8,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 @RequestMapping("/")
 public class SomeController {
-
+    /**
+     * Method to return a simple string
+     * @return a simple string
+     */
     @GetMapping("/")
     @ResponseBody
     public String index() {

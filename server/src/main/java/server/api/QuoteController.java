@@ -35,17 +35,28 @@ public class QuoteController {
 
     private final Random random;
     private final QuoteRepository repo;
-
+    /**
+     * Constructor for the quote controller
+     * @param random
+     * @param repo
+     */
     public QuoteController(Random random, QuoteRepository repo) {
         this.random = random;
         this.repo = repo;
     }
-
+    /**
+     * Method to get all quotes
+     * @return list of quotes
+     */
     @GetMapping(path = { "", "/" })
     public List<Quote> getAll() {
         return repo.findAll();
     }
-
+    /**
+     * Method to get a quote by id
+     * @param id
+     * @return quote
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Quote> getById(@PathVariable("id") long id) {
         if (id < 0 || !repo.existsById(id)) {
@@ -53,23 +64,35 @@ public class QuoteController {
         }
         return ResponseEntity.ok(repo.findById(id).get());
     }
-
+    /**
+     * Method to add a quote
+     * @param quote
+     * @return saved quote
+     */
     @PostMapping(path = { "", "/" })
     public ResponseEntity<Quote> add(@RequestBody Quote quote) {
 
-        if (quote.person == null || isNullOrEmpty(quote.person.firstName) || isNullOrEmpty(quote.person.lastName)
-                || isNullOrEmpty(quote.quote)) {
+        if (quote.getPerson() == null || isNullOrEmpty(quote.getPerson().getFirstName()) ||
+                isNullOrEmpty(quote.getPerson().getLastName())
+                || isNullOrEmpty(quote.getQuote())) {
             return ResponseEntity.badRequest().build();
         }
 
         Quote saved = repo.save(quote);
         return ResponseEntity.ok(saved);
     }
-
+    /**
+     * Method to check if a string is null or empty
+     * @param s
+     * @return boolean
+     */
     private static boolean isNullOrEmpty(String s) {
         return s == null || s.isEmpty();
     }
-
+    /**
+     * Method to get a random quote
+     * @return quote
+     */
     @GetMapping("rnd")
     public ResponseEntity<Quote> getRandom() {
         var quotes = repo.findAll();
