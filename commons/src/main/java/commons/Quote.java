@@ -33,32 +33,92 @@ public class Quote {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	public long id;
+	private long id;
 
 	@OneToOne(cascade = CascadeType.PERSIST)
-	public Person person;
-	public String quote;
+	private Person person;
+	private String quote;
 
-	@SuppressWarnings("unused")
-	private Quote() {
-		// for object mappers
-	}
-
+	/**
+	 * Constructor for the quote
+	 * @param person
+	 * @param quote
+	 */
 	public Quote(Person person, String quote) {
 		this.person = person;
 		this.quote = quote;
 	}
+	/**
+	 * Constructor for the quote
+	 */
+	public Quote() {
 
+	}
+
+	/**
+	 * Method to get the id
+	 * @return id
+	 */
+	public long getId() {
+		return id;
+	}
+	/**
+	 * Method to set the id
+	 * @param id
+	 */
+	public void setId(long id) {
+		this.id = id;
+	}
+	/**
+	 * Method to get the person
+	 * @return person
+	 */
+	public Person getPerson() {
+		return person;
+	}
+	/**
+	 * Method to set the person
+	 * @param person
+	 */
+	public void setPerson(Person person) {
+		this.person = person;
+	}
+	/**
+	 * Method to get the quote
+	 * @return quote
+	 */
+	public String getQuote() {
+		return quote;
+	}
+	/**
+	 * Method to set the quote
+	 * @param quote
+	 */
+	public void setQuote(String quote) {
+		this.quote = quote;
+	}
+
+	/**
+	 * Method to check object equality
+	 * @param obj
+	 * @return true if equal, false otherwise
+	 */
 	@Override
 	public boolean equals(Object obj) {
 		return EqualsBuilder.reflectionEquals(this, obj);
 	}
-
+	/**
+	 * Method to get the hash code
+	 * @return hash code
+	 */
 	@Override
 	public int hashCode() {
 		return HashCodeBuilder.reflectionHashCode(this);
 	}
-
+	/**
+	 * Method to get the string representation of the quote
+	 * @return string representation
+	 */
 	@Override
 	public String toString() {
 		return ToStringBuilder.reflectionToString(this, MULTI_LINE_STYLE);

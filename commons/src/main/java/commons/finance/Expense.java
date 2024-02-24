@@ -19,7 +19,8 @@ public class Expense extends Transaction {
      * @param type          type of expense
      * @param beneficiaries people who are paying afterward in an expense
      */
-    public Expense(Money money, Participant payer, LocalDate date, ExpenseTypeEnum type, ArrayList<Participant> beneficiaries) {
+    public Expense(Money money, Participant payer, LocalDate date,
+                   ExpenseTypeEnum type, ArrayList<Participant> beneficiaries) {
         super(money, payer, date, type);
         this.beneficiaries = beneficiaries;
     }

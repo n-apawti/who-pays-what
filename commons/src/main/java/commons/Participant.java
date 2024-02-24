@@ -15,87 +15,132 @@
  */
 package commons;
 
-import static org.apache.commons.lang3.builder.ToStringStyle.MULTI_LINE_STYLE;
-
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
+import java.util.Objects;
 
 @Entity
 public class Participant {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    public long id;
 
     private String name;
     private String email;
     private String iban;
     private String bic;
 
-
-    @SuppressWarnings("unused")
-//    private Participant() {
-//        // for object mapper
-//    }
-
-    public Participant(String name) {
+    /**
+     * Constructor for the participant
+     * @param name
+     * @param email
+     * @param iban
+     * @param bic
+     */
+    public Participant(String name, String email, String iban, String bic) {
         this.name = name;
+        this.email = email;
+        this.iban = iban;
+        this.bic = bic;
     }
-
+    /**
+     * Constructor for the participant
+     */
     public Participant() {
 
     }
 
+    /**
+     * getter for the name
+     * @return name
+     */
     public String getName() {
         return name;
     }
-
+    /**
+     * setter for the name
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
-
+    /**
+     * getter for the email
+     * @return email
+     */
     public String getEmail() {
         return email;
     }
-
+    /**
+     * setter for the email
+     * @param email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
-
+    /**
+     * getter for the iban
+     * @return iban
+     */
     public String getIban() {
         return iban;
     }
-
+    /**
+     * setter for the iban
+     * @param iban
+     */
     public void setIban(String iban) {
         this.iban = iban;
     }
-
+    /**
+     * getter for the bic
+     * @return bic
+     */
     public String getBic() {
         return this.bic;
     }
-
+    /**
+     * setter for the bic
+     * @param bic
+     */
     public void setBic(String bic) {
         this.bic = bic;
     }
-
+    /**
+     * Equals method for the participant
+     * @param o
+     * @return equality for participant
+     */
     @Override
-    public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Participant that = (Participant) o;
+        return Objects.equals(name, that.name) && Objects.equals(email, that.email)
+                && Objects.equals(iban, that.iban) && Objects.equals(bic, that.bic);
     }
-
+    /**
+     * Hashcode generator for participant
+     * @return hashcode
+     */
     @Override
     public int hashCode() {
-        return HashCodeBuilder.reflectionHashCode(this);
+        return Objects.hash(name, email, iban, bic);
     }
-
+    /**
+     * toString for participant
+     * @return participant in string form
+     */
     @Override
     public String toString() {
-        return ToStringBuilder.reflectionToString(this, MULTI_LINE_STYLE);
+        return "Participant{" +
+                "name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", iban='" + iban + '\'' +
+                ", bic='" + bic + '\'' +
+                '}';
     }
 }

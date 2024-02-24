@@ -66,7 +66,8 @@ public class Money {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Money money = (Money) o;
-        return Double.compare(amount, money.amount) == 0 && Objects.equals(currency, money.currency);
+        return Double.compare(amount, money.amount) == 0 &&
+                Objects.equals(currency, money.currency);
     }
 
     /**

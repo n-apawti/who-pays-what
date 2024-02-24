@@ -113,7 +113,8 @@ public abstract class Transaction {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Transaction that = (Transaction) o;
-        return Objects.equals(money, that.money) && Objects.equals(payer, that.payer) && Objects.equals(date, that.date) && Objects.equals(type, that.type);
+        return Objects.equals(money, that.money) && Objects.equals(payer, that.payer)
+                && Objects.equals(date, that.date) && Objects.equals(type, that.type);
     }
 
     /**
