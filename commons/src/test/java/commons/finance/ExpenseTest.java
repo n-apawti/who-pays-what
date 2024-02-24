@@ -72,7 +72,7 @@ class ExpenseTest {
 
     @Test
     void getBeneficiaries() {
-        assertEquals(participant1, expense1.getBeneficiaries().get(0));
+        assertEquals(participant1, expense1.getBeneficiaries().getFirst());
     }
 
     @Test
@@ -81,7 +81,7 @@ class ExpenseTest {
         Participant participant2 = new Participant("Andrei", "andrei@gmail.com", "RO987654321", "INGB987654321");
         beneficiaries.add(participant2);
         expense1.setBeneficiaries(beneficiaries);
-        assertEquals(participant2, expense1.getBeneficiaries().get(0));
+        assertEquals(participant2, expense1.getBeneficiaries().getFirst());
     }
 
     @Test
