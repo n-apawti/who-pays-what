@@ -18,7 +18,7 @@ public class Transfer extends Transaction {
      * @param receiver  participant that receives the money in the transfer
      */
     public Transfer(Money money, Participant payer, LocalDate date,
-                    Enum<ExpenseTypeEnum> type, Participant receiver) {
+                    ExpenseTypeEnum type, Participant receiver) {
         super(money, payer, date, type);
         this.receiver = receiver;
     }
