@@ -1,63 +1,60 @@
-
-## Group 52
+# Group 60
 
 #### Meeting Organization
 
 
-
 Mark: *Pass*
 
-Feedback: There was a minute taker and chair that was also noted in the agenda
+Feedback: There was a predetermined chair and minute taker for the meeting.
 
 
 #### Agenda 
 
 
-
 Mark: *Good*
 
-Feedback: The agenda was uploaded on time to the repo. It followed the template that was provided. The individual points were mostly clear but some of them could be have nested bullet points to further clarify them, giving more details for the participants of the meeting.
+Feedback: The agenda was good but the estimated minutes for the point added up to more than $45$ minutes which is more than the time allocated for the meeting. For next time I'd ensure the meeting topics can fit in a $45$ minute meeting. Some of the topics can have subtopics to give the agenda even more structure and detail, making it more clear. The agenda followed the template.
 
 
 #### Performance of the *Previous* Minute Taker
 
+Mark: N/A
 
+Feedback: N/A
 
-Mark: N/A 
-
-Feedback: For this week only there will be no rubric item for this as there was no *previous minute* taker.  
+Since there was no *Previous* minute taker, for this week only, there will be no feedback for it.
 
 
 #### Chair performance
 
 
+Mark: *Very Good*
 
-Mark: *Sufficient*
-
-Feedback: The chair went through the meeting topics very quickly. All of the topics were mentioned but very briefly. For next time, the chair should put extra care into ensuring that the meeting topics are went into in detail. Moreover, the chair can also prepare some "back up" topics to talk about incase the meeting ends early.
+Feedback: The chair made sure to move on to other points once the time allocated for a topic was filled. All of the topics were mentioned. The meeting went on a little longer than the allocated time. To avoid this next time, the chair should make sure to move on to other topics when they notice that the current topic is taking up more time than anticipated.
 
 
 #### Attitude & Relation
 
 
+Mark: *Good*
 
-Mark : *Sufficient*
-
-Feedback: The team mostly took ownership of the meeting, since the discussion points were rushed, the team had trouble leading the meeting. Better planning by the chair for the next meetings will ensure that this doesn't happen. The atmopshere of the meeting was constructive and ideas of everyone was discussed and listened to.
+Feedback: The team had good ownership of the meeting. Almost everyone was included in the discussion. Some of the members were not as active as the others. The team should try to notice when this happens and should encourage them to talk. The discussions that were had were constructive.
 
 
 #### Potentially Shippable Product
 
 
+
 Mark: N/A
 
-Feedback: Since it is the first week of coding it is fine that this week there was no application. However, only half of the team was able to run the project, which indicates that the team is a tad bit late. More open communication and help between teammates can ensure nobody is behind.
+Feedback: Since this was beginning of the first week of coding , no proper feedback can be given on the product this week. No product demo was done or was planned. Since this is week $2$ thats okay but in the future I would include the product demo for the TA in the agenda.
 
 
 #### Work Contribution/Distribution in the Team
 
 
 
-Mark: *Insufficient*
+Mark: *Good*
 
-Feedback: There was no mention of the action list of last week. Not every student can run the project so some students are behind. For next week I'd include a reflection upon the past week (What was planned vs What was done) which can help the team members help in the case that they see another member struggling.
+Feedback:  The team discussed everyone's progress with the backlog, the work seems to be distributed equally among all members. Not everybody spoke on their progress. This can lead to some of the members being in the dark about the progress of other members, lowering productivity. In the future, the chair should make sure everybody reports on their process made from last week.
+
