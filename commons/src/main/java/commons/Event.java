@@ -192,7 +192,8 @@ public class Event {
                 Participant payer = expense.getPayer();
                 double currentExpense = individualExpenses.get(payer);
 
-                individualExpenses.put(payer, currentExpense);
+                double totalExpense = currentExpense + expense.getMoney().getAmount();
+                individualExpenses.put(payer, totalExpense);
             }
         } else {
             for (Participant participant : participants) {
