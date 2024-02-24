@@ -185,17 +185,14 @@ public class Event {
         Map<Participant, Double> individualExpenses = new HashMap<>();
         if (!expenses.isEmpty()) {
             Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
-            for (Participant participant : participants) {
-                double totalExpense = 0;
-                for (Expense expense : expenses) {
-                    if (currency != expense.getMoney().getCurrency()) {
-                        //We need to convert the currency to each other
-                    }
-                    if (expense.getPayer().equals(participant)) {
-                        totalExpense += expense.getMoney().getAmount();
-                    }
+            for (Expense expense : expenses) {
+                if (currency != expense.getMoney().getCurrency()) {
+                    //We need to convert the currency to each other
                 }
-                individualExpenses.put(participant, totalExpense);
+                Participant payer = expense.getPayer();
+                double currentExpense = individualExpenses.get(payer);
+
+                individualExpenses.put(payer, currentExpense);
             }
         } else {
             for (Participant participant : participants) {
