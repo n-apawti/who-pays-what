@@ -3,12 +3,12 @@ package commons.finance;
 import commons.Participant;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Expense extends Transaction {
     //People who are paying afterward
-    private ArrayList<Participant> beneficiaries;
+    private List<Participant> beneficiaries;
 
     /**
      * Constructor for an expense object
@@ -20,7 +20,7 @@ public class Expense extends Transaction {
      * @param beneficiaries people who are paying afterward in an expense
      */
     public Expense(Money money, Participant payer, LocalDate date,
-                   ExpenseTypeEnum type, ArrayList<Participant> beneficiaries) {
+                   ExpenseTypeEnum type, List<Participant> beneficiaries) {
         super(money, payer, date, type);
         this.beneficiaries = beneficiaries;
     }
@@ -30,7 +30,7 @@ public class Expense extends Transaction {
      *
      * @return the beneficiaries in List form
      */
-    public ArrayList<Participant> getBeneficiaries() {
+    public List<Participant> getBeneficiaries() {
         return beneficiaries;
     }
 
@@ -39,7 +39,7 @@ public class Expense extends Transaction {
      *
      * @param beneficiaries the beneficiaries
      */
-    public void setBeneficiaries(ArrayList<Participant> beneficiaries) {
+    public void setBeneficiaries(List<Participant> beneficiaries) {
         this.beneficiaries = beneficiaries;
     }
 

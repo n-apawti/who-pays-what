@@ -89,6 +89,6 @@ class TransferTest {
         assertEquals("Transfer{receiver=Participant{name='Luca', email='tompea@gmail.com', " +
                 "iban='RO123456789', bic='INGB123456789'}, money=€100.0, " +
                 "payer=Participant{name='Luca', email='tompea@gmail.com', iban='RO123456789', bic='INGB123456789'}, " +
-                "date=2024-02-24, type=FOOD}", transfer1.toString());
+                "date=2021-12-12, type=FOOD}", transfer2.toString());
     }
 }
