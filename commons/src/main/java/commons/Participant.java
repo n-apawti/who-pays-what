@@ -46,12 +46,14 @@ public class Participant {
         this.iban = iban;
         this.bic = bic;
     }
+
     /**
-     * Constructor for the participant
+     * Empty constructor for the participant
      */
     public Participant() {
 
     }
+
 
     /**
      * getter for the name
