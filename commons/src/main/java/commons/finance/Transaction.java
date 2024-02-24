@@ -13,7 +13,7 @@ public abstract class Transaction {
     //The date of a transaction
     protected LocalDate date;
     //The type of the bought thing
-    protected Enum<ExpenseTypeEnum> type;
+    protected ExpenseTypeEnum type;
 
     /**
      * Constructor for a transaction object
@@ -23,7 +23,7 @@ public abstract class Transaction {
      * @param date  the date of a transaction
      * @param type  the type of the bought thing
      */
-    public Transaction(Money money, Participant payer, LocalDate date, Enum<ExpenseTypeEnum> type) {
+    public Transaction(Money money, Participant payer, LocalDate date, ExpenseTypeEnum type) {
         this.money = money;
         this.payer = payer;
         this.date = date;
@@ -89,7 +89,7 @@ public abstract class Transaction {
      *
      * @return the type of expense
      */
-    public Enum<ExpenseTypeEnum> getType() {
+    public ExpenseTypeEnum getType() {
         return type;
     }
 
@@ -98,7 +98,7 @@ public abstract class Transaction {
      *
      * @param type the type of expenee
      */
-    public void setType(Enum<ExpenseTypeEnum> type) {
+    public void setType(ExpenseTypeEnum type) {
         this.type = type;
     }
 

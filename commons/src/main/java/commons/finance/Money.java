@@ -6,7 +6,7 @@ public class Money {
     //The amount of money
     private double amount;
     //The currency of money
-    private Enum<CurrencyEnum> currency;
+    private CurrencyEnum currency;
 
     /**
      * Constructor for the money object
@@ -14,7 +14,7 @@ public class Money {
      * @param amount   the amount of money
      * @param currency the currency of money
      */
-    public Money(double amount, Enum<CurrencyEnum> currency) {
+    public Money(double amount, CurrencyEnum currency) {
         this.amount = amount;
         this.currency = currency;
     }
@@ -42,7 +42,7 @@ public class Money {
      *
      * @return the currency of money
      */
-    public Enum<CurrencyEnum> getCurrency() {
+    public CurrencyEnum getCurrency() {
         return currency;
     }
 
@@ -51,7 +51,7 @@ public class Money {
      *
      * @param currency the currency of money
      */
-    public void setCurrency(Enum<CurrencyEnum> currency) {
+    public void setCurrency(CurrencyEnum currency) {
         this.currency = currency;
     }
 
