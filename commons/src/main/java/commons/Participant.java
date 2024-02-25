@@ -21,6 +21,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Entity
 public class Participant {
@@ -54,6 +56,65 @@ public class Participant {
 
     }
 
+    /**
+     * @param email
+     * @return if the string is a valid email address
+     */
+    public static boolean isValidEmail(String email){
+        if (email == null){
+            return false;
+        }
+        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+
+        Pattern pattern = Pattern.compile(emailRegex);
+
+        Matcher matcher = pattern.matcher(email);
+
+        return matcher.matches();
+    }
+
+    /**
+     * @param name
+     * @return if the string is not empty and less than 25 characters
+     */
+    public static boolean isValidName(String name){
+        return (name != null && !name.isEmpty() && name.length() < 25);
+    }
+
+
+    /**
+     * @param iban
+     * @return if the input string is a valid iban number
+     */
+    public static boolean isValidIban(String iban){
+        if (iban == null){
+            return false;
+        }
+        String ibanRegex = "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
+
+        Pattern pattern = Pattern.compile(ibanRegex);
+
+        Matcher matcher = pattern.matcher(iban);
+
+        return matcher.matches();
+    }
+
+    /**
+     * @param bic
+     * @return if the input string is a valid bic number
+     */
+    public static boolean isValidBic(String bic){
+        if (bic == null){
+            return false;
+        }
+        String bicRegex = "[A-Z]{4}([A-Z]{2})[A-Z0-9]{2}([A-Z0-9]{3})?$";
+
+        Pattern pattern = Pattern.compile(bicRegex);
+
+        Matcher matcher = pattern.matcher(bic);
+
+        return matcher.matches();
+    }
 
     /**
      * getter for the name
