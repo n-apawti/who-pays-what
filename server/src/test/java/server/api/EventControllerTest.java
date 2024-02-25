@@ -24,9 +24,8 @@ public class EventControllerTest {
 
     @Test
     public void testExistsByInviteCodeMock() {
-        String existingCode = "code1";
         Event existingEvent = new Event("event1");
-        existingEvent.setInviteCode(existingCode);
+        String existingCode = existingEvent.getInviteCode();
         when(mockRepository.existsByInviteCode(existingCode)).thenReturn(true);
 
         ResponseEntity<Boolean> resultTrue = mockController.existsByInviteCode(existingCode);
@@ -40,14 +39,14 @@ public class EventControllerTest {
 
     @Test
     public void testExistsByInviteCode() {
-        String code = "Any Code42";
 
         TestEventRepository eventRepository = new TestEventRepository();
         EventController eventController = new EventController(eventRepository);
 
         Event event = new Event("event1");
-        event.setInviteCode(code);
+        String code = event.getInviteCode();
         eventRepository.save(event);
+        System.out.println(code);
 
         ResponseEntity<Boolean> result = eventController.existsByInviteCode(code);
         boolean exists = result.getBody() != null && result.getBody();

@@ -9,7 +9,7 @@ import java.util.*;
 
 public class Event {
     private String eventName;
-    private String inviteCode;
+    private final String inviteCode;
     private List<Participant> participants;
     private List<Expense> expenses;
 
@@ -20,7 +20,8 @@ public class Event {
      */
     public Event(String eventName) {
         this.eventName = eventName;
-        this.inviteCode = randomCode(); //We will have to make sure this is unique for every Event by using a database
+        this.inviteCode = randomCode();
+        //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
     }
@@ -41,15 +42,6 @@ public class Event {
      */
     public String getInviteCode() {
         return inviteCode;
-    }
-
-    /**
-     * a setter to change/edit the invite code
-     *
-     * @param inviteCode the new invite code
-     */
-    public void setInviteCode(String inviteCode){
-        this.inviteCode = inviteCode;
     }
 
     /**
@@ -211,64 +203,110 @@ public class Event {
         return totalExpense;
     }
 
+
     /**
-     * method to calculate how much money each person has spent
-     *
-     * @return a map which contains each participant as a key and the amount of spent money as a value
+     * method to calculate the total expense of a specific participant
+     * @return the money spent by each participant
      */
     public Map<Participant, Double> calculateIndividualExpenses() {
         Map<Participant, Double> individualExpenses = new HashMap<>();
-        if (!expenses.isEmpty()) {
-            Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
-            for (Expense expense : expenses) {
-                if (currency != expense.getMoney().getCurrency()) {
-                    //We need to convert the currency to each other
-                }
-                Participant payer = expense.getPayer();
-                double currentExpense = individualExpenses.get(payer);
+        if (expenses.isEmpty()) {
+            return initializeExpensesWithZero();
+        }
 
-                double totalExpense = currentExpense + expense.getMoney().getAmount();
-                individualExpenses.put(payer, totalExpense);
-            }
-        } else {
-            for (Participant participant : participants) {
-                individualExpenses.put(participant, 0.0);
-            }
+        CurrencyEnum currency = getCurrencyOfFirstExpense();
+        for (Participant participant : participants) {
+            double totalExpense = calculateTotalExpenseForParticipant(participant, currency);
+            individualExpenses.put(participant, totalExpense);
         }
         return individualExpenses;
     }
+    /**
+     * method to initialize the expenses with zero
+     * @return a map with the participants and their expenses
+     */
+    private Map<Participant, Double> initializeExpensesWithZero() {
+        Map<Participant, Double> individualExpenses = new HashMap<>();
+        for (Participant participant : participants) {
+            individualExpenses.put(participant, 0.0);
+        }
+        return individualExpenses;
+    }
+    /**
+     * method to get the currency of the first expense
+     * @return the currency of the first expense
+     */
+    private CurrencyEnum getCurrencyOfFirstExpense() {
+        return (CurrencyEnum) expenses.get(0).getMoney().getCurrency();
+    }
+
 
     /**
-     * method to calculate the balance of each participant, can be useful to settle the depths
-     *
-     * @return a map of participants and their balance
+     * method to calculate the total expense of a specific participant
+     * @param participant the participant that we want to calculate the expense for
+     * @param currency the currency that we want to calculate the expense in
+     * @return the money spent by the participant
+     */
+    private double calculateTotalExpenseForParticipant(Participant participant,
+                                                       CurrencyEnum currency) {
+        double totalExpense = 0;
+        for (Expense expense : expenses) {
+            if (isMatchingCurrency(expense, currency) && expense.getPayer().equals(participant)) {
+                totalExpense += expense.getMoney().getAmount();
+            }
+        }
+        return totalExpense;
+    }
+
+    private boolean isMatchingCurrency(Expense expense, CurrencyEnum currency) {
+        return currency.equals(expense.getMoney().getCurrency());
+    }
+
+
+
+
+
+    /**
+     * method to calculate the balances of the participants
+     * @return a map with the participants and their balances
      */
     public Map<Participant, Double> calculateBalances() {
         Map<Participant, Double> debts = new HashMap<>();
-        if (!expenses.isEmpty()) {
-            Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
-            for (Participant participant : participants) {
-                double totalOwed = 0;
-                double totalOwing = 0;
-                for (Expense expense : expenses) {
-                    if (currency != expense.getMoney().getCurrency()) {
-                        //We need to convert the currency to each other
-                    }
-                    if (expense.getBeneficiaries().contains(participant)) {
-                        totalOwed += expense.getMoney().getAmount() / expense.getBeneficiaries().size();
-                    } else if (expense.getPayer().equals(participant)) {
-                        totalOwing += expense.getMoney().getAmount();
-                    }
-                }
-                debts.put(participant, totalOwing - totalOwed);
-            }
-        } else {
-            for (Participant participant : participants) {
-                debts.put(participant, 0.0);
-            }
+        if (expenses.isEmpty()) {
+            return initializeExpensesWithZero();
+        }
+
+        CurrencyEnum currency = getCurrencyOfFirstExpense();
+        for (Participant participant : participants) {
+            double totalOwed = calculateTotalOwedForParticipant(participant, currency);
+            double totalOwing = calculateTotalExpenseForParticipant(participant, currency);
+            debts.put(participant, totalOwing - totalOwed);
         }
         return debts;
     }
+    /**
+     * method to calculate the total money owed by a participant
+     * @param participant the participant that we want to calculate the money owed for
+     * @param currency the currency that we want to calculate the money owed in
+     * @return the money owed by the participant
+     */
+    private double calculateTotalOwedForParticipant(Participant participant,
+                                                    CurrencyEnum currency) {
+        double totalOwed = 0;
+        for (Expense expense : expenses) {
+            if (currency != null && currency != expense.getMoney().getCurrency()) {
+                // We need to convert the currency to each other
+            }
+            if (expense.getBeneficiaries().contains(participant)) {
+                totalOwed += expense.getMoney().getAmount() / expense.getBeneficiaries().size();
+            }
+        }
+        return totalOwed;
+    }
+
+
+
+
 
     /**
      * method to calculate the expense per tag which can be used to make the diagram
@@ -298,7 +336,8 @@ public class Event {
                         statistics.replace("travel", money + statistics.get("travel"));
                         break;
                     case ExpenseTypeEnum.ENTRANCE_FEES:
-                        statistics.replace("entrance fees", money + statistics.get("entrance fees"));
+                        statistics.replace("entrance fees", money +
+                                statistics.get("entrance fees"));
                         break;
                     default:
                         statistics.replace("other", money + statistics.get("other"));
@@ -310,8 +349,9 @@ public class Event {
     }
 
     /**
-     * method to find if two Event objects are the same
-     * return boolean indicating whether the two objects are the same
+     * method to check equality
+     * @param obj
+     * @return true if equal
      */
     public boolean equals(Object obj) {
         return inviteCode == ((Event) obj).inviteCode;
