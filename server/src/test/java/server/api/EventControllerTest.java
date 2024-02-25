@@ -16,26 +16,30 @@ import server.database.EventRepository;
 @ExtendWith(MockitoExtension.class)
 public class EventControllerTest {
 
-    @Mock
-    private EventRepository mockRepository;
-
-    @InjectMocks
-    private EventController mockController;
-
-    @Test
-    public void testExistsByInviteCodeMock() {
-        Event existingEvent = new Event("event1");
-        String existingCode = existingEvent.getInviteCode();
-        when(mockRepository.existsByInviteCode(existingCode)).thenReturn(true);
-
-        ResponseEntity<Boolean> resultTrue = mockController.existsByInviteCode(existingCode);
-        boolean resTrue = resultTrue.getBody()!=null && resultTrue.getBody();
-        assertTrue(resTrue);
-
-        ResponseEntity<Boolean> resultFalse = mockController.existsByInviteCode("Nope");
-        boolean resFalse = resultFalse.getBody()!=null && resultFalse.getBody();
-        assertFalse(resFalse);
-    }
+//    @Mock
+//    private EventRepository mockRepository;
+//
+//    @InjectMocks
+//    private EventController controller;
+//
+//    This test only checks if the existsByInviteCode is called with the given repository
+//    @Test
+//    public void testExistsByInviteCodeMock() {
+//        Event existingEvent = new Event("event1");
+//        String existingCode = existingEvent.getInviteCode();
+//        controller = new EventController(mockRepository);
+//
+//        controller.add(existingEvent);
+//        when(mockRepository.existsByInviteCode(existingCode)).thenReturn(true);
+//
+//        ResponseEntity<Boolean> resultTrue = controller.existsByInviteCode(existingCode);
+//        boolean resTrue = resultTrue.getBody()!=null && resultTrue.getBody();
+//        assertTrue(resTrue);
+//
+//        ResponseEntity<Boolean> resultFalse = controller.existsByInviteCode("Nope");
+//        boolean resFalse = resultFalse.getBody()!=null && resultFalse.getBody();
+//        assertFalse(resFalse);
+//    }
 
     @Test
     public void testExistsByInviteCode() {
@@ -45,8 +49,7 @@ public class EventControllerTest {
 
         Event event = new Event("event1");
         String code = event.getInviteCode();
-        eventRepository.save(event);
-        System.out.println(code);
+        eventController.add(event);
 
         ResponseEntity<Boolean> result = eventController.existsByInviteCode(code);
         boolean exists = result.getBody() != null && result.getBody();

@@ -136,14 +136,13 @@ public class Event {
         String code = "";
 
         for (int i = 0; i < length; i++) {
-            int randomType = random.nextInt(2); // 0 for uppercase letter, 1 for digit
+            int randomType = random.nextInt(2);
+
             if (randomType == 0) {
-                // Generate random uppercase letter using ASCII values
-                int asciiValue = random.nextInt(26) + 65; // Uppercase letters start from 65 in ASCII
+                int asciiValue = random.nextInt(26) + 65;
                 code += (char) asciiValue;
             } else {
-                // Generate random digit
-                int digit = random.nextInt(10); // Digits 0-9
+                int digit = random.nextInt(10)+48;
                 code += (char) digit;
             }
         }
