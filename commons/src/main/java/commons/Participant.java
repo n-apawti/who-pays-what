@@ -80,6 +80,34 @@ public class Participant {
 
 
     /**
+     * @param iban
+     * @return if the input string is a valid iban number
+     */
+    public static boolean isValidIban(String iban){
+        String ibanRegex = "^[A-Z]{2}(?:[ ]?[0-9]){18,20}$";
+
+        Pattern pattern = Pattern.compile(ibanRegex);
+
+        Matcher matcher = pattern.matcher(iban);
+
+        return matcher.matches();
+    }
+
+    /**
+     * @param bic
+     * @return if the input string is a valid bic number
+     */
+    public static boolean isValidBic(String bic){
+        String bicRegex = "'/^[a-z]{6}[0-9a-z]{2}([0-9a-z]{3})?\\z/i'";
+
+        Pattern pattern = Pattern.compile(bicRegex);
+
+        Matcher matcher = pattern.matcher(bic);
+
+        return matcher.matches();
+    }
+
+    /**
      * getter for the name
      * @return name
      */
