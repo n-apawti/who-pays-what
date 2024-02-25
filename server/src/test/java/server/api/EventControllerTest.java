@@ -22,7 +22,8 @@ public class EventControllerTest {
 //    @InjectMocks
 //    private EventController controller;
 //
-//    This test only checks if the existsByInviteCode is called with the given repository
+/**   This test only checks if the existsByInviteCode is called with the given repository */
+//
 //    @Test
 //    public void testExistsByInviteCodeMock() {
 //        Event existingEvent = new Event("event1");
