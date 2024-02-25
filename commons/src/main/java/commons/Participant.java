@@ -71,6 +71,15 @@ public class Participant {
     }
 
     /**
+     * @param name
+     * @return if the string is not empty and less than 25 characters
+     */
+    public static boolean isValidName(String name){
+        return (!name.isEmpty() && name.length() < 25);
+    }
+
+
+    /**
      * getter for the name
      * @return name
      */
