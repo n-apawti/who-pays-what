@@ -9,7 +9,7 @@ import java.util.*;
 
 public class Event {
     private String eventName;
-    private final int inviteCode;
+    private final String inviteCode;
     private List<Participant> participants;
     private List<Expense> expenses;
 
@@ -20,7 +20,7 @@ public class Event {
      */
     public Event(String eventName) {
         this.eventName = eventName;
-        this.inviteCode = 10000 + (int) (Math.random() * 89999);
+        this.inviteCode = randomCode();
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
@@ -40,7 +40,7 @@ public class Event {
      *
      * @return the invite code as a String
      */
-    public int getInviteCode() {
+    public String getInviteCode() {
         return inviteCode;
     }
 
@@ -123,6 +123,31 @@ public class Event {
      */
     public void setParticipants(List<Participant> participants) {
         this.participants = participants;
+    }
+
+    /**
+     * Generates a random string consisting of numbers and uppercase letters
+     *
+     * @return a pseudo-random code of length 6
+     */
+    public static String randomCode() {
+        int length = 6;
+        Random random = new Random();
+        String code = "";
+
+        for (int i = 0; i < length; i++) {
+            int randomType = random.nextInt(2);
+
+            if (randomType == 0) {
+                int asciiValue = random.nextInt(26) + 65;
+                code += (char) asciiValue;
+            } else {
+                int digit = random.nextInt(10)+48;
+                code += (char) digit;
+            }
+        }
+
+        return code;
     }
 
     /**
