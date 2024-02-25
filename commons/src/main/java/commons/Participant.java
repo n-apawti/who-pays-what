@@ -84,7 +84,7 @@ public class Participant {
      * @return if the input string is a valid iban number
      */
     public static boolean isValidIban(String iban){
-        String ibanRegex = "^[A-Z]{2}(?:[ ]?[0-9]){18,20}$";
+        String ibanRegex = "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
 
         Pattern pattern = Pattern.compile(ibanRegex);
 
@@ -98,7 +98,7 @@ public class Participant {
      * @return if the input string is a valid bic number
      */
     public static boolean isValidBic(String bic){
-        String bicRegex = "'/^[a-z]{6}[0-9a-z]{2}([0-9a-z]{3})?\\z/i'";
+        String bicRegex = "[A-Z]{4}([A-Z]{2})[A-Z0-9]{2}([A-Z0-9]{3})?$";
 
         Pattern pattern = Pattern.compile(bicRegex);
 

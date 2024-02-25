@@ -88,4 +88,34 @@ class ParticipantTest {
 
         assertEquals("Participant{name='Luca', email='tompealuca20@gmail.com', iban='RO123456789', bic='INGB123456789'}", participant1.toString());
     }
+
+    @Test
+    void testIsValidEmail() {
+        assertTrue(Participant.isValidEmail("zevsemail@bmail.nl"));
+        assertTrue(Participant.isValidEmail("zev2004@yahoo.com"));
+        assertFalse(Participant.isValidEmail("Thisisnotanemail@"));
+    }
+
+    @Test
+    void testIsValidIban() {
+        assertTrue(Participant.isValidIban("NL20INGB0001234567"));
+        assertTrue(Participant.isValidIban("NL67INGB1345229471"));
+        assertFalse(Participant.isValidIban("NL34IBAN1133"));
+        assertFalse(Participant.isValidIban("email@gmail.com"));
+        assertFalse(Participant.isValidIban("NL20IGB0236"));
+    }
+
+    @Test
+    void testIsValidName(){
+        assertTrue(Participant.isValidName("Zev"));
+        assertFalse(Participant.isValidName(""));
+        assertFalse(Participant.isValidName("thisnameisgettingwaytoolongsoitshouldntbevalid"));
+    }
+
+    @Test
+    void testIsValidBic(){
+        assertTrue(Participant.isValidBic("HKBAAU2SXXX"));
+        assertTrue(Participant.isValidBic("OSDDDE81"));
+        assertFalse(Participant.isValidBic("NL20INGB0001234567"));
+    }
 }
