@@ -42,6 +42,12 @@ class MoneyTest {
     }
 
     @Test
+    void testNotEquals() {
+        Money money2 = new Money(200, CurrencyEnum.DOLLAR);
+        assertNotEquals(money1, money2);
+    }
+
+    @Test
     void testHashCode() {
         Money money2 = new Money(100, CurrencyEnum.EUR);
         assertEquals(money1.hashCode(), money2.hashCode());
