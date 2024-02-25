@@ -75,6 +75,14 @@ class ParticipantTest {
     }
 
     @Test
+    void testNotEquals() {
+        Participant participant1 = new Participant("viggo1", "viggo1@gmail.com", "NL99BANK0123456789", "ABNANL2A");
+        Participant participant2 = new Participant("viggo2", "viggo2@gmail.com", "NL11BANK9876543210", "ABNANL2A");
+
+        assertNotEquals(participant1, participant2);
+    }
+
+    @Test
     void testHashCode() {
         Participant participant1 = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
         Participant participant2 = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
