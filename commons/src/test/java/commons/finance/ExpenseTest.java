@@ -91,6 +91,14 @@ class ExpenseTest {
     }
 
     @Test
+    void testNotEquals() {
+        Participant participant2 = new Participant("viggo", "viggo@gmail.com", "NL99BANK0123456789", "ABNANL2A");
+        Expense expense2 = new Expense(new Money(200, CurrencyEnum.DOLLAR),
+                participant2, LocalDate.now().plusDays(3), ExpenseTypeEnum.TRAVEL, expense1.getBeneficiaries());
+        assertNotEquals(expense1, expense2);
+    }
+
+    @Test
     void testHashCode() {
         Expense expense2 = new Expense(money1, participant1, LocalDate.now(), ExpenseTypeEnum.FOOD, expense1.getBeneficiaries());
         assertEquals(expense1.hashCode(), expense2.hashCode());
