@@ -94,6 +94,7 @@ class ParticipantTest {
         assertTrue(Participant.isValidEmail("zevsemail@bmail.nl"));
         assertTrue(Participant.isValidEmail("zev2004@yahoo.com"));
         assertFalse(Participant.isValidEmail("Thisisnotanemail@"));
+        assertFalse(Participant.isValidEmail(null));
     }
 
     @Test
@@ -103,6 +104,7 @@ class ParticipantTest {
         assertFalse(Participant.isValidIban("NL34IBAN1133"));
         assertFalse(Participant.isValidIban("email@gmail.com"));
         assertFalse(Participant.isValidIban("NL20IGB0236"));
+        assertFalse(Participant.isValidIban(null));
     }
 
     @Test
@@ -110,6 +112,7 @@ class ParticipantTest {
         assertTrue(Participant.isValidName("Zev"));
         assertFalse(Participant.isValidName(""));
         assertFalse(Participant.isValidName("thisnameisgettingwaytoolongsoitshouldntbevalid"));
+        assertFalse(Participant.isValidName(null));
     }
 
     @Test
@@ -117,5 +120,6 @@ class ParticipantTest {
         assertTrue(Participant.isValidBic("HKBAAU2SXXX"));
         assertTrue(Participant.isValidBic("OSDDDE81"));
         assertFalse(Participant.isValidBic("NL20INGB0001234567"));
+        assertFalse(Participant.isValidBic(null));
     }
 }
