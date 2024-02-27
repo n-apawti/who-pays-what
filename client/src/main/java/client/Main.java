@@ -20,12 +20,11 @@ import static com.google.inject.Guice.createInjector;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
+import client.scenes.FrontPageCtrl;
 import com.google.inject.Injector;
 
-import client.scenes.AddQuoteCtrl;
-import client.scenes.MainCtrl;
-import client.scenes.QuoteOverviewCtrl;
 import javafx.application.Application;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
@@ -51,10 +50,19 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
 
-        var overview = FXML.load(QuoteOverviewCtrl.class, "client", "scenes", "QuoteOverview.fxml");
-        var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
+//        var overview = FXML.load(QuoteOverviewCtrl.class, "client", "scenes", "QuoteOverview.fxml");
+//        var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
+//
+//        var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
+//        mainCtrl.initialize(primaryStage, overview, add);
 
-        var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-        mainCtrl.initialize(primaryStage, overview, add);
+        var overview = FXML.load(FrontPageCtrl.class, "client", "scenes", "frontpage.fxml");
+        // Load your FXML file using FXML.load method
+
+        var scene = new Scene(overview.getValue());
+        scene.getStylesheets().add(FrontPageCtrl.class.getResource("FrontPageCSS.css").toExternalForm());
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("My Event App");
+        primaryStage.show();
     }
 }

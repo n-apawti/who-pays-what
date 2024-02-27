@@ -6,9 +6,14 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-public class Expense extends Transaction {
+public class Expense{
     //People who are paying afterward
     private List<Participant> beneficiaries;
+    protected Money money;
+    //The person who paid in the transaction
+    protected Participant payer;
+    //The date of a transaction
+    protected LocalDate date;
 
     /**
      * Constructor for an expense object
@@ -16,13 +21,68 @@ public class Expense extends Transaction {
      * @param money         money involved in an expense
      * @param payer         payer involved in an expense
      * @param date          date of an expense
-     * @param type          type of expense
      * @param beneficiaries people who are paying afterward in an expense
      */
-    public Expense(Money money, Participant payer, LocalDate date,
-                   ExpenseTypeEnum type, List<Participant> beneficiaries) {
-        super(money, payer, date, type);
+    public Expense(Money money, Participant payer, LocalDate date
+            , List<Participant> beneficiaries) {
+        this.money = money;
+        this.payer = payer;
+        this.date = date;
         this.beneficiaries = beneficiaries;
+    }
+
+    /**
+     * Getter for the money object in a transaction
+     *
+     * @return the money object in a transaction
+     */
+    public Money getMoney() {
+        return money;
+    }
+
+    /**
+     * Setter for the money object in a transaction
+     *
+     * @param money the money object in a transaction
+     */
+    public void setMoney(Money money) {
+        this.money = money;
+    }
+
+    /**
+     * Getter for the payer in a transaction
+     *
+     * @return the payer in a transaction
+     */
+    public Participant getPayer() {
+        return payer;
+    }
+
+    /**
+     * Setter for the payer in a transaction
+     *
+     * @param payer the payer in a transaction
+     */
+    public void setPayer(Participant payer) {
+        this.payer = payer;
+    }
+
+    /**
+     * Getter for the date of a transaction
+     *
+     * @return the date of a transaction
+     */
+    public LocalDate getDate() {
+        return date;
+    }
+
+    /**
+     * Setter for the date of a transaction
+     *
+     * @param date the date of a transaction
+     */
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
 
     /**
@@ -53,9 +113,8 @@ public class Expense extends Transaction {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        Expense expenses = (Expense) o;
-        return Objects.equals(beneficiaries, expenses.beneficiaries);
+        Expense expense = (Expense) o;
+        return Objects.equals(beneficiaries, expense.beneficiaries) && Objects.equals(money, expense.money) && Objects.equals(payer, expense.payer) && Objects.equals(date, expense.date);
     }
 
     /**
@@ -65,7 +124,7 @@ public class Expense extends Transaction {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), beneficiaries);
+        return Objects.hash(beneficiaries, money, payer, date);
     }
 
     /**
@@ -80,7 +139,6 @@ public class Expense extends Transaction {
                 ", money=" + money +
                 ", payer=" + payer +
                 ", date=" + date +
-                ", type=" + type +
                 '}';
     }
 }

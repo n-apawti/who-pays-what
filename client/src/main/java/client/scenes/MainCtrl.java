@@ -30,6 +30,9 @@ public class MainCtrl {
     private AddQuoteCtrl addCtrl;
     private Scene add;
 
+
+
+
     /**
      * Method to initialize the main controller
      * @param primaryStage
