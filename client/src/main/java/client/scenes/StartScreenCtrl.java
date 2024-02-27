@@ -82,6 +82,8 @@ public class StartScreenCtrl {
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
+            eventPageScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
 
             // Get the stage from the current scene
             var stage = (Stage) recentEventsListView.getScene().getWindow();
@@ -120,7 +122,9 @@ private void navigateCreateToContactDetailPage() {
         controller.setEventName(userInput);
 
         // Create a new scene with the loaded root node
-        var event1Scene = new Scene(contactDetailsRoot.getValue());
+        var contactScene = new Scene(contactDetailsRoot.getValue());
+        contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
 
         // Get the stage from the current scene
         var stage = (Stage) createTextField.getScene().getWindow();
@@ -128,7 +132,7 @@ private void navigateCreateToContactDetailPage() {
 
 
         // Set the new scene to the stage
-        stage.setScene(event1Scene);
+        stage.setScene(contactScene);
 
         // Optionally, set the title of the stage
         stage.setTitle("Contact Details"); // You can set the event name as the title
@@ -162,13 +166,15 @@ private void navigateJoinToContactDetailPage() {
 
 
         // Create a new scene with the loaded root node
-        var event1Scene = new Scene(contactDetailsRoot.getValue());
+        var contactScene = new Scene(contactDetailsRoot.getValue());
+        contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
 
         // Get the stage from the current scene
         var stage = (Stage) createTextField.getScene().getWindow();
 
         // Set the new scene to the stage
-        stage.setScene(event1Scene);
+        stage.setScene(contactScene);
 
         // Optionally, set the title of the stage
         stage.setTitle("Contact Details"); // You can set the event name as the title

@@ -30,6 +30,7 @@ public class EventCtrl {
 
             // Create a new scene with the loaded root node
             var startScreenScene = new Scene(startScreenRoot.getValue());
+            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
             // Set the new scene to the stage
             stage.setScene(startScreenScene);

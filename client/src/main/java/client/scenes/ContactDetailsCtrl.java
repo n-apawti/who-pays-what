@@ -79,6 +79,7 @@ public class ContactDetailsCtrl {
 
             // Get the stage from the current scene
             var stage = (Stage) nameTextField.getScene().getWindow();
+            eventPageScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
             // Set the new scene to the stage
             stage.setScene(eventPageScene);
@@ -110,6 +111,8 @@ public class ContactDetailsCtrl {
 
             // Create a new scene with the loaded root node
             var startScreenScene = new Scene(startScreenRoot.getValue());
+            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
 
             // Get the stage from the current scene
             var stage = (Stage) nameTextField.getScene().getWindow();
