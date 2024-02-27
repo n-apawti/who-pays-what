@@ -132,7 +132,7 @@ private void navigateCreateToContactDetailPage() {
 
         // Optionally, set the title of the stage
         stage.setTitle("Contact Details"); // You can set the event name as the title
-        controller.setPreviousStage(stage);
+
         // Show the stage
         stage.show();
     } catch (Exception e) {
