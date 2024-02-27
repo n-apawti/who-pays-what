@@ -2,7 +2,7 @@ package commons;
 
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import commons.finance.ExpenseTypeEnum;
+import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.*;
 
@@ -20,7 +20,8 @@ public class Event {
      */
     public Event(String eventName) {
         this.eventName = eventName;
-        this.inviteCode = randomCode();
+//        this.inviteCode = randomCode();
+        this.inviteCode = RandomStringUtils.randomAlphanumeric(6);
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
@@ -125,30 +126,6 @@ public class Event {
         this.participants = participants;
     }
 
-    /**
-     * Generates a random string consisting of numbers and uppercase letters
-     *
-     * @return a pseudo-random code of length 6
-     */
-    public static String randomCode() {
-        int length = 6;
-        Random random = new Random();
-        String code = "";
-
-        for (int i = 0; i < length; i++) {
-            int randomType = random.nextInt(2);
-
-            if (randomType == 0) {
-                int asciiValue = random.nextInt(26) + 65;
-                code += (char) asciiValue;
-            } else {
-                int digit = random.nextInt(10)+48;
-                code += (char) digit;
-            }
-        }
-
-        return code;
-    }
 
     /**
      * method to get a List of Expenses made from a specific participant
@@ -303,49 +280,6 @@ public class Event {
         return totalOwed;
     }
 
-
-
-
-
-    /**
-     * method to calculate the expense per tag which can be used to make the diagram
-     *
-     * @return a map containing the tags with the expense
-     */
-    public Map<String, Double> expensePerTag() {
-        Map<String, Double> statistics = new HashMap<>();
-        statistics.put("food", 0.0);
-        statistics.put("travel", 0.0);
-        statistics.put("entrance fees", 0.0);
-        statistics.put("other", 0.0);
-        if (!expenses.isEmpty()) {
-            Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
-            for (Expense expense : expenses) {
-                Enum<ExpenseTypeEnum> expenseType = expense.getType();
-                if (currency != expense.getMoney().getCurrency()) {
-                    //We need to convert the currency to each other
-                }
-                double money = expense.getMoney().getAmount();
-                switch (expenseType) {
-
-                    case ExpenseTypeEnum.FOOD:
-                        statistics.replace("food", money + statistics.get("food"));
-                        break;
-                    case ExpenseTypeEnum.TRAVEL:
-                        statistics.replace("travel", money + statistics.get("travel"));
-                        break;
-                    case ExpenseTypeEnum.ENTRANCE_FEES:
-                        statistics.replace("entrance fees", money +
-                                statistics.get("entrance fees"));
-                        break;
-                    default:
-                        statistics.replace("other", money + statistics.get("other"));
-                }
-            }
-
-        }
-        return statistics;
-    }
 
     /**
      * method to check equality
