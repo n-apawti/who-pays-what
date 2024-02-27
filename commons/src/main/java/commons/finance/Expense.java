@@ -113,9 +113,8 @@ public class Expense{
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        Expense expenses = (Expense) o;
-        return Objects.equals(beneficiaries, expenses.beneficiaries);
+        Expense expense = (Expense) o;
+        return Objects.equals(beneficiaries, expense.beneficiaries) && Objects.equals(money, expense.money) && Objects.equals(payer, expense.payer) && Objects.equals(date, expense.date);
     }
 
     /**
@@ -125,7 +124,7 @@ public class Expense{
      */
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), beneficiaries);
+        return Objects.hash(beneficiaries, money, payer, date);
     }
 
     /**

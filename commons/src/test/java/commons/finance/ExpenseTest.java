@@ -90,7 +90,7 @@ class ExpenseTest {
     @Test
     void testHashCode() {
         Expense expense2 = new Expense(money1, participant1, LocalDate.now(), expense1.getBeneficiaries());
-        assertEquals(expense1.hashCode(), expense2.hashCode());
+        assertEquals(expense2.hashCode(), expense1.hashCode());
     }
 
     @Test
@@ -100,6 +100,6 @@ class ExpenseTest {
         assertEquals("Expenses{beneficiaries=[Participant{name='Luca', email='tompea@gmail.com'," +
                 " iban='RO123456789', bic='INGB123456789'}], money=€100.0, " +
                 "payer=Participant{name='Luca', email='tompea@gmail.com', iban='RO123456789', " +
-                "bic='INGB123456789'}, date=2021-12-12, type=FOOD}", expense.toString());
+                "bic='INGB123456789'}, date=2021-12-12}", expense.toString());
     }
 }
