@@ -38,3 +38,54 @@ Agenda Items:
 
 
 Notes from the meeting:
+- Code of Conduct make sure you finish before Friday
+- Knockout criteria: If you get kicked out two weeks in a row you can't repair
+- Show progress only in the meetings
+- CSS can be used
+
+
+- Add annotations to the Event class for the repository
+- Event Controller should be done
+
+- Discuss what new milestones we can add (6 min) 
+  - Language - Config file
+    - Zev
+  - UI
+    - Page designs should be discussed
+    - General theme
+    - Luca
+    - Viggo
+  - Event Controller
+    - Mert
+    - Nathaniel - Participant
+    - Luca ?
+  - Event Tests
+    - Mert
+  - Participant (Expense)
+    - Zev
+    - Lars
+  
+- Discuss what new issues we can add (7 min)
+  - Debts
+    - Attribute of a Participant
+    - Map from String({Participant name) to String in Event class
+    - Should be discussed later on
+  - Adding more calculation about Expenses and Debts
+- Draw app userflow and database structure(5 min)
+  - Drawn on Paper
+  - UI Design
+    - Frontpage (Create, Join Events /  Change language button / List of recent Events)
+    - Event page (See all your Events)
+- Spring boot understanding: (5 min)
+  - Controller and connecting with the database
+  - Storing and Getting Objects
+  - Drawn on paper schema
+  - Find out how does spring boot stores the attributes and etc.
+- JavaFX understanding: (5 min)
+  - Creating UI
+  - Designing UI
+- Additional Notes:
+  - Weekly plan
+    - Finish the Controller 
+    - Have a working database
+  - Try to come up with more issues
