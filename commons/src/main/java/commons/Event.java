@@ -1,16 +1,22 @@
 package commons;
+import commons.finance.*;
 
-import commons.finance.CurrencyEnum;
-import commons.finance.Expense;
-import org.apache.commons.lang3.RandomStringUtils;
+import jakarta.persistence.*;
 
 import java.util.*;
 
-
+@Entity
 public class Event {
     private String eventName;
-    private final String inviteCode;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long inviteCode;
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "event_id")
     private List<Participant> participants;
+
+    @OneToMany(targetEntity = Expense.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "event_id")
     private List<Expense> expenses;
 
     /**
@@ -21,7 +27,7 @@ public class Event {
     public Event(String eventName) {
         this.eventName = eventName;
 //        this.inviteCode = randomCode();
-        this.inviteCode = RandomStringUtils.randomAlphanumeric(6);
+//        this.inviteCode = RandomStringUtils.randomAlphanumeric(6);
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
@@ -41,7 +47,7 @@ public class Event {
      *
      * @return the invite code as a String
      */
-    public String getInviteCode() {
+    public long getInviteCode() {
         return inviteCode;
     }
 
