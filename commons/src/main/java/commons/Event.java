@@ -103,9 +103,15 @@ public class Event {
      * a method to add a new participant to the list
      *
      * @param newParticipant the new participant to be added
+     * @return false iff another Participant with the same name exists
      */
-    public void addParticipant(Participant newParticipant) {
-        this.participants.add(newParticipant);
+    public boolean addParticipant(Participant newParticipant) {
+        if(participants.stream()
+                .anyMatch(x -> x.getName().equals(newParticipant.getName()))){
+            return false;
+        }
+        participants.add(newParticipant);
+        return true;
     }
 
     /**
