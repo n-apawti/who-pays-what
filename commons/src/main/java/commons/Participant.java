@@ -15,11 +15,10 @@
  */
 package commons;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,14 +28,18 @@ public class Participant {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
 
     private String name;
     private String email;
     private String iban;
     private String bic;
 
+    @ElementCollection
+    private Map<String, Long> debts;
+
     /**
-     * Constructor for the participant
+     * Constructor for the participant without debts Hashmap
      * @param name
      * @param email
      * @param iban
@@ -47,6 +50,23 @@ public class Participant {
         this.email = email;
         this.iban = iban;
         this.bic = bic;
+        this.debts = new HashMap<String, Long>();
+    }
+
+    /**
+     * Constructor for the participant with debts Hashmap
+     * @param name
+     * @param email
+     * @param iban
+     * @param bic
+     * @param debts
+     */
+    public Participant(String name, String email, String iban, String bic, Map<String, Long> debts) {
+        this.name = name;
+        this.email = email;
+        this.iban = iban;
+        this.bic = bic;
+        this.debts = debts;
     }
 
     /**
@@ -55,6 +75,32 @@ public class Participant {
     public Participant() {
 
     }
+
+    /**
+     * Adds a new debtor with amount if the debtor is not yet in the map, updates the value otherwise
+     * @param debtorName
+     * @param amount
+     */
+    public void putDebt(String debtorName, Long amount){
+        debts.put(debtorName, amount);
+    }
+
+    /**
+     * Removes the key value pair that has the given key, or does nothing if the given key was not in the map
+     * @param debtorName
+     */
+    public void removeDebt(String debtorName){
+        debts.remove(debtorName);
+    }
+
+    /**
+     * @param debtorName
+     * @return The debt with the given person
+     */
+    public Long getDebt(String debtorName){
+        return debts.get(debtorName);
+    }
+
 
     /**
      * @param email
@@ -114,6 +160,22 @@ public class Participant {
         Matcher matcher = pattern.matcher(bic);
 
         return matcher.matches();
+    }
+
+    /**
+     * getter for the debts
+     * @return
+     */
+    public Map<String, Long> getDebts() {
+        return debts;
+    }
+
+    /**
+     * setter for the debts
+     * @param debts
+     */
+    public void setDebts(Map<String, Long> debts) {
+        this.debts = debts;
     }
 
     /**
