@@ -1,4 +1,4 @@
 package client.scenes;
 
-public class Event1 {
+public class InviteCtrl {
 }

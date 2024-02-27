@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 
 import static com.google.inject.Guice.createInjector;
 
-public class FrontPageCtrl {
+public class StartScreenCtrl {
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
@@ -23,7 +23,7 @@ public class FrontPageCtrl {
     @FXML
     private void handleEventClick(ActionEvent event) {
         // Get the name of the event from the text field
-        String eventName = "Event1.fxml";
+        String eventName = "Event.fxml";
 
         // Navigate to the page of the event
         navigateToEventPage(eventName);
@@ -31,8 +31,8 @@ public class FrontPageCtrl {
 
     private void navigateToEventPage(String eventName) {
         try {
-            // Load the Event1.fxml file
-            var event1Root = FXML.load(Event1.class, "client", "scenes", "Event1.fxml");
+            // Load the Event.fxml file
+            var event1Root = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
 
             // Create a new scene with the loaded root node
             var event1Scene = new Scene(event1Root.getValue());

@@ -20,7 +20,8 @@ import static com.google.inject.Guice.createInjector;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import client.scenes.FrontPageCtrl;
+import client.scenes.StartScreenCtrl;
+import client.scenes.StartScreenCtrl;
 import com.google.inject.Injector;
 
 import javafx.application.Application;
@@ -56,11 +57,11 @@ public class Main extends Application {
 //        var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
 //        mainCtrl.initialize(primaryStage, overview, add);
 
-        var overview = FXML.load(FrontPageCtrl.class, "client", "scenes", "frontpage.fxml");
+        var overview = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
         // Load your FXML file using FXML.load method
 
         var scene = new Scene(overview.getValue());
-        scene.getStylesheets().add(FrontPageCtrl.class.getResource("FrontPageCSS.css").toExternalForm());
+        scene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.setTitle("My Event App");
         primaryStage.show();
