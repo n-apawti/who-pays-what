@@ -50,7 +50,7 @@ public class Participant {
         this.email = email;
         this.iban = iban;
         this.bic = bic;
-        this.debts = new HashMap<String, Long>();
+        this.debts = new HashMap<>();
     }
 
     /**
@@ -61,7 +61,8 @@ public class Participant {
      * @param bic participants optional bic
      * @param debts hashmap with other participants' names and their debts with this participant
      */
-    public Participant(String name, String email, String iban, String bic, Map<String, Long> debts) {
+    public Participant(String name, String email, String iban,
+                       String bic, Map<String, Long> debts) {
         this.name = name;
         this.email = email;
         this.iban = iban;
@@ -77,7 +78,8 @@ public class Participant {
     }
 
     /**
-     * Adds a new debtor with amount if the debtor is not yet in the map, updates the value otherwise
+     * Adds a new debtor with amount if the debtor is not yet in the map,
+     * updates the value otherwise
      * @param debtorName name of the other participants name
      * @param amount amount of debt they have with this participant
      */
@@ -86,7 +88,8 @@ public class Participant {
     }
 
     /**
-     * Removes the key value pair that has the given key, or does nothing if the given key was not in the map
+     * Removes the key value pair that has the given key,
+     * or does nothing if the given key was not in the map
      * @param debtorName name of the debtor whose name to remove
      */
     public void removeDebt(String debtorName){
@@ -110,7 +113,8 @@ public class Participant {
         if (email == null){
             return false;
         }
-        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        String emailRegex =
+                "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
 
         Pattern pattern = Pattern.compile(emailRegex);
 
@@ -136,7 +140,8 @@ public class Participant {
         if (iban == null){
             return false;
         }
-        String ibanRegex = "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
+        String ibanRegex =
+                "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
 
         Pattern pattern = Pattern.compile(ibanRegex);
 
