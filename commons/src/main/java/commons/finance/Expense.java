@@ -20,8 +20,9 @@ public class Expense{
             inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private List<Participant> beneficiaries;
 
-
-    protected Money money;
+@OneToOne
+   protected Money money;
+    //int money;
     //The person who paid in the transaction
 
     @ManyToOne
