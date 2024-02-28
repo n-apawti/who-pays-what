@@ -234,6 +234,23 @@ public class Participant {
     public void setBic(String bic) {
         this.bic = bic;
     }
+
+    /**
+     * Method to get the id
+     * @return id
+     */
+    public long getId() {
+        return id;
+    }
+
+    /**
+     * Method to set the id
+     * @param id
+     */
+    public void setId(long id) {
+        this.id = id;
+    }
+
     /**
      * Equals method for the participant
      * @param o
