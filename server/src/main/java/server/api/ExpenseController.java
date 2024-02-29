@@ -10,13 +10,9 @@ import server.database.ExpenseRepository;
 import java.util.List;
 import java.util.Optional;
 
-public class ExpenseController {
-    private final ExpenseRepository expenseRepo;
-    private final EventRepository eventRepo;
-
-    public ExpenseController(ExpenseRepository expenseRepo, EventRepository eventRepo) {
-        this.expenseRepo = expenseRepo;
-        this.eventRepo = eventRepo;
+public class ExpenseController extends EventController{
+    public ExpenseController(EventRepository eventRepo) {
+        super(eventRepo);
     }
 
     /**
@@ -33,7 +29,7 @@ public class ExpenseController {
     }
 
     @GetMapping("/{eventId}/expenses/{expenseId}")
-    public ResponseEntity<Expense> getOneExpense(@PathVariable("eventId") String eventId
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("eventId") String eventId
             , @PathVariable("expenseId") long id) {
         if (eventRepo.existsById(eventId)) {
             Event event = eventRepo.findById(eventId).get();
@@ -65,6 +61,20 @@ public class ExpenseController {
 
                 return ResponseEntity.ok(oldExpense);
             }
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    @PostMapping("/{eventId}/expenses")
+    public ResponseEntity<Expense> addExpense(@PathVariable("eventId") String eventId,
+                                              @RequestBody Expense expense) {
+        Optional<Event> eventOptional = eventRepo.findById(eventId);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
+            event.getExpenses().add(expense);
+
+            eventRepo.save(event); //May not be needed
+            return ResponseEntity.ok(expense);
         }
         return ResponseEntity.badRequest().build();
     }

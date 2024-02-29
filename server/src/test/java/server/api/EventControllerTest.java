@@ -34,7 +34,7 @@ public class EventControllerTest {
     public void mockTestExistsByInviteCode() {
         Event existingEvent = new Event("event1");
         String existingCode = existingEvent.getInviteCode();
-        controller = new EventController(mockEventRepository, mockParticipantRepository);
+        controller = new EventController(mockEventRepository);
 
         Optional<Event> response = Optional.of(existingEvent);
         controller.addEvent(existingEvent);
