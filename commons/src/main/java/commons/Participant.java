@@ -40,28 +40,29 @@ public class Participant {
 
     /**
      * Constructor for the participant without debts Hashmap
-     * @param name
-     * @param email
-     * @param iban
-     * @param bic
+     * @param name participants name which is unique per event
+     * @param email participants optional email
+     * @param iban participants optional iban
+     * @param bic participants optional bic
      */
     public Participant(String name, String email, String iban, String bic) {
         this.name = name;
         this.email = email;
         this.iban = iban;
         this.bic = bic;
-        this.debts = new HashMap<String, Long>();
+        this.debts = new HashMap<>();
     }
 
     /**
      * Constructor for the participant with debts Hashmap
-     * @param name
-     * @param email
-     * @param iban
-     * @param bic
-     * @param debts
+     * @param name participants name which is unique per event
+     * @param email participants optional email
+     * @param iban participants optional iban
+     * @param bic participants optional bic
+     * @param debts hashmap with other participants' names and their debts with this participant
      */
-    public Participant(String name, String email, String iban, String bic, Map<String, Long> debts) {
+    public Participant(String name, String email, String iban,
+                       String bic, Map<String, Long> debts) {
         this.name = name;
         this.email = email;
         this.iban = iban;
@@ -77,24 +78,26 @@ public class Participant {
     }
 
     /**
-     * Adds a new debtor with amount if the debtor is not yet in the map, updates the value otherwise
-     * @param debtorName
-     * @param amount
+     * Adds a new debtor with amount if the debtor is not yet in the map,
+     * updates the value otherwise
+     * @param debtorName name of the other participants name
+     * @param amount amount of debt they have with this participant
      */
     public void putDebt(String debtorName, Long amount){
         debts.put(debtorName, amount);
     }
 
     /**
-     * Removes the key value pair that has the given key, or does nothing if the given key was not in the map
-     * @param debtorName
+     * Removes the key value pair that has the given key,
+     * or does nothing if the given key was not in the map
+     * @param debtorName name of the debtor whose name to remove
      */
     public void removeDebt(String debtorName){
         debts.remove(debtorName);
     }
 
     /**
-     * @param debtorName
+     * @param debtorName name of the participants whose debt to retrieve
      * @return The debt with the given person
      */
     public Long getDebt(String debtorName){
@@ -103,14 +106,15 @@ public class Participant {
 
 
     /**
-     * @param email
+     * @param email email address string
      * @return if the string is a valid email address
      */
     public static boolean isValidEmail(String email){
         if (email == null){
             return false;
         }
-        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        String emailRegex =
+                "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
 
         Pattern pattern = Pattern.compile(emailRegex);
 
@@ -120,7 +124,7 @@ public class Participant {
     }
 
     /**
-     * @param name
+     * @param name name string
      * @return if the string is not empty and less than 25 characters
      */
     public static boolean isValidName(String name){
@@ -129,14 +133,15 @@ public class Participant {
 
 
     /**
-     * @param iban
+     * @param iban iban string
      * @return if the input string is a valid iban number
      */
     public static boolean isValidIban(String iban){
         if (iban == null){
             return false;
         }
-        String ibanRegex = "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
+        String ibanRegex =
+                "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
 
         Pattern pattern = Pattern.compile(ibanRegex);
 
@@ -146,7 +151,7 @@ public class Participant {
     }
 
     /**
-     * @param bic
+     * @param bic bic string
      * @return if the input string is a valid bic number
      */
     public static boolean isValidBic(String bic){
@@ -164,7 +169,7 @@ public class Participant {
 
     /**
      * getter for the debts
-     * @return
+     * @return hashmap with name strings as keys and debt values as values
      */
     public Map<String, Long> getDebts() {
         return debts;
@@ -172,7 +177,7 @@ public class Participant {
 
     /**
      * setter for the debts
-     * @param debts
+     * @param debts hashmap with debts
      */
     public void setDebts(Map<String, Long> debts) {
         this.debts = debts;
@@ -187,7 +192,7 @@ public class Participant {
     }
     /**
      * setter for the name
-     * @param name
+     * @param name participants name
      */
     public void setName(String name) {
         this.name = name;
@@ -201,7 +206,7 @@ public class Participant {
     }
     /**
      * setter for the email
-     * @param email
+     * @param email participants email
      */
     public void setEmail(String email) {
         this.email = email;
@@ -215,7 +220,7 @@ public class Participant {
     }
     /**
      * setter for the iban
-     * @param iban
+     * @param iban participants iban
      */
     public void setIban(String iban) {
         this.iban = iban;
@@ -229,14 +234,31 @@ public class Participant {
     }
     /**
      * setter for the bic
-     * @param bic
+     * @param bic participants bic
      */
     public void setBic(String bic) {
         this.bic = bic;
     }
+
+    /**
+     * Method to get the id
+     * @return id
+     */
+    public long getId() {
+        return id;
+    }
+
+    /**
+     * Method to set the id
+     * @param id participants id
+     */
+    public void setId(long id) {
+        this.id = id;
+    }
+
     /**
      * Equals method for the participant
-     * @param o
+     * @param o other object
      * @return equality for participant
      */
     @Override
