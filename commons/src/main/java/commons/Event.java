@@ -1,7 +1,7 @@
 package commons;
 import commons.finance.*;
-
 import jakarta.persistence.*;
+import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.*;
 
@@ -9,8 +9,7 @@ import java.util.*;
 public class Event {
     private String eventName;
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long inviteCode;
+    private String inviteCode;
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "event_id")
     private List<Participant> participants;
@@ -27,7 +26,7 @@ public class Event {
     public Event(String eventName) {
         this.eventName = eventName;
 //        this.inviteCode = randomCode();
-//        this.inviteCode = RandomStringUtils.randomAlphanumeric(6);
+        this.inviteCode = RandomStringUtils.randomAlphanumeric(6);
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
@@ -47,7 +46,7 @@ public class Event {
      *
      * @return the invite code as a String
      */
-    public long getInviteCode() {
+    public String getInviteCode() {
         return inviteCode;
     }
 
@@ -250,9 +249,9 @@ public class Event {
         return currency.equals(expense.getMoney().getCurrency());
     }
 
-
-
-
+    public void setInviteCode(String inviteCode) {
+        this.inviteCode = inviteCode;
+    }
 
     /**
      * method to calculate the balances of the participants

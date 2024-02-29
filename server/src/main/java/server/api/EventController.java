@@ -2,6 +2,7 @@ package server.api;
 
 import commons.Event;
 import commons.Participant;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
@@ -47,8 +48,8 @@ public class EventController {
     @PostMapping(path = { "", "/" })
     public ResponseEntity<Event> addEvent(@RequestBody Event event) {
 
-        if(repo.existsById(event.getInviteCode())){
-            return ResponseEntity.badRequest().build();
+        while (repo.existsById(event.getInviteCode())) {
+            event.setInviteCode(RandomStringUtils.randomAlphanumeric(6));
         }
         Event saved = repo.save(event);
         return ResponseEntity.ok(saved);
@@ -62,7 +63,7 @@ public class EventController {
      */
     @GetMapping("/{id}")
     public ResponseEntity<Event> existsByInviteCode(@PathVariable("id")
-                                                    Long inviteCode) {
+                                                    String inviteCode) {
         if ( !repo.existsById(inviteCode)) {
             return ResponseEntity.badRequest().build();
         }
@@ -77,7 +78,7 @@ public class EventController {
      * @return Bad request if it doesn't exist or left empty, the participant otherwise
      */
     @GetMapping("/{EventId}/participant/{partcipantId}")
-    public ResponseEntity<Participant> getParticipantById(@PathVariable("eventId") Long eventId,
+    public ResponseEntity<Participant> getParticipantById(@PathVariable("eventId") String eventId,
                                                @PathVariable("participantId") Long participantId) {
         if (repo.existsById(eventId) && participantRepo.existsById(participantId)) {
             Participant participant = participantRepo.findById(participantId).get();
@@ -101,7 +102,7 @@ public class EventController {
      */
     @PostMapping(path = { "/{eventId}/participant/" })
     public ResponseEntity<Participant> addParticipant(@RequestBody Participant participant,
-                                           @PathVariable("eventId") Long eventId) {
+                                           @PathVariable("eventId") String eventId) {
         if(participant.getName()!= null && participant.getEmail()!= null &&
                 participant.getIban()!= null && participant.getBic()!=null
                 && participant.getDebts()!=null
@@ -130,7 +131,7 @@ public class EventController {
      * @return if the participant is valid and the event exists it returns the updated participant,
      */
     @PutMapping("/{eventId}/participant/{participantId}")
-    public ResponseEntity<Participant> updateParticipant( @PathVariable("eventId") Long eventId,
+    public ResponseEntity<Participant> updateParticipant( @PathVariable("eventId") String eventId,
                                                @PathVariable("participantId") Long participantId,
                                                @RequestBody Participant participant) {
         if(repo.existsById(eventId) && participantRepo.existsById(participantId)

@@ -3,7 +3,7 @@ package server.database;
 import org.springframework.data.jpa.repository.JpaRepository;
 import commons.Event;
 
-public interface EventRepository extends JpaRepository<Event, Long>{
+public interface EventRepository extends JpaRepository<Event, String>{
     /**
      * A method to indicate whether a code is present in the repository
      * @param code String the code to search for
