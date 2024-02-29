@@ -20,7 +20,7 @@ public class EventController {
     /**
      * Constructor for the EventController
      *
-     * @param repo the repository for the events
+     * @param repo            the repository for the events
      * @param participantRepo the repository for the participants
      */
     public EventController(EventRepository repo, ParticipantRepository participantRepo) {
@@ -33,7 +33,7 @@ public class EventController {
      *
      * @return List of all the events in the repository
      */
-    @GetMapping(path = { "", "/" })
+    @GetMapping(path = {"", "/"})
     public List<Event> getAllEvents() {
         return repo.findAll();
     }
@@ -45,7 +45,7 @@ public class EventController {
      * @return if the invitation code doesn't exist it returns the added Event,
      * otherwise bad request
      */
-    @PostMapping(path = { "", "/" })
+    @PostMapping(path = {"", "/"})
     public ResponseEntity<Event> addEvent(@RequestBody Event event) {
 
         while (repo.existsById(event.getInviteCode())) {
@@ -59,94 +59,101 @@ public class EventController {
      * Searches for an inviteCode in the repository
      *
      * @param inviteCode the code to search for
-     * @return Bad request if it doesn't exist or left empty, true otherwise
+     * @return Bad request if it doesn't exist, otherwise returns the Event
      */
     @GetMapping("/{id}")
     public ResponseEntity<Event> existsByInviteCode(@PathVariable("id")
                                                     String inviteCode) {
-        if ( !repo.existsById(inviteCode)) {
+        if (!repo.existsById(inviteCode)) {
             return ResponseEntity.badRequest().build();
         }
         return ResponseEntity.ok(repo.findById(inviteCode).get());
     }
 
-  /**
-     * get an participant by id from the database
+    /**
+     * get a participant by id from the database
      *
-     * @param eventId the id of the Event to search for
+     * @param eventId       the id of the Event to search for
      * @param participantId the id of the participant to search for
      * @return Bad request if it doesn't exist or left empty, the participant otherwise
      */
     @GetMapping("/{EventId}/participants/{partcipantId}")
     public ResponseEntity<Participant> getParticipantById(@PathVariable("eventId") String eventId,
-                                               @PathVariable("participantId") Long participantId) {
-        if (repo.existsById(eventId) && participantRepo.existsById(participantId)) {
+                                                          @PathVariable("participantId") Long participantId) {
+        if (repo.existsById(eventId) && participantRepo.existsById(participantId)
+                && participantRepo.findById(participantId).isPresent()) {
             Participant participant = participantRepo.findById(participantId).get();
-            Event event = repo.findById(eventId).get();
-            if(event.getParticipants().contains(participant)){
-                return ResponseEntity.ok(participantRepo.findById(participantId).get());
+            if (repo.findById(eventId).isPresent()) {
+                Event event = repo.findById(eventId).get();
+
+                if (event.getParticipants().contains(participant)) {
+                    return ResponseEntity.ok(participantRepo.findById(participantId).get());
+                }
             }
         }
         return ResponseEntity.badRequest().build();
     }
 
 
-
-/**
+    /**
      * Adds a participant to the repository
      *
      * @param participant the participant to add
-     * @param eventId the id of the event to add the participant to
+     * @param eventId     the id of the event to add the participant to
      * @return if the participant is valid and the event exists it returns the added participant,
      * otherwise bad request
      */
-    @PostMapping(path = { "/{eventId}/participants/" })
+    @PostMapping(path = {"/{eventId}/participants/"})
     public ResponseEntity<Participant> addParticipant(@RequestBody Participant participant,
-                                           @PathVariable("eventId") String eventId) {
-        if( participant.getDebts()!=null
-                && isValidEmail(participant.getEmail()) && isValidIban(participant.getIban())
-                && isValidBic(participant.getBic())) {
-            if(repo.existsById(eventId)) {
-                Participant saved = participantRepo.save(participant);
-                repo.findById(eventId).get().addParticipant(saved);
+                                                      @PathVariable("eventId") String eventId) {
+        if (participant.getDebts() != null
+                && isValidEmail(participant.getEmail())
+                && isValidIban(participant.getIban())
+                && isValidBic(participant.getBic())
+                && repo.existsById(eventId)) {
+            Participant saved = participantRepo.save(participant);
 
+            if (repo.findById(eventId).isPresent()) {
+                repo.findById(eventId).get().addParticipant(saved);
                 return ResponseEntity.ok(saved);
             }
-            else{
-                return ResponseEntity.badRequest().build();
-            }
         }
-        else{
-            return ResponseEntity.badRequest().build();
-        }
+        return ResponseEntity.badRequest().build();
 
     }
-/**
+
+    /**
      * update a participant in the database
-     * @param participant the participant to update
-     * @param eventId the id of the event to update the participant in
+     *
+     * @param participant   the participant to update
+     * @param eventId       the id of the event to update the participant in
      * @param participantId the id of the participant to update
      * @return if the participant is valid and the event exists it returns the updated participant,
      */
     @PutMapping("/{eventId}/participants/{participantId}")
-    public ResponseEntity<Participant> updateParticipant( @PathVariable("eventId") String eventId,
-                                               @PathVariable("participantId") Long participantId,
-                                               @RequestBody Participant participant) {
-        if(repo.existsById(eventId) && participantRepo.existsById(participantId)
+    public ResponseEntity<Participant> updateParticipant(@PathVariable("eventId") String eventId,
+                                                         @PathVariable("participantId") Long participantId,
+                                                         @RequestBody Participant participant) {
+        if (repo.existsById(eventId)
+                && participantRepo.existsById(participantId)
                 && repo.findById(eventId).get().getParticipants().
-                contains(participantRepo.findById(participantId).get())){
-            if ( participant.getDebts()!=null
-                    && isValidEmail(participant.getEmail()) && isValidIban(participant.getIban())
-                    && isValidBic(participant.getBic())){
+                contains(participantRepo.findById(participantId).get())) {
+
+            if (participant.getDebts() != null
+                    && isValidEmail(participant.getEmail())
+                    && isValidIban(participant.getIban())
+                    && isValidBic(participant.getBic())) {
                 Participant oldParticipant = participantRepo.findById(participantId).get();
+
                 oldParticipant.setName(participant.getName());
                 oldParticipant.setEmail(participant.getEmail());
                 oldParticipant.setIban(participant.getIban());
                 oldParticipant.setBic(participant.getBic());
                 oldParticipant.setDebts(participant.getDebts());
+
                 participantRepo.save(oldParticipant);
                 return ResponseEntity.ok(oldParticipant);
-            } else{
+            } else {
                 return ResponseEntity.badRequest().build();
             }
 
@@ -155,7 +162,6 @@ public class EventController {
     }
 
     /**
-     *
      * @param eventId get the event by id
      * @return alll the participants in the event
      */
@@ -169,17 +175,18 @@ public class EventController {
 
     /**
      * delete a participant from the database
-     * @param eventId the id of the event to delete the participant from
+     *
+     * @param eventId       the id of the event to delete the participant from
      * @param participantId the id of the participant to delete
      * @return the deleted participant
      */
     @DeleteMapping("/{eventId}/participants/{participantId}")
     public ResponseEntity<Participant> deleteParticipant(@PathVariable("eventId") String eventId,
-                                                        @PathVariable("participantId") Long participantId) {
+                                                         @PathVariable("participantId") Long participantId) {
         if (repo.existsById(eventId) && participantRepo.existsById(participantId)) {
             Event event = repo.findById(eventId).get();
             Participant participant = participantRepo.findById(participantId).get();
-            if(event.getParticipants().contains(participant)){
+            if (event.getParticipants().contains(participant)) {
                 event.removeParticipant(participant);
                 repo.save(event);
                 participantRepo.delete(participant);

@@ -32,7 +32,7 @@ public class EventControllerTest {
     /**   This test checks if the existsByInviteCode is called with the given repository
      *  and returns the correct Event */
     @Test
-    public void testExistsByInviteCode() {
+    public void mockTestExistsByInviteCode() {
         Event existingEvent = new Event("event1");
         String existingCode = existingEvent.getInviteCode();
         controller = new EventController(mockEventRepository, mockParticipantRepository);
