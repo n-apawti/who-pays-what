@@ -6,8 +6,9 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
+
 @Entity
-public class Expense{
+public class Expense {
     //People who are paying afterward
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -44,6 +45,24 @@ public class Expense{
         this.payer = payer;
         this.date = date;
         this.beneficiaries = beneficiaries;
+    }
+
+    /**
+     * Getter dor the id of the Event
+     *
+     * @return long id of the Event
+     */
+    public Long getId() {
+        return id;
+    }
+
+    /**
+     * Sets the id of the Event
+     *
+     * @param id the new id of the Event
+     */
+    public void setId(Long id) {
+        this.id = id;
     }
 
     /**
