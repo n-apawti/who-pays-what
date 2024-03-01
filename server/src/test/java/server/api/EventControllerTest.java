@@ -1,47 +1,53 @@
-//package server.api;
-//
-//import static org.junit.jupiter.api.Assertions.*;
-//import static org.mockito.Mockito.when;
-//
-//import org.junit.jupiter.api.Test;
-//import org.junit.jupiter.api.extension.ExtendWith;
-//import org.mockito.InjectMocks;
-//import org.mockito.Mock;
-//import org.mockito.junit.jupiter.MockitoExtension;
-//
-//import commons.Event;
-//import org.springframework.http.ResponseEntity;
-//import server.database.EventRepository;
-//
-//@ExtendWith(MockitoExtension.class)
-//public class EventControllerTest {
-//
-//    @Mock
-//    private EventRepository mockRepository;
-//
-//    @InjectMocks
-//    private EventController controller;
-//
-//**   This test only checks if the existsByInviteCode is called with the given repository */
-//
-//    @Test
-//    public void testExistsByInviteCodeMock() {
-//        Event existingEvent = new Event("event1");
-//        String existingCode = existingEvent.getInviteCode();
-//        controller = new EventController(mockRepository);
-//
-//        controller.add(existingEvent);
-//        when(mockRepository.existsByInviteCode(existingCode)).thenReturn(true);
-//
-//        ResponseEntity<Boolean> resultTrue = controller.existsByInviteCode(existingCode);
-//        boolean resTrue = resultTrue.getBody()!=null && resultTrue.getBody();
-//        assertTrue(resTrue);
-//
-//        ResponseEntity<Boolean> resultFalse = controller.existsByInviteCode("Nope");
-//        boolean resFalse = resultFalse.getBody()!=null && resultFalse.getBody();
-//        assertFalse(resFalse);
-//    }
-//
+package server.api;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import commons.Event;
+import org.springframework.http.ResponseEntity;
+import server.database.EventRepository;
+import server.database.ParticipantRepository;
+
+@ExtendWith(MockitoExtension.class)
+public class EventControllerTest {
+
+    @Mock
+    private EventRepository mockEventRepository;
+    @Mock
+    private ParticipantRepository mockParticipantRepository;
+
+    @InjectMocks
+    private EventController controller;
+
+    /**   This test checks if the existsByInviteCode is called with the given repository
+     *  and returns the correct Event */
+    @Test
+    public void mockTestExistsByInviteCode() {
+        Event existingEvent = new Event("event1");
+        String existingCode = existingEvent.getInviteCode();
+        controller = new EventController(mockEventRepository);
+
+        Optional<Event> response = Optional.of(existingEvent);
+        controller.addEvent(existingEvent);
+        when(mockEventRepository.existsById(existingCode)).thenReturn(true);
+        when(mockEventRepository.findById(existingCode)).thenReturn(response);
+
+        ResponseEntity<Event> result = controller.existsByInviteCode(existingCode);
+        assertEquals(existingEvent, result.getBody());
+
+        ResponseEntity<Event> badRequest = controller.existsByInviteCode("Nope");
+        assertEquals(BAD_REQUEST, badRequest.getStatusCode());
+    }
+
 //    @Test
 //    public void testExistsByInviteCode() {
 //
@@ -61,4 +67,4 @@
 //        assertTrue(exists);
 //        assertFalse(dne);
 //    }
-//}
+}

@@ -1,16 +1,21 @@
 package commons;
-
-import commons.finance.CurrencyEnum;
-import commons.finance.Expense;
+import commons.finance.*;
+import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.*;
 
-
+@Entity
 public class Event {
     private String eventName;
-    private final String inviteCode;
+    @Id
+    private String inviteCode;
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "event_id")
     private List<Participant> participants;
+
+    @OneToMany(targetEntity = Expense.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "event_id")
     private List<Expense> expenses;
 
     /**
@@ -244,9 +249,9 @@ public class Event {
         return currency.equals(expense.getMoney().getCurrency());
     }
 
-
-
-
+    public void setInviteCode(String inviteCode) {
+        this.inviteCode = inviteCode;
+    }
 
     /**
      * method to calculate the balances of the participants

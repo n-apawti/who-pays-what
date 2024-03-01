@@ -1,16 +1,32 @@
 package commons.finance;
 
 import commons.Participant;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-public class Expense{
+@Entity
+public class Expense {
     //People who are paying afterward
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    Long id;
+
+    @ManyToMany
+    @JoinTable(
+            name = "expense_beneficiaries",
+            joinColumns = @JoinColumn(name = "expense_id"),
+            inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private List<Participant> beneficiaries;
+
+    @OneToOne
     protected Money money;
+    //int money;
     //The person who paid in the transaction
+
+    @ManyToOne
     protected Participant payer;
     //The date of a transaction
     protected LocalDate date;
@@ -29,6 +45,24 @@ public class Expense{
         this.payer = payer;
         this.date = date;
         this.beneficiaries = beneficiaries;
+    }
+
+    /**
+     * Getter dor the id of the Event
+     *
+     * @return long id of the Event
+     */
+    public Long getId() {
+        return id;
+    }
+
+    /**
+     * Sets the id of the Event
+     *
+     * @param id the new id of the Event
+     */
+    public void setId(Long id) {
+        this.id = id;
     }
 
     /**
