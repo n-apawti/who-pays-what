@@ -47,7 +47,7 @@ public class EventController {
 
         do{
             event.setInviteCode(RandomStringUtils.randomAlphanumeric(6));
-        } while (eventRepo.existsById(event.getInviteCode()));
+        } while (eventRepo.existsByInviteCode(event.getInviteCode()));
 
         Event saved = eventRepo.save(event);
         return ResponseEntity.ok(saved);
@@ -63,9 +63,9 @@ public class EventController {
     public ResponseEntity<Event> existsByInviteCode(@PathVariable("id")
                                                     String inviteCode) {
         if (!eventRepo.existsByInviteCode(inviteCode)) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
+        return ResponseEntity.ok(eventRepo.findByInviteCode(inviteCode));
     }
 
 

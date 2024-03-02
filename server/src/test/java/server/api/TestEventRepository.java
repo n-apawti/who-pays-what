@@ -173,4 +173,9 @@ public class TestEventRepository implements EventRepository {
     public boolean existsByInviteCode(String inviteCode) {
         return false;
     }
+
+    @Override
+    public Event findByInviteCode(String inviteCode) {
+        return null;
+    }
 }

@@ -10,4 +10,10 @@ public interface EventRepository extends JpaRepository<Event, String>{
      * @return true iff the code already exist in one the Events
      */
     boolean existsByInviteCode(String inviteCode);
+
+    /**
+     * @param inviteCode
+     * @return The event with the inviteCode provided
+     */
+    Event findByInviteCode(String inviteCode);
 }

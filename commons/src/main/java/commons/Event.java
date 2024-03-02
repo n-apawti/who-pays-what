@@ -7,8 +7,10 @@ import java.util.*;
 
 @Entity
 public class Event {
-    private String eventName;
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
+    private String eventName;
     private String inviteCode;
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "event_id")
