@@ -1,16 +1,13 @@
 package server.api;
 
 import commons.Event;
-import commons.Participant;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
-import server.database.ParticipantRepository;
 
 import java.util.List;
 
-import static commons.Participant.*;
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
@@ -62,12 +59,26 @@ public class EventController {
     @GetMapping("/{inviteCode}")
     public ResponseEntity<Event> existsByInviteCode(@PathVariable("inviteCode")
                                                     String inviteCode) {
-        if (!eventRepo.existsById(inviteCode)) {
+
+        if (!eventRepo.existsById(inviteCode) || eventRepo.findById(inviteCode).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
     }
 
+    /**
+     * @param inviteCode invite code of the event
+     * @return Confirmation message and code 200 if successful,
+     * code 404 otherwise
+     */
+    @DeleteMapping("/{inviteCode}")
+    public ResponseEntity<String> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode)){
+            eventRepo.deleteById(inviteCode);
+            return ResponseEntity.ok("Successfully deleted");
+        }
+        return ResponseEntity.notFound().build();
+    }
 
 
 
