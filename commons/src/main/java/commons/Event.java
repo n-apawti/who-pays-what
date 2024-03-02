@@ -32,6 +32,10 @@ public class Event {
         this.expenses = new ArrayList<>();
     }
 
+    public Event() {
+
+    }
+
     /**
      * this is a getter for the event name
      *
