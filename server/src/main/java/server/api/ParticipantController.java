@@ -7,10 +7,12 @@ import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
 import server.database.ParticipantRepository;
 
+import java.rmi.NoSuchObjectException;
 import java.util.List;
 
 import static commons.Participant.*;
 import static commons.Participant.isValidBic;
+
 @RestController
 @RequestMapping("/api/{inviteCode}/participants")
 public class ParticipantController extends EventController {
@@ -24,7 +26,7 @@ public class ParticipantController extends EventController {
     /**
      * get a participant by id from the database
      *
-     * @param inviteCode       the id of the Event to search for
+     * @param inviteCode    the id of the Event to search for
      * @param participantId the id of the participant to search for
      * @return Bad request if it doesn't exist or left empty, the participant otherwise
      */
@@ -50,7 +52,7 @@ public class ParticipantController extends EventController {
      * Adds a participant to the repository
      *
      * @param participant the participant to add
-     * @param inviteCode     the id of the event to add the participant to
+     * @param inviteCode  the id of the event to add the participant to
      * @return if the participant is valid and the event exists it returns the added participant,
      * otherwise bad request
      */
@@ -76,7 +78,7 @@ public class ParticipantController extends EventController {
      * update a participant in the database
      *
      * @param participant   the participant to update
-     * @param inviteCode       the id of the event to update the participant in
+     * @param inviteCode    the id of the event to update the participant in
      * @param participantId the id of the participant to update
      * @return if the participant is valid and the event exists it returns the updated participant,
      */
@@ -126,13 +128,14 @@ public class ParticipantController extends EventController {
     /**
      * delete a participant from the database
      *
-     * @param inviteCode       the id of the event to delete the participant from
+     * @param inviteCode    the id of the event to delete the participant from
      * @param participantId the id of the participant to delete
      * @return the deleted participant
      */
     @DeleteMapping("/{participantId}")
     public ResponseEntity<Participant> deleteParticipant(@PathVariable("inviteCode") String inviteCode,
-                                                         @PathVariable("participantId") Long participantId) {
+                                                         @PathVariable("participantId") Long participantId)
+            throws NoSuchObjectException {
         if (eventRepo.existsById(inviteCode) && participantRepo.existsById(participantId)) {
             Event event = eventRepo.findById(inviteCode).get();
             Participant participant = participantRepo.findById(participantId).get();
