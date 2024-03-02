@@ -3,6 +3,7 @@ package commons;
 import commons.finance.Expense;
 import commons.finance.Money;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +27,9 @@ class EventTest {
 
     @Test
     void getInviteCode() {
+        assertNotNull(ev1.getInviteCode());
+        assertNotEquals(ev1.getInviteCode(), ev2.getInviteCode());
+        assertNotEquals(ev2.getInviteCode(), ev3.getInviteCode());
     }
 
     @Test
@@ -87,14 +91,23 @@ class EventTest {
 
     @Test
     void setInviteCode() {
+        ev1.setInviteCode("123456");
+        assertEquals(ev1.getInviteCode(), "123456");
+    }
+
+    @Test
+    void setInviteCodetoInvalidInput() {
+        assertThrows(RuntimeException.class, () -> {ev2.setInviteCode("");});
     }
 
     @Test
     void calculateBalances() {
+
     }
 
     @Test
     void testEquals() {
+
     }
 
     @Test

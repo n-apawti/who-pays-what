@@ -249,8 +249,13 @@ public class Event {
         return currency.equals(expense.getMoney().getCurrency());
     }
 
-    public void setInviteCode(String inviteCode) {
-        this.inviteCode = inviteCode;
+    //We also need to add functionality that checks if an invitecode already exists.
+    public void setInviteCode(String inviteCode) throws RuntimeException {
+        if(inviteCode!="") {
+            this.inviteCode = inviteCode;
+        } else {
+            throw new RuntimeException("You cannot set an empty invite code, please try again.");
+        }
     }
 
     /**
