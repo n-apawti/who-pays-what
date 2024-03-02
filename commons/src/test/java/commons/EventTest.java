@@ -19,6 +19,10 @@ class EventTest {
     Participant p1 = new Participant("p1", "p1.participant@gmail.com", "NL01INGB0123456789", "INGBNL1U");
     Participant p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
     Participant p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
+    Expense e1 = new Expense(new Money(99.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+    Expense e2 = new Expense(new Money(5.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+    Expense e3 = new Expense(new Money(35.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+    Expense e4 = new Expense(new Money(69.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2));
     @Test
     void getEventName() {
         assertEquals(ev1.getEventName(), "Bowling");
@@ -44,8 +48,6 @@ class EventTest {
 
     @Test
     void getExpenses() {
-        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
-        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
         ev1.addExpense(e1);
         ev1.addExpense(e2);
         assertEquals(ev1.getExpenses(), List.of(e1, e2));
@@ -53,14 +55,12 @@ class EventTest {
 
     @Test
     void addExpense() {
-        Expense e3 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
         ev1.addExpense(e3);
         assertNotEquals(ev1.getExpenses(), ev2.getExpenses());
     }
 
     @Test
     void removeExpense() {
-        Expense e3 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
         ev1.addExpense(e3);
         ev1.removeExpense(e3);
         assertEquals(ev1.getExpenses(), ev2.getExpenses());
@@ -68,8 +68,6 @@ class EventTest {
 
     @Test
     void setExpenses() {
-        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
-        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
         ev1.setExpenses(List.of(e1, e2));
         assertEquals(ev1.getExpenses(), List.of(e1,e2));
     }
@@ -118,10 +116,6 @@ class EventTest {
 
     @Test
     void individualExpensesMade() {
-        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
-        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
-        Expense e3 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
-        Expense e4 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2));
         ev1.addExpense(e1);
         ev1.addExpense(e2);
         ev1.addExpense(e3);
@@ -147,11 +141,20 @@ class EventTest {
 
     @Test
     void calculateTotalExpense() {
-        
+        ev1.addExpense(e1);
+        ev1.addExpense(e2);
+        ev2.addExpense(e3);
+        ev2.addExpense(e4);
+        assertEquals(ev1.calculateTotalExpense(), ev2.calculateTotalExpense());
+        assertEquals(ev1.calculateTotalExpense(), 104.00);
     }
 
     @Test
     void calculateIndividualExpenses() {
+        ev1.addParticipant(p1);
+        ev1.addParticipant(p2);
+        ev1.addExpense(e4);
+        assertTrue(ev1.calculateIndividualExpenses().containsValue(69.00));
     }
 
     @Test
@@ -162,12 +165,15 @@ class EventTest {
 
     @Test
     void setInviteCodetoInvalidInput() {
-        assertThrows(RuntimeException.class, () -> {ev2.setInviteCode("");});
+        assertThrows(RuntimeException.class, () -> ev2.setInviteCode(""));
     }
 
     @Test
     void calculateBalances() {
-
+        ev1.addParticipant(p1);
+        ev1.addParticipant(p2);
+        ev1.addExpense(e4);
+        assertTrue(ev1.calculateBalances().containsValue(-34.50));
     }
 
     @Test
