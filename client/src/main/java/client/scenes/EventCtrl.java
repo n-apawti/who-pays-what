@@ -15,6 +15,8 @@ public class EventCtrl {
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
     private Button backButton;
+    @FXML
+    private Button addExpenseButton;
     public void setSelectedEvent(String selectedEvent) {
         System.out.println(selectedEvent);
     }
@@ -44,4 +46,24 @@ public class EventCtrl {
             e.printStackTrace();
         }
     }
+    @FXML
+    public void handleAddExpense() {
+        Stage stage = (Stage) addExpenseButton.getScene().getWindow();
+
+        try {
+            var addExpenseRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+
+            var addExpenseScene = new Scene(addExpenseRoot.getValue());
+            addExpenseScene.getStylesheets().add(AddExpenseCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            stage.setScene(addExpenseScene);
+
+            stage.setTitle("AddExpense");
+
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }
