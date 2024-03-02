@@ -5,6 +5,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,7 +46,7 @@ public class EventControllerTest {
         assertEquals(existingEvent, result.getBody());
 
         ResponseEntity<Event> badRequest = controller.existsByInviteCode("Nope");
-        assertEquals(BAD_REQUEST, badRequest.getStatusCode());
+        assertEquals(NOT_FOUND, badRequest.getStatusCode());
     }
 
 //    @Test
