@@ -10,7 +10,7 @@ import server.database.ExpenseRepository;
 import java.util.List;
 import java.util.Optional;
 @RestController
-@RequestMapping("/api/expenses")
+@RequestMapping("/api/{inviteCode}/expenses")
 public class ExpenseController extends EventController{
     public ExpenseController(EventRepository eventRepo) {
         super(eventRepo);
@@ -21,19 +21,19 @@ public class ExpenseController extends EventController{
      *
      * @return List of all the events in the repository
      */
-    @GetMapping("/{eventId}/expenses")
-    public ResponseEntity<List<Expense>> getAllExpenses(@PathVariable("eventId") String eventId) {
-        if (eventRepo.existsById(eventId)) {
-            return ResponseEntity.ok(eventRepo.findById(eventId).get().getExpenses());
+    @GetMapping(path = {"", "/"})
+    public ResponseEntity<List<Expense>> getAllExpenses(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode)) {
+            return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getExpenses());
         }
-        return ResponseEntity.badRequest().build();
+        return ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/{eventId}/expenses/{expenseId}")
-    public ResponseEntity<Expense> getExpenseById(@PathVariable("eventId") String eventId
+    @GetMapping("/{expenseId}")
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("inviteCode") String inviteCode
             , @PathVariable("expenseId") long id) {
-        if (eventRepo.existsById(eventId)) {
-            Event event = eventRepo.findById(eventId).get();
+        if (eventRepo.existsById(inviteCode)) {
+            Event event = eventRepo.findById(inviteCode).get();
             Optional<Expense> expenseOptional = event.getExpenses().stream()
                     .filter(expense -> expense.getId() == id)
                     .findAny();
@@ -42,12 +42,12 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @PutMapping("/{eventId}/expenses/{expenseId}")
-    public ResponseEntity<Expense> updateExpense(@PathVariable("eventId") String eventId,
+    @PutMapping("/{expenseId}")
+    public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
-        if (eventRepo.existsById(eventId)) {
-            List<Expense> expenses = eventRepo.findById(eventId).get().getExpenses();
+        if (eventRepo.existsById(inviteCode)) {
+            List<Expense> expenses = eventRepo.findById(inviteCode).get().getExpenses();
 
             Optional<Expense> expenseOptional = expenses.stream()
                     .filter(x -> x.getId() == expenseId)
@@ -66,10 +66,10 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @PostMapping("/{eventId}/expenses")
-    public ResponseEntity<Expense> addExpense(@PathVariable("eventId") String eventId,
+    @PostMapping(path = {"", "/"})
+    public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                               @RequestBody Expense expense) {
-        Optional<Event> eventOptional = eventRepo.findById(eventId);
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
         if (eventOptional.isPresent()) {
             Event event = eventOptional.get();
             event.getExpenses().add(expense);
@@ -80,10 +80,10 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @DeleteMapping("/{eventId}/expenses/{expenseId}")
-    public ResponseEntity<Expense> deleteExpense(@PathVariable("eventId") String eventId,
+    @DeleteMapping("/{expenseId}")
+    public ResponseEntity<Expense> deleteExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId) {
-        Optional<Event> eventOptional = eventRepo.findById(eventId);
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
         if (eventOptional.isPresent()) {
             Event event = eventOptional.get();
 
