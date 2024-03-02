@@ -20,6 +20,8 @@ class EventTest {
     Participant p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
     @Test
     void getEventName() {
+        assertEquals(ev1.getEventName(), "Bowling");
+        assertNotEquals(ev2.getEventName(), ev3.getEventName());
     }
 
     @Test
@@ -49,6 +51,10 @@ class EventTest {
 
     @Test
     void setEventName() {
+        ev1.setEventName("Disco");
+        assertEquals(ev1.getEventName(), "Disco");
+        ev2.setEventName("disco");
+        assertNotEquals(ev1.getEventName(), ev3.getEventName());
     }
 
     @Test
