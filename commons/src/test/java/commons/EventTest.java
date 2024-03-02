@@ -34,6 +34,12 @@ class EventTest {
 
     @Test
     void getParticipants() {
+        ev1.addParticipant(p1);
+        ev1.addParticipant(p2);
+        ev2.addParticipant(p3);
+        assertEquals(ev1.getParticipants(), List.of(p1, p2));
+        assertEquals(ev2.getParticipants(), List.of(p3));
+        assertEquals(ev3.getParticipants(), List.of());
     }
 
     @Test
