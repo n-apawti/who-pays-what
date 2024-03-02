@@ -43,7 +43,7 @@ public class ParticipantController extends EventController {
                 return ResponseEntity.ok(participant);
             }
         }
-        return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().build();
     }
 
 
