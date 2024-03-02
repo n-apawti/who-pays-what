@@ -2,6 +2,7 @@ package server.api;
 
 import commons.Event;
 import commons.Participant;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
@@ -14,12 +15,14 @@ import static commons.Participant.*;
 import static commons.Participant.isValidBic;
 
 @RestController
-@RequestMapping("/api/{inviteCode}/participants")
-public class ParticipantController extends EventController {
-    private ParticipantRepository participantRepo;
+@RequestMapping("/api/participants")
+public class ParticipantController {
+    private final ParticipantRepository participantRepo;
+    private final EventRepository eventRepo;
 
-    public ParticipantController(EventRepository eventRepo, ParticipantRepository participantRepo) {
-        super(eventRepo);
+    @Autowired
+    public ParticipantController(EventRepository eventRepository, ParticipantRepository participantRepo) {
+        this.eventRepo = eventRepository;
         this.participantRepo = participantRepo;
     }
 
@@ -30,7 +33,7 @@ public class ParticipantController extends EventController {
      * @param participantId the id of the participant to search for
      * @return Bad request if it doesn't exist or left empty, the participant otherwise
      */
-    @GetMapping("/{participantId}")
+    @GetMapping("/{inviteCode}/participants/{participantId}")
     public ResponseEntity<Participant> getParticipantById(@PathVariable("inviteCode") String inviteCode,
                                                           @PathVariable("participantId") Long participantId) {
         if (eventRepo.existsById(inviteCode) && participantRepo.existsById(participantId)
@@ -56,7 +59,7 @@ public class ParticipantController extends EventController {
      * @return if the participant is valid and the event exists it returns the added participant,
      * otherwise bad request
      */
-    @PostMapping(path = {"", "/"})
+    @PostMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
     public ResponseEntity<Participant> addParticipant(@RequestBody Participant participant,
                                                       @PathVariable("inviteCode") String inviteCode) {
         if (participant.getDebts() != null
@@ -82,7 +85,7 @@ public class ParticipantController extends EventController {
      * @param participantId the id of the participant to update
      * @return if the participant is valid and the event exists it returns the updated participant,
      */
-    @PutMapping("/{participantId}")
+    @PutMapping("/{inviteCode}/participants/{participantId}")
     public ResponseEntity<Participant> updateParticipant(@PathVariable("inviteCode") String inviteCode,
                                                          @PathVariable("participantId") Long participantId,
                                                          @RequestBody Participant participant) {
@@ -117,7 +120,7 @@ public class ParticipantController extends EventController {
      * @param inviteCode get the event by id
      * @return alll the participants in the event
      */
-    @GetMapping(path = {"", "/"})
+    @GetMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
     public ResponseEntity<List<Participant>> getAllParticipants(@PathVariable("inviteCode") String inviteCode) {
         if (eventRepo.existsById(inviteCode)) {
             return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getParticipants());
@@ -132,7 +135,7 @@ public class ParticipantController extends EventController {
      * @param participantId the id of the participant to delete
      * @return the deleted participant
      */
-    @DeleteMapping("/{participantId}")
+    @DeleteMapping("/{inviteCode}/participants/{participantId}")
     public ResponseEntity<Participant> deleteParticipant(@PathVariable("inviteCode") String inviteCode,
                                                          @PathVariable("participantId") Long participantId)
             throws NoSuchObjectException {

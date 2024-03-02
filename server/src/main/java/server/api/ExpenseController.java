@@ -10,18 +10,21 @@ import server.database.ExpenseRepository;
 import java.util.List;
 import java.util.Optional;
 @RestController
-@RequestMapping("/api/{inviteCode}/expenses")
-public class ExpenseController extends EventController{
-    public ExpenseController(EventRepository eventRepo) {
-        super(eventRepo);
+@RequestMapping("/api")
+public class ExpenseController{
+    private final EventRepository eventRepo;
+    private final ExpenseRepository expenseRepo;
+    public ExpenseController(EventRepository eventRepo, ExpenseRepository expenseRepo) {
+        this.eventRepo = eventRepo;
+        this.expenseRepo = expenseRepo;
     }
 
     /**
      * Gets all the Events in the repository
-     *
-     * @return List of all the events in the repository
+     * @param inviteCode
+     * @return List of all the expenses in the repository
      */
-    @GetMapping(path = {"", "/"})
+    @GetMapping("/{inviteCode}/expenses")
     public ResponseEntity<List<Expense>> getAllExpenses(@PathVariable("inviteCode") String inviteCode) {
         if (eventRepo.existsById(inviteCode)) {
             return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getExpenses());
@@ -29,7 +32,7 @@ public class ExpenseController extends EventController{
         return ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/{expenseId}")
+    @GetMapping("/{inviteCode}/expenses/{expenseId}")
     public ResponseEntity<Expense> getExpenseById(@PathVariable("inviteCode") String inviteCode
             , @PathVariable("expenseId") long id) {
         if (eventRepo.existsById(inviteCode)) {
@@ -42,7 +45,7 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @PutMapping("/{expenseId}")
+    @PutMapping("/{inviteCode}/expenses/{expenseId}")
     public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
@@ -66,7 +69,7 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @PostMapping(path = {"", "/"})
+    @PostMapping("/{inviteCode}/expenses")
     public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                               @RequestBody Expense expense) {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
@@ -80,7 +83,7 @@ public class ExpenseController extends EventController{
         return ResponseEntity.badRequest().build();
     }
 
-    @DeleteMapping("/{expenseId}")
+    @DeleteMapping("/{inviteCode}/expenses/{expenseId}")
     public ResponseEntity<Expense> deleteExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId) {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
