@@ -3,6 +3,7 @@ import commons.finance.*;
 import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
 
+import java.rmi.NoSuchObjectException;
 import java.util.*;
 
 @Entity
@@ -129,8 +130,12 @@ public class Event {
      *
      * @param oldParticipant the participant that will be removed
      */
-    public void removeParticipant(Participant oldParticipant) {
-        this.participants.remove(oldParticipant);
+    public void removeParticipant(Participant oldParticipant) throws NoSuchObjectException {
+        if (participants.contains(oldParticipant)) {
+            this.participants.remove(oldParticipant);
+        } else {
+            throw new NoSuchObjectException("Participant was not found in the event.");
+        }
     }
 
     /**
@@ -254,8 +259,17 @@ public class Event {
         return currency.equals(expense.getMoney().getCurrency());
     }
 
-    public void setInviteCode(String inviteCode) {
-        this.inviteCode = inviteCode;
+    /**
+     * Setter for invite code
+     * @param inviteCode the invite code
+     * @throws RuntimeException if the code is empty
+     */
+    public void setInviteCode(String inviteCode) throws RuntimeException {
+        if(inviteCode!="") {
+            this.inviteCode = inviteCode;
+        } else {
+            throw new RuntimeException("You cannot set an empty invite code, please try again.");
+        }
     }
 
     /**
