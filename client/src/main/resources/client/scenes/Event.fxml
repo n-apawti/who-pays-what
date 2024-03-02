@@ -7,6 +7,6 @@
     <children>
         <!-- Add a button for navigating back to the StartScreen -->
         <Button fx:id="backButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="Back to Start Screen" />
-      <Button layoutX="233.0" layoutY="160.0" mnemonicParsing="false" onAction="#handleAddExpense" text="Add Expense" />
+      <Button fx:id="addExpenseButton" layoutX="233.0" layoutY="160.0" mnemonicParsing="false" onAction="#handleAddExpense" text="Add Expense" />
     </children>
 </AnchorPane>

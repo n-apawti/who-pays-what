@@ -48,13 +48,15 @@ public class EventCtrl {
     }
     @FXML
     public void handleAddExpense() {
-        Stage stage = (Stage) addExpenseButton.getScene().getWindow();
-
         try {
             var addExpenseRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
 
+            AddExpenseCtrl controller = (AddExpenseCtrl) addExpenseRoot.getKey();
+
             var addExpenseScene = new Scene(addExpenseRoot.getValue());
             addExpenseScene.getStylesheets().add(AddExpenseCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            var stage = (Stage) addExpenseButton.getScene().getWindow();
 
             stage.setScene(addExpenseScene);
 
