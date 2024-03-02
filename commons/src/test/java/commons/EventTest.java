@@ -1,14 +1,13 @@
 package commons;
 
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import commons.finance.Money;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.function.Executable;
 
 import java.rmi.NoSuchObjectException;
-import java.util.HashMap;
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,25 +42,36 @@ class EventTest {
         assertEquals(ev3.getParticipants(), List.of());
     }
 
-    //keep empty until decided how to do money
     @Test
     void getExpenses() {
-
+        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        ev1.addExpense(e1);
+        ev1.addExpense(e2);
+        assertEquals(ev1.getExpenses(), List.of(e1, e2));
     }
 
-    //keep empty until decided how to do money
     @Test
     void addExpense() {
+        Expense e3 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        ev1.addExpense(e3);
+        assertNotEquals(ev1.getExpenses(), ev2.getExpenses());
     }
 
-    //keep empty until decided how to do money
     @Test
     void removeExpense() {
+        Expense e3 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        ev1.addExpense(e3);
+        ev1.removeExpense(e3);
+        assertEquals(ev1.getExpenses(), ev2.getExpenses());
     }
 
-    //keep empty until decided how to do money
     @Test
     void setExpenses() {
+        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        ev1.setExpenses(List.of(e1, e2));
+        assertEquals(ev1.getExpenses(), List.of(e1,e2));
     }
 
     @Test

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
 import server.database.ParticipantRepository;
 
+import java.rmi.NoSuchObjectException;
 import java.util.List;
 
 import static commons.Participant.*;
@@ -131,7 +132,7 @@ public class ParticipantController extends EventController {
      */
     @DeleteMapping("/{eventId}/participants/{participantId}")
     public ResponseEntity<Participant> deleteParticipant(@PathVariable("eventId") String eventId,
-                                                         @PathVariable("participantId") Long participantId) {
+                                                         @PathVariable("participantId") Long participantId) throws NoSuchObjectException {
         if (eventRepo.existsById(eventId) && participantRepo.existsById(participantId)) {
             Event event = eventRepo.findById(eventId).get();
             Participant participant = participantRepo.findById(participantId).get();
