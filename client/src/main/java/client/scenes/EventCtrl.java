@@ -51,8 +51,6 @@ public class EventCtrl {
         try {
             var addExpenseRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
 
-            AddExpenseCtrl controller = (AddExpenseCtrl) addExpenseRoot.getKey();
-
             var addExpenseScene = new Scene(addExpenseRoot.getValue());
             addExpenseScene.getStylesheets().add(AddExpenseCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
