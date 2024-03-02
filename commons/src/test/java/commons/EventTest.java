@@ -107,7 +107,9 @@ class EventTest {
 
     @Test
     void testEquals() {
-
+        assertNotEquals(ev1, ev2);
+        ev1 = ev2;
+        assertEquals(ev1, ev2);
     }
 
     @Test
