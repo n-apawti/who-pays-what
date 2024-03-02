@@ -114,5 +114,8 @@ class EventTest {
 
     @Test
     void testHashCode() {
+        assertNotEquals(ev1.hashCode(), ev2.hashCode());
+        ev1 = ev2;
+        assertEquals(ev1.hashCode(), ev2.hashCode());
     }
 }
