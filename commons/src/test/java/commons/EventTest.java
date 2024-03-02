@@ -133,11 +133,21 @@ class EventTest {
 
     @Test
     void individualAllExpenses() {
-        
+        Expense e1 = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        Expense e2 = new Expense(new Money(25.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        Expense e3 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+        Expense e4 = new Expense(new Money(25.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p2));
+        ev1.addExpense(e1);
+        ev1.addExpense(e2);
+        ev1.addExpense(e3);
+        ev1.addExpense(e4);
+        assertEquals(ev1.individualAllExpenses(p1), List.of(e1,e2,e3,e4));
+        assertEquals(ev1.individualAllExpenses(p3), List.of(e1,e2,e3));
     }
 
     @Test
     void calculateTotalExpense() {
+        
     }
 
     @Test
