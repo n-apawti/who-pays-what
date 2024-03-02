@@ -5,6 +5,7 @@ import commons.finance.Money;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
+import java.rmi.NoSuchObjectException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,19 +43,23 @@ class EventTest {
         assertEquals(ev3.getParticipants(), List.of());
     }
 
+    //keep empty until decided how to do money
     @Test
     void getExpenses() {
 
     }
 
+    //keep empty until decided how to do money
     @Test
     void addExpense() {
     }
 
+    //keep empty until decided how to do money
     @Test
     void removeExpense() {
     }
 
+    //keep empty until decided how to do money
     @Test
     void setExpenses() {
     }
@@ -69,10 +74,27 @@ class EventTest {
 
     @Test
     void addParticipant() {
+        ev3.addParticipant(new Participant("Henk", "henk@gmail.com", "NL03INGB0123456789", "INGBNL3U"));
+        assertFalse(ev3.addParticipant(new Participant("Henk", "henk2@gmail.com", "NL04INGB0123456789", "INGBNL4U")));
+        assertTrue(ev3.addParticipant(new Participant("Jan", "jan@gmail.com", "NL05SNSB0123456789", "SNSB5U")));
     }
 
     @Test
     void removeParticipant() {
+        ev1.addParticipant(p1);
+        ev1.addParticipant(p2);
+        try {
+            ev1.removeParticipant(p1);
+        } catch (NoSuchObjectException e) {
+            throw new RuntimeException(e);
+        }
+        assertEquals(ev1.getParticipants(), List.of(p2));
+    }
+
+    @Test
+    void removeNotExistentParticipant() {
+        ev1.addParticipant(p2);
+        assertThrows(Exception.class, () -> {ev1.removeParticipant(p3);});
     }
 
     @Test

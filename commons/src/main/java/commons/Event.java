@@ -3,6 +3,7 @@ import commons.finance.*;
 import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
 
+import java.rmi.NoSuchObjectException;
 import java.util.*;
 
 @Entity
@@ -124,8 +125,12 @@ public class Event {
      *
      * @param oldParticipant the participant that will be removed
      */
-    public void removeParticipant(Participant oldParticipant) {
-        this.participants.remove(oldParticipant);
+    public void removeParticipant(Participant oldParticipant) throws NoSuchObjectException {
+        if (participants.contains(oldParticipant)) {
+            this.participants.remove(oldParticipant);
+        } else {
+            throw new NoSuchObjectException("Participant was not found in the event.");
+        }
     }
 
     /**
