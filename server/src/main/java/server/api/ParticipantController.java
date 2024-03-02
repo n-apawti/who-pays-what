@@ -11,7 +11,8 @@ import java.util.List;
 
 import static commons.Participant.*;
 import static commons.Participant.isValidBic;
-
+@RestController
+@RequestMapping("/api/participants")
 public class ParticipantController extends EventController {
     private ParticipantRepository participantRepo;
 

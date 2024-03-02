@@ -11,7 +11,8 @@ import server.database.ParticipantRepository;
 import java.util.List;
 
 import static commons.Participant.*;
-
+@RestController
+@RequestMapping("/api/events")
 public class EventController {
     protected final EventRepository eventRepo;
 

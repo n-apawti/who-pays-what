@@ -9,7 +9,8 @@ import server.database.ExpenseRepository;
 
 import java.util.List;
 import java.util.Optional;
-
+@RestController
+@RequestMapping("/api/expenses")
 public class ExpenseController extends EventController{
     public ExpenseController(EventRepository eventRepo) {
         super(eventRepo);
