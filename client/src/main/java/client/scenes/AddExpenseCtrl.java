@@ -197,7 +197,7 @@ public class AddExpenseCtrl {
 
 
         @FXML
-        private void handleBackToStartScreen() {
+        private void handleBackToStartScreenExpense() {
             // Close the current window and return to the StartScreen
             Stage stage = (Stage) cancelButton.getScene().getWindow();
 
