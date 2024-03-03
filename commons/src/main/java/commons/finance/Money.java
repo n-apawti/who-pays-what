@@ -28,6 +28,10 @@ public class Money {
         this.currency = currency;
     }
 
+    public Money() {
+
+    }
+
     /**
      * Getter for the amount of money
      *
