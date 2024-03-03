@@ -108,7 +108,7 @@ public class EventController {
      * notFound response otherwise
      */
     @PostMapping("/{inviteCode}/expenses")
-    public ResponseEntity<Expense> addParticipant(@PathVariable("inviteCode") String inviteCode,
+    public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                                       @RequestBody Expense expense) {
         if (eventRepo.findById(inviteCode).isPresent() && eventRepo.existsById(inviteCode)){
             Event event = eventRepo.findById(inviteCode).get();
