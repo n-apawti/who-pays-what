@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="amountLabel" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AddExpenseCtrl">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AddExpenseCtrl">
    <children>
       <Text layoutX="277.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Expense " />
       <ChoiceBox fx:id="payerChoiceBox" layoutX="225.0" layoutY="100.0" onDragDone="#getPayer" prefWidth="150.0" />
