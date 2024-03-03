@@ -24,11 +24,9 @@ public class MainCtrl {
 
     private Stage primaryStage;
 
-    private QuoteOverviewCtrl overviewCtrl;
-    private Scene overview;
+    private StartScreenCtrl startScreenCtrl;
+    private Scene startScreen;
 
-    private AddQuoteCtrl addCtrl;
-    private Scene add;
 
 
 
@@ -36,17 +34,12 @@ public class MainCtrl {
     /**
      * Method to initialize the main controller
      * @param primaryStage
-     * @param overview
-     * @param add
+     * @param startScreen
      */
-    public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add) {
+    public void initialize(Stage primaryStage, Pair<StartScreenCtrl, Parent> startScreen) {
         this.primaryStage = primaryStage;
-        this.overviewCtrl = overview.getKey();
-        this.overview = new Scene(overview.getValue());
-
-        this.addCtrl = add.getKey();
-        this.add = new Scene(add.getValue());
+        this.startScreenCtrl = startScreen.getKey();
+        this.startScreen = new Scene(startScreen.getValue());
 
         showOverview();
         primaryStage.show();
@@ -56,17 +49,18 @@ public class MainCtrl {
      * Method to show the overview
      */
     public void showOverview() {
-        primaryStage.setTitle("Quotes: Overview");
-        primaryStage.setScene(overview);
-        overviewCtrl.refresh();
+        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        primaryStage.setTitle("Start screen");
+        primaryStage.setScene(startScreen);
+//      startScreenCtrl.refresh();
     }
 
-    /**
-     * Method to show the add
-     */
-    public void showAdd() {
-        primaryStage.setTitle("Quotes: Adding Quote");
-        primaryStage.setScene(add);
-        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
-    }
+//    /**
+//     * Method to show the add
+//     */
+//    public void showAdd() {
+//        primaryStage.setTitle("Quotes: Adding Quote");
+//        primaryStage.setScene(add);
+//        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
+//    }
 }

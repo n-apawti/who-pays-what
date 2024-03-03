@@ -47,6 +47,10 @@ public class Expense {
         this.beneficiaries = beneficiaries;
     }
 
+    public Expense() {
+
+    }
+
     /**
      * Getter dor the id of the Event
      *

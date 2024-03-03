@@ -1,14 +1,17 @@
 package server.api;
 
 import commons.Event;
+import commons.Participant;
+import commons.finance.Expense;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
 
 import java.util.List;
-import java.util.Optional;
 
+@RestController
+@RequestMapping("/api/events")
 public class EventController {
     protected final EventRepository eventRepo;
 
@@ -41,9 +44,10 @@ public class EventController {
     @PostMapping(path = {"", "/"})
     public ResponseEntity<Event> addEvent(@RequestBody Event event) {
 
-        while (eventRepo.existsById(event.getInviteCode())) {
+        do {
             event.setInviteCode(RandomStringUtils.randomAlphanumeric(6));
-        }
+        } while (eventRepo.existsByInviteCode(event.getInviteCode()));
+
         Event saved = eventRepo.save(event);
         return ResponseEntity.ok(saved);
     }
@@ -57,36 +61,97 @@ public class EventController {
     @GetMapping("/{id}")
     public ResponseEntity<Event> getEvent(@PathVariable("id")
                                                     String inviteCode) {
-        if (!eventRepo.existsById(inviteCode)) {
-            return ResponseEntity.badRequest().build();
+
+        if (!eventRepo.existsById(inviteCode) || eventRepo.findById(inviteCode).isEmpty()) {
+            return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
     }
 
-    @PutMapping("/{inviteCode}")
-    public ResponseEntity<Event> updateEvent(@PathVariable("inviteCode") String inviteCode,
-                                             @RequestBody Event updatedEvent) {
-        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
-        if (eventOptional.isPresent()) {
-            Event event = eventOptional.get();
-
-            event.setInviteCode(inviteCode);
-            event.setEventName(updatedEvent.getEventName());
-            event.setParticipants(updatedEvent.getParticipants());
-            event.setExpenses(updatedEvent.getExpenses());
-
-            eventRepo.save(event);
-
-            return ResponseEntity.ok(event);
+    /**
+     * @param inviteCode invite code of the event
+     * @return Confirmation message and code 200 if successful,
+     * code 404 otherwise
+     */
+    @DeleteMapping("/{inviteCode}")
+    public ResponseEntity<String> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode)) {
+            eventRepo.deleteById(inviteCode);
+            return ResponseEntity.ok("Successfully deleted");
         }
         return ResponseEntity.notFound().build();
     }
-    @DeleteMapping("/{inviteCode}")
-    public ResponseEntity<Event> deleteEvent(@PathVariable("inviteCode") String inviteCode) {
-        if (eventRepo.existsById(inviteCode)) {
-            ResponseEntity<Event> response = getEvent(inviteCode);
-            eventRepo.deleteById(inviteCode);
-            return response;
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param participant participant to add
+     * @return participant with the id added by the server,
+     * error response otherwise
+     */
+    @PostMapping("/{inviteCode}/participants")
+    public ResponseEntity<Participant> addParticipant(@PathVariable("inviteCode") String inviteCode,
+                                                      @RequestBody Participant participant) {
+        if (eventRepo.findById(inviteCode).isPresent() && eventRepo.existsById(inviteCode)){
+            Event event = eventRepo.findById(inviteCode).get();
+            event.addParticipant(participant);
+            eventRepo.save(event);
+            return ResponseEntity.ok(participant);
+        }
+        return ResponseEntity.notFound().build();
+
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param expense expense to post
+     * @return the posted expense with the id added by the server,
+     * notFound response otherwise
+     */
+    @PostMapping("/{inviteCode}/expenses")
+    public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
+                                                      @RequestBody Expense expense) {
+        if (eventRepo.findById(inviteCode).isPresent() && eventRepo.existsById(inviteCode)){
+            Event event = eventRepo.findById(inviteCode).get();
+            event.addExpense(expense);
+            eventRepo.save(event);
+            return ResponseEntity.ok(expense);
+        }
+        return ResponseEntity.notFound().build();
+
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param expense expense to delete
+     * @return response code 200 or 404
+     */
+    @DeleteMapping("/{inviteCode}/expenses")
+    public ResponseEntity<String> deleteExpense(@PathVariable("inviteCode") String inviteCode,
+                                                          @RequestBody Expense expense) {
+
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
+            Event event = eventRepo.findById(inviteCode).get();
+            event.getExpenses().remove(expense);
+            eventRepo.save(event);
+            return ResponseEntity.ok("Successfully deleted");
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param participant participant to delete
+     * @return response code 200 or 404
+     */
+    @DeleteMapping("/{inviteCode}/participants")
+    public ResponseEntity<String> deleteParticipant(@PathVariable("inviteCode") String inviteCode,
+                                                          @RequestBody Participant participant) {
+
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
+            Event event = eventRepo.findById(inviteCode).get();
+            event.getParticipants().remove(participant);
+            eventRepo.save(event);
+            return ResponseEntity.ok("Successfully deleted");
         }
         return ResponseEntity.notFound().build();
     }
