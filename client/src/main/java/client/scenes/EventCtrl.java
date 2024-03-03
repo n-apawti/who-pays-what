@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
@@ -19,7 +20,7 @@ public class EventCtrl {
     @FXML
     private Button backButton;
     @FXML
-    private ListView<String> participantListView;
+    private ComboBox<String> participantComboBox;
     private String event;
 
     // Method to initialize the controller
@@ -30,7 +31,7 @@ public class EventCtrl {
         participantNames.addAll("Participant 1", "Participant 2", "Participant 3"); // Replace with actual participant names
 
         // Populate the ListView with participant names
-        participantListView.setItems(participantNames);
+        participantComboBox.setItems(participantNames);
     }
     public void setSelectedEvent(String selectedEvent) {
         System.out.println(selectedEvent);
@@ -71,6 +72,11 @@ public class EventCtrl {
         try {
             // Load the StartScreen page FXML file
             var inviteScreenRoot = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
+
+            // Get the controller instance from the loaded FXML file
+            InviteCtrl controller = (InviteCtrl) inviteScreenRoot.getKey();
+            // Pass the user input to the DetailOverview controller
+            controller.initialize(event);
 
             // Create a new scene with the loaded root node
             var inviteScreenScene = new Scene(inviteScreenRoot.getValue());
