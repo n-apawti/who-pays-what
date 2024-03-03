@@ -3,50 +3,83 @@ package server.api;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+import commons.Participant;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.*;
 
 import commons.Event;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 import server.database.EventRepository;
-import server.database.ParticipantRepository;
 
 @ExtendWith(MockitoExtension.class)
 public class EventControllerTest {
 
     @Mock
     private EventRepository mockEventRepository;
-    @Mock
-    private ParticipantRepository mockParticipantRepository;
 
     @InjectMocks
     private EventController controller;
+    private Event testEvent;
+    private Participant testParticipant;
+    private String eventCode;
+    @BeforeEach
+    void setup() {
+        testEvent = new Event("event1");
+        eventCode = testEvent.getInviteCode();
+        controller = new EventController(mockEventRepository);
+
+        eventCode = testEvent.getInviteCode();
+        controller.addEvent(testEvent);
+    }
 
     /**   This test checks if the existsByInviteCode is called with the given repository
      *  and returns the correct Event */
     @Test
-    public void mockTestExistsByInviteCode() {
-        Event existingEvent = new Event("event1");
-        String existingCode = existingEvent.getInviteCode();
-        controller = new EventController(mockEventRepository);
+    void mockTestExistsByInviteCode() {
+        when(mockEventRepository.existsById(eventCode)).thenReturn(true);
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        Optional<Event> response = Optional.of(existingEvent);
-        controller.addEvent(existingEvent);
-        when(mockEventRepository.existsById(existingCode)).thenReturn(true);
-        when(mockEventRepository.findById(existingCode)).thenReturn(response);
+        ResponseEntity<Event> result = controller.getEvent(eventCode);
+        assertEquals(testEvent, result.getBody());
 
-        ResponseEntity<Event> result = controller.existsByInviteCode(existingCode);
-        assertEquals(existingEvent, result.getBody());
-
-        ResponseEntity<Event> badRequest = controller.existsByInviteCode("Nope");
+        ResponseEntity<Event> badRequest = controller.getEvent("Nope");
         assertEquals(NOT_FOUND, badRequest.getStatusCode());
+    }
+    
+    @Test
+    void mockTestUpdateEvent(){
+        Mockito.reset(mockEventRepository);
+        Event updatedEvent = new Event("updatedEventName");
+
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+        when(mockEventRepository.save(any(Event.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ResponseEntity<Event> response = controller.updateEvent(eventCode, updatedEvent);
+
+        assertEquals(testEvent, response.getBody());
+        assertEquals("updatedEventName", response.getBody().getEventName());
+        verify(mockEventRepository).save(testEvent);
+    }
+
+    @Test
+    void mockTestDeleteEvent() {
+        when(mockEventRepository.existsById(eventCode)).thenReturn(true);
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        ResponseEntity<Event> response = controller.deleteEventByInviteCode(eventCode);
+
+        assertEquals(testEvent, response.getBody());
+        verify(mockEventRepository).deleteById(eventCode);
+
+        ResponseEntity<Event> notFound = controller.deleteEventByInviteCode("Random");
+        assertEquals(NOT_FOUND, notFound.getStatusCode());
     }
 
 //    @Test

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/events")
@@ -58,8 +59,8 @@ public class EventController {
      * @param inviteCode the code to search for
      * @return Bad request if it doesn't exist, otherwise returns the Event
      */
-    @GetMapping("/{inviteCode}")
-    public ResponseEntity<Event> existsByInviteCode(@PathVariable("inviteCode")
+    @GetMapping("/{id}")
+    public ResponseEntity<Event> getEvent(@PathVariable("id")
                                                     String inviteCode) {
 
         if (!eventRepo.existsById(inviteCode) || eventRepo.findById(inviteCode).isEmpty()) {
@@ -74,10 +75,11 @@ public class EventController {
      * code 404 otherwise
      */
     @DeleteMapping("/{inviteCode}")
-    public ResponseEntity<String> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
+    public ResponseEntity<Event> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
         if (eventRepo.existsById(inviteCode)) {
+            ResponseEntity<Event> response = getEvent(inviteCode);
             eventRepo.deleteById(inviteCode);
-            return ResponseEntity.ok("Successfully deleted");
+            return response;
         }
         return ResponseEntity.notFound().build();
     }
@@ -152,6 +154,25 @@ public class EventController {
             event.getParticipants().remove(participant);
             eventRepo.save(event);
             return ResponseEntity.ok("Successfully deleted");
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PutMapping("/{inviteCode}")
+    public ResponseEntity<Event> updateEvent(@PathVariable("inviteCode") String inviteCode,
+                                             @RequestBody Event updatedEvent) {
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
+
+            event.setInviteCode(inviteCode);
+            event.setEventName(updatedEvent.getEventName());
+            event.setParticipants(updatedEvent.getParticipants());
+            event.setExpenses(updatedEvent.getExpenses());
+
+            eventRepo.save(event);
+
+            return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
     }
