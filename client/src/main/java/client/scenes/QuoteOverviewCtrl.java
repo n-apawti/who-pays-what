@@ -69,12 +69,12 @@ public class QuoteOverviewCtrl implements Initializable {
         colQuote.setCellValueFactory(q -> new SimpleStringProperty(
                 q.getValue().getQuote()));
     }
-    /**
-     * Method to add a quote
-     */
-    public void addQuote() {
-        mainCtrl.showAdd();
-    }
+//    /**
+//     * Method to add a quote
+//     */
+//    public void addQuote() {
+//        mainCtrl.showAdd();
+//    }
     /**
      * Method to refresh the table
      */

@@ -32,8 +32,9 @@ public class ParticipantControllerTest {
     private Event testEvent;
     private Participant testParticipant;
     private String eventCode;
+
     @BeforeEach
-    void setup(){
+    void setup() {
         testEvent = new Event("event1");
         controller = new ParticipantController(mockEventRepository, mockParticipantRepository);
 
@@ -47,8 +48,10 @@ public class ParticipantControllerTest {
 
     }
 
-    /**   This test checks if the existsByInviteCode is called with the given repository
-     *  and returns the correct Event */
+    /**
+     * This test checks if the existsByInviteCode is called with the given repository
+     *  and returns the correct Event
+     */
     @Test
     public void mockTestExistsByParticipantId() {
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));

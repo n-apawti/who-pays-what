@@ -8,6 +8,7 @@ import java.util.*;
 
 @Entity
 public class Event {
+
     private String eventName;
     @Id
     private String inviteCode;
@@ -31,6 +32,10 @@ public class Event {
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
+    }
+
+    public Event() {
+
     }
 
     /**

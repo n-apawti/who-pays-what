@@ -73,12 +73,12 @@ public class EventControllerTest {
         when(mockEventRepository.existsById(eventCode)).thenReturn(true);
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        ResponseEntity<Event> response = controller.deleteEvent(eventCode);
+        ResponseEntity<Event> response = controller.deleteEventByInviteCode(eventCode);
 
         assertEquals(testEvent, response.getBody());
         verify(mockEventRepository).deleteById(eventCode);
 
-        ResponseEntity<Event> notFound = controller.deleteEvent("Random");
+        ResponseEntity<Event> notFound = controller.deleteEventByInviteCode("Random");
         assertEquals(NOT_FOUND, notFound.getStatusCode());
     }
 
