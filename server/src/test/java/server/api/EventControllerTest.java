@@ -50,7 +50,7 @@ public class EventControllerTest {
         assertEquals(testEvent, result.getBody());
 
         ResponseEntity<Event> badRequest = controller.getEvent("Nope");
-        assertEquals(BAD_REQUEST, badRequest.getStatusCode());
+        assertEquals(NOT_FOUND, badRequest.getStatusCode());
     }
     
     @Test
