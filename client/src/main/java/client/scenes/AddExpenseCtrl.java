@@ -9,9 +9,11 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 
 import javafx.event.ActionEvent;
+import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -53,6 +55,9 @@ public class AddExpenseCtrl {
 
     @FXML
     private Button addExpenseButton;
+
+    @FXML
+    private Button cancelButton;
 
 
     public void initialize() {
@@ -154,9 +159,9 @@ public class AddExpenseCtrl {
         expenseTypeListView.setVisible(true);
     }
 
-    public void hideExpenseTypeList(ActionEvent e) {
-        expenseTypeListView.setVisible(false);
-    }
+//    public void hideExpenseTypeList(ActionEvent e) {
+//        expenseTypeListView.setVisible(false);
+//    }
 
     /**
      * @param e
@@ -170,9 +175,13 @@ public class AddExpenseCtrl {
         System.out.println(expenseName);
 
         String amount = amountTextField.getText();
-        System.out.println(amount);
+        System.out.print(amount);
         String currency = currencyChoiceBox.getValue();
-        System.out.print(currency);
+        System.out.println(currency);
+
+        LocalDate expenseDate = dateDatePicker.getValue();
+        String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+        System.out.println(formattedDate);
 
         ObservableList<Integer> selectedBeneficiaries = beneficiaryListView.getSelectionModel().getSelectedIndices();
         ObservableList<Integer> selectedTypes = expenseTypeListView.getSelectionModel().getSelectedIndices();
@@ -184,16 +193,36 @@ public class AddExpenseCtrl {
         for(Object o: selectedTypes){
             System.out.println(o);
         }
-
-        LocalDate expenseDate = dateDatePicker.getValue();
-        String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-        System.out.println(formattedDate);
     }
 
-    public void cancelButton (ActionEvent e) {
 
+        @FXML
+        private void handleBackToStartScreen() {
+            // Close the current window and return to the StartScreen
+            Stage stage = (Stage) cancelButton.getScene().getWindow();
+
+            try {
+                // Load the StartScreen page FXML file
+                var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
+
+                // Create a new scene with the loaded root node
+                var startScreenScene = new Scene(startScreenRoot.getValue());
+                startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+                // Set the new scene to the stage
+                stage.setScene(startScreenScene);
+
+                // Optionally, set the title of the stage
+                stage.setTitle("Start Screen");
+
+                // Show the stage
+                stage.show();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
-}
+
 
 
