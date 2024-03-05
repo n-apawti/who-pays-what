@@ -14,6 +14,7 @@ Agenda Items:
 - Approval of the agenda - Does anyone have any additions? (1 min)
 - Approval of the minute-taker - Did everybody looked at last week's notes (1 min)
 - Announcements by the TA (1 min)
+- Tasks and Planning (3 min)
 
 - Presentation of the current app to TA (2 min)
   - UI and controllers
@@ -25,7 +26,6 @@ Agenda Items:
     - Did we reach our goal
   - Buddycheck(2 min)
     - What is it/ what to do
-  - Tasks and Planning (3 min)
   - Go over TO-DO's for the project(5 min)
     - Goal: Creating a working app with some functionality
     - New issues and milestones for the project
