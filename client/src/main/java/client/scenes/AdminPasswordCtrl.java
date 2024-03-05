@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.GuiceControllerFactory;
 import com.google.inject.Injector;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -93,6 +94,7 @@ public class AdminPasswordCtrl {
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/Admin.fxml"));
             //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+            loader.setControllerFactory(new GuiceControllerFactory(INJECTOR));
             Parent adminRoot = loader.load();
             var adminScene = new Scene(adminRoot);
             stage.setScene(adminScene);

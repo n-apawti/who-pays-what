@@ -16,7 +16,6 @@ import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.glassfish.jersey.client.ClientConfig;
-import jakarta.ws.rs.client.Entity;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -35,7 +34,7 @@ public class AdminCtrl {
 
     @Inject
     private ServerUtils server;
-    private  MainCtrl mainCtrl;
+
     private ObjectMapper objectMapper = new ObjectMapper();
 
     @FXML
@@ -46,8 +45,8 @@ public class AdminCtrl {
     public void getText(){
         File file = fileChooser.showOpenDialog(new Stage());
         try{
-            Event test =addevent();
-            List<Event> events =  getAllEvents();
+            Event test =server.addevent();
+            List<Event> events =  server.getAllEvents();
             String jsonText = objectMapper.writeValueAsString(events);
             //FileWriter fileWriter = new FileWriter(file);
             PrintWriter writer = new PrintWriter( file, "UTF-8");
@@ -55,7 +54,7 @@ public class AdminCtrl {
             writer.print(jsonText);
             writer.close();
 
-            removeEvent(test);
+            server.removeEvent(test);
 
         } catch (FileNotFoundException e){
             e.printStackTrace();
@@ -101,28 +100,7 @@ public class AdminCtrl {
                 .get(new GenericType<List<Event>>() {});
     }
 
-    public Event addevent() {
-        Event event = new Event("test1");
-        return ClientBuilder.newClient(new ClientConfig()) //
-                .target(SERVER).path("api/events") //
-                .request(APPLICATION_JSON) //
-                .accept(APPLICATION_JSON) //
-                .post(Entity.entity(event, APPLICATION_JSON), Event.class);
-    }
 
-    public Event removeEvent(Event event) {
-        return ClientBuilder.newClient(new ClientConfig())
-                .target(SERVER).path("api/events/"+event.getInviteCode())
-                .request(APPLICATION_JSON)
-                .accept(APPLICATION_JSON)
-                .delete(new GenericType<Event>() {});
-
-//        return ClientBuilder.newClient(new ClientConfig()) //
-//                .target(SERVER).path("api/events.")+event.getInviteCode() //
-//                .request(APPLICATION_JSON) //
-//                .accept(APPLICATION_JSON) //
-//                .delete(Entity.entity(event, APPLICATION_JSON), Event.class);
-    }
 
 
 

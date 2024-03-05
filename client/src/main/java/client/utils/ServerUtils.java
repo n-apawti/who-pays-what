@@ -82,4 +82,28 @@ public class ServerUtils {
 				.get(new GenericType<List<Event>>() {});
 	}
 
+
+	public Event addevent() {
+		Event event = new Event("test1");
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
+	}
+
+	public Event removeEvent(Event event) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/events/"+event.getInviteCode())
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.delete(new GenericType<Event>() {});
+
+//        return ClientBuilder.newClient(new ClientConfig()) //
+//                .target(SERVER).path("api/events.")+event.getInviteCode() //
+//                .request(APPLICATION_JSON) //
+//                .accept(APPLICATION_JSON) //
+//                .delete(Entity.entity(event, APPLICATION_JSON), Event.class);
+	}
+
 }
