@@ -15,7 +15,12 @@
 */
 package client.utils;
 
-import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
+import commons.Event;
+import commons.Quote;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.GenericType;
+import org.glassfish.jersey.client.ClientConfig;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -24,12 +29,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 
-import org.glassfish.jersey.client.ClientConfig;
-
-import commons.Quote;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.Entity;
-import jakarta.ws.rs.core.GenericType;
+import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 @SuppressWarnings("ALL")
 public class ServerUtils {
@@ -73,4 +73,13 @@ public class ServerUtils {
 			.accept(APPLICATION_JSON) //
 			.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
 	}
+
+	public List<Event> getAllEvents(){
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("/api/events") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<List<Event>>() {});
+	}
+
 }

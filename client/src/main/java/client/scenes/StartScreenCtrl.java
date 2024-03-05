@@ -3,17 +3,16 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
-import commons.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +29,12 @@ public class StartScreenCtrl {
     private TextField joinTextField;
     @FXML
     private ListView<String> recentEventsListView;
+
+    @FXML
+    private Button admin;
+
+
+
 
     @FXML
     private void initialize() {
@@ -180,6 +185,28 @@ private void navigateJoinToContactDetailPage() {
         stage.setTitle("Contact Details"); // You can set the event name as the title
 
         // Show the stage
+        stage.show();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+
+@FXML
+private void handleAdmin(ActionEvent event) {
+    // Navigate to the page of the event
+
+    navigateToAdminPasswordPage();
+}
+
+private void navigateToAdminPasswordPage(){
+    Stage stage = (Stage) admin.getScene().getWindow();
+    try {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
+        //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+        Parent adminRoot = loader.load();
+        var adminScene = new Scene(adminRoot);
+        stage.setScene(adminScene);
         stage.show();
     } catch (Exception e) {
         e.printStackTrace();
