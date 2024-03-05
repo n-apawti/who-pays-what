@@ -3,13 +3,20 @@ package server.api;
 import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
+import jakarta.servlet.http.Part;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.EventRepository;
 
+import java.rmi.NoSuchObjectException;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+
+import static commons.Participant.*;
+import static commons.Participant.isValidBic;
+import static org.springframework.http.HttpStatus.OK;
 
 @RestController
 @RequestMapping("/api/events")
@@ -36,6 +43,23 @@ public class EventController {
     }
 
     /**
+     * Searches for an inviteCode in the repository
+     *
+     * @param inviteCode the code to search for
+     * @return Bad request if it doesn't exist, otherwise returns the Event
+     */
+    @GetMapping("/{inviteCode}")
+    public ResponseEntity<Event> getEvent(@PathVariable("inviteCode")
+                                          String inviteCode) {
+
+        if (eventRepo.existsById(inviteCode)) {
+            return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
+        }
+        return ResponseEntity.notFound().build();
+
+    }
+
+    /**
      * Adds an Event to the  repository
      *
      * @param event the Event to add
@@ -51,111 +75,6 @@ public class EventController {
 
         Event saved = eventRepo.save(event);
         return ResponseEntity.ok(saved);
-    }
-
-    /**
-     * Searches for an inviteCode in the repository
-     *
-     * @param inviteCode the code to search for
-     * @return Bad request if it doesn't exist, otherwise returns the Event
-     */
-    @GetMapping("/{inviteCode}")
-    public ResponseEntity<Event> getEvent(@PathVariable("inviteCode")
-                                                    String inviteCode) {
-
-        if (!eventRepo.existsById(inviteCode) || eventRepo.findById(inviteCode).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
-    }
-
-    /**
-     * @param inviteCode invite code of the event
-     * @return Confirmation message and code 200 if successful,
-     * code 404 otherwise
-     */
-    @DeleteMapping("/{inviteCode}")
-    public ResponseEntity<Event> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
-        if (eventRepo.existsById(inviteCode)) {
-            ResponseEntity<Event> response = getEvent(inviteCode);
-            eventRepo.deleteById(inviteCode);
-            return response;
-        }
-        return ResponseEntity.notFound().build();
-    }
-
-    /**
-     * @param inviteCode invite code of the event
-     * @param participant participant to add
-     * @return participant with the id added by the server,
-     * error response otherwise
-     */
-    @PostMapping("/{inviteCode}/participants")
-    public ResponseEntity<Participant> addParticipant(@PathVariable("inviteCode") String inviteCode,
-                                                      @RequestBody Participant participant) {
-        if (eventRepo.findById(inviteCode).isPresent() && eventRepo.existsById(inviteCode)){
-            Event event = eventRepo.findById(inviteCode).get();
-            event.addParticipant(participant);
-            eventRepo.save(event);
-            return ResponseEntity.ok(participant);
-        }
-        return ResponseEntity.notFound().build();
-
-    }
-
-    /**
-     * @param inviteCode invite code of the event
-     * @param expense expense to post
-     * @return the posted expense with the id added by the server,
-     * notFound response otherwise
-     */
-    @PostMapping("/{inviteCode}/expenses")
-    public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
-                                                      @RequestBody Expense expense) {
-        if (eventRepo.findById(inviteCode).isPresent() && eventRepo.existsById(inviteCode)){
-            Event event = eventRepo.findById(inviteCode).get();
-            event.addExpense(expense);
-            eventRepo.save(event);
-            return ResponseEntity.ok(expense);
-        }
-        return ResponseEntity.notFound().build();
-
-    }
-
-    /**
-     * @param inviteCode invite code of the event
-     * @param expense expense to delete
-     * @return response code 200 or 404
-     */
-    @DeleteMapping("/{inviteCode}/expenses")
-    public ResponseEntity<String> deleteExpense(@PathVariable("inviteCode") String inviteCode,
-                                                          @RequestBody Expense expense) {
-
-        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
-            Event event = eventRepo.findById(inviteCode).get();
-            event.getExpenses().remove(expense);
-            eventRepo.save(event);
-            return ResponseEntity.ok("Successfully deleted");
-        }
-        return ResponseEntity.notFound().build();
-    }
-
-    /**
-     * @param inviteCode invite code of the event
-     * @param participant participant to delete
-     * @return response code 200 or 404
-     */
-    @DeleteMapping("/{inviteCode}/participants")
-    public ResponseEntity<String> deleteParticipant(@PathVariable("inviteCode") String inviteCode,
-                                                          @RequestBody Participant participant) {
-
-        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
-            Event event = eventRepo.findById(inviteCode).get();
-            event.getParticipants().remove(participant);
-            eventRepo.save(event);
-            return ResponseEntity.ok("Successfully deleted");
-        }
-        return ResponseEntity.notFound().build();
     }
 
     @PutMapping("/{inviteCode}")
@@ -175,5 +94,254 @@ public class EventController {
             return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @return Confirmation message and code 200 if successful,
+     * code 404 otherwise
+     */
+    @DeleteMapping("/{inviteCode}")
+    public ResponseEntity<Event> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode)) {
+            ResponseEntity<Event> response = getEvent(inviteCode);
+            eventRepo.deleteById(inviteCode);
+            return response;
+        }
+        return ResponseEntity.notFound().build();
+    }
+    /*-----------------------------------------------
+      PARTICIPANT
+     -----------------------------------------------*/
+
+    /**
+     * @param inviteCode get the event by id
+     * @return alll the participants in the event
+     */
+    @GetMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
+    public ResponseEntity<List<Participant>> getAllParticipants(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode)) {
+            return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getParticipants());
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    /**
+     * get a participant by id from the database
+     *
+     * @param inviteCode    the id of the Event to search for
+     * @param participantId the id of the participant to search for
+     * @return Bad request if it doesn't exist or left empty, the participant otherwise
+     */
+    @GetMapping("/{inviteCode}/participants/{participantId}")
+    public ResponseEntity<Participant> getParticipantById(@PathVariable("inviteCode") String inviteCode,
+                                                          @PathVariable("participantId") Long participantId) {
+        ResponseEntity<List<Participant>> allParticipantsResponse = getAllParticipants(inviteCode);
+
+        if (allParticipantsResponse.getStatusCode() == OK) {
+            List<Participant> participants = allParticipantsResponse.getBody();
+
+            Optional<Participant> optionalParticipant = participants.stream()
+                    .filter(x -> x.getId() == participantId)
+                    .findAny();
+
+            if (optionalParticipant.isPresent()) {
+                return ResponseEntity.ok(optionalParticipant.get());
+            }
+        }
+
+        return ResponseEntity.badRequest().build();
+    }
+
+    /**
+     * Adds a participant to the repository
+     *
+     * @param participant the participant to add
+     * @param inviteCode  the id of the event to add the participant to
+     * @return if the participant is valid and the event exists it returns the added participant,
+     * otherwise bad request
+     */
+    @PostMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
+    public ResponseEntity<Participant> addParticipant(@RequestBody Participant participant,
+                                                      @PathVariable("inviteCode") String inviteCode) {
+        ResponseEntity<Event> eventResponse = getEvent(inviteCode);
+        if(eventResponse.getBody() != null) {
+            Event event = eventResponse.getBody();
+            if (participant.getDebts() != null
+                    && isValidEmail(participant.getEmail())
+                    && isValidIban(participant.getIban())
+                    && isValidBic(participant.getBic())){
+
+                eventResponse.getBody().addParticipant(participant);
+                return ResponseEntity.ok(participant);
+            }
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    /**
+     * update a participant in the database
+     *
+     * @param participant   the participant to update
+     * @param inviteCode    the id of the event to update the participant in
+     * @param participantId the id of the participant to update
+     * @return if the participant is valid and the event exists it returns the updated participant,
+     */
+    @PutMapping("/{inviteCode}/participants/{participantId}")
+    public ResponseEntity<Participant> updateParticipant(@PathVariable("inviteCode") String inviteCode,
+                                                         @PathVariable("participantId") Long participantId,
+                                                         @RequestBody Participant participant) {
+        if (eventRepo.existsById(inviteCode)) {
+            if (participant.getDebts() != null
+                    && isValidEmail(participant.getEmail())
+                    && isValidIban(participant.getIban())
+                    && isValidBic(participant.getBic())) {
+                ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
+
+                if (participantResponse.getStatusCode() == OK) {
+                    Participant existingParticipant = participantResponse.getBody();
+
+                    existingParticipant.setName(participant.getName());
+                    existingParticipant.setEmail(participant.getEmail());
+                    existingParticipant.setIban(participant.getIban());
+                    existingParticipant.setBic(participant.getBic());
+                    existingParticipant.setDebts(participant.getDebts());
+
+                    return ResponseEntity.ok(existingParticipant);
+                }
+            }
+            // The new Participant is not valid
+            return ResponseEntity.badRequest().body(participant);
+
+        }
+        // Event is not found
+        return ResponseEntity.badRequest().build();
+    }
+
+
+    /**
+     * delete a participant from the database
+     *
+     * @param inviteCode    the id of the event to delete the participant from
+     * @param participantId the id of the participant to delete
+     * @return the deleted participant
+     */
+    @DeleteMapping("/{inviteCode}/participants/{participantId}")
+    public ResponseEntity<Participant> deleteParticipant(@PathVariable("inviteCode") String inviteCode,
+                                               @PathVariable("participantId") Long participantId) {
+        ResponseEntity<Event> eventResponse = getEvent(inviteCode);
+        if (eventResponse.getStatusCode() == OK) {
+            ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
+            if (participantResponse.getStatusCode() == OK) {
+                Event event = eventResponse.getBody();
+                List<Participant> participants = event.getParticipants();
+                Participant participantToRemove = participantResponse.getBody();
+
+                participants.remove(participantToRemove);
+
+                return ResponseEntity.ok().body(participantToRemove);
+            }
+            return ResponseEntity.notFound().build(); // Participant does not exist
+
+        }
+        return ResponseEntity.notFound().build(); // Event does not exist
+    }
+    /*---------------------------------------
+    EXPENSE
+     --------------------------------------*/
+
+    /**
+     * Gets all the Events in the repository
+     * @param inviteCode invite code of the event
+     * @return List of all the expenses in the repository
+     */
+    @GetMapping("/{inviteCode}/expenses")
+    public ResponseEntity<List<Expense>> getAllExpenses(@PathVariable("inviteCode") String inviteCode) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
+            return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getExpenses());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param id id of the expense to get
+     * @return the requested expense, or notFound response otherwise
+     */
+    @GetMapping("/{inviteCode}/expenses/{expenseId}")
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("inviteCode") String inviteCode
+            , @PathVariable("expenseId") long id) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
+            Event event = eventRepo.findById(inviteCode).get();
+            Optional<Expense> expenseOptional = event.getExpenses().stream()
+                    .filter(expense -> expense.getId() == id)
+                    .findAny();
+            return ResponseEntity.ok(expenseOptional.get());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PostMapping("/{inviteCode}/expenses")
+    public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
+                                              @RequestBody Expense expense) {
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
+            event.getExpenses().add(expense);
+
+            eventRepo.save(event); //May not be needed
+            return ResponseEntity.ok(expense);
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    /**
+     * @param inviteCode invite code of the event
+     * @param expenseId expense identifier
+     * @param expense expense to put
+     * @return the added expense
+     */
+    @PutMapping("/{inviteCode}/expenses/{expenseId}")
+    public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
+                                                 @PathVariable("expenseId") Long expenseId,
+                                                 @RequestBody Expense expense) {
+        if (eventRepo.existsById(inviteCode)) {
+            List<Expense> expenses = eventRepo.findById(inviteCode).get().getExpenses();
+
+            Optional<Expense> expenseOptional = expenses.stream()
+                    .filter(x -> Objects.equals(x.getId(), expenseId))
+                    .findAny();
+            if (expenseOptional.isPresent()) {
+                Expense oldExpense = expenseOptional.get();
+
+                oldExpense.setBeneficiaries(expense.getBeneficiaries());
+                oldExpense.setDate(expense.getDate());
+                oldExpense.setMoney(expense.getMoney());
+                oldExpense.setPayer(expense.getPayer());
+
+                return ResponseEntity.ok(oldExpense);
+            }
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    @DeleteMapping("/{inviteCode}/expenses/{expenseId}")
+    public ResponseEntity<Expense> deleteExpense(@PathVariable("inviteCode") String inviteCode,
+                                                 @PathVariable("expenseId") Long expenseId) {
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
+
+            Optional<Expense> expenseOptional = event.getExpenses().stream()
+                    .filter(expense -> expense.getId().equals(expenseId))
+                    .findAny();
+
+            if (expenseOptional.isPresent()) {
+                event.getExpenses().remove(expenseOptional.get());
+                eventRepo.save(event); //May not be needed
+                return ResponseEntity.noContent().build();
+            }
+        }
+        return ResponseEntity.badRequest().build();
     }
 }
