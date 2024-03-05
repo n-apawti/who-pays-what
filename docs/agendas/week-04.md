@@ -39,3 +39,52 @@ Agenda Items:
 - Planned meeting duration != actual duration? Where/why did you mis -estimate? (1 min)
 - Question round: Does anyone have anything to add before the meeting closes? (1 min)
 - Closure (1 min)
+
+Notes of the meeting
+
+Announcements TA
+- DEADLINE for buddycheck, before end of this week (probably 10th of march), according to AID model.
+- Product pitch: let the TA know what timeslot we want, discuss this with all our team members.
+
+- End of the week, we'll get a review on our product & tests, this is formative (for now).
+
+- Presentation of the current app is on point. We are not walking behind and doing pretty good.
+
+- Last week's work
+  - Zev: good, was not assigned to event controller, but was good to do but Zev helped others, did more than wanted.
+  - Luca: UI, did it before leaving to Paris, 
+  - Viggo: /
+
+  - Maybe some people did too many lines, but not critically too much. We could also do a lot more features later if we do not have enough.
+
+- The controllers are not working fine, code is messy/frontend too.
+- First prioritized making functionality, in a way that it works. 
+
+- Mert used Moquito, this allows you to test applications with databases. It is very nice practice.
+- This checks function calling, we should look where we could apply this even more.
+
+- TODO next week: 
+  - Issues 
+  - connection to DB
+  - connection between backend/frontend
+  - admin pages
+  - Language functionality
+
+- Change backend:
+  - Nathaniel: Admin pages
+  - Zev: Expense / Controller
+  - Lars: joins everywhere possible on the backend.
+
+- Frontend:
+  - Luca: Open debt
+  - Mert: UI expenses part. 
+  - Viggo: Initializing pages in UI.
+
+- Code of conduct was fine (7.3).
+  - Mert will be minutetaker one time more.
+  - Zev wants to be a Chair again. 
+
+- More attention to checkstyle, code style, and comments. This will be enforced by avoiding duplicate lines by a Checkstyle rule.
+
+- Improvement points
+  - Beforehand, by looking at the agenda, let the others know if you read the code of conduct.
