@@ -1,11 +1,11 @@
-| Key | Value                       |
-| --- |-----------------------------|
-| Date: | 05-03-2024                  |
-| Time: | 15:45                       |
-| Location: | Flux Hall B                 |
-| Chair | Mert                        |
+| Key          | Value                       |
+|--------------|-----------------------------|
+| Date:        | 05-03-2024                  |
+| Time:        | 15:45                       |
+| Location:    | Flux Hall B                 |
+| Chair        | Mert                        |
 | Minute Taker | Lars                        |
-| Attendees: | Zev, Luca, Viggo, Nathaniel |  
+| Attendees:   | Zev, Luca, Viggo, Nathaniel |  
 
 Agenda Items:
 - Opening by chair (1 min)
