@@ -59,8 +59,8 @@ public class EventController {
      * @param inviteCode the code to search for
      * @return Bad request if it doesn't exist, otherwise returns the Event
      */
-    @GetMapping("/{id}")
-    public ResponseEntity<Event> getEvent(@PathVariable("id")
+    @GetMapping("/{inviteCode}")
+    public ResponseEntity<Event> getEvent(@PathVariable("inviteCode")
                                                     String inviteCode) {
 
         if (!eventRepo.existsById(inviteCode) || eventRepo.findById(inviteCode).isEmpty()) {
