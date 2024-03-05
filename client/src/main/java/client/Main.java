@@ -25,6 +25,7 @@ import client.scenes.StartScreenCtrl;
 import client.scenes.StartScreenCtrl;
 import com.google.inject.Injector;
 
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
