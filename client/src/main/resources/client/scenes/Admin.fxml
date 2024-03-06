@@ -7,7 +7,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AdminCtrl">
    <children>
-      <Button layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#getText" text="dumb" />
+      <Button layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#ExportEvent" text="export" />
       <Button fx:id="backButton" layoutX="78.0" layoutY="321.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="back" />
       <TableView fx:id="table" layoutX="73.0" layoutY="55.0" prefHeight="236.0" prefWidth="452.0">
         <columns>
@@ -19,5 +19,6 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
+      <Button fx:id="importEvent" layoutX="387.0" layoutY="321.0" mnemonicParsing="false" onAction="#importEvent" text="import" />
    </children>
 </AnchorPane>

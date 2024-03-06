@@ -92,6 +92,14 @@ public class ServerUtils {
 				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
 	}
 
+	public Event addevent(Event event) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
+	}
+
 	public Event removeEvent(Event event) {
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/events/"+event.getInviteCode())

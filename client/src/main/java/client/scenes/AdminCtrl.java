@@ -22,16 +22,14 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Scanner;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -84,7 +82,7 @@ public class AdminCtrl implements Initializable {
 
 
     @FXML
-    public void getText(){
+    public void ExportEvent(){
         TableSelectionModel<Event> row = table.getSelectionModel();
         File file = fileChooser.showOpenDialog(new Stage());
         try{
@@ -99,6 +97,31 @@ public class AdminCtrl implements Initializable {
             writer.close();
 
             server.removeEvent(test);
+
+        } catch (FileNotFoundException e){
+            e.printStackTrace();
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void importEvent(){
+        File file = fileChooser.showOpenDialog(new Stage());
+
+        try{
+            Scanner scanner = new Scanner(file);
+//            String jsonString = "";
+//            while (scanner.hasNextLine()){
+//                jsonString+=scanner.nextLine();
+//            }
+
+            Event event = objectMapper.readValue(file, Event.class);
+            server.addevent(event);
+            list.add(event);
+
 
         } catch (FileNotFoundException e){
             e.printStackTrace();
