@@ -105,6 +105,10 @@ public class Participant {
     }
 
 
+    public boolean isValidParticipant(){
+        return isValidName(name) && isValidEmail(email)
+                && isValidIban(iban) && isValidBic(bic);
+    }
     /**
      * @param email email address string
      * @return if the string is a valid email address
