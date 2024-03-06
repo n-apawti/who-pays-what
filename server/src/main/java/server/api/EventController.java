@@ -276,7 +276,9 @@ public class EventController {
             Optional<Expense> expenseOptional = event.getExpenses().stream()
                     .filter(expense -> expense.getId() == id)
                     .findAny();
-            return ResponseEntity.ok(expenseOptional.get());
+            if(expenseOptional.isPresent()) {
+                return ResponseEntity.ok(expenseOptional.get());
+            }
         }
         return ResponseEntity.notFound().build();
     }
@@ -285,7 +287,7 @@ public class EventController {
     public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                               @RequestBody Expense expense) {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
-        if (eventOptional.isPresent()) {
+        if (eventOptional.isPresent() && expense.isValidExpense()) {
             Event event = eventOptional.get();
             event.getExpenses().add(expense);
 
@@ -305,7 +307,7 @@ public class EventController {
     public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
-        if (eventRepo.existsById(inviteCode)) {
+        if (eventRepo.existsById(inviteCode) && expense.isValidExpense()) {
             List<Expense> expenses = eventRepo.findById(inviteCode).get().getExpenses();
 
             Optional<Expense> expenseOptional = expenses.stream()
@@ -328,18 +330,21 @@ public class EventController {
     @DeleteMapping("/{inviteCode}/expenses/{expenseId}")
     public ResponseEntity<Expense> deleteExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId) {
-        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
-        if (eventOptional.isPresent()) {
-            Event event = eventOptional.get();
 
-            Optional<Expense> expenseOptional = event.getExpenses().stream()
-                    .filter(expense -> expense.getId().equals(expenseId))
-                    .findAny();
+        if (eventRepo.existsById(inviteCode)) {
+            Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+            if (eventOptional.isPresent()) {
+                Event event = eventOptional.get();
 
-            if (expenseOptional.isPresent()) {
-                event.getExpenses().remove(expenseOptional.get());
-                eventRepo.save(event); //May not be needed
-                return ResponseEntity.noContent().build();
+                Optional<Expense> expenseOptional = event.getExpenses().stream()
+                        .filter(expense -> expense.getId().equals(expenseId))
+                        .findAny();
+
+                if (expenseOptional.isPresent()) {
+                    event.getExpenses().remove(expenseOptional.get());
+                    eventRepo.save(event); //May not be needed
+                    return ResponseEntity.noContent().build();
+                }
             }
         }
         return ResponseEntity.badRequest().build();
