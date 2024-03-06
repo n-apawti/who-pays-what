@@ -20,5 +20,6 @@
          </columnResizePolicy>
       </TableView>
       <Button fx:id="importEvent" layoutX="387.0" layoutY="321.0" mnemonicParsing="false" onAction="#importEvent" text="import" />
+      <Button fx:id="delete" layoutX="289.0" layoutY="321.0" mnemonicParsing="false" onAction="#deleteEvents" text="Delete" />
    </children>
 </AnchorPane>

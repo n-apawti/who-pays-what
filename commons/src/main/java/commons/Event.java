@@ -117,6 +117,7 @@ public class Event {
      */
     public void removeExpense(Expense oldExpense) {
         this.expenses.remove(oldExpense);
+        lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
     /**
@@ -149,6 +150,7 @@ public class Event {
             return false;
         }
         participants.add(newParticipant);
+        lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
         return true;
     }
 
@@ -160,6 +162,7 @@ public class Event {
     public void removeParticipant(Participant oldParticipant) throws NoSuchObjectException {
         if (participants.contains(oldParticipant)) {
             this.participants.remove(oldParticipant);
+            lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
         } else {
             throw new NoSuchObjectException("Participant was not found in the event.");
         }
