@@ -9,7 +9,7 @@
    <children>
       <Button layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#getText" text="dumb" />
       <Button fx:id="backButton" layoutX="78.0" layoutY="321.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="back" />
-      <TableView fx:id="table" layoutX="115.0" layoutY="73.0" prefHeight="218.0" prefWidth="378.0">
+      <TableView fx:id="table" layoutX="73.0" layoutY="55.0" prefHeight="236.0" prefWidth="452.0">
         <columns>
           <TableColumn fx:id="name" prefWidth="75.0" text="Event Name" />
           <TableColumn fx:id="date" prefWidth="75.0" text="Creation Date" />

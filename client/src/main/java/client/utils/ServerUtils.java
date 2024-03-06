@@ -84,7 +84,7 @@ public class ServerUtils {
 
 
 	public Event addevent() {
-		Event event = new Event("test1");
+		Event event = new Event("cano1");
 		return ClientBuilder.newClient(new ClientConfig()) //
 				.target(SERVER).path("api/events") //
 				.request(APPLICATION_JSON) //

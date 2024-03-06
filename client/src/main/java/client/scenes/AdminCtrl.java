@@ -9,8 +9,6 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.core.GenericType;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,11 +16,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableSelectionModel;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import org.glassfish.jersey.client.ClientConfig;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -30,11 +28,12 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
-import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 public class AdminCtrl implements Initializable {
 
@@ -60,7 +59,7 @@ public class AdminCtrl implements Initializable {
     @FXML
     private TableColumn<Event, LocalDate> date;
     @FXML
-    private TableColumn<Event, LocalDate> activity;
+    private TableColumn<Event, LocalDateTime> activity;
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
 
@@ -77,7 +76,8 @@ public class AdminCtrl implements Initializable {
         list.addAll(server.getAllEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
         date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
-//        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("activity"));
+        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
+        activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
         table.setItems(list);
     }
 
@@ -85,11 +85,13 @@ public class AdminCtrl implements Initializable {
 
     @FXML
     public void getText(){
+        TableSelectionModel<Event> row = table.getSelectionModel();
         File file = fileChooser.showOpenDialog(new Stage());
         try{
             Event test =server.addevent();
             List<Event> events =  server.getAllEvents();
-            String jsonText = objectMapper.writeValueAsString(events);
+            Event event = row.getSelectedItem();
+            String jsonText = objectMapper.writeValueAsString(event);
             //FileWriter fileWriter = new FileWriter(file);
             PrintWriter writer = new PrintWriter( file, "UTF-8");
            // fileWriter.write(jsonText);
@@ -132,14 +134,6 @@ public class AdminCtrl implements Initializable {
             e.printStackTrace();
         }
     }
-    private static final String SERVER = "http://localhost:8080/";
 
-    public List<Event> getAllEvents(){
-        return ClientBuilder.newClient(new ClientConfig()) //
-                .target(SERVER).path("api/events") //
-                .request(APPLICATION_JSON) //
-                .accept(APPLICATION_JSON) //
-                .get(new GenericType<List<Event>>() {});
-    }
 
 }

@@ -1,10 +1,14 @@
 package commons;
-import commons.finance.*;
+
+import commons.finance.CurrencyEnum;
+import commons.finance.Expense;
 import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.rmi.NoSuchObjectException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 @Entity
@@ -22,6 +26,7 @@ public class Event {
     private List<Expense> expenses;
 
     private LocalDate creationDate;
+    private LocalDateTime lastActivity;
 
     /**
      * this is the constructor for the even class
@@ -36,6 +41,7 @@ public class Event {
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
         this.creationDate = LocalDate.now();
+        this.lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
     public Event() {
@@ -87,12 +93,21 @@ public class Event {
     }
 
     /**
+     * get the lastActivity/ last time an expense was added
+     * @return the date when its added
+     */
+    public LocalDateTime getLastActivity() {
+        return lastActivity;
+    }
+
+    /**
      * a method to add a new expense to the list of expenses
      *
      * @param newExpense the expense that will be added to the list
      */
     public void addExpense(Expense newExpense) {
         this.expenses.add(newExpense);
+        lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
     /**
