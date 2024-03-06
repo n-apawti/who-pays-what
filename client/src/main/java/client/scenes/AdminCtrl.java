@@ -14,22 +14,20 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableSelectionModel;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
-import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Scanner;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -61,12 +59,6 @@ public class AdminCtrl implements Initializable {
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
 
-    ObservableList<Event> list2 = FXCollections.observableArrayList(
-            new Event("test1"),
-            new Event("Nathaniel"),
-            new Event("oopp")
-    );
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         server.addevent();
@@ -80,49 +72,48 @@ public class AdminCtrl implements Initializable {
     }
 
 
-
+    /**
+     * method to export the selected event
+     */
     @FXML
     public void ExportEvent(){
-        TableSelectionModel<Event> row = table.getSelectionModel();
-        File file = fileChooser.showOpenDialog(new Stage());
-        try{
-            Event test =server.addevent();
-            List<Event> events =  server.getAllEvents();
-            Event event = row.getSelectedItem();
-            String jsonText = objectMapper.writeValueAsString(event);
-            //FileWriter fileWriter = new FileWriter(file);
-            PrintWriter writer = new PrintWriter( file, "UTF-8");
-           // fileWriter.write(jsonText);
-            writer.print(jsonText);
-            writer.close();
-
-            server.removeEvent(test);
-
-        } catch (FileNotFoundException e){
-            e.printStackTrace();
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
+        if(row.getSelectedItem() == null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Selected Nothing");
+            alert.setContentText("you forgot to select an Event, please select an event first before exporting");
+            alert.showAndWait();
+        }else{
+            File file = fileChooser.showOpenDialog(new Stage());
+            try{
+                Event event = row.getSelectedItem();
+                String jsonText = objectMapper.writeValueAsString(event); // get json string of the event
+                PrintWriter writer = new PrintWriter( file, "UTF-8");
+                writer.print(jsonText);
+                writer.close();
+            } catch (FileNotFoundException e){
+                e.printStackTrace();
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
+
     }
 
+    /**
+     * a method that is connected to the button, when you press the buton it will import an event
+     */
     @FXML
     public void importEvent(){
         File file = fileChooser.showOpenDialog(new Stage());
 
         try{
-            Scanner scanner = new Scanner(file);
-//            String jsonString = "";
-//            while (scanner.hasNextLine()){
-//                jsonString+=scanner.nextLine();
-//            }
-
             Event event = objectMapper.readValue(file, Event.class);
             server.addevent(event);
             list.add(event);
-
-
         } catch (FileNotFoundException e){
             e.printStackTrace();
         } catch (JsonProcessingException e) {

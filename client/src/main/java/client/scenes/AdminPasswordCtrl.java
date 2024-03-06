@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.apache.commons.lang3.RandomStringUtils;
 
@@ -37,11 +38,16 @@ public class AdminPasswordCtrl {
     public void initialize() {
         passwordCode =  RandomStringUtils.randomAlphanumeric(8);
         System.out.println(passwordCode);
+        password.setOnKeyPressed(event -> {
+                    if (event.getCode().equals(KeyCode.ENTER)) {
+                      handleAdmin(null);
+                    }});
     }
 
 
-
-
+    /**
+     * action to go back to startScreen
+     */
 
     @FXML
     private void handleBackToStartScreen() {
@@ -93,11 +99,12 @@ public class AdminPasswordCtrl {
         try {
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/Admin.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            loader.setControllerFactory(new GuiceControllerFactory(INJECTOR));
+
+            loader.setControllerFactory(new GuiceControllerFactory(INJECTOR)); // this is necessary to inject the serverUtils without constructor
             Parent adminRoot = loader.load();
             var adminScene = new Scene(adminRoot);
             stage.setScene(adminScene);
+            stage.setTitle("Admin");
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
