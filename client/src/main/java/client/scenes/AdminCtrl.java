@@ -5,14 +5,21 @@ import client.MyModule;
 import client.utils.ServerUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.core.GenericType;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.glassfish.jersey.client.ClientConfig;
@@ -21,12 +28,15 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.net.URL;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
-public class AdminCtrl {
+public class AdminCtrl implements Initializable {
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
@@ -35,10 +45,42 @@ public class AdminCtrl {
     @Inject
     private ServerUtils server;
 
-    private ObjectMapper objectMapper = new ObjectMapper();
+    private ObjectMapper objectMapper = JsonMapper.builder()
+            .findAndAddModules()
+            .build();
 
     @FXML
     private Button backButton;
+
+    @FXML
+    TableView<Event> table;
+
+    @FXML
+    private TableColumn<Event, String> name;
+    @FXML
+    private TableColumn<Event, LocalDate> date;
+    @FXML
+    private TableColumn<Event, LocalDate> activity;
+
+    private ObservableList<Event> list = FXCollections.observableArrayList();
+
+    ObservableList<Event> list2 = FXCollections.observableArrayList(
+            new Event("test1"),
+            new Event("Nathaniel"),
+            new Event("oopp")
+    );
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        server.addevent();
+        server.addevent();
+        list.addAll(server.getAllEvents());
+        name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
+        date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
+//        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("activity"));
+        table.setItems(list);
+    }
+
 
 
     @FXML
@@ -99,11 +141,5 @@ public class AdminCtrl {
                 .accept(APPLICATION_JSON) //
                 .get(new GenericType<List<Event>>() {});
     }
-
-
-
-
-
-
 
 }

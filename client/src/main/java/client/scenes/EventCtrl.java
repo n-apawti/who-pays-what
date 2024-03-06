@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
 import static com.google.inject.Guice.createInjector;

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.rmi.NoSuchObjectException;
+import java.time.LocalDate;
 import java.util.*;
 
 @Entity
@@ -20,6 +21,8 @@ public class Event {
     @JoinColumn(name = "event_id")
     private List<Expense> expenses;
 
+    private LocalDate creationDate;
+
     /**
      * this is the constructor for the even class
      *
@@ -32,6 +35,7 @@ public class Event {
         //We will have to make sure this is unique for every Event by using a database
         this.participants = new ArrayList<>();
         this.expenses = new ArrayList<>();
+        this.creationDate = LocalDate.now();
     }
 
     public Event() {
@@ -72,6 +76,14 @@ public class Event {
      */
     public List<Expense> getExpenses() {
         return expenses;
+    }
+
+    /**
+     * getter for the date when an event is created
+     * @return the date
+     */
+    public LocalDate getCreationDate() {
+        return creationDate;
     }
 
     /**
