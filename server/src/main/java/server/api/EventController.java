@@ -52,7 +52,7 @@ public class EventController {
     public ResponseEntity<Event> getEvent(@PathVariable("inviteCode")
                                           String inviteCode) {
 
-        if (eventRepo.existsById(inviteCode)) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
             return ResponseEntity.ok(eventRepo.findById(inviteCode).get());
         }
         return ResponseEntity.notFound().build();
@@ -120,7 +120,7 @@ public class EventController {
      */
     @GetMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
     public ResponseEntity<List<Participant>> getAllParticipants(@PathVariable("inviteCode") String inviteCode) {
-        if (eventRepo.existsById(inviteCode)) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()) {
             return ResponseEntity.ok(eventRepo.findById(inviteCode).get().getParticipants());
         }
         return ResponseEntity.badRequest().build();
@@ -141,9 +141,12 @@ public class EventController {
         if (allParticipantsResponse.getStatusCode() == OK) {
             List<Participant> participants = allParticipantsResponse.getBody();
 
-            Optional<Participant> optionalParticipant = participants.stream()
-                    .filter(x -> x.getId() == participantId)
-                    .findAny();
+            Optional<Participant> optionalParticipant = Optional.empty();
+            if (participants != null) {
+                optionalParticipant = participants.stream()
+                        .filter(x -> x.getId() == participantId)
+                        .findAny();
+            }
 
             if (optionalParticipant.isPresent()) {
                 return ResponseEntity.ok(optionalParticipant.get());
@@ -200,7 +203,9 @@ public class EventController {
 
                 if (participantResponse.getStatusCode() == OK) {
                     Participant existingParticipant = participantResponse.getBody();
-
+                    if(existingParticipant == null) {
+                        return ResponseEntity.badRequest().build();
+                    }
                     existingParticipant.setName(participant.getName());
                     existingParticipant.setEmail(participant.getEmail());
                     existingParticipant.setIban(participant.getIban());
@@ -234,9 +239,11 @@ public class EventController {
             ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
             if (participantResponse.getStatusCode() == OK) {
                 Event event = eventResponse.getBody();
-                List<Participant> participants = event.getParticipants();
+                List<Participant> participants = event != null ? event.getParticipants() : null;
                 Participant participantToRemove = participantResponse.getBody();
-
+                if(participants == null || participantToRemove == null) {
+                    return ResponseEntity.notFound().build();
+                }
                 participants.remove(participantToRemove);
 
                 return ResponseEntity.ok().body(participantToRemove);
@@ -307,7 +314,8 @@ public class EventController {
     public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
-        if (eventRepo.existsById(inviteCode) && expense.isValidExpense()) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()
+                && expense.isValidExpense()) {
             List<Expense> expenses = eventRepo.findById(inviteCode).get().getExpenses();
 
             Optional<Expense> expenseOptional = expenses.stream()
