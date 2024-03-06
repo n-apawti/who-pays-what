@@ -1,0 +1,187 @@
+package server.api;
+
+import commons.Event;
+import commons.Participant;
+import commons.finance.CurrencyEnum;
+import commons.finance.Expense;
+import commons.finance.Money;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.ResponseEntity;
+import server.database.EventRepository;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpStatus.*;
+
+@ExtendWith(MockitoExtension.class)
+public class EventControllerExpenseTest {
+
+    @Mock
+    private EventRepository mockEventRepository;
+    @InjectMocks
+    private EventController controller;
+
+    private Event testEvent;
+    private Participant p1;
+    private Participant p2;
+    private Participant p3;
+    private Expense testExpense;
+    private String eventCode;
+
+    @BeforeEach
+    void setup() {
+        testEvent = new Event("event1");
+        controller = new EventController(mockEventRepository);
+
+        eventCode = testEvent.getInviteCode();
+        controller.addEvent(testEvent);
+        p1 = new Participant("p1", "p1.participant@gmail.com", "NL01INGB0123456789", "INGBNL1U");
+        p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
+        p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
+
+        testExpense = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        testExpense.setId(1L);
+        controller.addExpense(eventCode, testExpense);
+
+        testEvent.addExpense(testExpense);
+    }
+
+    @Test
+    public void testGetAllExpenses() {
+        List<Expense> expenses = new ArrayList<>();
+        expenses.add(testExpense);
+
+        when(mockEventRepository.existsById(eventCode)).thenReturn(true);
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        ResponseEntity<List<Expense>> okResponse = controller.getAllExpenses(eventCode);
+        assertEquals(expenses, okResponse.getBody());
+
+        ResponseEntity<List<Expense>> badResponse = controller.getAllExpenses("randomCode");
+        assertEquals(NOT_FOUND, badResponse.getStatusCode());
+    }
+
+    @Test
+    public void testGetExpenseById() {
+        // Test successful retrieval of expense by ID
+        when(mockEventRepository.existsById(eventCode)).thenReturn(true);
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        ResponseEntity<Expense> okResponse = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(testExpense, okResponse.getBody());
+
+        // Invalid event code
+        ResponseEntity<Expense> badResponse1 = controller.getExpenseById("randomCode", testExpense.getId());
+        assertEquals(NOT_FOUND, badResponse1.getStatusCode());
+
+        // Invalid expense ID
+        ResponseEntity<Expense> badResponse2 = controller.getExpenseById(eventCode, 999L);
+        assertEquals(NOT_FOUND, badResponse2.getStatusCode());
+    }
+
+    @Test
+    public void testAddParticipant() {
+        // Test successful addition of expense
+        when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
+            String codeArgument = invocation.getArgument(0);
+            return codeArgument.equals(eventCode);
+        });
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        Expense newExpense = new Expense(new Money(5.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        ResponseEntity<Expense> okResponse = controller.addExpense(eventCode, newExpense);
+        assertEquals(newExpense, okResponse.getBody());
+
+        // Checks if the expense can be accessed using getter
+        ResponseEntity<Expense> okResponse2 = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(testExpense, okResponse2.getBody());
+
+        // Invalid event code
+        ResponseEntity<Expense> badResponse1 = controller.addExpense("randomCode", newExpense);
+        assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
+
+        // Invalid expense data
+        Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
+        Expense invalidExpense = new Expense(new Money(-20, CurrencyEnum.EUR), invalidParticipant, LocalDate.of(19, 12,23), Collections.singletonList(invalidParticipant));
+        ResponseEntity<Expense> badResponse2 = controller.addExpense(eventCode, invalidExpense);
+        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
+    }
+    @SuppressWarnings("MockitoStubbing")
+    @Test
+    public void testUpdateParticipant() {
+        when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
+            String codeArgument = invocation.getArgument(0);
+            return codeArgument.equals(eventCode);
+        });
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        Expense updatedExpense = new Expense(new Money(35.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+
+        // Test update with invalid event code
+        ResponseEntity<Expense> badResponse1 = controller.updateExpense("randomCode", testExpense.getId(), updatedExpense);
+        assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
+
+        // Test update with invalid expense data
+        Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
+        Expense invalidExpense = new Expense(new Money(-20, CurrencyEnum.EUR), invalidParticipant, LocalDate.of(-19, 12,23), Collections.singletonList(invalidParticipant));
+        ResponseEntity<Expense> badResponse2 = controller.updateExpense(eventCode, testExpense.getId(), invalidExpense);
+        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
+
+        // Test update with non-existing expense ID
+        ResponseEntity<Expense> badResponse3 = controller.updateExpense(eventCode, 999L, updatedExpense);
+        assertEquals(BAD_REQUEST, badResponse3.getStatusCode());
+
+        // Check if the expense is not updated so far
+        ResponseEntity<Expense> okResponse1 = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(testExpense, okResponse1.getBody());
+
+        ResponseEntity<Expense> okResponse2 = controller.updateExpense(eventCode, testExpense.getId(), updatedExpense);
+        assertEquals(updatedExpense, okResponse2.getBody());
+
+        // Check if the expense is updated correctly
+        ResponseEntity<Expense> okResponse3 = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(testExpense, okResponse3.getBody());
+    }
+
+    @SuppressWarnings("MockitoStubbing")
+    @Test
+    public void testDeleteParticipant() {
+        // Test successful deletion of expense
+        when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
+            String codeArgument = invocation.getArgument(0);
+            return codeArgument.equals(eventCode);
+        });
+        when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
+
+        // Test deletion with invalid event code
+        ResponseEntity<Expense> badResponse1 = controller.deleteExpense("randomCode", testExpense.getId());
+        assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
+
+        // Test deletion with non-existing expense ID
+        ResponseEntity<Expense> badResponse2 = controller.deleteExpense(eventCode, 999L);
+        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
+
+        //Checks if the Expense is not deleted so far
+        ResponseEntity<Expense> okResponse1 = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(testExpense, okResponse1.getBody());
+
+        ResponseEntity<Expense> okResponse2 = controller.deleteExpense(eventCode, testExpense.getId());
+        assertEquals(null, okResponse2.getBody());
+
+        //Checks if the Expense is deleted succesfully
+        ResponseEntity<Expense> badResponse3 = controller.getExpenseById(eventCode, testExpense.getId());
+        assertEquals(NOT_FOUND, badResponse3.getStatusCode());
+    }
+}

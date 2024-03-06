@@ -112,7 +112,7 @@ class ParticipantTest {
         assertFalse(Participant.isValidIban("NL34IBAN1133"));
         assertFalse(Participant.isValidIban("email@gmail.com"));
         assertFalse(Participant.isValidIban("NL20IGB0236"));
-        assertFalse(Participant.isValidIban(null));
+        assertTrue(Participant.isValidIban(null));
     }
 
     @Test
@@ -128,6 +128,6 @@ class ParticipantTest {
         assertTrue(Participant.isValidBic("HKBAAU2SXXX"));
         assertTrue(Participant.isValidBic("OSDDDE81"));
         assertFalse(Participant.isValidBic("NL20INGB0001234567"));
-        assertFalse(Participant.isValidBic(null));
+        assertTrue(Participant.isValidBic(null));
     }
 }

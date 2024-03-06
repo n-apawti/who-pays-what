@@ -51,6 +51,33 @@ public class Expense {
 
     }
 
+    public boolean isValidExpense(){
+        if(isValidMoney() && isValidPayer() && isValidDate() && isValidBeneficiaries()){
+            return true;
+        }
+        return false;
+    }
+    public boolean isValidMoney(){
+        return money.isValidMoney();
+    }
+
+    public boolean isValidPayer(){
+        return payer.isValidParticipant();
+    }
+
+    public boolean isValidDate(){
+        return date != null;
+    }
+
+    public boolean isValidBeneficiaries(){
+        for(Participant p : beneficiaries){
+            if(!p.isValidParticipant()){
+                return false;
+            }
+        }
+        return beneficiaries != null && !beneficiaries.isEmpty();
+    }
+
     /**
      * Getter dor the id of the Event
      *

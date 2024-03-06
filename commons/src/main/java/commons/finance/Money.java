@@ -102,4 +102,8 @@ public class Money {
     public String toString() {
         return getCurrency().toString() + getAmount();
     }
+
+    public boolean isValidMoney() {
+        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.DOLLAR || currency == CurrencyEnum.GBP);
+    }
 }

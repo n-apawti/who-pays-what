@@ -105,6 +105,10 @@ public class Participant {
     }
 
 
+    public boolean isValidParticipant(){
+        return isValidName(name) && isValidEmail(email)
+                && isValidIban(iban) && isValidBic(bic);
+    }
     /**
      * @param email email address string
      * @return if the string is a valid email address
@@ -138,7 +142,7 @@ public class Participant {
      */
     public static boolean isValidIban(String iban){
         if (iban == null){
-            return false;
+            return true;
         }
         String ibanRegex =
                 "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
@@ -156,7 +160,7 @@ public class Participant {
      */
     public static boolean isValidBic(String bic){
         if (bic == null){
-            return false;
+            return true;
         }
         String bicRegex = "[A-Z]{4}([A-Z]{2})[A-Z0-9]{2}([A-Z0-9]{3})?$";
 
