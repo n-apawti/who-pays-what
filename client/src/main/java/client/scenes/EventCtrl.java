@@ -32,6 +32,7 @@ public class EventCtrl {
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
     }
+
     public void setSelectedEvent(String selectedEvent) {
         System.out.println(selectedEvent);
         this.event = selectedEvent;
@@ -39,46 +40,46 @@ public class EventCtrl {
 
     @FXML
     private void handleBackToStartScreen() {
-        handleButton("StartScreen.fxml");
+        handleButton("StartScreen.fxml", "Start Screen");
     }
 
     @FXML
     private void handleInvitation() {
-        handleButton("Invite.fxml");
+        handleButton("Invite.fxml", "Invitation");
     }
 
     @FXML
     private void handleAddParticipant() {
-        handleButton("ContactDetails.fxml");
+        handleButton("ContactDetails.fxml", "Add Participant");
     }
 
-        @FXML
-        private void handleAddExpense() {
-            handleButton("AddExpense.fxml");
-        }
+    @FXML
+    private void handleAddExpense() {
+        handleButton("AddExpense.fxml", "Add Expense");
+    }
 
     @FXML
     private void handleOpenDebts() {
-        handleButton("OpenDebts.fxml");
+        handleButton("OpenDebts.fxml", "Open Debts");
     }
 
-    private void handleButton(String file) {
+    private void handleButton(String file, String title) {
         // Close the current window and return to the StartScreen
         Stage stage = (Stage) backButton.getScene().getWindow();
 
         try {
             // Load the StartScreen page FXML file
-            var debtScreenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", file);
+            var screenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", file);
 
             // Create a new scene with the loaded root node
-            var debtScreenScene = new Scene(debtScreenRoot.getValue());
-            debtScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
             // Set the new scene to the stage
-            stage.setScene(debtScreenScene);
+            stage.setScene(screenScene);
 
             // Optionally, set the title of the stage
-            stage.setTitle("Open Debts");
+            stage.setTitle(title);
 
             // Show the stage
             stage.show();
