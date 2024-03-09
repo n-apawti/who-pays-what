@@ -3,12 +3,15 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
 import static com.google.inject.Guice.createInjector;
@@ -20,6 +23,8 @@ public class EventCtrl {
     private Button backButton;
     @FXML
     private ComboBox<String> participantComboBox;
+    @FXML
+    private ListView participantListView;
     private String event;
 
     // Method to initialize the controller
@@ -31,6 +36,25 @@ public class EventCtrl {
 
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
+        participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                // newValue contains the newly selected participant name
+                updateCertainThings(newValue);
+            }
+        });
+    }
+    private void updateCertainThings(String participantName) {
+
+        ObservableList<String> certainThings = FXCollections.observableArrayList();
+        if ("Participant 1".equals(participantName)) {
+            certainThings.addAll("Thing A", "Thing B", "Thing C");
+        } else if ("Participant 2".equals(participantName)) {
+            certainThings.addAll("Thing X", "Thing Y", "Thing Z");
+        }
+
+        participantListView.setItems(certainThings);
+
     }
 
     public void setSelectedEvent(String selectedEvent) {
