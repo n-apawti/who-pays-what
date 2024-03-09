@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
 import com.google.inject.Injector;
 import commons.Event;
 import javafx.event.ActionEvent;
@@ -30,31 +31,20 @@ public class StartScreenCtrl {
     private TextField joinTextField;
     @FXML
     private ListView<String> recentEventsListView;
+    private List<Event> recentEventsList = new ArrayList<>();
 
     @FXML
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
-        List<String> recentEvents = new ArrayList<>(){{
-            add("Heelo");
-            add("Buee");
-            add("Psikee");
-            add("Heelo");
-            add("Buee");
-            add("Psikee");
-            add("Heelo");
-            add("Buee");
-            add("Psikee");
-        }};
+        List<String> recentEvents = new ArrayList<>();
 
         // Populate the ListView with the recent events
+        recentEventsList.addAll(ServerUtils.getEvents());
+        for(Event event : recentEventsList){
+            recentEvents.add(event.getEventName());
+        }
         recentEventsListView.getItems().addAll(recentEvents);
-    }
-
-    private List<String> retrieveRecentEventsFromDatabase() {
-        // Query your database and retrieve the list of recent events
-        // Return the list of recent events
-        return null;
     }
 
     @FXML
@@ -76,7 +66,6 @@ public class StartScreenCtrl {
 
             // Get the controller instance of the Event page
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
-
             // Pass information about the selected event to the Event page controller
             eventPageController.setSelectedEvent(selectedEvent);
 
@@ -111,6 +100,8 @@ private void handleCreateClick(ActionEvent event) {
 private void navigateCreateToContactDetailPage() {
     try {
         String userInput = createTextField.getText();
+        Event userEvent = new Event(userInput);
+        //ServerUtils.addEvent(userEvent);
 
         // Load the Event.fxml file
         var contactDetailsRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
@@ -119,7 +110,10 @@ private void navigateCreateToContactDetailPage() {
         ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
 
         // Pass the user input to the DetailOverview controller
-        controller.setEventName(userInput);
+        //controller.setEventName(userInput);
+        controller.setEventCode(userEvent.getInviteCode());
+        controller.setEventName(userEvent.getEventName());
+        controller.setEvent(userEvent);
 
         // Create a new scene with the loaded root node
         var contactScene = new Scene(contactDetailsRoot.getValue());
@@ -162,7 +156,11 @@ private void navigateJoinToContactDetailPage() {
         ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
 
         // Pass the user input to the DetailOverview controller
-        controller.setEventCode(userInput);
+        String input = joinTextField.getText();
+        Event userEvent = ServerUtils.getEvent(input);
+        controller.setEventCode(userEvent.getInviteCode());
+        controller.setEventName(userEvent.getEventName());
+        controller.setEvent(userEvent);
 
 
         // Create a new scene with the loaded root node

@@ -23,9 +23,11 @@ import java.net.URISyntaxException;
 import client.scenes.MainCtrl;
 import client.scenes.StartScreenCtrl;
 import client.scenes.StartScreenCtrl;
+import client.utils.ServerUtils;
 import com.google.inject.Injector;
 
 
+import commons.Event;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -42,6 +44,7 @@ public class Main extends Application {
      * @throws IOException
      */
     public static void main(String[] args) throws URISyntaxException, IOException {
+        System.out.println(ServerUtils.getEvents());
         launch();
     }
 
