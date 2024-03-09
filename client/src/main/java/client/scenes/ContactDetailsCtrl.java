@@ -68,9 +68,9 @@ public class ContactDetailsCtrl {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
-//            if(ServerUtils.getEvent(eventCode) == null) {
-//                ServerUtils.addEvent(event);
-//            }
+            if(ServerUtils.getEvent(eventCode) == null) {
+                ServerUtils.addEvent(event);
+            }
             eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
             //ServerUtils.addParticipant(eventCode, participant);
