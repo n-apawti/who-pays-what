@@ -170,7 +170,8 @@ public class EventController {
         ResponseEntity<Event> eventResponse = getEvent(inviteCode);
         if(eventResponse.getBody() != null) {
             Event event = eventResponse.getBody();
-            if (participant.getDebts() != null
+            if (//participant.getDebts() != null
+                    isValidName(participant.getName())
                     && isValidEmail(participant.getEmail())
                     && isValidIban(participant.getIban())
                     && isValidBic(participant.getBic())){
