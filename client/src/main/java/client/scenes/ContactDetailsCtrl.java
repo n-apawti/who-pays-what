@@ -68,13 +68,15 @@ public class ContactDetailsCtrl {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
-            if(ServerUtils.getEvent(eventCode) == null) {
-                ServerUtils.addEvent(event);
-            }
+//            if(ServerUtils.getEvent(eventCode) == null) {
+//                ServerUtils.addEvent(event);
+//            }
+            eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
             //ServerUtils.addParticipant(eventCode, participant);
-            event.addParticipant(participant);
-            ServerUtils.updateEvent(eventCode, event);
+            Event updatedEvent = ServerUtils.getEvent(eventCode);
+            updatedEvent.addParticipant(participant);
+            ServerUtils.updateEvent(event.getInviteCode(), updatedEvent);
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);
         }
