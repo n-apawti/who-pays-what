@@ -126,12 +126,26 @@ public class ServerUtils {
 	}
 
 	public static Event updateEvent(String eventCode, Event updatedEvent) {
-		return ClientBuilder.newClient(new ClientConfig())
+		var res = ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER)
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
-				.put(Entity.entity(updatedEvent, APPLICATION_JSON), Event.class);
+				.put(Entity.entity(updatedEvent, APPLICATION_JSON), Response.class);
+
+		if(res.getStatus()== 204) {
+			System.out.println("Event not found");
+			return null;
+		}
+		if(res.getStatus() == 400) {
+			System.out.println("Bad request");
+			return null;
+		}
+		if(res.getStatus() == 404){
+			System.out.println("Not found");
+			return null;
+		}
+		return res.readEntity(Event.class);
 	}
 
 	public static Participant addParticipant(String eventCode, Participant participant) {
