@@ -3,6 +3,8 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -21,6 +23,8 @@ public class EventCtrl {
     private Button backButton;
     @FXML
     private ComboBox<String> participantComboBox;
+    @FXML
+    private ListView participantListView;
     private String event;
 
     // Method to initialize the controller
@@ -32,7 +36,27 @@ public class EventCtrl {
 
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
+        participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                // newValue contains the newly selected participant name
+                updateCertainThings(newValue);
+            }
+        });
     }
+    private void updateCertainThings(String participantName) {
+
+        ObservableList<String> certainThings = FXCollections.observableArrayList();
+        if ("Participant 1".equals(participantName)) {
+            certainThings.addAll("Thing A", "Thing B", "Thing C");
+        } else if ("Participant 2".equals(participantName)) {
+            certainThings.addAll("Thing X", "Thing Y", "Thing Z");
+        }
+
+        participantListView.setItems(certainThings);
+
+    }
+
     public void setSelectedEvent(String selectedEvent) {
         System.out.println(selectedEvent);
         this.event = selectedEvent;
@@ -40,135 +64,46 @@ public class EventCtrl {
 
     @FXML
     private void handleBackToStartScreen() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-
-            // Create a new scene with the loaded root node
-            var startScreenScene = new Scene(startScreenRoot.getValue());
-            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(startScreenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Start Screen");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        handleButton("StartScreen.fxml", "Start Screen");
     }
 
     @FXML
     private void handleInvitation() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var inviteScreenRoot = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
-
-            // Get the controller instance from the loaded FXML file
-            InviteCtrl controller = (InviteCtrl) inviteScreenRoot.getKey();
-            // Pass the user input to the DetailOverview controller
-            controller.initialize(event);
-
-            // Create a new scene with the loaded root node
-            var inviteScreenScene = new Scene(inviteScreenRoot.getValue());
-            inviteScreenScene.getStylesheets().add(InviteCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(inviteScreenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Invitation");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        handleButton("Invite.fxml", "Invitation");
     }
 
     @FXML
     private void handleAddParticipant() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var contactDetailRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
-
-            // Get the controller instance from the loaded FXML file
-            ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailRoot.getKey();
-            // Pass the user input to the DetailOverview controller
-            controller.setEventName(event);
-
-            // Create a new scene with the loaded root node
-            var contactDetailScene = new Scene(contactDetailRoot.getValue());
-            contactDetailScene.getStylesheets().add(ContactDetailsCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            // Set the new scene to the stage
-            stage.setScene(contactDetailScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Add Participant");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        handleButton("ContactDetails.fxml", "Add Participant");
     }
 
-        @FXML
-        private void handleAddExpense() {
-            // Close the current window and return to the StartScreen
-            Stage stage = (Stage) backButton.getScene().getWindow();
-
-            try {
-                // Load the StartScreen page FXML file
-                var expenseScreenRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
-
-                // Create a new scene with the loaded root node
-                var expenseScreenScene = new Scene(expenseScreenRoot.getValue());
-                expenseScreenScene.getStylesheets().add(AddExpenseCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-                // Set the new scene to the stage
-                stage.setScene(expenseScreenScene);
-
-                // Optionally, set the title of the stage
-                stage.setTitle("Add Expense");
-
-                // Show the stage
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+    @FXML
+    private void handleAddExpense() {
+        handleButton("AddExpense.fxml", "Add Expense");
+    }
 
     @FXML
     private void handleOpenDebts() {
+        handleButton("OpenDebts.fxml", "Open Debts");
+    }
+
+    private void handleButton(String file, String title) {
         // Close the current window and return to the StartScreen
         Stage stage = (Stage) backButton.getScene().getWindow();
 
         try {
             // Load the StartScreen page FXML file
-            var debtScreenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
+            var screenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", file);
 
             // Create a new scene with the loaded root node
-            var debtScreenScene = new Scene(debtScreenRoot.getValue());
-            debtScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
             // Set the new scene to the stage
-            stage.setScene(debtScreenScene);
+            stage.setScene(screenScene);
 
             // Optionally, set the title of the stage
-            stage.setTitle("Open Debts");
+            stage.setTitle(title);
 
             // Show the stage
             stage.show();
