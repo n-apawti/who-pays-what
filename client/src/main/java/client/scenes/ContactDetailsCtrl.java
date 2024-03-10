@@ -18,7 +18,7 @@ import java.util.Map;
 
 import static com.google.inject.Guice.createInjector;
 
-public class ContactDetailsCtrl {
+public class ContactDetailsCtrl implements EventSetter {
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
@@ -34,16 +34,19 @@ public class ContactDetailsCtrl {
     private Event event;
 
     // Setter method for user input
+    @Override
     public void setEvent(Event event) {
         this.event = event;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(event);
     }
+    @Override
     public void setEventName(String userInput) {
         this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventName);
     }
+    @Override
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
@@ -77,6 +80,8 @@ public class ContactDetailsCtrl {
             Event updatedEvent = ServerUtils.getEvent(eventCode);
             updatedEvent.addParticipant(participant);
             ServerUtils.updateEvent(event.getInviteCode(), updatedEvent);
+            this.event = ServerUtils.getEvent(eventCode);
+
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);
         }
@@ -96,7 +101,10 @@ public class ContactDetailsCtrl {
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
 
             // Pass information about the selected event to the Event page controller
-            eventPageController.setSelectedEvent(selectedEvent);
+            eventPageController.setEventName(selectedEvent);
+            eventPageController.setEvent(event);
+            eventPageController.setEventCode(eventCode);
+            eventPageController.initializee();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
