@@ -7,16 +7,12 @@ import com.google.inject.Injector;
 import commons.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +69,7 @@ public class StartScreenCtrl implements EventSetter{
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
             // Pass information about the selected event to the Event page controller
             eventPageController.setEvent(recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()));
-            eventPageController.initializee();
+            eventPageController.initialize();
             eventPageController.setEventName(selectedEvent);
 
             // Create a new scene with the loaded root node

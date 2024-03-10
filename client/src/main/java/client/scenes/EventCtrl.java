@@ -31,19 +31,20 @@ public class EventCtrl  implements EventSetter{
     @FXML
     private ComboBox<String> participantComboBox2;
     @FXML
-    private ListView<String> participantListView;
+    private ListView<String> expenseListView;
     private String eventName;
     private Event event;
     private String eventCode;
     private List<Participant> participants;
+    private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
     // Method to initialize the controller
 
-    public void initializee() {
+    public void initialize() {
         // Retrieve participant names from the database
         this.participants = event.getParticipants();
 
-
+        filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
 
         for(Participant participant : participants){
@@ -54,12 +55,18 @@ public class EventCtrl  implements EventSetter{
         participantComboBox2.setItems(participantNames);
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                // newValue contains the newly selected participant name
-                updateExpensesList(newValue);
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
+                // updates the list if all button is not selected
+                if(expenseListFilter != 0) updateExpensesList(name);
+                updateExpensesChooseBox(name);
             }
         });
     }
+
+    private void updateExpensesChooseBox(String name) {
+
+    }
+
     private void updateExpensesList(String participantName) {
         ObservableList<String> expenses = FXCollections.observableArrayList();
 
@@ -67,6 +74,7 @@ public class EventCtrl  implements EventSetter{
 
         int participantsSize = event.getParticipants().size();
         boolean all;
+
 
         // Assuming Expense class has a method to get expense details as a string
         for (Expense expense : participantExpenses) {
@@ -78,7 +86,7 @@ public class EventCtrl  implements EventSetter{
             expenses.add(expense.listExpense(all));
         }
 
-        participantListView.setItems(expenses);
+        expenseListView.setItems(expenses);
     }
     @Override
     public void setEvent(Event updatedEvent) {
@@ -152,5 +160,18 @@ public class EventCtrl  implements EventSetter{
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void filterAllExpenses() {
+        expenseListFilter = 0;
+        updateExpensesList();
+    }
+
+    public void filterIncludingExpenses() {
+        expenseListFilter = 1;
+    }
+
+    public void filterFromExpenses() {
+        expenseListFilter = 2;
     }
 }

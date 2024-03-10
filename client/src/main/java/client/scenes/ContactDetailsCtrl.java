@@ -11,7 +11,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.apache.commons.lang3.SystemUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -104,7 +103,7 @@ public class ContactDetailsCtrl implements EventSetter {
             eventPageController.setEventName(selectedEvent);
             eventPageController.setEvent(event);
             eventPageController.setEventCode(eventCode);
-            eventPageController.initializee();
+            eventPageController.initialize();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());

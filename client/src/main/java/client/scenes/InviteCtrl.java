@@ -2,7 +2,6 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
-import client.scenes.EventCtrl;
 import com.google.inject.Injector;
 import commons.Event;
 import javafx.fxml.FXML;
@@ -53,7 +52,7 @@ public class InviteCtrl implements EventSetter {
             eventPageController.setEventName(eventName);
             eventPageController.setEventCode(eventCode);
             eventPageController.setEvent(event);
-            eventPageController.initializee();
+            eventPageController.initialize();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
