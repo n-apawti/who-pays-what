@@ -15,24 +15,28 @@
  */
 package client;
 
-import static com.google.inject.Guice.createInjector;
+import client.scenes.MainCtrl;
+import client.scenes.StartScreenCtrl;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
+import javafx.application.Application;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import client.scenes.MainCtrl;
-import client.scenes.StartScreenCtrl;
-import client.scenes.StartScreenCtrl;
-import com.google.inject.Injector;
-
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+import static com.google.inject.Guice.createInjector;
 
 public class Main extends Application {
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
+
+    @Inject
+    ServerUtils server;
+
+
 
     /**
      * Main method
@@ -41,6 +45,7 @@ public class Main extends Application {
      * @throws IOException
      */
     public static void main(String[] args) throws URISyntaxException, IOException {
+        //System.out.println(server.getEvents());
         launch();
     }
 

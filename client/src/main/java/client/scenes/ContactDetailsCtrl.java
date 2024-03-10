@@ -2,16 +2,23 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
+import commons.Event;
+import commons.Participant;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static com.google.inject.Guice.createInjector;
 
-public class ContactDetailsCtrl {
+public class ContactDetailsCtrl implements EventSetter {
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
@@ -22,18 +29,31 @@ public class ContactDetailsCtrl {
     private TextField ibanTextField;
     @FXML
     private TextField bicTextField;
-    private String userInput;
+    private String eventName;
+    private String eventCode;
+    private Event event;
+
+    @Inject
+    ServerUtils server;
 
     // Setter method for user input
-    public void setEventName(String userInput) {
-        this.userInput = userInput;
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
         // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(userInput);
+        System.out.println(event);
     }
-    public void setEventCode(String userInput) {
-        this.userInput = userInput;
+    @Override
+    public void setEventName(String userInput) {
+        this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(userInput);
+        System.out.println(eventName);
+    }
+    @Override
+    public void setEventCode(String userInput) {
+        this.eventCode = userInput;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(eventCode);
     }
 
     @FXML
@@ -43,6 +63,7 @@ public class ContactDetailsCtrl {
         String email = emailTextField.getText();
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
+        Map<String, Long> debts = new HashMap<>();
 
         // Check if any of the fields are empty
         if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
@@ -53,8 +74,19 @@ public class ContactDetailsCtrl {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
+            if(server.getEvent(eventCode) == null) {
+                server.addEvent(event);
+            }
+            eventCode = event.getInviteCode();
+            Participant participant = new Participant(name, email, iban, bic, debts);
+            //ServerUtils.addParticipant(eventCode, participant);
+            Event updatedEvent = server.getEvent(eventCode);
+            updatedEvent.addParticipant(participant);
+            server.updateEvent(event.getInviteCode(), updatedEvent);
+            this.event = server.getEvent(eventCode);
+
             // All fields are filled, navigate to the Event page
-            navigateToEventPage(userInput);
+            navigateToEventPage(eventName);
         }
 
         // Pass contact details to the Event page and add the person as a Participant
@@ -72,7 +104,10 @@ public class ContactDetailsCtrl {
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
 
             // Pass information about the selected event to the Event page controller
-            eventPageController.setSelectedEvent(selectedEvent);
+            eventPageController.setEventName(selectedEvent);
+            eventPageController.setEvent(event);
+            eventPageController.setEventCode(eventCode);
+            eventPageController.initializee();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
@@ -98,6 +133,7 @@ public class ContactDetailsCtrl {
     private void handleAbortButton() {
         // Close the current window and return to the StartPage
         System.out.println("aaa");
+        //ServerUtils.removeEvent(userInput);
         navigateToStartPage();
     }
 

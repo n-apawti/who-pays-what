@@ -15,10 +15,13 @@
 */
 package client.utils;
 
+import commons.Event;
+import commons.Participant;
 import commons.Quote;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
+import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import java.io.BufferedReader;
@@ -29,6 +32,7 @@ import java.net.URISyntaxException;
 import java.util.List;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
+
 
 @SuppressWarnings("ALL")
 public class ServerUtils {
@@ -73,6 +77,82 @@ public class ServerUtils {
 			.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
 	}
 
+	/**
+	 * Method to get quotes
+	 * @return list of quotes
+	 */
+	public List<Event> getEvents() {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<List<Event>>() {});
+	}
 
+	public Event addEvent(Event event) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
+	}
 
+	public Event removeEvent(String eventCode) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/events/"+eventCode)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.delete(new GenericType<Event>() {});
+	}
+
+	public Event getEvent(String eventCode) {
+//		return ClientBuilder.newClient(new ClientConfig())
+//				.target(SERVER).path("api/events/"+eventCode)
+//				.request(APPLICATION_JSON)
+//				.accept(APPLICATION_JSON)
+//				.get(new GenericType<Event>() {});
+		var res =  ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("api/events/" + eventCode)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Response.class);
+
+		if(res.getStatus()== 204) {
+			return null;
+		}
+		return res.readEntity(new GenericType<Event>() {});
+
+	}
+
+	public Event updateEvent(String eventCode, Event updatedEvent) {
+		var res = ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("api/events/" + eventCode)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(updatedEvent, APPLICATION_JSON), Response.class);
+
+		if(res.getStatus()== 204) {
+			System.out.println("Event not found");
+			return null;
+		}
+		if(res.getStatus() == 400) {
+			System.out.println("Bad request");
+			return null;
+		}
+		if(res.getStatus() == 404){
+			System.out.println("Not found");
+			return null;
+		}
+		return res.readEntity(Event.class);
+	}
+
+	public Participant addParticipant(String eventCode, Participant participant) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	}
 }
