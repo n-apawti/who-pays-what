@@ -103,7 +103,7 @@ public class ContactDetailsCtrl implements EventSetter {
             eventPageController.setEventName(selectedEvent);
             eventPageController.setEvent(event);
             eventPageController.setEventCode(eventCode);
-            eventPageController.initialize();
+            eventPageController.initializee();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());

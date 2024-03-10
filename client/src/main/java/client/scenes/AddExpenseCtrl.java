@@ -210,7 +210,7 @@ public class AddExpenseCtrl implements EventSetter{
                 eventPageController.setEventName(eventName);
                 eventPageController.setEvent(event);
                 eventPageController.setEventCode(eventCode);
-                eventPageController.initialize();
+                eventPageController.initializee();
 
                 // Create a new scene with the loaded root node
                 var screenScene = new Scene(screenRoot.getValue());

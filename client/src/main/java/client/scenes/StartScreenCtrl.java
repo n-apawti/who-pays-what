@@ -69,7 +69,7 @@ public class StartScreenCtrl implements EventSetter{
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
             // Pass information about the selected event to the Event page controller
             eventPageController.setEvent(recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()));
-            eventPageController.initialize();
+            eventPageController.initializee();
             eventPageController.setEventName(selectedEvent);
 
             // Create a new scene with the loaded root node

@@ -52,7 +52,7 @@ public class InviteCtrl implements EventSetter {
             eventPageController.setEventName(eventName);
             eventPageController.setEventCode(eventCode);
             eventPageController.setEvent(event);
-            eventPageController.initialize();
+            eventPageController.initializee();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());

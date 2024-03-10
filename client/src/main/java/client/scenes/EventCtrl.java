@@ -46,7 +46,7 @@ public class EventCtrl  implements EventSetter{
 
     // Method to initialize the controller
 
-    public void initialize() {
+    public void initializee() {
         // Retrieve participant names from the database
         this.participants = event.getParticipants();
 
