@@ -10,9 +10,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
@@ -29,6 +31,8 @@ public class StartScreenCtrl {
     private TextField createTextField;
     @FXML
     private TextField joinTextField;
+    @FXML
+    private Label promptLabel;
     @FXML
     private ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
@@ -94,7 +98,13 @@ public class StartScreenCtrl {
 private void handleCreateClick(ActionEvent event) {
     // Navigate to the page of the event
 
-    navigateCreateToContactDetailPage();
+    if (createTextField.getText().isEmpty()) {
+        // If it's empty, show the prompt label
+        promptLabel.setVisible(true);
+    } else {
+        // If not empty, navigate to the contact detail page
+        navigateCreateToContactDetailPage();
+    }
 }
 
 private void navigateCreateToContactDetailPage() {
