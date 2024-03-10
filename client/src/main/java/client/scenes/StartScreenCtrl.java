@@ -23,7 +23,7 @@ import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
 
-public class StartScreenCtrl {
+public class StartScreenCtrl implements EventSetter{
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
@@ -71,7 +71,9 @@ public class StartScreenCtrl {
             // Get the controller instance of the Event page
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
             // Pass information about the selected event to the Event page controller
-            eventPageController.setSelectedEvent(selectedEvent);
+            eventPageController.setEvent(recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()));
+            eventPageController.initializee();
+            eventPageController.setEventName(selectedEvent);
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
@@ -193,4 +195,16 @@ private void navigateJoinToContactDetailPage() {
         e.printStackTrace();
     }
 }
+
+    @Override
+    public void setEvent(Event eventName) {
+    }
+
+    @Override
+    public void setEventCode(String eventCode) {
+    }
+
+    @Override
+    public void setEventName(String eventName) {
+    }
 }
