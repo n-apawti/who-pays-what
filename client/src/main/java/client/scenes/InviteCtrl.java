@@ -4,6 +4,7 @@ import client.MyFXML;
 import client.MyModule;
 import client.scenes.EventCtrl;
 import com.google.inject.Injector;
+import commons.Event;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -11,12 +12,29 @@ import javafx.stage.Stage;
 
 import static com.google.inject.Guice.createInjector;
 
-public class InviteCtrl {
+public class InviteCtrl implements EventSetter {
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
+    @Override
+    public void setEventCode(String eventCode) {
+        this.eventCode = eventCode;
+    }
+
+    @Override
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
     private Button backButton;
-    private String event;
+    private String eventName;
+    private String eventCode;
+    private Event event;
 
     @FXML
     private void handleBackToEventPage() {
@@ -32,7 +50,10 @@ public class InviteCtrl {
             EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
 
             // Pass information about the selected event to the Event page controller
-            eventPageController.setSelectedEvent(event);
+            eventPageController.setEventName(eventName);
+            eventPageController.setEventCode(eventCode);
+            eventPageController.setEvent(event);
+            eventPageController.initializee();
 
             // Create a new scene with the loaded root node
             var eventPageScene = new Scene(eventPageRoot.getValue());
@@ -43,17 +64,12 @@ public class InviteCtrl {
             stage.setScene(eventPageScene);
 
             // Optionally, set the title of the stage
-            stage.setTitle(event);
+            stage.setTitle(eventName);
 
             // Show the stage
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public void initialize(String event) {
-        this.event = event;
-        System.out.println(event);
     }
 }
