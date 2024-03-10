@@ -18,16 +18,16 @@
       </Text>
         <ComboBox fx:id="participantComboBox" layoutX="34.0" layoutY="114.0" prefHeight="25.0" prefWidth="131.0" />
       <Button layoutX="433.0" layoutY="23.0" mnemonicParsing="false" onAction="#handleInvitation" prefHeight="36.0" prefWidth="131.0" text="Send Invites" />
-      <Text layoutX="39.0" layoutY="188.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses" wrappingWidth="102.13672637939453">
+      <Text layoutX="39.0" layoutY="221.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses" wrappingWidth="102.13672637939453">
          <font>
             <Font size="18.0" />
          </font>
       </Text>
         <ListView fx:id="participantListView" layoutX="180.0" layoutY="140.0" prefHeight="200.0" prefWidth="200.0" />
-        <ListView layoutX="34.0" layoutY="200.0" prefHeight="27.0" prefWidth="131.0" />
       <Button layoutX="433.0" layoutY="196.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="Add Expense" />
       <Button layoutX="234.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />
       <Button layoutX="185.0" layoutY="114.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="0.0" prefWidth="0.0" text="Add" />
+      <ComboBox fx:id="participantComboBox2" layoutX="34.0" layoutY="228.0" prefHeight="25.0" prefWidth="131.0" />
 
     </children>
 </AnchorPane>
