@@ -3,6 +3,7 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
+import commons.Event;
 import commons.Participant;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -23,7 +24,7 @@ import java.util.Objects;
 
 import static com.google.inject.Guice.createInjector;
 
-public class AddExpenseCtrl {
+public class AddExpenseCtrl implements EventSetter{
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
 
@@ -58,6 +59,9 @@ public class AddExpenseCtrl {
 
     @FXML
     private Button cancelButton;
+    private Event event;
+    private String eventCode;
+    private String eventName;
 
 
     public void initialize() {
@@ -197,23 +201,31 @@ public class AddExpenseCtrl {
 
 
         @FXML
-        private void handleBackToStartScreenExpense() {
+        private void handleBackToEventPageExpense() {
             // Close the current window and return to the StartScreen
             Stage stage = (Stage) cancelButton.getScene().getWindow();
 
             try {
                 // Load the StartScreen page FXML file
-                var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
+                var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
+
+                EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
+
+                // Pass information about the selected event to the Event page controller
+                eventPageController.setEventName(eventName);
+                eventPageController.setEvent(event);
+                eventPageController.setEventCode(eventCode);
+                eventPageController.initializee();
 
                 // Create a new scene with the loaded root node
-                var startScreenScene = new Scene(startScreenRoot.getValue());
-                startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+                var screenScene = new Scene(screenRoot.getValue());
+                screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
                 // Set the new scene to the stage
-                stage.setScene(startScreenScene);
+                stage.setScene(screenScene);
 
                 // Optionally, set the title of the stage
-                stage.setTitle("Start Screen");
+                stage.setTitle(eventName);
 
                 // Show the stage
                 stage.show();
@@ -221,7 +233,22 @@ public class AddExpenseCtrl {
                 e.printStackTrace();
             }
         }
+
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
     }
+
+    @Override
+    public void setEventCode(String eventCode) {
+        this.eventCode = eventCode;
+    }
+
+    @Override
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+}
 
 
 
