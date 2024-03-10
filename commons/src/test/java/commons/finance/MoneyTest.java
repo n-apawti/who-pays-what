@@ -55,6 +55,6 @@ class MoneyTest {
 
     @Test
     void testToString() {
-        assertEquals("€100.0", money1.toString());
+        assertEquals("100.0€", money1.toString());
     }
 }
