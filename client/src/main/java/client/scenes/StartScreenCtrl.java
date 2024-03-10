@@ -43,6 +43,7 @@ public class StartScreenCtrl implements EventSetter{
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
         List<String> recentEvents = new ArrayList<>();
 
+        promptLabel.setVisible(false);
         // Populate the ListView with the recent events
         recentEventsList.addAll(ServerUtils.getEvents());
         for(Event event : recentEventsList){
