@@ -25,9 +25,9 @@
          </font>
       </Text>
         <ListView fx:id="expenseListView" layoutX="180.0" layoutY="140.0" prefHeight="200.0" prefWidth="200.0" />
-        <ToggleButton layoutX="433.0" layoutY="110.0" mnemonicParsing="false" onAction="#filterAllExpenses" prefHeight="36.0" prefWidth="131.0" text="Filter Expense 1" />
-        <ToggleButton layoutX="433.0" layoutY="152.0" mnemonicParsing="false" onAction="#filterIncludingExpenses" prefHeight="36.0" prefWidth="131.0" text="Filter Expense 2" />
-        <ToggleButton layoutX="433.0" layoutY="194.0" mnemonicParsing="false" onAction="#filterFromExpenses" prefHeight="36.0" prefWidth="131.0" text="Filter Expense 3" />
+        <ToggleButton fx:id="toggleExpense1" layoutX="433.0" layoutY="110.0" mnemonicParsing="false" onAction="#filterAllExpenses" prefHeight="36.0" prefWidth="131.0" text="All" />
+        <ToggleButton fx:id="toggleExpense2" layoutX="433.0" layoutY="152.0" mnemonicParsing="false" onAction="#filterFromExpenses" prefHeight="36.0" prefWidth="131.0" text="From.." />
+        <ToggleButton fx:id="toggleExpense3" layoutX="433.0" layoutY="194.0" mnemonicParsing="false" onAction="#filterIncludingExpenses" prefHeight="36.0" prefWidth="131.0" text="Including.." />
 
         <Button layoutX="433.0" layoutY="196.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="Add Expense" />
       <Button layoutX="234.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />

@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
+import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
 
 import java.util.List;
@@ -24,6 +25,12 @@ import static com.google.inject.Guice.createInjector;
 public class EventCtrl  implements EventSetter{
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
+    @FXML
+    public ToggleButton toggleExpense1;
+    @FXML
+    public ToggleButton toggleExpense2;
+    @FXML
+    public ToggleButton toggleExpense3;
     @FXML
     private Button backButton;
     @FXML
@@ -61,10 +68,17 @@ public class EventCtrl  implements EventSetter{
                 updateExpensesChooseBox(name);
             }
         });
+
+        toggleExpense3.setDisable(true);
+        toggleExpense3.setDisable(true);
+
     }
 
     private void updateExpensesChooseBox(String name) {
-
+        toggleExpense2.setText("From" + name);
+        toggleExpense2.setDisable(false);
+        toggleExpense3.setText("Including" + name);
+        toggleExpense3.setDisable(false);
     }
 
     private void updateExpensesList(String participantName) {
@@ -86,6 +100,13 @@ public class EventCtrl  implements EventSetter{
             expenses.add(expense.listExpense(all));
         }
 
+        expenseListView.setItems(expenses);
+    }
+    private void updateExpensesList() {
+        ObservableList<String> expenses = FXCollections.observableArrayList();
+        for(Expense expense : event.getExpenses()){
+            expenses.add(expense.toString());
+        }
         expenseListView.setItems(expenses);
     }
     @Override
