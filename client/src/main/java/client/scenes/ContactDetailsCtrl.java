@@ -3,6 +3,7 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
@@ -11,7 +12,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.apache.commons.lang3.SystemUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,6 +32,9 @@ public class ContactDetailsCtrl implements EventSetter {
     private String eventName;
     private String eventCode;
     private Event event;
+
+    @Inject
+    ServerUtils server;
 
     // Setter method for user input
     @Override
@@ -71,16 +74,16 @@ public class ContactDetailsCtrl implements EventSetter {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
-            if(ServerUtils.getEvent(eventCode) == null) {
-                ServerUtils.addEvent(event);
+            if(server.getEvent(eventCode) == null) {
+                server.addEvent(event);
             }
             eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
             //ServerUtils.addParticipant(eventCode, participant);
-            Event updatedEvent = ServerUtils.getEvent(eventCode);
+            Event updatedEvent = server.getEvent(eventCode);
             updatedEvent.addParticipant(participant);
-            ServerUtils.updateEvent(event.getInviteCode(), updatedEvent);
-            this.event = ServerUtils.getEvent(eventCode);
+            server.updateEvent(event.getInviteCode(), updatedEvent);
+            this.event = server.getEvent(eventCode);
 
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);

@@ -3,6 +3,7 @@ package client.scenes;
 import client.MyFXML;
 import client.MyModule;
 import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import javafx.event.ActionEvent;
@@ -10,13 +11,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,13 +38,21 @@ public class StartScreenCtrl implements EventSetter{
     private List<Event> recentEventsList = new ArrayList<>();
 
     @FXML
+    private Button admin;
+
+    @Inject
+    ServerUtils server;
+
+
+
+    @FXML
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
         List<String> recentEvents = new ArrayList<>();
 
         // Populate the ListView with the recent events
-        recentEventsList.addAll(ServerUtils.getEvents());
+        recentEventsList.addAll(server.getEvents());
         for(Event event : recentEventsList){
             recentEvents.add(event.getEventName());
         }
@@ -169,7 +177,7 @@ private void navigateJoinToContactDetailPage() {
 
         // Pass the user input to the DetailOverview controller
         String input = joinTextField.getText();
-        Event userEvent = ServerUtils.getEvent(input);
+        Event userEvent = server.getEvent(input);
         controller.setEventCode(userEvent.getInviteCode());
         controller.setEventName(userEvent.getEventName());
         controller.setEvent(userEvent);
@@ -196,6 +204,36 @@ private void navigateJoinToContactDetailPage() {
     }
 }
 
+/**
+ * action to go to admin page
+ * @param event the event that is connected to the button
+ */
+@FXML
+private void handleAdmin(ActionEvent event) {
+    // Navigate to the page of the event
+
+    navigateToAdminPasswordPage();
+}
+
+/**
+ * a method to navigate to the admin password page
+ */
+private void navigateToAdminPasswordPage(){
+    Stage stage = (Stage) admin.getScene().getWindow();
+    try {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
+        //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+        Parent adminRoot = loader.load();
+        var adminScene = new Scene(adminRoot);
+        adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        stage.setScene(adminScene);
+        stage.show();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+
     @Override
     public void setEvent(Event eventName) {
     }
@@ -207,4 +245,5 @@ private void navigateJoinToContactDetailPage() {
     @Override
     public void setEventName(String eventName) {
     }
+
 }
