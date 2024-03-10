@@ -100,7 +100,7 @@ public class Money {
      */
     @Override
     public String toString() {
-        return getCurrency().toString() + getAmount();
+        return getAmount() + getCurrency().toString();
     }
 
     public boolean isValidMoney() {

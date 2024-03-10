@@ -5,6 +5,7 @@ import client.MyModule;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -55,21 +56,29 @@ public class EventCtrl  implements EventSetter{
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                 // newValue contains the newly selected participant name
-                updateCertainThings(newValue);
+                updateExpensesList(newValue);
             }
         });
     }
-    private void updateCertainThings(String participantName) {
+    private void updateExpensesList(String participantName) {
+        ObservableList<String> expenses = FXCollections.observableArrayList();
 
-        ObservableList<String> certainThings = FXCollections.observableArrayList();
-        if ("Participant 1".equals(participantName)) {
-            certainThings.addAll("Thing A", "Thing B", "Thing C");
-        } else if ("Participant 2".equals(participantName)) {
-            certainThings.addAll("Thing X", "Thing Y", "Thing Z");
+        List<Expense> participantExpenses = event.getExpensesFromParticipant(participantName);
+
+        int participantsSize = event.getParticipants().size();
+        boolean all;
+
+        // Assuming Expense class has a method to get expense details as a string
+        for (Expense expense : participantExpenses) {
+            if(participantsSize != expense.getBeneficiaries().size()+1) {
+                all = true;
+            } else {
+                all = false;
+            }
+            expenses.add(expense.listExpense(all));
         }
 
-        participantListView.setItems(certainThings);
-
+        participantListView.setItems(expenses);
     }
     @Override
     public void setEvent(Event updatedEvent) {

@@ -328,4 +328,30 @@ public class Event {
     public int hashCode() {
         return Objects.hash(inviteCode);
     }
+
+    public List<Expense> getExpensesFromParticipant(String participantName) {
+        List<Expense> temp = new ArrayList<>();
+
+        for(Expense expense : expenses){
+            if(expense.getPayer().getName().equals(participantName)){
+                temp.add(expense);
+            }
+        }
+        return temp;
+    }
+    public List<Expense> getExpensesIncludingParticipant(String participantName) {
+        List<Expense> temp = new ArrayList<>();
+        int participantSize = participants.size();
+        List<Participant> beneficiaries;
+
+        for(Expense expense : expenses){
+            beneficiaries = expense.getBeneficiaries();
+            if(beneficiaries.size() + 1 == participantSize
+                    || expense.getPayer().getName().equals(participantName)
+                    || beneficiaries.stream().anyMatch(x -> x.getName().equals(participantName))){
+                temp.add(expense);
+            }
+        }
+        return temp;
+    }
 }
