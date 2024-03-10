@@ -63,9 +63,8 @@ public class AdminCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        server.addevent();
-        server.addevent();
-        list.addAll(server.getAllEvents());
+
+     //   list.addAll(server.getAllEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
         date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
         activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
@@ -115,7 +114,7 @@ public class AdminCtrl implements Initializable {
 
         try{
             Event event = objectMapper.readValue(file, Event.class);
-            server.addevent(event);
+           // server.addevent(event);
             list.add(event);
         } catch (FileNotFoundException e){
             e.printStackTrace();
@@ -139,7 +138,7 @@ public class AdminCtrl implements Initializable {
             List<Event> events = new ArrayList<>(row.getSelectedItems());
             list.removeAll(events); // Remove all selected events from the observable list
             for(Event event: events){
-                server.removeEvent(event);
+             //   server.removeEvent(event);
             }
 
         }

@@ -2,12 +2,9 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
-import client.utils.GuiceControllerFactory;
 import com.google.inject.Injector;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -98,11 +95,9 @@ public class AdminPasswordCtrl {
         Stage stage = (Stage) ok.getScene().getWindow();
         try {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/Admin.fxml"));
-
-            loader.setControllerFactory(new GuiceControllerFactory(INJECTOR)); // this is necessary to inject the serverUtils without constructor
-            Parent adminRoot = loader.load();
-            var adminScene = new Scene(adminRoot);
+            var adminRoot = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
+            var adminScene = new Scene(adminRoot.getValue());
+            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
             stage.setScene(adminScene);
             stage.setTitle("Admin");
             stage.show();
