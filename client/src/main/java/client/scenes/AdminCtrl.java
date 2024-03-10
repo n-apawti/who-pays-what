@@ -26,10 +26,7 @@ import java.io.PrintWriter;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -126,7 +123,7 @@ public class AdminCtrl implements Initializable {
     }
 
     @FXML
-    public void deleteEvents(){
+    public  void  deleteEvents()  {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
         if(row.getSelectedItems().isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);

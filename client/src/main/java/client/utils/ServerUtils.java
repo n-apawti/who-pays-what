@@ -97,12 +97,13 @@ public class ServerUtils {
 				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
 	}
 
-	public Event removeEvent(String eventCode) {
+	public Response removeEvent(String eventCode) {
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/events/"+eventCode)
+				.target(SERVER)
+				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
-				.delete(new GenericType<Event>() {});
+				.delete();
 	}
 
 	public Event getEvent(String eventCode) {
