@@ -31,6 +31,9 @@ public class AdminPasswordCtrl {
 
     private String passwordCode;
 
+    /**
+     * Method to initialize the controller
+     */
     @FXML
     public void initialize() {
         passwordCode =  RandomStringUtils.randomAlphanumeric(8);
@@ -74,7 +77,9 @@ public class AdminPasswordCtrl {
 
 
 
-
+/** action to go to admin page
+     * @param event
+     */
     @FXML
     private void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
@@ -90,6 +95,9 @@ public class AdminPasswordCtrl {
 
     }
 
+    /**
+     * Method to navigate to the admin page
+     */
     private void navigateToAdminPage(){
 
         Stage stage = (Stage) ok.getScene().getWindow();

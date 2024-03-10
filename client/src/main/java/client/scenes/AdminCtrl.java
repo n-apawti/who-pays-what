@@ -58,6 +58,11 @@ public class AdminCtrl implements Initializable {
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
 
+    /**
+     * Method to initialize the controller
+     * @param location the location
+     * @param resources the resources
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
@@ -122,6 +127,9 @@ public class AdminCtrl implements Initializable {
         }
     }
 
+    /**
+     * a method that is connected to the button, when you press the buton it will delete the selected events
+     */
     @FXML
     public  void  deleteEvents()  {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
@@ -141,6 +149,9 @@ public class AdminCtrl implements Initializable {
         }
     }
 
+    /**
+     * action to go back to startScreen
+     */
     @FXML
     private void handleBackToStartScreen() {
         // Close the current window and return to the StartScreen

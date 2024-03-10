@@ -204,6 +204,10 @@ private void navigateJoinToContactDetailPage() {
     }
 }
 
+/**
+ * action to go to admin page
+ * @param event the event that is connected to the button
+ */
 @FXML
 private void handleAdmin(ActionEvent event) {
     // Navigate to the page of the event
@@ -211,6 +215,9 @@ private void handleAdmin(ActionEvent event) {
     navigateToAdminPasswordPage();
 }
 
+/**
+ * a method to navigate to the admin password page
+ */
 private void navigateToAdminPasswordPage(){
     Stage stage = (Stage) admin.getScene().getWindow();
     try {
@@ -219,6 +226,7 @@ private void navigateToAdminPasswordPage(){
         //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
         Parent adminRoot = loader.load();
         var adminScene = new Scene(adminRoot);
+        adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         stage.setScene(adminScene);
         stage.show();
     } catch (Exception e) {
