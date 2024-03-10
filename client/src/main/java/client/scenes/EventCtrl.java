@@ -81,9 +81,9 @@ public class EventCtrl  implements EventSetter{
     }
 
     private void updateExpensesChooseBox(String name) {
-        toggleExpense2.setText("From" + name);
+        toggleExpense2.setText("From " + name);
         toggleExpense2.setDisable(false);
-        toggleExpense3.setText("Including" + name);
+        toggleExpense3.setText("Including " + name);
         toggleExpense3.setDisable(false);
     }
 
