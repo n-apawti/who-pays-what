@@ -104,6 +104,6 @@ public class Money {
     }
 
     public boolean isValidMoney() {
-        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.DOLLAR || currency == CurrencyEnum.GBP);
+        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.USD || currency == CurrencyEnum.GBP);
     }
 }
