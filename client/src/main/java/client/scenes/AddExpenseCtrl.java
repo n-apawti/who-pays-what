@@ -184,11 +184,8 @@ public class AddExpenseCtrl implements EventSetter{
 //        expenseTypeListView.setVisible(false);
 //    }
 
-    /**
-     * @param e
-     * Used to retrieve all info from the added expense.
-     */
-    public void handleAddExpenseButton (ActionEvent e) throws NullPointerException {
+
+    public void handleAddExpenseButton () {
         String payer = payerChoiceBox.getValue();
         String expenseName = expenseNameTextField.getText();
         double amount = Double.parseDouble(amountTextField.getText());
