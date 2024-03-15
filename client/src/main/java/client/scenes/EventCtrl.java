@@ -33,8 +33,6 @@ public class EventCtrl  implements EventSetter{
     @FXML
     private ComboBox<String> participantComboBox;
     @FXML
-    private ComboBox<String> participantComboBox2;
-    @FXML
     private ListView<String> expenseListView;
     private String eventName;
     private Event event;
@@ -58,7 +56,6 @@ public class EventCtrl  implements EventSetter{
         }
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
-        participantComboBox2.setItems(participantNames);
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
