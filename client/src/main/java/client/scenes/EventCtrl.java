@@ -73,7 +73,7 @@ public class EventCtrl  implements EventSetter{
 
         toggleExpense1.setSelected(true);
 
-        toggleExpense3.setDisable(true);
+        toggleExpense2.setDisable(true);
         toggleExpense3.setDisable(true);
     }
 
