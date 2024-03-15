@@ -5,15 +5,14 @@ import client.MyModule;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.util.List;
@@ -24,17 +23,24 @@ public class EventCtrl  implements EventSetter{
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
+    public ToggleButton toggleExpense1;
+    @FXML
+    public ToggleButton toggleExpense2;
+    @FXML
+    public ToggleButton toggleExpense3;
+    @FXML
     private Button backButton;
     @FXML
     private ComboBox<String> participantComboBox;
     @FXML
-    private ComboBox<String> participantComboBox2;
-    @FXML
-    private ListView<String> participantListView;
+    private ListView<String> expenseListView;
     private String eventName;
     private Event event;
     private String eventCode;
     private List<Participant> participants;
+    private ToggleGroup toggleExpenseFilter;
+    private String chosenParticipant;
+    private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
     // Method to initialize the controller
 
@@ -42,7 +48,7 @@ public class EventCtrl  implements EventSetter{
         // Retrieve participant names from the database
         this.participants = event.getParticipants();
 
-
+        filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
 
         for(Participant participant : participants){
@@ -50,26 +56,61 @@ public class EventCtrl  implements EventSetter{
         }
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
-        participantComboBox2.setItems(participantNames);
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                // newValue contains the newly selected participant name
-                updateCertainThings(newValue);
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
+                // updates the list if all button is not selected
+                chosenParticipant = name;
+                if(expenseListFilter != 0) updateExpensesListParticipant();
+                updateExpensesChooseBox(name);
             }
         });
-    }
-    private void updateCertainThings(String participantName) {
 
-        ObservableList<String> certainThings = FXCollections.observableArrayList();
-        if ("Participant 1".equals(participantName)) {
-            certainThings.addAll("Thing A", "Thing B", "Thing C");
-        } else if ("Participant 2".equals(participantName)) {
-            certainThings.addAll("Thing X", "Thing Y", "Thing Z");
+        toggleExpenseFilter = new ToggleGroup();
+        toggleExpense1.setToggleGroup(toggleExpenseFilter);
+        toggleExpense2.setToggleGroup(toggleExpenseFilter);
+        toggleExpense3.setToggleGroup(toggleExpenseFilter);
+
+        toggleExpense1.setSelected(true);
+
+        toggleExpense2.setDisable(true);
+        toggleExpense3.setDisable(true);
+    }
+
+    private void updateExpensesChooseBox(String name) {
+        toggleExpense2.setText("From " + name);
+        toggleExpense2.setDisable(false);
+        toggleExpense3.setText("Including " + name);
+        toggleExpense3.setDisable(false);
+    }
+
+    private void updateExpensesListParticipant() {
+        ObservableList<String> expenses = FXCollections.observableArrayList();
+
+        List<Expense> participantExpenses = event.getExpensesFromParticipant(chosenParticipant);
+
+        int participantsSize = event.getParticipants().size();
+        boolean all;
+
+
+        // Assuming Expense class has a method to get expense details as a string
+        for (Expense expense : participantExpenses) {
+            if(participantsSize != expense.getBeneficiaries().size()+1) {
+                all = true;
+            } else {
+                all = false;
+            }
+            expenses.add(expense.listExpense(all));
         }
 
-        participantListView.setItems(certainThings);
-
+        expenseListView.setItems(expenses);
+    }
+    private void updateExpensesListAll() {
+        ObservableList<String> expenses = FXCollections.observableArrayList();
+        for(Expense expense : event.getExpenses()){
+            expenses.add(expense.toString());
+        }
+        expenseListView.setItems(expenses);
     }
     @Override
     public void setEvent(Event updatedEvent) {
@@ -143,5 +184,20 @@ public class EventCtrl  implements EventSetter{
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void filterAllExpenses() {
+        expenseListFilter = 0;
+        updateExpensesListAll();
+    }
+
+    public void filterIncludingExpenses() {
+        expenseListFilter = 1;
+        updateExpensesListParticipant();
+    }
+
+    public void filterFromExpenses() {
+        expenseListFilter = 2;
+        updateExpensesListParticipant();
     }
 }

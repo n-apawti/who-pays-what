@@ -8,8 +8,6 @@ import com.google.inject.Injector;
 import commons.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -51,6 +49,7 @@ public class StartScreenCtrl implements EventSetter{
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
         List<String> recentEvents = new ArrayList<>();
 
+        promptLabel.setVisible(false);
         // Populate the ListView with the recent events
         recentEventsList.addAll(server.getEvents());
         for(Event event : recentEventsList){

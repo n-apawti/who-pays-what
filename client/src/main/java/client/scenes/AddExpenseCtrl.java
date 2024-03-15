@@ -4,12 +4,8 @@ import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
 import commons.Event;
-import commons.Participant;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 
@@ -20,7 +16,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import static com.google.inject.Guice.createInjector;
 

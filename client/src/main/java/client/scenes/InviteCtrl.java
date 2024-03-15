@@ -2,7 +2,6 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
-import client.scenes.EventCtrl;
 import com.google.inject.Injector;
 import commons.Event;
 import javafx.fxml.FXML;

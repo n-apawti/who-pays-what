@@ -4,6 +4,7 @@ import commons.Participant;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 
@@ -205,5 +206,16 @@ public class Expense {
                 ", payer=" + payer +
                 ", date=" + date +
                 '}';
+    }
+    public String listExpense(boolean isAll){
+        String included = "(all)";
+        if(!isAll){
+            included = "(" + getPayer().getName();
+            for(Participant participant : getBeneficiaries()){
+                included += ", " + participant.getName();
+            }
+        }
+        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + getPayer().getName() +
+                " paid " + money + " for (add the type)" + "\n" + included;
     }
 }
