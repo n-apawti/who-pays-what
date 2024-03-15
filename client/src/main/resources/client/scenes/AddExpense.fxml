@@ -23,7 +23,7 @@
       <RadioButton fx:id="beneficiaryRadioButton" layoutX="240.0" layoutY="273.0" mnemonicParsing="false" onAction="#splitType" text="Split over a few people" toggleGroup="$expenseSplit" />
       <Label layoutX="159.0" layoutY="256.0" text="How to Split?" />
       <ListView fx:id="beneficiaryListView" layoutX="400.0" layoutY="79.0" prefHeight="200.0" prefWidth="200.0" />
-      <Button fx:id="addExpenseButton" layoutX="458.0" layoutY="350.0" mnemonicParsing="false" onAction="#addExpenseButton" text="Add Expense" />
+      <Button fx:id="addExpenseButton" layoutX="458.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleAddExpenseButton" text="Add Expense" />
       <Button fx:id="cancelButton" layoutX="69.0" layoutY="363.0" mnemonicParsing="false" onAction="#handleBackToEventPageExpense" text="Cancel" />
       <Label fx:id="expenseTypeLabel" layoutX="159.0" layoutY="301.0" text="Expense Type" />
       <Button fx:id="expenseTypeButton" layoutX="233.0" layoutY="297.0" mnemonicParsing="false" onAction="#addExpenseType" text="Add expense type" />
