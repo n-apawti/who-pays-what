@@ -18,6 +18,7 @@ package client.utils;
 import commons.Event;
 import commons.Participant;
 import commons.Quote;
+import commons.finance.Expense;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -156,4 +157,12 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
+
+//	public Expense addExpense(String eventCode, Expense expense) {
+//		return ClientBuilder.newClient(new ClientConfig())
+//				.target(SERVER).path("api/events/"+eventCode+"/expenses")
+//				.request(APPLICATION_JSON)
+//				.accept(APPLICATION_JSON)
+//				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
+//	}
 }
