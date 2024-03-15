@@ -2,9 +2,14 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
+import commons.finance.Expense;
+import commons.finance.Money;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
@@ -44,6 +49,8 @@ public class AddExpenseCtrl implements EventSetter{
     @FXML
     private RadioButton everyoneRadioButton, beneficiaryRadioButton;
     @FXML
+    private ToggleGroup expenseSplit;
+    @FXML
     private ListView<String> beneficiaryListView;
 
     @FXML
@@ -62,32 +69,42 @@ public class AddExpenseCtrl implements EventSetter{
     private Event event;
     private String eventCode;
     private String eventName;
+    private List<Participant> participantsList;
+    private List<Participant> beneficiaries;
 
+    @Inject
+    ServerUtils server;
 
-    public void initialize() {
-//        retrieve Participants from an event from the database
-//        List<Participant> participantList = retrieveEventParticipantsFromDataBase();
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(event);
+    }
+    @Override
+    public void setEventName(String userInput) {
+        this.eventName = userInput;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(eventName);
+    }
+    @Override
+    public void setEventCode(String userInput) {
+        this.eventCode = userInput;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(eventCode);
+    }
 
-
-//        PayerList is for testing purposes
-        List<String> payerList = new ArrayList<String>() {
-            {
-                add("Lars");
-                add("Luca");
-                add("Mert");
-                add("Nathaniel");
-                add("Viggo");
-                add("Zev");
-                add("Rick");
-                add("Ben");
-                add("John");
-            }};
-
+    public void initializeExpense() {
+        this.participantsList = event.getParticipants();
+        List<String> payerList = new ArrayList<>();
+        for(Participant participant: participantsList){
+            payerList.add(participant.getName());
+        }
         List<String> currencyList = new ArrayList<String>() {
             {
-                add("£");
-                add("$");
-                add("€");
+                add("EUR");
+                add("USD");
+                add("GBP");
             }};
 
         List<String> expenseTypeList = new ArrayList<String>() {
@@ -171,24 +188,42 @@ public class AddExpenseCtrl implements EventSetter{
      * @param e
      * Used to retrieve all info from the added expense.
      */
-    public void addExpenseButton (ActionEvent e) {
+    public void handleAddExpenseButton (ActionEvent e) throws NullPointerException {
         String payer = payerChoiceBox.getValue();
-        System.out.println(payer);
-
         String expenseName = expenseNameTextField.getText();
-        System.out.println(expenseName);
-
-        String amount = amountTextField.getText();
-        System.out.print(amount);
-        String currency = currencyChoiceBox.getValue();
-        System.out.println(currency);
-
+        double amount = Double.parseDouble(amountTextField.getText());
+        CurrencyEnum currency = CurrencyEnum.valueOf(currencyChoiceBox.getValue());
         LocalDate expenseDate = dateDatePicker.getValue();
         String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-        System.out.println(formattedDate);
-
         ObservableList<Integer> selectedBeneficiaries = beneficiaryListView.getSelectionModel().getSelectedIndices();
         ObservableList<Integer> selectedTypes = expenseTypeListView.getSelectionModel().getSelectedIndices();
+
+        Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
+
+        Money money = new Money(amount, currency);
+
+        if (payer.isEmpty() || expenseName.isEmpty() || amountTextField.getText().isEmpty() || currencyChoiceBox.getValue().isEmpty() || formattedDate.isEmpty() ||
+               !everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Empty Field");
+            alert.setContentText("All fields are required");
+            alert.showAndWait();
+        } else {
+            if(server.getEvent(eventCode) == null) {
+                server.addEvent(event);
+            }
+            eventCode = event.getInviteCode();
+            Expense expense = new Expense(money, payerParticipant, expenseDate, participantsList);
+//            ServerUtils.addExpense(eventCode, expense);
+            Event updatedEvent = server.getEvent(eventCode);
+            updatedEvent.addExpense(expense);
+            server.updateEvent(event.getInviteCode(), updatedEvent);
+            this.event = server.getEvent(eventCode);
+
+            handleBackToEventPageExpense();
+        }
+
         System.out.println("beneficiaries:");
         for(Object o: selectedBeneficiaries){
             System.out.println(o);
@@ -197,6 +232,13 @@ public class AddExpenseCtrl implements EventSetter{
         for(Object o: selectedTypes){
             System.out.println(o);
         }
+        System.out.println(payer);
+        System.out.println(expenseName);
+        System.out.print(amount);
+        System.out.println(currency);
+        System.out.println(formattedDate);
+//        Expense expense = new Expense(money, payerParticipant, expenseDate, participantsList);
+//        System.out.println(expense.toString());
     }
 
 
@@ -233,21 +275,6 @@ public class AddExpenseCtrl implements EventSetter{
                 e.printStackTrace();
             }
         }
-
-    @Override
-    public void setEvent(Event event) {
-        this.event = event;
-    }
-
-    @Override
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
-    }
-
-    @Override
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
-    }
 }
 
 
