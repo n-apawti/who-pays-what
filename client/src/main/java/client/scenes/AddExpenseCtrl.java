@@ -291,7 +291,7 @@ public class AddExpenseCtrl implements EventSetter {
         Money money = new Money(amountDouble, currency);
 
         if (!isValidPayer(payer) || !isValidExpenseDescription(expenseDescription) || !isValidAmount(amountString) || !isValidCurrency(currencyString) ||
-                !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)) {
+                !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)){
             return;
 
 //        if (payer.isEmpty() || expenseName.isEmpty() || amountTextField.getText().isEmpty() || currencyChoiceBox.getValue().isEmpty() || formattedDate.isEmpty() ||
@@ -307,9 +307,9 @@ public class AddExpenseCtrl implements EventSetter {
             }
 //            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), LocalDate.now(), participantsList);
             Expense expense;
-            if (expenseDescription != null) {
+            if(expenseDescription != null){
                 expense = new Expense(money, payerParticipant, expenseDate, participantsList, expenseDescription);
-            } else {
+            }else {
                 expense = new Expense(money, payerParticipant, expenseDate, participantsList);
             }
 

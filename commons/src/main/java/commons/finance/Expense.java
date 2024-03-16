@@ -1,5 +1,6 @@
 package commons.finance;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import commons.Participant;
 import jakarta.persistence.*;
 
@@ -29,6 +30,7 @@ public class Expense {
     @ManyToOne
     protected Participant payer;
     //The date of a transaction
+    @JsonProperty("timestamp")
     protected LocalDate date;
     protected String description;
 
