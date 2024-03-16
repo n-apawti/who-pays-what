@@ -28,6 +28,7 @@ import org.glassfish.jersey.client.ClientConfig;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -147,7 +148,14 @@ public class ServerUtils {
 			System.out.println("Not found");
 			return null;
 		}
-		return res.readEntity(Event.class);
+		try {
+			return res.readEntity(Event.class);
+		} catch (Exception e) {
+			Throwable cause = e.getCause();
+			cause.printStackTrace();
+			// Handle the exception or rethrow it as needed
+			return null; // or throw new YourCustomException(cause);
+		}
 	}
 
 	public Participant addParticipant(String eventCode, Participant participant) {

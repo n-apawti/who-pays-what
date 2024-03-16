@@ -30,6 +30,7 @@ public class Expense {
     protected Participant payer;
     //The date of a transaction
     protected LocalDate date;
+    protected String description;
 
     /**
      * Constructor for an expense object
@@ -45,6 +46,15 @@ public class Expense {
         this.payer = payer;
         this.date = date;
         this.beneficiaries = beneficiaries;
+        this.description = null;
+    }
+    public Expense(Money money, Participant payer, LocalDate date
+            , List<Participant> beneficiaries, String description) {
+        this.money = money;
+        this.payer = payer;
+        this.date = date;
+        this.beneficiaries = beneficiaries;
+        this.description = description;
     }
 
     public Expense() {
@@ -168,6 +178,14 @@ public class Expense {
         this.beneficiaries = beneficiaries;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     /**
      * Equals-method for an expense object
      *
@@ -179,7 +197,12 @@ public class Expense {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Expense expense = (Expense) o;
-        return Objects.equals(beneficiaries, expense.beneficiaries) && Objects.equals(money, expense.money) && Objects.equals(payer, expense.payer) && Objects.equals(date, expense.date);
+        return Objects.equals(id, expense.id)
+                && Objects.equals(beneficiaries, expense.beneficiaries)
+                && Objects.equals(money, expense.money)
+                && Objects.equals(payer, expense.payer)
+                && Objects.equals(date, expense.date)
+                && Objects.equals(description, expense.description);
     }
 
     /**
@@ -189,7 +212,7 @@ public class Expense {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(beneficiaries, money, payer, date);
+        return Objects.hash(beneficiaries, money, payer, date, description);
     }
 
     /**

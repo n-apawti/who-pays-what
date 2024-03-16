@@ -9,8 +9,8 @@
       <Text layoutX="277.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Expense " />
       <ChoiceBox fx:id="payerChoiceBox" layoutX="225.0" layoutY="100.0" onDragDone="#getPayer" prefWidth="150.0" />
       <Label layoutX="160.0" layoutY="104.0" text="Who Paid?" />
-      <TextField fx:id="expenseNameTextField" layoutX="226.0" layoutY="135.0" />
-      <Label fx:id="expenseNameLabel" layoutX="160.0" layoutY="139.0" text="What for?" />
+      <TextField fx:id="expenseDescriptionTextField" layoutX="226.0" layoutY="135.0" />
+      <Label fx:id="expenseNameLabel" layoutX="160.0" layoutY="139.0" text="Description:" />
       <TextField fx:id="amountTextField" layoutX="226.0" layoutY="175.0" prefHeight="25.0" prefWidth="115.0" />
       <ChoiceBox fx:id="currencyChoiceBox" layoutX="349.0" layoutY="175.0" prefHeight="25.0" prefWidth="32.0" />
       <Label fx:id="amountLabel" layoutX="160.0" layoutY="179.0" text="How much?" />
