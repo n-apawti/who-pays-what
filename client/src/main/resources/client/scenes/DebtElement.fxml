@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox fx:id="root" prefHeight="40.0" prefWidth="402.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
+<HBox fx:id="root" centerShape="false" prefHeight="40.0" prefWidth="400.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
     <!-- Arrow pointing right -->
     <Button fx:id="expandButton" onAction="#expandElement" prefHeight="26.0" prefWidth="14.0" text="▶">
       <HBox.margin>
@@ -27,7 +27,7 @@
       </Label>
 
         <!-- Expanded content -->
-        <VBox fx:id="expandedContent" visible="false">
+        <VBox fx:id="expandedContent" prefHeight="0.0" visible="false">
             <!-- Extra text -->
             <Label fx:id="extraTextLabel" text="Extra Text" wrapText="true" />
         </VBox>
