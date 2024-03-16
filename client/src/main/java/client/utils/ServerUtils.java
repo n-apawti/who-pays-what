@@ -18,6 +18,7 @@ package client.utils;
 import commons.Event;
 import commons.Participant;
 import commons.Quote;
+import commons.finance.Expense;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -27,6 +28,7 @@ import org.glassfish.jersey.client.ClientConfig;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -146,7 +148,14 @@ public class ServerUtils {
 			System.out.println("Not found");
 			return null;
 		}
-		return res.readEntity(Event.class);
+		try {
+			return res.readEntity(Event.class);
+		} catch (Exception e) {
+			Throwable cause = e.getCause();
+			cause.printStackTrace();
+			// Handle the exception or rethrow it as needed
+			return null; // or throw new YourCustomException(cause);
+		}
 	}
 
 	public Participant addParticipant(String eventCode, Participant participant) {
@@ -156,4 +165,12 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
+
+//	public Expense addExpense(String eventCode, Expense expense) {
+//		return ClientBuilder.newClient(new ClientConfig())
+//				.target(SERVER).path("api/events/"+eventCode+"/expenses")
+//				.request(APPLICATION_JSON)
+//				.accept(APPLICATION_JSON)
+//				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
+//	}
 }

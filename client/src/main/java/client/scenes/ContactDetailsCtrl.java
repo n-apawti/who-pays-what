@@ -79,11 +79,16 @@ public class ContactDetailsCtrl implements EventSetter {
             }
             eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
-            //ServerUtils.addParticipant(eventCode, participant);
+//            ServerUtils.addParticipant(eventCode, participant);
             Event updatedEvent = server.getEvent(eventCode);
             updatedEvent.addParticipant(participant);
             server.updateEvent(event.getInviteCode(), updatedEvent);
             this.event = server.getEvent(eventCode);
+
+            System.out.println(name);
+            System.out.println(email);
+            System.out.println(iban);
+            System.out.println(bic);
 
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);
