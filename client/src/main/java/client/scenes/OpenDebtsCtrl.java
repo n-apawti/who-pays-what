@@ -5,12 +5,15 @@ import client.MyModule;
 import com.google.inject.Injector;
 import commons.Event;
 
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 
 import java.awt.*;
 
@@ -22,6 +25,8 @@ public class OpenDebtsCtrl implements EventSetter {
     private Event event;
     private String eventCode;
     private String eventName;
+    @FXML
+    private ListView<DebtElementCtrl> list;
 
     @FXML
     private Button cancelButton;
@@ -73,11 +78,39 @@ public class OpenDebtsCtrl implements EventSetter {
         this.eventName = eventName;
     }
 
-    @FXML
-    private ListView<?> list;
+
 
     @FXML
     public void initialize() {
+        // Set a custom cell factory for the ListView
+        list.setCellFactory(new Callback<ListView<DebtElementCtrl>, ListCell<DebtElementCtrl>>() {
+            @Override
+            public ListCell<?> call(ListView<?> param) {
+                return new ListCell<DebtElementCtrl>() {
+                    @Override
+                    protected void updateItem(DebtElementCtrl item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (item != null) {
+                            // Set the cell content to the content of the DebtElement
+                            setGraphic(item.getRoot());
+                        } else {
+                            setGraphic(null);
+                        }
+                    }
+                };
+            }
+        });
 
+        // Create instances of DebtElements
+        DebtElementCtrl debtElement1 = new DebtElementCtrl();
+        DebtElementCtrl debtElement2 = new DebtElementCtrl();
+
+        // Set any necessary properties for the DebtElements
+        // For example:
+        debtElement1.setTextLabel("John gives $123 to David");
+        debtElement2.setTextLabel("Alice receives $50 from Bob");
+
+        // Add the DebtElements to the ListView
+        list.getItems().addAll(debtElement1, debtElement2);
     }
 }
