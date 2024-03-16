@@ -7,9 +7,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox fx:id="root" prefHeight="40.0" prefWidth="402.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CustomControlController">
+<HBox fx:id="root" prefHeight="40.0" prefWidth="402.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <!-- Arrow pointing right -->
-    <Button fx:id="expandButton" onAction="#expandCollapse" prefHeight="26.0" prefWidth="14.0" text="▶">
+    <Button fx:id="expandButton" prefHeight="26.0" prefWidth="14.0" text="▶">
       <HBox.margin>
          <Insets left="5.0" top="7.5" />
       </HBox.margin></Button>

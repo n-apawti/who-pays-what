@@ -19,6 +19,9 @@
                     </VBox.margin>
                 </Button>
                 <Text text="Open Debts" />
+                <VBox>
+                    <fx:include source="DebtElement.fxml"/>
+                </VBox>
                 <HBox alignment="CENTER">
                     <ListView prefHeight="278.0" prefWidth="354.0" />
                 </HBox>
