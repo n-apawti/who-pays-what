@@ -128,7 +128,6 @@ public class EventControllerExpenseTest {
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
         Expense updatedExpense = new Expense(new Money(35.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
-        updatedExpense.setId(testExpense.getId());
 
         // Test update with invalid event code
         ResponseEntity<Expense> badResponse1 = controller.updateExpense("randomCode", testExpense.getId(), updatedExpense);

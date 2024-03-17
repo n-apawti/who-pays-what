@@ -27,7 +27,7 @@
         <ListView fx:id="expenseListView" layoutX="232.0" layoutY="166.0" prefHeight="166.0" prefWidth="296.0" />
         <ToggleButton fx:id="toggleExpense1" layoutX="232.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterAllExpenses" prefHeight="36.0" prefWidth="58.0" text="All" />
         <ToggleButton fx:id="toggleExpense2" layoutX="296.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterFromExpenses" prefHeight="36.0" prefWidth="109.0" text="From.." />
-        <ToggleButton fx:id="toggleExpense3" layoutX="411.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterIncludingExpenses" prefHeight="36.0" prefWidth="118.0" text="Including.. " />
+        <ToggleButton fx:id="toggleExpense3" layoutX="411.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterIncludingExpenses" prefHeight="36.0" prefWidth="118.0" text="Including mertoas" />
 
         <Button layoutX="517.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="Add Expense" />
       <Button layoutX="312.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />

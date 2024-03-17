@@ -31,8 +31,8 @@ class MoneyTest {
 
     @Test
     void setCurrency() {
-        money1.setCurrency(CurrencyEnum.USD);
-        assertEquals(CurrencyEnum.USD, money1.getCurrency());
+        money1.setCurrency(CurrencyEnum.DOLLAR);
+        assertEquals(CurrencyEnum.DOLLAR, money1.getCurrency());
     }
 
     @Test
@@ -43,7 +43,7 @@ class MoneyTest {
 
     @Test
     void testNotEquals() {
-        Money money2 = new Money(200, CurrencyEnum.USD);
+        Money money2 = new Money(200, CurrencyEnum.DOLLAR);
         assertNotEquals(money1, money2);
     }
 
