@@ -1,2 +1,4 @@
-package client.scenes;public class UserSettingsCtrl {
+package client.scenes;
+
+public class UserSettingsCtrl {
 }
