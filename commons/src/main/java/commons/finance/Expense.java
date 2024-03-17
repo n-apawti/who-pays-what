@@ -24,7 +24,7 @@ public class Expense {
             inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private List<Participant> beneficiaries;
 
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne(cascade = CascadeType.ALL)
     protected Money money;
     //int money;
     //The person who paid in the transaction
