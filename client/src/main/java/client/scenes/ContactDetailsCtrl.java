@@ -80,9 +80,7 @@ public class ContactDetailsCtrl implements EventSetter {
             eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
 //            ServerUtils.addParticipant(eventCode, participant);
-            Event updatedEvent = server.getEvent(eventCode);
-            updatedEvent.addParticipant(participant);
-            server.updateEvent(event.getInviteCode(), updatedEvent);
+            server.addParticipant(eventCode, participant);
             this.event = server.getEvent(eventCode);
 
             System.out.println(name);
