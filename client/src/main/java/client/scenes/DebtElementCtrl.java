@@ -1,5 +1,8 @@
 package client.scenes;
 
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
+import commons.Event;
 import commons.Participant;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,9 +13,12 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class DebtElementCtrl {
+public class DebtElementCtrl implements EventSetter{
     private Participant participant1;
     private Participant participant2;
+    private Event event;
+    private String eventCode;
+    private String eventName;
 
     @FXML
     private Button expandButton;
@@ -36,11 +42,30 @@ public class DebtElementCtrl {
     private Button settleButton;
 
     @FXML
-    private Label textLabel;
+    private Label mainText;
+    @Inject
+    ServerUtils server;
 
+    public void setUp(){
+        if (participant1 != null
+                && participant2 != null
+                && participant1.getDebts() != null
+                && participant2.getDebts() != null
+                && participant1.getName() != null
+                && participant2.getName() != null
+        ){
+            mainText.setText(participant1.getName()
+                    + "gives "
+                    + participant1.getDebts().get(participant2.getName())
+                    + " to "
+                    + participant2.getName());
+            extraTextLabel.setText(" ");
+        }
+    }
     @FXML
-    void settleDebt(ActionEvent event) {
-
+    void settleDebt(ActionEvent actionEvent) {
+        participant1.getDebts().put(participant2.getName(),(long) 0);
+        server.updateEvent(eventName, event);
     }
 
 
@@ -143,14 +168,30 @@ public class DebtElementCtrl {
     }
 
     public Label getTextLabel() {
-        return textLabel;
+        return mainText;
     }
 
     public void setTextLabel(String labelText) {
-        this.textLabel = new Label(labelText);
+        this.mainText = new Label(labelText);
     }
 
     public void setTextLabel(Label textLabel) {
-        this.textLabel = textLabel;
+        this.mainText = textLabel;
     }
+
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
+    @Override
+    public void setEventCode(String eventCode) {
+        this.eventCode = eventCode;
+    }
+
+    @Override
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
 }

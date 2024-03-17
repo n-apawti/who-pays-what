@@ -94,7 +94,12 @@ public class OpenDebtsCtrl implements EventSetter {
                     Parent customElementRoot = loader.load();
 
                     DebtElementCtrl controller = loader.getController();
-
+                    controller.setParticipant1(new Participant());
+                    controller.setParticipant2(new Participant());
+                    controller.setEvent(event);
+                    controller.setEventCode(eventCode);
+                    controller.setEventName(eventName);
+                    controller.setUp();
                     scrollVbox.getChildren().add(customElementRoot);
                 }
             } else {
