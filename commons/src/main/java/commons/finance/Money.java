@@ -1,6 +1,5 @@
 package commons.finance;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -101,14 +100,10 @@ public class Money {
      */
     @Override
     public String toString() {
-        if(getCurrency() == null){
-            return  "mistake";
-        }
         return getAmount() + getCurrency().toString();
     }
 
-    @JsonIgnore
     public boolean isValidMoney() {
-        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.USD || currency == CurrencyEnum.GBP);
+        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.DOLLAR || currency == CurrencyEnum.GBP);
     }
 }
