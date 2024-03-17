@@ -203,12 +203,7 @@ public class Expense {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Expense expense = (Expense) o;
-        return Objects.equals(id, expense.id)
-                && Objects.equals(beneficiaries, expense.beneficiaries)
-                && Objects.equals(money, expense.money)
-                && Objects.equals(payer, expense.payer)
-                && Objects.equals(date, expense.date)
-                && Objects.equals(description, expense.description);
+        return Objects.equals(id, expense.id);
     }
 
     /**
@@ -243,7 +238,7 @@ public class Expense {
                 included += ", " + participant.getName();
             }
         }
-        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + getPayer().getName() +
+        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " + getPayer().getName() +
                 " paid " + money + " for (add the type)" + "\n" + included;
     }
 }
