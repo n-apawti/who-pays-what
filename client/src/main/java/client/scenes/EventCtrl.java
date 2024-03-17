@@ -149,7 +149,38 @@ public class EventCtrl  implements EventSetter{
 
     @FXML
     private void handleOpenDebts() {
-        handleButton("OpenDebts.fxml", "Open Debts", OpenDebtsCtrl.class);
+//        handleButton("OpenDebts.fxml", "Open Debts", OpenDebtsCtrl.class);
+        // Close the current window and return to the StartScreen
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            // Load the StartScreen page FXML file
+            var screenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
+
+            // Get the controller instance from the loaded FXML file
+            OpenDebtsCtrl controller = screenRoot.getKey();
+
+            // Pass the user input to the DetailOverview controller
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.initializee();
+
+            // Create a new scene with the loaded root node
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            // Set the new scene to the stage
+            stage.setScene(screenScene);
+
+            // Optionally, set the title of the stage
+            stage.setTitle("Open Debts");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void handleButton(String file, String title, Class<? extends EventSetter> className) {
