@@ -1,7 +1,7 @@
 package commons.finance;
 
 public enum CurrencyEnum {
-    DOLLAR("$") //Dollar with sign
+    USD("$") //Dollar with sign
     ,
     EUR("€") //Euro with sign
     ,

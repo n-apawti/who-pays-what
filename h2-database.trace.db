@@ -1,0 +1,3 @@
+2024-03-17 00:06:10.419327+01:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EVENTK" not found; SQL statement:
+SELECT * FROM Eventk [42102-224]

@@ -1,32 +1,36 @@
 /*
-* Copyright 2021 Delft University of Technology
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright 2021 Delft University of Technology
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package client.utils;
 
 import commons.Event;
 import commons.Participant;
 import commons.Quote;
+import commons.finance.Expense;
+import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -58,11 +62,11 @@ public class ServerUtils {
 	 * @return list of quotes
 	 */
 	public List<Quote> getQuotes() {
-	return ClientBuilder.newClient(new ClientConfig()) //
-			.target(SERVER).path("api/quotes") //
-			.request(APPLICATION_JSON) //
-			.accept(APPLICATION_JSON) //
-			.get(new GenericType<List<Quote>>() {});
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/quotes") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<List<Quote>>() {});
 	}
 	/**
 	 * Method to add a quote
@@ -71,10 +75,10 @@ public class ServerUtils {
 	 */
 	public Quote addQuote(Quote quote) {
 		return ClientBuilder.newClient(new ClientConfig()) //
-			.target(SERVER).path("api/quotes") //
-			.request(APPLICATION_JSON) //
-			.accept(APPLICATION_JSON) //
-			.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
+				.target(SERVER).path("api/quotes") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
 	}
 
 	/**
@@ -146,14 +150,66 @@ public class ServerUtils {
 			System.out.println("Not found");
 			return null;
 		}
-		return res.readEntity(Event.class);
+		try {
+			return res.readEntity(Event.class);
+		} catch (Exception e) {
+			Throwable cause = e.getCause();
+			cause.printStackTrace();
+			// Handle the exception or rethrow it as needed
+			return null; // or throw new YourCustomException(cause);
+		}
 	}
 
-	public Participant addParticipant(String eventCode, Participant participant) {
-		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/events/"+eventCode+"/participants") //
-				.request(APPLICATION_JSON) //
-				.accept(APPLICATION_JSON) //
-				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	public void addParticipant(String eventCode, Participant participant) {
+		Client client = ClientBuilder.newClient();
+		try {
+
+			Response response = client.target(SERVER)
+					.path("api/events/" + eventCode + "/participants")
+					.request(MediaType.APPLICATION_JSON)
+					.post(Entity.entity(participant, MediaType.APPLICATION_JSON));
+
+			if (response.getStatus() == Response.Status.OK.getStatusCode()) {
+				System.out.println("Participant added successfully.");
+			} else {
+				System.out.println("Failed to add participant. Status code: " + response.getStatus());
+			}
+
+			response.close();
+			client.close();
+		} catch (Exception e){
+			e.getCause().printStackTrace();
+		}
+//		return ClientBuilder.newClient(new ClientConfig()) //
+//				.target(SERVER).path("api/events/"+eventCode+"/participants") //
+//				.request(APPLICATION_JSON) //
+//				.accept(APPLICATION_JSON) //
+//				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	}
+
+	public void addExpense(String eventCode, Expense expense) {
+		Client client = ClientBuilder.newClient();
+		try {
+			Response response = client.target(SERVER)
+					.path("api/events/" + eventCode + "/expenses")
+					.request(MediaType.APPLICATION_JSON)
+					.post(Entity.entity(expense, MediaType.APPLICATION_JSON));
+
+			if (response.getStatus() == Response.Status.OK.getStatusCode()) {
+				System.out.println("Expense added successfully.");
+			} else {
+				System.out.println("Failed to add expense. Status code: " + response.getStatus());
+			}
+
+			response.close();
+			client.close();
+		} catch (Exception e){
+			e.getCause().printStackTrace();
+		}
+//		return ClientBuilder.newClient(new ClientConfig())
+//				.target(SERVER).path("api/events/"+eventCode+"/expenses")
+//				.request(APPLICATION_JSON)
+//				.accept(APPLICATION_JSON)
+//				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
 	}
 }

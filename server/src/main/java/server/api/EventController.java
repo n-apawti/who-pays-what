@@ -167,16 +167,16 @@ public class EventController {
     @PostMapping(path = {"/{inviteCode}/participants", "/{inviteCode}/participants/"})
     public ResponseEntity<Participant> addParticipant(@RequestBody Participant participant,
                                                       @PathVariable("inviteCode") String inviteCode) {
-        ResponseEntity<Event> eventResponse = getEvent(inviteCode);
-        if(eventResponse.getBody() != null) {
-            Event event = eventResponse.getBody();
+        Event event = getEvent(inviteCode).getBody();
+        if(event != null) {
             if (//participant.getDebts() != null
                     isValidName(participant.getName())
                     && isValidEmail(participant.getEmail())
                     && isValidIban(participant.getIban())
                     && isValidBic(participant.getBic())){
 
-                eventResponse.getBody().addParticipant(participant);
+                event.addParticipant(participant);
+                eventRepo.save(event);
                 return ResponseEntity.ok(participant);
             }
         }
@@ -317,7 +317,8 @@ public class EventController {
                                                  @RequestBody Expense expense) {
         if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()
                 && expense.isValidExpense()) {
-            List<Expense> expenses = eventRepo.findById(inviteCode).get().getExpenses();
+            Event event = eventRepo.findById(inviteCode).get();
+            List<Expense> expenses = event.getExpenses();
 
             Optional<Expense> expenseOptional = expenses.stream()
                     .filter(x -> Objects.equals(x.getId(), expenseId))
@@ -329,6 +330,8 @@ public class EventController {
                 oldExpense.setDate(expense.getDate());
                 oldExpense.setMoney(expense.getMoney());
                 oldExpense.setPayer(expense.getPayer());
+
+                eventRepo.save(event);
 
                 return ResponseEntity.ok(oldExpense);
             }
