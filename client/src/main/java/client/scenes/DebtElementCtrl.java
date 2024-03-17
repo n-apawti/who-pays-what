@@ -43,6 +43,7 @@ public class DebtElementCtrl {
 
     }
 
+
     @FXML
     void expandElement(ActionEvent event) {
         // Toggle visibility of the expanded content
@@ -146,7 +147,10 @@ public class DebtElementCtrl {
     }
 
     public void setTextLabel(String labelText) {
-
         this.textLabel = new Label(labelText);
+    }
+
+    public void setTextLabel(Label textLabel) {
+        this.textLabel = textLabel;
     }
 }

@@ -45,6 +45,7 @@ public class OpenDebtsCtrl implements EventSetter {
     @FXML
     private AnchorPane scrollAnchorPane;
 
+
     @FXML
     void handleBackToEventPageDebts() {
         // Close the current window and return to the StartScreen
@@ -81,7 +82,47 @@ public class OpenDebtsCtrl implements EventSetter {
 
     @FXML
     public void initializee() throws IOException {
+
+        // Turn this on to see how it will look, without having to create a bunch of debts
+        boolean prototype = true;
+
+
         if (event != null && event.getParticipants() != null) {
+            if (prototype) {
+                for (int i = 0; i < 10; i++) {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+                    Parent customElementRoot = loader.load();
+
+                    DebtElementCtrl controller = loader.getController();
+
+                    scrollVbox.getChildren().add(customElementRoot);
+                }
+            } else {
+                for (Participant p : event.getParticipants()) {
+                    p.getDebts().forEach((name, debt) -> {
+                        if (debt > 0) {
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+                            Parent customElementRoot;
+                            try {
+                                customElementRoot = loader.load();
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                            DebtElementCtrl controller = loader.getController();
+                            controller.setParticipant1(p);
+                            controller
+                                    .setParticipant2(
+                                            event.getParticipants().stream()
+                                                    .filter(x -> x.getName().equals(name))
+                                                    .toList()
+                                                    .getFirst());
+
+                            scrollVbox.getChildren().add(customElementRoot);
+                        }
+                    });
+                }
+            }
 //            for (Participant p : event.getParticipants()) {
 //                // Load the FXML file
 //                FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
@@ -96,14 +137,7 @@ public class OpenDebtsCtrl implements EventSetter {
 //                    scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
 //                });
 //            }
-            for (int i = 0; i < 10; i++){
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-                Parent customElementRoot = loader.load();
 
-                DebtElementCtrl controller = loader.getController();
-
-                scrollVbox.getChildren().add(customElementRoot);
-            }
         }
 
 
@@ -121,6 +155,11 @@ public class OpenDebtsCtrl implements EventSetter {
     public void setDebtScrollPane(ScrollPane debtScrollPane) {
         this.debtScrollPane = debtScrollPane;
     }
+
+    public Event getEvent() {
+        return event;
+    }
+
     @Override
     public void setEvent(Event event) {
         this.event = event;
@@ -137,4 +176,35 @@ public class OpenDebtsCtrl implements EventSetter {
     }
 
 
+    public String getEventCode() {
+        return eventCode;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public VBox getScrollVbox() {
+        return scrollVbox;
+    }
+
+    public void setScrollVbox(VBox scrollVbox) {
+        this.scrollVbox = scrollVbox;
+    }
+
+    public Button getBackButton() {
+        return backButton;
+    }
+
+    public void setBackButton(Button backButton) {
+        this.backButton = backButton;
+    }
+
+    public AnchorPane getScrollAnchorPane() {
+        return scrollAnchorPane;
+    }
+
+    public void setScrollAnchorPane(AnchorPane scrollAnchorPane) {
+        this.scrollAnchorPane = scrollAnchorPane;
+    }
 }
