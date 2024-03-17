@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox fx:id="root" centerShape="false" prefHeight="40.0" prefWidth="400.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
+<HBox fx:id="root" centerShape="false" prefHeight="40.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
     <!-- Arrow pointing right -->
     <Button fx:id="expandButton" onAction="#expandElement" prefHeight="26.0" prefWidth="14.0" text="▶">
       <HBox.margin>
@@ -29,7 +29,10 @@
         <!-- Expanded content -->
         <VBox fx:id="expandedContent" prefHeight="0.0" visible="false">
             <!-- Extra text -->
-            <Label fx:id="extraTextLabel" text="Extra Text" wrapText="true" />
+            <Label fx:id="extraTextLabel" text="Extra Text" wrapText="true">
+            <padding>
+               <Insets left="10.0" />
+            </padding></Label>
         </VBox>
       <HBox.margin>
          <Insets top="6.0" />
@@ -47,7 +50,7 @@
    </ImageView>
 
     <!-- Button -->
-    <Button fx:id="settleButton" onAction="#settleDebt" text="Settle">
+    <Button fx:id="settleButton" onAction="#settleDebt" prefHeight="26.0" prefWidth="84.0" text="Settle">
       <HBox.margin>
          <Insets top="7.5" />
       </HBox.margin></Button>

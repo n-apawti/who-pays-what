@@ -78,41 +78,33 @@ public class OpenDebtsCtrl implements EventSetter {
         }
     }
 
-    @Override
-    public void setEvent(Event event) {
-        this.event = event;
-    }
-
-    @Override
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
-    }
-
-    @Override
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
-    }
-
 
     @FXML
     public void initializee() throws IOException {
         if (event != null && event.getParticipants() != null) {
-            for (Participant p : event.getParticipants()) {
-                p.getDebts().forEach((name, debt) -> {
-                    scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
-                });
+//            for (Participant p : event.getParticipants()) {
+//                // Load the FXML file
+//                FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+//                Parent customElementRoot = loader.load();
+//
+//// Get the controller if you need to interact with it
+//                DebtElementCtrl controller = loader.getController();
+//
+//// Add the custom element to the VBox
+//                scrollVbox.getChildren().add(customElementRoot);
+//                p.getDebts().forEach((name, debt) -> {
+//                    scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
+//                });
+//            }
+            for (int i = 0; i < 10; i++){
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+                Parent customElementRoot = loader.load();
+
+                DebtElementCtrl controller = loader.getController();
+
+                scrollVbox.getChildren().add(customElementRoot);
             }
         }
-
-        // Load the FXML file
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-        Parent customElementRoot = loader.load();
-
-// Get the controller if you need to interact with it
-        DebtElementCtrl controller = loader.getController();
-
-// Add the custom element to the VBox
-        scrollVbox.getChildren().add(customElementRoot);
 
 
     }
@@ -129,4 +121,20 @@ public class OpenDebtsCtrl implements EventSetter {
     public void setDebtScrollPane(ScrollPane debtScrollPane) {
         this.debtScrollPane = debtScrollPane;
     }
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
+    @Override
+    public void setEventCode(String eventCode) {
+        this.eventCode = eventCode;
+    }
+
+    @Override
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+
 }

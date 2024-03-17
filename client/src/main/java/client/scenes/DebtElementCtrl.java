@@ -60,7 +60,7 @@ public class DebtElementCtrl {
 
         // If the expanded content is visible, increase the preferred height of the parent container
         if (expandedContent.isVisible()) {
-            parentContainer.setPrefHeight(180);
+            parentContainer.setPrefHeight(100);
         } else {
             // If the expanded content is not visible, decrease the preferred height of the parent container
             parentContainer.setPrefHeight(40);
