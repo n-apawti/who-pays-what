@@ -5,6 +5,7 @@ import client.MyModule;
 import com.google.inject.Injector;
 import commons.Event;
 
+import commons.Participant;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,24 +13,33 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
-import java.awt.*;
+import javafx.scene.control.ScrollPane;
 
 import static com.google.inject.Guice.createInjector;
 
 public class OpenDebtsCtrl implements EventSetter {
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
+
     private Event event;
     private String eventCode;
     private String eventName;
     @FXML
-    private ListView<DebtElementCtrl> list;
+    public VBox scrollVbox;
 
     @FXML
     private Button backButton;
+
+    @FXML
+    private ScrollPane debtScrollPane;
+
+    @FXML
+    private AnchorPane scrollAnchorPane;
 
     @FXML
     void handleBackToEventPageDebts() {
@@ -63,6 +73,7 @@ public class OpenDebtsCtrl implements EventSetter {
             e.printStackTrace();
         }
     }
+
     @Override
     public void setEvent(Event event) {
         this.event = event;
@@ -79,12 +90,24 @@ public class OpenDebtsCtrl implements EventSetter {
     }
 
 
-
     @FXML
     public void initialize() {
-        // Set a custom cell factory for the ListView
-        list = new ListView<DebtElementCtrl>();
+        if (event != null && event.getParticipants() != null){
+            for (Participant p : event.getParticipants()){
+                p.getDebts().forEach((name, debt) -> {
+                    scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
+                });
+            }
+        }
+
 
     }
 
+    public ScrollPane getDebtScrollPane() {
+        return debtScrollPane;
+    }
+
+    public void setDebtScrollPane(ScrollPane debtScrollPane) {
+        this.debtScrollPane = debtScrollPane;
+    }
 }
