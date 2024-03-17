@@ -9,6 +9,8 @@ import commons.Participant;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
@@ -19,6 +21,8 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 
 import javafx.scene.control.ScrollPane;
+
+import java.io.IOException;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -91,15 +95,30 @@ public class OpenDebtsCtrl implements EventSetter {
 
 
     @FXML
-    public void initialize() {
-        if (event != null && event.getParticipants() != null){
-            for (Participant p : event.getParticipants()){
+    public void initializee() throws IOException {
+        if (event != null && event.getParticipants() != null) {
+            for (Participant p : event.getParticipants()) {
                 p.getDebts().forEach((name, debt) -> {
                     scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
                 });
             }
         }
 
+        // Load the FXML file
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+        Parent customElementRoot = loader.load();
+
+// Get the controller if you need to interact with it
+        DebtElementCtrl controller = loader.getController();
+
+// Add the custom element to the VBox
+        scrollVbox.getChildren().add(customElementRoot);
+
+
+    }
+
+    @FXML
+    public void start() {
 
     }
 
