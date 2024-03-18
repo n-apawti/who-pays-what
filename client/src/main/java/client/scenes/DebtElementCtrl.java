@@ -20,6 +20,8 @@ public class DebtElementCtrl implements EventSetter{
     private String eventCode;
     private String eventName;
 
+    private String subText;
+
     @FXML
     private Button expandButton;
 
@@ -61,6 +63,17 @@ public class DebtElementCtrl implements EventSetter{
                     + participant2.getName());
             extraTextLabel.setText(" ");
         }
+        if (participant2.getIban() != null) {
+            subText = "Bank information available:\nAccount holder: "
+                    + participant2.getName()
+                    + "\n"
+                    +"IBAN: " + participant2.getIban()
+                    + "\n"
+                    + "Bic: " + participant2.getBic()
+                    + "\n"
+                    + "E-mail configured: " + participant1.getEmail();
+            extraTextLabel.setText(subText);
+        }
     }
     @FXML
     void settleDebt(ActionEvent actionEvent) {
@@ -76,9 +89,9 @@ public class DebtElementCtrl implements EventSetter{
 
         // Set the extra text
         if (expandedContent.isVisible()) {
-            extraTextLabel.setText("Extra text to show when expanded.");
+            expandButton.setText("▼");
         } else {
-            extraTextLabel.setText(""); // Clear the text when collapsed
+            expandButton.setText("▶");
         }
 
         // Get the parent container (HBox)

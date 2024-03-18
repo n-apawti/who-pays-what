@@ -9,7 +9,7 @@
 
 <HBox fx:id="root" centerShape="false" prefHeight="40.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
     <!-- Arrow pointing right -->
-    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="26.0" prefWidth="14.0" text="▶">
+    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="26.0" prefWidth="30.0" text="▶" textOverrun="CLIP">
       <HBox.margin>
          <Insets left="5.0" top="7.5" />
       </HBox.margin></Button>

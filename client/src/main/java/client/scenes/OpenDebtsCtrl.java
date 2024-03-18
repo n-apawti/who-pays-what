@@ -94,8 +94,8 @@ public class OpenDebtsCtrl implements EventSetter {
                     Parent customElementRoot = loader.load();
 
                     DebtElementCtrl controller = loader.getController();
-                    controller.setParticipant1(new Participant());
-                    controller.setParticipant2(new Participant());
+                    controller.setParticipant1(new Participant("name", "zev@gmail.com", "IBAN2930302", "KB39393"));
+                    controller.setParticipant2(new Participant("name2", "zev@gmail.com2", "2IBAN2930302", "2KB39393"));
                     controller.setEvent(event);
                     controller.setEventCode(eventCode);
                     controller.setEventName(eventName);
