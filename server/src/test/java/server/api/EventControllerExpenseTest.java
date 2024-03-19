@@ -51,7 +51,7 @@ public class EventControllerExpenseTest {
         p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
         p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
 
-        testExpense = new Expense(new Money(50.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        testExpense = new Expense(5000, p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
         testExpense.setId(1L);
         controller.addExpense(eventCode, testExpense);
 
@@ -100,7 +100,7 @@ public class EventControllerExpenseTest {
         });
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        Expense newExpense = new Expense(new Money(5.00, CurrencyEnum.EUR), p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        Expense newExpense = new Expense(500, p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
         ResponseEntity<Expense> okResponse = controller.addExpense(eventCode, newExpense);
         assertEquals(newExpense, okResponse.getBody());
 
@@ -114,7 +114,7 @@ public class EventControllerExpenseTest {
 
         // Invalid expense data
         Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-        Expense invalidExpense = new Expense(new Money(-20, CurrencyEnum.EUR), invalidParticipant, LocalDate.of(19, 12,23), Collections.singletonList(invalidParticipant));
+        Expense invalidExpense = new Expense(-2000L, invalidParticipant, LocalDate.of(19, 12,23), Collections.singletonList(invalidParticipant));
         ResponseEntity<Expense> badResponse2 = controller.addExpense(eventCode, invalidExpense);
         assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
     }
@@ -127,7 +127,7 @@ public class EventControllerExpenseTest {
         });
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        Expense updatedExpense = new Expense(new Money(35.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+        Expense updatedExpense = new Expense(3500, p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
 
         // Test update with invalid event code
         ResponseEntity<Expense> badResponse1 = controller.updateExpense("randomCode", testExpense.getId(), updatedExpense);
@@ -135,7 +135,7 @@ public class EventControllerExpenseTest {
 
         // Test update with invalid expense data
         Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-        Expense invalidExpense = new Expense(new Money(-20, CurrencyEnum.EUR), invalidParticipant, LocalDate.of(-19, 12,23), Collections.singletonList(invalidParticipant));
+        Expense invalidExpense = new Expense(-2000, invalidParticipant, LocalDate.of(-19, 12,23), Collections.singletonList(invalidParticipant));
         ResponseEntity<Expense> badResponse2 = controller.updateExpense(eventCode, testExpense.getId(), invalidExpense);
         assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
 

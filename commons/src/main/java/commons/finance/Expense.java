@@ -22,8 +22,7 @@ public class Expense {
             inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private List<Participant> beneficiaries;
 
-    @OneToOne
-    protected Money money;
+    private long euroCents;
     //int money;
     //The person who paid in the transaction
 
@@ -35,14 +34,14 @@ public class Expense {
     /**
      * Constructor for an expense object
      *
-     * @param money         money involved in an expense
+     * @param euroCents         money involved in an expense
      * @param payer         payer involved in an expense
      * @param date          date of an expense
      * @param beneficiaries people who are paying afterward in an expense
      */
-    public Expense(Money money, Participant payer, LocalDate date
+    public Expense(long euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries) {
-        this.money = money;
+        this.euroCents = euroCents;
         this.payer = payer;
         this.date = date;
         this.beneficiaries = beneficiaries;
@@ -53,13 +52,13 @@ public class Expense {
     }
 
     public boolean isValidExpense(){
-        if(isValidMoney() && isValidPayer() && isValidDate() && isValidBeneficiaries()){
+        if(isValidMoney(euroCents) && isValidPayer() && isValidDate() && isValidBeneficiaries()){
             return true;
         }
         return false;
     }
-    public boolean isValidMoney(){
-        return money.isValidMoney();
+    public boolean isValidMoney(long money){
+        return money >= 0;
     }
 
     public boolean isValidPayer(){
@@ -102,17 +101,17 @@ public class Expense {
      *
      * @return the money object in a transaction
      */
-    public Money getMoney() {
-        return money;
+    public long getEuroCents() {
+        return euroCents;
     }
 
     /**
      * Setter for the money object in a transaction
      *
-     * @param money the money object in a transaction
+     * @param euroCents the money object in a transaction
      */
-    public void setMoney(Money money) {
-        this.money = money;
+    public void setEuroCents(long euroCents) {
+        this.euroCents = euroCents;
     }
 
     /**
@@ -180,7 +179,7 @@ public class Expense {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Expense expense = (Expense) o;
-        return Objects.equals(beneficiaries, expense.beneficiaries) && Objects.equals(money, expense.money) && Objects.equals(payer, expense.payer) && Objects.equals(date, expense.date);
+        return Objects.equals(beneficiaries, expense.beneficiaries) && Objects.equals(euroCents, expense.euroCents) && Objects.equals(payer, expense.payer) && Objects.equals(date, expense.date);
     }
 
     /**
@@ -190,7 +189,7 @@ public class Expense {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(beneficiaries, money, payer, date);
+        return Objects.hash(beneficiaries, euroCents, payer, date);
     }
 
     /**
@@ -202,7 +201,7 @@ public class Expense {
     public String toString() {
         return "Expenses{" +
                 "beneficiaries=" + beneficiaries +
-                ", money=" + money +
+                ", money=" + euroCents +
                 ", payer=" + payer +
                 ", date=" + date +
                 '}';
@@ -216,6 +215,6 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + getPayer().getName() +
-                " paid " + money + " for (add the type)" + "\n" + included;
+                " paid " + euroCents + " for (add the type)" + "\n" + included;
     }
 }

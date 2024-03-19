@@ -6,27 +6,25 @@ import com.google.inject.Injector;
 import commons.Event;
 
 import commons.Participant;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 
 import javafx.scene.control.ScrollPane;
 
+import javax.inject.Inject;
 import java.io.IOException;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
 public class OpenDebtsCtrl implements EventSetter {
+
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
 
@@ -48,28 +46,22 @@ public class OpenDebtsCtrl implements EventSetter {
 
     @FXML
     void handleBackToEventPageDebts() {
-        // Close the current window and return to the StartScreen
         Stage stage = (Stage) backButton.getScene().getWindow();
         try {
-            // Load the StartScreen page FXML file
             var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
 
             EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
 
-            // Pass information about the selected event to the Event page controller
             eventPageController.setEventName(eventName);
             eventPageController.setEvent(event);
             eventPageController.setEventCode(eventCode);
             eventPageController.initializee();
 
-            // Create a new scene with the loaded root node
             var screenScene = new Scene(screenRoot.getValue());
             screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
-            // Set the new scene to the stage
             stage.setScene(screenScene);
 
-            // Optionally, set the title of the stage
             stage.setTitle(eventName);
 
             // Show the stage
@@ -81,10 +73,10 @@ public class OpenDebtsCtrl implements EventSetter {
 
 
     @FXML
-    public void initializee() throws IOException {
+    public void setUp() throws IOException {
 
         // Turn this on to see how it will look, without having to create a bunch of debts
-        boolean prototype = true;
+        boolean prototype = false;
 
 
         if (event != null && event.getParticipants() != null) {
@@ -128,30 +120,12 @@ public class OpenDebtsCtrl implements EventSetter {
                     });
                 }
             }
-//            for (Participant p : event.getParticipants()) {
-//                // Load the FXML file
-//                FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-//                Parent customElementRoot = loader.load();
-//
-//// Get the controller if you need to interact with it
-//                DebtElementCtrl controller = loader.getController();
-//
-//// Add the custom element to the VBox
-//                scrollVbox.getChildren().add(customElementRoot);
-//                p.getDebts().forEach((name, debt) -> {
-//                    scrollVbox.getChildren().addAll(new Button("Cut"), new Button("Copy"), new Button("Paste"));
-//                });
-//            }
 
         }
 
 
     }
 
-    @FXML
-    public void start() {
-
-    }
 
     public ScrollPane getDebtScrollPane() {
         return debtScrollPane;

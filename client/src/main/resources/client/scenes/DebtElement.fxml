@@ -6,16 +6,20 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <HBox fx:id="root" centerShape="false" prefHeight="40.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
     <!-- Arrow pointing right -->
-    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="26.0" prefWidth="30.0" text="▶" textOverrun="CLIP">
+    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="37.0" prefWidth="34.0" text="▸" textOverrun="CLIP">
       <HBox.margin>
          <Insets left="5.0" top="7.5" />
-      </HBox.margin></Button>
+      </HBox.margin>
+      <font>
+         <Font size="16.0" />
+      </font></Button>
     
     <!-- Vertical layout for the text and expanded content -->
-    <VBox fillWidth="false" minHeight="20.0">
+    <VBox fx:id="mainTextVBox" fillWidth="false" minHeight="20.0">
         <!-- Text -->
         <Label fx:id="mainText" minHeight="-Infinity" prefHeight="28.0" prefWidth="309.0" text="John gives $123 to David" wrapText="true">
          <VBox.margin>
@@ -27,12 +31,15 @@
       </Label>
 
         <!-- Expanded content -->
-        <VBox fx:id="expandedContent" prefHeight="0.0" visible="false">
+        <VBox fx:id="expandedTextVBox" prefHeight="104.0" prefWidth="298.0" visible="false">
             <!-- Extra text -->
-            <Label fx:id="extraTextLabel" text="Extra Text" wrapText="true">
+            <Label fx:id="extraTextLabel" alignment="TOP_LEFT" prefHeight="38.0" prefWidth="298.0" text="Extra Text" wrapText="true">
             <padding>
                <Insets left="10.0" />
-            </padding></Label>
+            </padding>
+            <VBox.margin>
+               <Insets left="10.0" top="10.0" />
+            </VBox.margin></Label>
         </VBox>
       <HBox.margin>
          <Insets top="6.0" />
