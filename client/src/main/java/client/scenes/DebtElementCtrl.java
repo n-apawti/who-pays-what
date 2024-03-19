@@ -1,30 +1,38 @@
 package client.scenes;
 
+import client.MyFXML;
+import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class DebtElementCtrl implements EventSetter{
+import static com.google.inject.Guice.createInjector;
+
+public class DebtElementCtrl implements EventSetter {
+    private static final Injector INJECTOR = createInjector(new MyModule());
+    private static final MyFXML FXML = new MyFXML(INJECTOR);
     private Participant participant1;
     private Participant participant2;
     private Event event;
     private String eventCode;
     private String eventName;
 
+    private String subText;
+
     @FXML
     private Button expandButton;
 
     @FXML
-    private VBox expandedContent;
+    private VBox expandedTextVBox;
 
     @FXML
     private Label extraTextLabel;
@@ -46,53 +54,81 @@ public class DebtElementCtrl implements EventSetter{
     @Inject
     ServerUtils server;
 
-    public void setUp(){
+    public void setUp() {
+//        server = new ServerUtils();
         if (participant1 != null
                 && participant2 != null
                 && participant1.getDebts() != null
                 && participant2.getDebts() != null
                 && participant1.getName() != null
                 && participant2.getName() != null
-        ){
+        ) {
             mainText.setText(participant1.getName()
-                    + "gives "
+                    + " gives "
                     + participant1.getDebts().get(participant2.getName())
                     + " to "
                     + participant2.getName());
             extraTextLabel.setText(" ");
+
+            if (participant2.getIban() != null) {
+                subText = "Bank information available:\nAccount holder: "
+                        + participant2.getName()
+                        + "\n"
+                        + "IBAN: " + participant2.getIban();
+                if (participant2.getBic() != null) {
+                    subText += "\n"
+                            + "Bic: " + participant2.getBic();
+                }
+                if (participant1.getEmail() != null) {
+                    subText += "\n"
+                            + "E-mail configured: " + participant1.getEmail();
+                }
+
+                extraTextLabel.setText(subText);
+                expandButton.setText(fromUnicode(0x25B8));
+            }
         }
+
+
     }
+
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(),(long) 0);
-        server.updateEvent(eventName, event);
+        participant1.getDebts().put(participant2.getName(), (long) 0);
+        server.updateEvent(eventCode, event);
     }
 
 
     @FXML
     void expandElement(ActionEvent event) {
         // Toggle visibility of the expanded content
-        expandedContent.setVisible(!expandedContent.isVisible());
+        expandedTextVBox.setVisible(!expandedTextVBox.isVisible());
 
         // Set the extra text
-        if (expandedContent.isVisible()) {
-            extraTextLabel.setText("Extra text to show when expanded.");
+        if (expandedTextVBox.isVisible()) {
+            expandButton.setText(fromUnicode(0x25BE));
+            System.out.println(extraTextLabel.getText());
         } else {
-            extraTextLabel.setText(""); // Clear the text when collapsed
+            expandButton.setText(fromUnicode(0x25B8));
         }
 
         // Get the parent container (HBox)
         HBox parentContainer = root;
 
         // If the expanded content is visible, increase the preferred height of the parent container
-        if (expandedContent.isVisible()) {
-            parentContainer.setPrefHeight(100);
+        if (expandedTextVBox.isVisible()) {
+            parentContainer.setPrefHeight(140);
+            expandedTextVBox.setPrefHeight(130);
+            extraTextLabel.setPrefHeight(170);
         } else {
             // If the expanded content is not visible, decrease the preferred height of the parent container
             parentContainer.setPrefHeight(40);
         }
     }
 
+    private String fromUnicode(int unicode) {
+        return new String(Character.toChars(unicode));
+    }
 
 
     public Participant getParticipant1() {
@@ -119,12 +155,12 @@ public class DebtElementCtrl implements EventSetter{
         this.expandButton = expandButton;
     }
 
-    public VBox getExpandedContent() {
-        return expandedContent;
+    public VBox getexpandedTextVbox() {
+        return expandedTextVBox;
     }
 
-    public void setExpandedContent(VBox expandedContent) {
-        this.expandedContent = expandedContent;
+    public void setExpandedTextVBox(VBox expandedTextVbox) {
+        this.expandedTextVBox = expandedTextVbox;
     }
 
     public Label getExtraTextLabel() {

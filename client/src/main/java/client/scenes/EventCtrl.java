@@ -51,7 +51,7 @@ public class EventCtrl implements EventSetter{
         filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
 
-        for(Participant participant : participants){
+        for (Participant participant : participants){
             participantNames.add(participant.getName());
         }
         // Populate the ListView with participant names
@@ -95,7 +95,7 @@ public class EventCtrl implements EventSetter{
 
         // Assuming Expense class has a method to get expense details as a string
         for (Expense expense : participantExpenses) {
-            if(participantsSize != expense.getBeneficiaries().size()+1) {
+            if (participantsSize != expense.getBeneficiaries().size() + 1) {
                 all = true;
             } else {
                 all = false;
@@ -105,22 +105,26 @@ public class EventCtrl implements EventSetter{
 
         expenseListView.setItems(expenses);
     }
+
     private void updateExpensesListAll() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
-        for(Expense expense : event.getExpenses()){
+        for (Expense expense : event.getExpenses()) {
             expenses.add(expense.toString());
         }
         expenseListView.setItems(expenses);
     }
+
     @Override
     public void setEvent(Event updatedEvent) {
         this.event = updatedEvent;
     }
+
     @Override
     public void setEventName(String selectedEvent) {
         System.out.println(selectedEvent);
         this.eventName = selectedEvent;
     }
+
     @Override
     public void setEventCode(String eventCode) {
         this.eventCode = eventCode;
@@ -214,30 +218,23 @@ public class EventCtrl implements EventSetter{
     }
 
     private void handleButton(String file, String title, Class<? extends EventSetter> className) {
-        // Close the current window and return to the StartScreen
         Stage stage = (Stage) backButton.getScene().getWindow();
 
         try {
-            // Load the StartScreen page FXML file
             var screenRoot = FXML.load(className, "client", "scenes", file);
 
-            // Get the controller instance from the loaded FXML file
             EventSetter controller = screenRoot.getKey();
 
-            // Pass the user input to the DetailOverview controller
             controller.setEventCode(event.getInviteCode());
             controller.setEventName(event.getEventName());
             controller.setEvent(event);
 
 
-            // Create a new scene with the loaded root node
             var screenScene = new Scene(screenRoot.getValue());
             screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
-            // Set the new scene to the stage
             stage.setScene(screenScene);
 
-            // Optionally, set the title of the stage
             stage.setTitle(title);
 
             // Show the stage

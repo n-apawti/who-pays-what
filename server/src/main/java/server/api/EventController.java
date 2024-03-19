@@ -299,6 +299,29 @@ public class EventController {
             Event event = eventOptional.get();
             event.getExpenses().add(expense);
 
+            // This updates the debts of the participants
+            // For now this is only splitting it equally between everyone
+            // Negative means this participant should give
+            // Positive means this participant should receive
+            List<Participant> beneficiaries = expense.getBeneficiaries();
+            int bCount = beneficiaries.size();
+            Participant payer = expense.getPayer();
+            long amount = expense.getEuroCents();
+            for (Participant b : beneficiaries){
+
+                if (!payer.getDebts().containsKey(b.getName())){
+                    payer.getDebts().put(b.getName(), 0L);
+                }
+
+                payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + (amount / bCount));
+
+                if (!b.getDebts().containsKey(payer.getName())){
+                    b.getDebts().put(payer.getName(), 0L);
+                }
+
+                b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + -1 * (amount / bCount));
+            }
+
             eventRepo.save(event); //May not be needed
             return ResponseEntity.ok(expense);
         }
@@ -327,7 +350,7 @@ public class EventController {
 
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
-                oldExpense.setMoney(expense.getMoney());
+                oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setPayer(expense.getPayer());
 
                 return ResponseEntity.ok(oldExpense);
@@ -350,6 +373,27 @@ public class EventController {
                         .findAny();
 
                 if (expenseOptional.isPresent()) {
+                    Expense expense = expenseOptional.get();
+
+                    List<Participant> beneficiaries = expense.getBeneficiaries();
+                    int bCount = beneficiaries.size();
+                    Participant payer = expense.getPayer();
+                    long amount = expense.getEuroCents();
+                    for (Participant b : beneficiaries){
+
+                        if (!payer.getDebts().containsKey(b.getName())){
+                            payer.getDebts().put(b.getName(), 0L);
+                        }
+
+                        payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+
+                        if (!b.getDebts().containsKey(payer.getName())){
+                            b.getDebts().put(payer.getName(), 0L);
+                        }
+
+                        b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) +  (amount / bCount));
+                    }
+
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
                     return ResponseEntity.noContent().build();
