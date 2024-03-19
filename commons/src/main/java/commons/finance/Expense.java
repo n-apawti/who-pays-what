@@ -51,9 +51,9 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = null;
     }
-    public Expense(Money money, Participant payer, LocalDate date
+    public Expense(Long euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries, String description) {
-        this.money = money;
+        this.euroCents = euroCents;
         this.payer = payer;
         this.date = date;
         this.beneficiaries = beneficiaries;
