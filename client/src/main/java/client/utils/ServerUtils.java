@@ -159,56 +159,19 @@ public class ServerUtils {
 		}
 	}
 
-	public void addParticipant(String eventCode, Participant participant) {
-		Client client = ClientBuilder.newClient();
-		try {
-
-			Response response = client.target(SERVER)
-					.path("api/events/" + eventCode + "/participants")
-					.request(MediaType.APPLICATION_JSON)
-					.post(Entity.entity(participant, MediaType.APPLICATION_JSON));
-
-			if (response.getStatus() == Response.Status.OK.getStatusCode()) {
-				System.out.println("Participant added successfully.");
-			} else {
-				System.out.println("Failed to add participant. Status code: " + response.getStatus());
-			}
-
-			response.close();
-			client.close();
-		} catch (Exception e){
-			e.getCause().printStackTrace();
-		}
-//		return ClientBuilder.newClient(new ClientConfig()) //
-//				.target(SERVER).path("api/events/"+eventCode+"/participants") //
-//				.request(APPLICATION_JSON) //
-//				.accept(APPLICATION_JSON) //
-//				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	public Participant addParticipant(String eventCode, Participant participant) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 
-	public void addExpense(String eventCode, Expense expense) {
-		Client client = ClientBuilder.newClient();
-		try {
-			Response response = client.target(SERVER)
-					.path("api/events/" + eventCode + "/expenses")
-					.request(MediaType.APPLICATION_JSON)
-					.post(Entity.entity(expense, MediaType.APPLICATION_JSON));
-
-			if (response.getStatus() == Response.Status.OK.getStatusCode()) {
-				System.out.println("Expense added successfully.");
-			} else {
-				System.out.println("Failed to add expense. Status code: " + response.getStatus());
-			}
-
-			response.close();
-			client.close();
-		} catch (Exception e){
-			e.getCause().printStackTrace();
-		}
-//		return ClientBuilder.newClient(new ClientConfig())
-//				.target(SERVER).path("api/events/"+eventCode+"/expenses")
-//				.request(APPLICATION_JSON)
-//				.accept(APPLICATION_JSON)
-//				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
+	public Expense addExpense(String eventCode, Expense expense) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/events/"+eventCode+"/expenses")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
 	}
 }

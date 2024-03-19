@@ -299,9 +299,6 @@ public class AddExpenseCtrl implements EventSetter {
 //            alert.setContentText("All fields are required");
 //            alert.showAndWait();
         } else {
-            if (server.getEvent(eventCode) == null) {
-                server.addEvent(event);
-            }
 //            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), LocalDate.now(), participantsList);
             Expense expense;
             if(expenseDescription != null){
@@ -311,11 +308,9 @@ public class AddExpenseCtrl implements EventSetter {
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
-            Event updatedEvent = server.getEvent(eventCode);
-            updatedEvent.addExpense(expense);
-            server.updateEvent(event.getInviteCode(), updatedEvent);
-            this.event = server.getEvent(eventCode);
 
+            server.addExpense(eventCode, expense);
+            this.event = server.getEvent(eventCode);
 
             System.out.println("Hello");
             handleBackToEventPageExpense();
