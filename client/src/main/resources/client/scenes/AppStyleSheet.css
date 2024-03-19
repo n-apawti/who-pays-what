@@ -1,67 +1,59 @@
 /* Set the background color of the AnchorPane */
 .root {
-    -fx-background-color: #2300fd; /* Change this color to your desired background color */
-}
-
-
-/* Style the body element */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #b62121;
-    margin: 0;
-    padding: 0;
+    -fx-background-color: #2C3E50; /* Light Gray */
 }
 
 /* Style the header */
 .header {
-    background-color: #00fd3d;
-    color: #03061c;
+    background-color: #2C3E50; /* Dark Blue */
+    color: #FFFFFF; /* White */
     padding: 20px;
     text-align: center;
 }
 
-/* Style the text fields */
-.text-field {
-    width: 200px;
-    height: 30px;
-    padding: 5px;
-    margin: 10px;
-    border-radius: 5px;
+/* Style the form fields */
+.form-field {
+    margin: 10px 0; /* Adjust the margin as needed */
 }
 
-
+/* Customize the appearance of text fields */
+.text-field {
+    width: 100%;
+    height: 30px;
+    padding: 8px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
 
 /* Customize the appearance of buttons */
 .button {
-    -fx-background-color: #4CAF50; /* Background color */
-    -fx-text-fill: #fd0001; /* Text color */
-    -fx-font-size: 14px; /* Font size */
-    -fx-padding: 8px 16px; /* Padding */
-    -fx-border-radius: 5px; /* Border radius */
-    -fx-border-width: 1px; /* Border width */
-    -fx-border-color: #4CAF50; /* Border color */
+    width: 100%;
+    height: 40px;
+    margin-top: 10px;
+    background-color: #3498DB; /* Blue */
+    color: #FFFFFF; /* White */
+    font-size: 16px; /* Font size */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Border radius */
+    cursor: pointer; /* Add pointer cursor */
+    transition: background-color 0.3s ease;
 }
 
 /* Hover state for buttons */
 .button:hover {
-    -fx-background-color: #45a049; /* Background color on hover */
-    -fx-border-color: #45a049; /* Border color on hover */
+    background-color: #2980B9; /* Darker Blue */
 }
 
 /* Pressed state for buttons */
 .button:pressed {
-    -fx-background-color: #388e3c; /* Background color when pressed */
-    -fx-border-color: #388e3c; /* Border color when pressed */
+    background-color: #1F618D; /* Even Darker Blue */
 }
-
-
-
 
 /* Style the container */
 .container {
     width: 80%;
-    margin: 10px;
     padding: 20px;
-    background-color: #fff;
+    background-color: #FFFFFF; /* White */
     border-radius: 5px;
 }

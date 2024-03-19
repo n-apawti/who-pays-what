@@ -84,7 +84,7 @@ public class OpenDebtsCtrl implements EventSetter {
     public void initializee() throws IOException {
 
         // Turn this on to see how it will look, without having to create a bunch of debts
-        boolean prototype = true;
+        boolean prototype = false;
 
 
         if (event != null && event.getParticipants() != null) {
