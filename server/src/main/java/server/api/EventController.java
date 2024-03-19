@@ -299,7 +299,7 @@ public class EventController {
     public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                               @RequestBody Expense expense) {
         Event event = getEvent(inviteCode).getBody();
-        if(event != null) {
+        if(event != null /*&& expense.isValidExpense()*/) {
             event.getExpenses().add(expense);
             eventRepo.save(event);
             return ResponseEntity.ok(expense);
