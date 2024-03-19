@@ -216,15 +216,11 @@ public class Event {
      *
      * @return the total money that is spent as a double
      */
-    public double calculateTotalExpense() {
-        double totalExpense = 0;
+    public long calculateTotalExpense() {
+        long totalExpense = 0;
         if (!expenses.isEmpty()) {
-            Enum<CurrencyEnum> currency = expenses.get(0).getMoney().getCurrency();
             for (Expense expense : expenses) {
-                if (currency != expense.getMoney().getCurrency()) {
-                    //We need to convert the currency to each other
-                }
-                totalExpense += expense.getMoney().getAmount();
+                totalExpense += expense.getEuroCents();
             }
         }
         return totalExpense;
@@ -235,15 +231,14 @@ public class Event {
      * method to calculate the total expense of a specific participant
      * @return the money spent by each participant
      */
-    public Map<Participant, Double> calculateIndividualExpenses() {
-        Map<Participant, Double> individualExpenses = new HashMap<>();
+    public Map<Participant, Long> calculateIndividualExpenses() {
+        Map<Participant, Long> individualExpenses = new HashMap<>();
         if (expenses.isEmpty()) {
             return initializeExpensesWithZero();
         }
 
-        CurrencyEnum currency = getCurrencyOfFirstExpense();
         for (Participant participant : participants) {
-            double totalExpense = calculateTotalExpenseForParticipant(participant, currency);
+            Long totalExpense = calculateTotalExpenseForParticipant(participant);
             individualExpenses.put(participant, totalExpense);
         }
         return individualExpenses;
@@ -252,10 +247,10 @@ public class Event {
      * method to initialize the expenses with zero
      * @return a map with the participants and their expenses
      */
-    private Map<Participant, Double> initializeExpensesWithZero() {
-        Map<Participant, Double> individualExpenses = new HashMap<>();
+    private Map<Participant, Long> initializeExpensesWithZero() {
+        Map<Participant, Long> individualExpenses = new HashMap<>();
         for (Participant participant : participants) {
-            individualExpenses.put(participant, 0.0);
+            individualExpenses.put(participant, 0L);
         }
         return individualExpenses;
     }
@@ -263,31 +258,29 @@ public class Event {
      * method to get the currency of the first expense
      * @return the currency of the first expense
      */
-    private CurrencyEnum getCurrencyOfFirstExpense() {
-        return (CurrencyEnum) expenses.get(0).getMoney().getCurrency();
-    }
+//    private CurrencyEnum getCurrencyOfFirstExpense() {
+//        return (CurrencyEnum) expenses.get(0).getMoney().getCurrency();
+//    }
 
 
     /**
      * method to calculate the total expense of a specific participant
      * @param participant the participant that we want to calculate the expense for
-     * @param currency the currency that we want to calculate the expense in
      * @return the money spent by the participant
      */
-    private double calculateTotalExpenseForParticipant(Participant participant,
-                                                       CurrencyEnum currency) {
-        double totalExpense = 0;
+    private long calculateTotalExpenseForParticipant(Participant participant) {
+        long totalExpense = 0;
         for (Expense expense : expenses) {
-            if (isMatchingCurrency(expense, currency) && expense.getPayer().equals(participant)) {
-                totalExpense += expense.getMoney().getAmount();
+            if (expense.getPayer().equals(participant)) {
+                totalExpense += expense.getEuroCents();
             }
         }
         return totalExpense;
     }
 
-    private boolean isMatchingCurrency(Expense expense, CurrencyEnum currency) {
-        return currency.equals(expense.getMoney().getCurrency());
-    }
+//    private boolean isMatchingCurrency(Expense expense, CurrencyEnum currency) {
+//        return currency.equals(expense.getMoney().getCurrency());
+//    }
 
     /**
      * Setter for invite code
@@ -306,16 +299,15 @@ public class Event {
      * method to calculate the balances of the participants
      * @return a map with the participants and their balances
      */
-    public Map<Participant, Double> calculateBalances() {
-        Map<Participant, Double> debts = new HashMap<>();
+    public Map<Participant, Long> calculateBalances() {
+        Map<Participant, Long> debts = new HashMap<>();
         if (expenses.isEmpty()) {
             return initializeExpensesWithZero();
         }
 
-        CurrencyEnum currency = getCurrencyOfFirstExpense();
         for (Participant participant : participants) {
-            double totalOwed = calculateTotalOwedForParticipant(participant, currency);
-            double totalOwing = calculateTotalExpenseForParticipant(participant, currency);
+            long totalOwed = calculateTotalOwedForParticipant(participant);
+            long totalOwing = calculateTotalExpenseForParticipant(participant);
             debts.put(participant, totalOwing - totalOwed);
         }
         return debts;
@@ -323,18 +315,13 @@ public class Event {
     /**
      * method to calculate the total money owed by a participant
      * @param participant the participant that we want to calculate the money owed for
-     * @param currency the currency that we want to calculate the money owed in
      * @return the money owed by the participant
      */
-    private double calculateTotalOwedForParticipant(Participant participant,
-                                                    CurrencyEnum currency) {
-        double totalOwed = 0;
+    private long calculateTotalOwedForParticipant(Participant participant) {
+        long totalOwed = 0;
         for (Expense expense : expenses) {
-            if (currency != null && currency != expense.getMoney().getCurrency()) {
-                // We need to convert the currency to each other
-            }
             if (expense.getBeneficiaries().contains(participant)) {
-                totalOwed += expense.getMoney().getAmount() / expense.getBeneficiaries().size();
+                totalOwed += expense.getEuroCents() / expense.getBeneficiaries().size();
             }
         }
         return totalOwed;

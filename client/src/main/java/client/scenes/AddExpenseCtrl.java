@@ -285,7 +285,7 @@ public class AddExpenseCtrl implements EventSetter {
         Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
         double amountDouble = Double.parseDouble(amountString);
         CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
-        Money money = new Money(amountDouble, currency);
+        long money = (long) amountDouble;
 
         if (!isValidPayer(payer) || !isValidExpenseDescription(expenseDescription) || !isValidAmount(amountString) || !isValidCurrency(currencyString) ||
                 !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)){
