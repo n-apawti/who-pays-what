@@ -76,14 +76,15 @@ Tracking progress:
   - Get a lot done the week before the resits, since all of us to at least 1 resit.
 
 TO DO for coming week:
- Language (Viggo, Luca)
- Currency (Luca)
- Finish OpenDebts (Zev)
- Longpolling (Nathaniël)
- Websockets (Mert)
- Alerts (Mert)
- Tests (Lars, Nathaniël)
- Exceptions (Mert)
+ - Language (Viggo, Luca)
+ - Currency (Luca)
+ - Finish OpenDebts (Zev)
+ - Longpolling (Nathaniël)
+ - Websockets (Mert)
+ - Alerts (Mert)
+ - Tests (Lars, Nathaniël)
+ - Exceptions (Mert)
+ - Additional issues (Lars)
  
 Additional Feedback:
  - Frontend: remove static final injection
