@@ -20,10 +20,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
-import static org.springframework.http.HttpStatus.*;
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @ExtendWith(MockitoExtension.class)
 public class EventControllerExpenseTest {
@@ -128,6 +129,7 @@ public class EventControllerExpenseTest {
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
         Expense updatedExpense = new Expense(new Money(35.00, CurrencyEnum.EUR), p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+        updatedExpense.setId(testExpense.getId());
 
         // Test update with invalid event code
         ResponseEntity<Expense> badResponse1 = controller.updateExpense("randomCode", testExpense.getId(), updatedExpense);

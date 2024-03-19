@@ -19,7 +19,7 @@ import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
 
-public class EventCtrl  implements EventSetter{
+public class EventCtrl implements EventSetter{
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     @FXML
@@ -144,7 +144,37 @@ public class EventCtrl  implements EventSetter{
 
     @FXML
     private void handleAddExpense() {
-        handleButton("AddExpense.fxml", "Add Expense", AddExpenseCtrl.class);
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            // Load the StartScreen page FXML file
+            var addExpensePageRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+
+            // Get the controller instance from the loaded FXML file
+            AddExpenseCtrl controller = (AddExpenseCtrl) addExpensePageRoot.getKey();
+
+            // Pass the user input to the DetailOverview controller
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.initializeExpense();
+
+
+            // Create a new scene with the loaded root node
+            var screenScene = new Scene(addExpensePageRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            // Set the new scene to the stage
+            stage.setScene(screenScene);
+
+            // Optionally, set the title of the stage
+            stage.setTitle("Add Expense");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -216,6 +246,7 @@ public class EventCtrl  implements EventSetter{
             e.printStackTrace();
         }
     }
+
 
     public void filterAllExpenses() {
         expenseListFilter = 0;
