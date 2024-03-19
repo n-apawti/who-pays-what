@@ -16,11 +16,12 @@ Agenda Items:
 - Announcements by the TA (2-3 min)
 - Choose presentation moment, ENDTERM WEEK ON THURSDAY MORNING, better b/c IDM exam. (1 min)
 - DO NOT FORGET: IMPLEMENTATION CURRENCY, influence on grade. (1 min)
-- Presentation of the current app to TA (5 min)
+- Presentation of the current app to TA (3 min)
 - - Gain advice (UI), functionality, etc.
 - - Track our progress, how are we doing compared to other groups.
 - Talking Points: (Inform/ brainstorm/ decision making/ discuss)
-- Tracking progress & Issue management (20-25 min)
+- Reviewing grades & Buddycheck (5-10 min)
+- Tracking progress & Issue management (15 min)
 - - Check our progress based on backlog.
 - - Planning and task management.
 - - Make new issues, regarding backlog req.
