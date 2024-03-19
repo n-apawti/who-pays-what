@@ -2,14 +2,19 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
+import commons.Participant;
+import commons.finance.CurrencyEnum;
+import commons.finance.Expense;
+import commons.finance.Money;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-
-import javafx.event.ActionEvent;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
@@ -19,7 +24,7 @@ import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
 
-public class AddExpenseCtrl implements EventSetter{
+public class AddExpenseCtrl implements EventSetter {
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
 
@@ -27,7 +32,7 @@ public class AddExpenseCtrl implements EventSetter{
     private ChoiceBox<String> payerChoiceBox;
 
     @FXML
-    private TextField expenseNameTextField;
+    private TextField expenseDescriptionTextField;
 
     @FXML
     private TextField amountTextField;
@@ -38,6 +43,8 @@ public class AddExpenseCtrl implements EventSetter{
     private DatePicker dateDatePicker;
     @FXML
     private RadioButton everyoneRadioButton, beneficiaryRadioButton;
+    @FXML
+    private ToggleGroup expenseSplit;
     @FXML
     private ListView<String> beneficiaryListView;
 
@@ -57,40 +64,56 @@ public class AddExpenseCtrl implements EventSetter{
     private Event event;
     private String eventCode;
     private String eventName;
+    private List<Participant> participantsList;
+    private List<Participant> beneficiaries;
 
+    @Inject
+    ServerUtils server;
 
-    public void initialize() {
-//        retrieve Participants from an event from the database
-//        List<Participant> participantList = retrieveEventParticipantsFromDataBase();
+    @Override
+    public void setEvent(Event event) {
+        this.event = event;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(event);
+    }
 
+    @Override
+    public void setEventName(String userInput) {
+        this.eventName = userInput;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(eventName);
+    }
 
-//        PayerList is for testing purposes
-        List<String> payerList = new ArrayList<String>() {
-            {
-                add("Lars");
-                add("Luca");
-                add("Mert");
-                add("Nathaniel");
-                add("Viggo");
-                add("Zev");
-                add("Rick");
-                add("Ben");
-                add("John");
-            }};
+    @Override
+    public void setEventCode(String userInput) {
+        this.eventCode = userInput;
+        // You can use this.userInput to access the user input in other methods of this controller
+        System.out.println(eventCode);
+    }
 
+    public void initializeExpense() {
+        System.out.println("ADDING EXPENSE");
+        this.participantsList = event.getParticipants();
+        List<String> payerList = new ArrayList<>();
+        this.beneficiaries = new ArrayList<>();
+        for (Participant participant : participantsList) {
+            payerList.add(participant.getName());
+        }
         List<String> currencyList = new ArrayList<String>() {
             {
-                add("£");
-                add("$");
-                add("€");
-            }};
+                add("EUR");
+                add("USD");
+                add("GBP");
+            }
+        };
 
         List<String> expenseTypeList = new ArrayList<String>() {
             {
                 add("Drinks");
                 add("Travel");
                 add("Food");
-            }};
+            }
+        };
 
 
         payerChoiceBox.getItems().addAll(payerList);
@@ -120,38 +143,113 @@ public class AddExpenseCtrl implements EventSetter{
         System.out.println(payer);
     }
 
-    public void getExpenseName(ActionEvent e) {
-        String expenseName = expenseNameTextField.getText();
-        System.out.println(expenseName);
+    public boolean isValidPayer(String payer) {
+        if (payer.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No payer selected!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
     }
 
-    public void getCurrency(ActionEvent e) {
-        String currency = currencyChoiceBox.getValue();
-        System.out.print(currency);
+    public boolean isValidExpenseDescription(String expenseName) {
+        if (expenseName.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No expense name given!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
     }
 
-    public void getAmount(ActionEvent e) {
-        String amount = amountTextField.getText();
-        System.out.println(amount);
+    public boolean isValidAmount(String amountString) {
+
+//        String amountRegex = "([1-9]+(\\.)?([0-9]){0,2}){1}";
+//        Pattern pattern = Pattern.compile(amountRegex);
+//        Matcher matcher = pattern.matcher(amountRegex);
+
+        if (amountString.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No amount given!");
+            alert.showAndWait();
+            return false;
+        }
+//        if(matcher.matches()){
+//            return true;
+//        }
+//        if(!matcher.matches()){
+//            Alert alert = new Alert(Alert.AlertType.ERROR);
+//            alert.setTitle("Error");
+//            alert.setHeaderText("Invalid amount, please enter only numbers!");
+//            alert.showAndWait();
+//            return false;
+//        }
+
+
+        return true;
     }
 
-    public void getDate(ActionEvent e) {
-        LocalDate expenseDate = dateDatePicker.getValue();
-        String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-        System.out.println(formattedDate);
+    public boolean isValidCurrency(String currency) {
+        if (currency.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No currency given!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
     }
 
-    public void splitType (ActionEvent e) {
+    public boolean isValidDate(LocalDate date) {
+        String formattedDate = date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+        if (formattedDate.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No Date given!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean isValidSplitType() {
+        if (!everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No split type selected!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean isValidBeneficiarySplit(List<?> selectedBeneficiaries) {
+        if (selectedBeneficiaries.isEmpty() && beneficiaryRadioButton.isSelected()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("No Beneficiaries selected!");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean splitEveryone() {
         boolean equalSplit;
-        if(everyoneRadioButton.isSelected()) {
+        if (everyoneRadioButton.isSelected()) {
             equalSplit = true;
             beneficiaryListView.setVisible(false);
         }
-        if(beneficiaryRadioButton.isSelected()) {
+        if (beneficiaryRadioButton.isSelected()) {
             equalSplit = false;
             beneficiaryListView.setVisible(true);
 
         }
+        return isValidSplitType();
     }
 
     public void addExpenseType(ActionEvent e) {
@@ -162,86 +260,113 @@ public class AddExpenseCtrl implements EventSetter{
 //        expenseTypeListView.setVisible(false);
 //    }
 
-    /**
-     * @param e
-     * Used to retrieve all info from the added expense.
-     */
-    public void addExpenseButton (ActionEvent e) {
+    @FXML
+    public void handleAddExpenseButton(ActionEvent e) {
         String payer = payerChoiceBox.getValue();
-        System.out.println(payer);
-
-        String expenseName = expenseNameTextField.getText();
-        System.out.println(expenseName);
-
-        String amount = amountTextField.getText();
-        System.out.print(amount);
-        String currency = currencyChoiceBox.getValue();
-        System.out.println(currency);
-
+        String expenseDescription = expenseDescriptionTextField.getText();
+        String amountString = amountTextField.getText();
+        String currencyString = currencyChoiceBox.getValue();
         LocalDate expenseDate = dateDatePicker.getValue();
         String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-        System.out.println(formattedDate);
+        ObservableList<Integer> selectedBeneficiariesObservable = beneficiaryListView.getSelectionModel().getSelectedIndices();
 
-        ObservableList<Integer> selectedBeneficiaries = beneficiaryListView.getSelectionModel().getSelectedIndices();
-        ObservableList<Integer> selectedTypes = expenseTypeListView.getSelectionModel().getSelectedIndices();
-        System.out.println("beneficiaries:");
-        for(Object o: selectedBeneficiaries){
-            System.out.println(o);
-        }
-        System.out.println("types:");
-        for(Object o: selectedTypes){
-            System.out.println(o);
-        }
-    }
+        List<Participant> selectedBeneficiariesList = new ArrayList<>();
 
-
-        @FXML
-        private void handleBackToEventPageExpense() {
-            // Close the current window and return to the StartScreen
-            Stage stage = (Stage) cancelButton.getScene().getWindow();
-
-            try {
-                // Load the StartScreen page FXML file
-                var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-
-                EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
-
-                // Pass information about the selected event to the Event page controller
-                eventPageController.setEventName(eventName);
-                eventPageController.setEvent(event);
-                eventPageController.setEventCode(eventCode);
-                eventPageController.initializee();
-
-                // Create a new scene with the loaded root node
-                var screenScene = new Scene(screenRoot.getValue());
-                screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-                // Set the new scene to the stage
-                stage.setScene(screenScene);
-
-                // Optionally, set the title of the stage
-                stage.setTitle(eventName);
-
-                // Show the stage
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
+        if (splitEveryone() == true) {
+            selectedBeneficiariesList.addAll(participantsList);
+        } else {
+            for (Integer index : selectedBeneficiariesObservable) {
+                selectedBeneficiariesList.add(participantsList.get(index));
             }
         }
 
-    @Override
-    public void setEvent(Event event) {
-        this.event = event;
+        ObservableList<Integer> selectedTypes = expenseTypeListView.getSelectionModel().getSelectedIndices();
+
+        Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
+        double amountDouble = Double.parseDouble(amountString);
+        CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
+        Money money = new Money(amountDouble, currency);
+
+        if (!isValidPayer(payer) || !isValidExpenseDescription(expenseDescription) || !isValidAmount(amountString) || !isValidCurrency(currencyString) ||
+                !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)){
+            return;
+
+//        if (payer.isEmpty() || expenseName.isEmpty() || amountTextField.getText().isEmpty() || currencyChoiceBox.getValue().isEmpty() || formattedDate.isEmpty() ||
+//               !everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected()) {
+//            Alert alert = new Alert(Alert.AlertType.ERROR);
+//            alert.setTitle("Error");
+//            alert.setHeaderText("Empty Field");
+//            alert.setContentText("All fields are required");
+//            alert.showAndWait();
+        } else {
+            if (server.getEvent(eventCode) == null) {
+                server.addEvent(event);
+            }
+//            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), LocalDate.now(), participantsList);
+            Expense expense;
+            if(expenseDescription != null){
+                expense = new Expense(money, payerParticipant, expenseDate, participantsList, expenseDescription);
+            }else {
+                expense = new Expense(money, payerParticipant, expenseDate, participantsList);
+            }
+
+//            ServerUtils.addExpense(eventCode, expense);
+            server.addExpense(eventCode, expense);
+            this.event = server.getEvent(eventCode);
+
+
+            System.out.println("Hello");
+            handleBackToEventPageExpense();
+            System.out.println("beneficiaries:");
+            for (Object o : selectedBeneficiariesList) {
+                System.out.println(o);
+            }
+            System.out.println("types:");
+            for (Object o : selectedTypes) {
+                System.out.println(o);
+            }
+            System.out.println(payer);
+            System.out.println(expenseDescription);
+            System.out.print(amountDouble);
+            System.out.println(currency);
+            System.out.println(formattedDate);
+        }
+//        Expense expense = new Expense(money, payerParticipant, expenseDate, participantsList);
+//        System.out.println(expense.toString());
     }
 
-    @Override
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
-    }
+    @FXML
+    private void handleBackToEventPageExpense() {
+        // Close the current window and return to the StartScreen
+        Stage stage = (Stage) cancelButton.getScene().getWindow();
 
-    @Override
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
+        try {
+            // Load the StartScreen page FXML file
+            var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
+
+            EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
+
+            // Pass information about the selected event to the Event page controller
+            eventPageController.setEventName(eventName);
+            eventPageController.setEvent(event);
+            eventPageController.setEventCode(eventCode);
+            eventPageController.initializee();
+
+            // Create a new scene with the loaded root node
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            // Set the new scene to the stage
+            stage.setScene(screenScene);
+
+            // Optionally, set the title of the stage
+            stage.setTitle(eventName);
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
 
