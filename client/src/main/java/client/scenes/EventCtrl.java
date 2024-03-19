@@ -51,7 +51,7 @@ public class EventCtrl implements EventSetter {
         filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
 
-        for (Participant participant : participants) {
+        for (Participant participant : participants){
             participantNames.add(participant.getName());
         }
         // Populate the ListView with participant names
@@ -61,7 +61,7 @@ public class EventCtrl implements EventSetter {
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
                 // updates the list if all button is not selected
                 chosenParticipant = name;
-                if (expenseListFilter != 0) updateExpensesListParticipant();
+                if(expenseListFilter != 0) updateExpensesListParticipant();
                 updateExpensesChooseBox(name);
             }
         });
@@ -168,7 +168,7 @@ public class EventCtrl implements EventSetter {
             controller.setEventCode(event.getInviteCode());
             controller.setEventName(event.getEventName());
             controller.setEvent(event);
-            controller.setUp();
+            controller.initializee();
 
             // Create a new scene with the loaded root node
             var screenScene = new Scene(screenRoot.getValue());

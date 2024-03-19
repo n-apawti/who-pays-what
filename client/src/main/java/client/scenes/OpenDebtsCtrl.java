@@ -73,7 +73,7 @@ public class OpenDebtsCtrl implements EventSetter {
 
 
     @FXML
-    public void setUp() throws IOException {
+    public void initializee() throws IOException {
 
         // Turn this on to see how it will look, without having to create a bunch of debts
         boolean prototype = false;
