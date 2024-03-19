@@ -311,7 +311,9 @@ public class AddExpenseCtrl implements EventSetter {
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
-            server.addExpense(eventCode, expense);
+            Event updatedEvent = server.getEvent(eventCode);
+            updatedEvent.addExpense(expense);
+            server.updateEvent(event.getInviteCode(), updatedEvent);
             this.event = server.getEvent(eventCode);
 
 
