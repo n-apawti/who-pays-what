@@ -308,6 +308,10 @@ public class EventController {
             // Positive means this participant should receive
             List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
             int bCount = beneficiaries.size();
+            List<Participant> payers = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList();
+            if (payers.size() != 1){
+                return ResponseEntity.badRequest().build();
+            }
             Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
             long amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
