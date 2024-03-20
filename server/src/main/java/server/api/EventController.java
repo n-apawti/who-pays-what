@@ -306,23 +306,28 @@ public class EventController {
             // For now this is only splitting it equally between everyone
             // Negative means this participant should give
             // Positive means this participant should receive
-            List<Participant> beneficiaries = expense.getBeneficiaries();
+            List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
             int bCount = beneficiaries.size();
-            Participant payer = expense.getPayer();
+            Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
             long amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
 
-                if (!payer.getDebts().containsKey(b.getName())){
-                    payer.getDebts().put(b.getName(), 0L);
+                if (!payer.getName().equals(b.getName())){
+                    if (!payer.getDebts().containsKey(b.getName())){
+                        payer.getDebts().put(b.getName(), 0L);
+                    }
+
+                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + (amount / bCount));
+
+                    if (!b.getDebts().containsKey(payer.getName())){
+                        b.getDebts().put(payer.getName(), 0L);
+                    }
+
+                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + -1 * (amount / bCount));
+
                 }
 
-                payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + (amount / bCount));
 
-                if (!b.getDebts().containsKey(payer.getName())){
-                    b.getDebts().put(payer.getName(), 0L);
-                }
-
-                b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + -1 * (amount / bCount));
             }
 
             eventRepo.save(event); //May not be needed
