@@ -74,15 +74,14 @@ public class ContactDetailsCtrl implements EventSetter {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
-            if(server.getEvent(eventCode) == null) {
+            if(server.getEvent(eventCode) == null){
                 server.addEvent(event);
             }
             eventCode = event.getInviteCode();
             Participant participant = new Participant(name, email, iban, bic, debts);
+
 //            ServerUtils.addParticipant(eventCode, participant);
-            Event updatedEvent = server.getEvent(eventCode);
-            updatedEvent.addParticipant(participant);
-            server.updateEvent(event.getInviteCode(), updatedEvent);
+            server.addParticipant(eventCode, participant);
             this.event = server.getEvent(eventCode);
 
             System.out.println(name);
