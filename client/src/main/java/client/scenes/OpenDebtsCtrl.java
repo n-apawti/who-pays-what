@@ -114,7 +114,7 @@ public class OpenDebtsCtrl implements EventSetter {
                                                     .filter(x -> x.getName().equals(name))
                                                     .toList()
                                                     .getFirst());
-
+                            controller.setUp();
                             scrollVbox.getChildren().add(customElementRoot);
                         }
                     });
