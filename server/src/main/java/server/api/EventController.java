@@ -317,13 +317,13 @@ public class EventController {
                         payer.getDebts().put(b.getName(), 0L);
                     }
 
-                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + (amount / bCount));
+                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
 
                     if (!b.getDebts().containsKey(payer.getName())){
                         b.getDebts().put(payer.getName(), 0L);
                     }
 
-                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + -1 * (amount / bCount));
+                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
 
                 }
 

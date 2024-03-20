@@ -97,7 +97,7 @@ public class OpenDebtsCtrl implements EventSetter {
             } else {
                 for (Participant p : event.getParticipants()) {
                     p.getDebts().forEach((name, debt) -> {
-                        if (debt < 0) {
+                        if (debt > 0) {
                             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
                             Parent customElementRoot;
                             try {

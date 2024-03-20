@@ -65,7 +65,7 @@ public class DebtElementCtrl implements EventSetter {
         ) {
             mainText.setText(participant1.getName()
                     + " gives "
-                    + -1 * participant1.getDebts().get(participant2.getName())
+                    + participant1.getDebts().get(participant2.getName())
                     + " to "
                     + participant2.getName());
             extraTextLabel.setText(" ");
