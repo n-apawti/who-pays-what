@@ -174,4 +174,22 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
 	}
+
+	public double USDToEUR() {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/usd")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double CHFToEUR() {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/chf")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
 }
