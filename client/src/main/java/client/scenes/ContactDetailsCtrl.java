@@ -63,7 +63,7 @@ public class ContactDetailsCtrl implements EventSetter {
         String email = emailTextField.getText();
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
-        Map<String, Long> debts = new HashMap<>();
+        Map<String, Double> debts = new HashMap<>();
 
         // Check if any of the fields are empty
         if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {

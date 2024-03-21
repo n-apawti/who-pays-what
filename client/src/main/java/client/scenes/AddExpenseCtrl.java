@@ -285,7 +285,7 @@ public class AddExpenseCtrl implements EventSetter {
         Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
         double amountDouble = Double.parseDouble(amountString);
         CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
-        long money = (long) amountDouble;
+        double money = (double) amountDouble;
 
         if (!isValidPayer(payer) || !isValidExpenseDescription(expenseDescription) || !isValidAmount(amountString) || !isValidCurrency(currencyString) ||
                 !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)){
@@ -308,7 +308,12 @@ public class AddExpenseCtrl implements EventSetter {
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
-
+            if(currency.equals(CurrencyEnum.USD)){
+                money = (double) (amountDouble * server.USDToEUR());
+            }else if(currency.equals(CurrencyEnum.CHF)){
+                money = (double) (amountDouble * server.CHFToEUR());
+            }
+            expense.setEuroCents(money);
             server.addExpense(eventCode, expense);
             this.event = server.getEvent(eventCode);
 

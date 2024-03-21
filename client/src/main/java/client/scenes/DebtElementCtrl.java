@@ -94,7 +94,7 @@ public class DebtElementCtrl implements EventSetter {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), (long) 0);
+        participant1.getDebts().put(participant2.getName(), (double) 0);
         server.updateEvent(eventCode, event);
     }
 
