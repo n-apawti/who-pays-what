@@ -103,7 +103,7 @@ public class AddExpenseCtrl implements EventSetter {
             {
                 add("EUR");
                 add("USD");
-                add("GBP");
+                add("CHF");
             }
         };
 
