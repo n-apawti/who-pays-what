@@ -43,6 +43,7 @@ subprojects {
 
 		implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
 		implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.3'
+		implementation 'org.json:json:20240303'
 
 		testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
 		testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
