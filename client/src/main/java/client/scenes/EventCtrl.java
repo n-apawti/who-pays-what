@@ -2,9 +2,12 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -41,6 +44,9 @@ public class EventCtrl implements EventSetter{
     private ToggleGroup toggleExpenseFilter;
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
+
+    @Inject
+    ServerUtils server;
 
     // Method to initialize the controller
 
@@ -100,6 +106,19 @@ public class EventCtrl implements EventSetter{
             } else {
                 all = false;
             }
+
+            //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
+            //is not good in this method, should be moved
+//            CurrencyEnum cur = CurrencyEnum.USD; i did this just so i have a currency, in future will be taken from config file
+//            double money = expense.getEuroCents();
+//            if(cur.equals(CurrencyEnum.USD)){
+//                money = money/server.USDToEUR();
+//            }else if(cur.equals(CurrencyEnum.CHF)){
+//                money = money/server.CHFToEUR();
+//            }
+//            money = Math.round(money * 100.0) / 100.0;
+//            expense.setEuroCents(money);
+
             expenses.add(expense.listExpense(all));
         }
 
