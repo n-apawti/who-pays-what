@@ -39,6 +39,8 @@ public class StartScreenCtrl implements EventSetter{
 
     @FXML
     private Button admin;
+    @FXML
+    private Button settings;
 
     @Inject
     ServerUtils server;
@@ -49,6 +51,7 @@ public class StartScreenCtrl implements EventSetter{
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
+
         List<String> recentEvents = new ArrayList<>();
 
         promptLabel.setVisible(false);
@@ -105,135 +108,156 @@ public class StartScreenCtrl implements EventSetter{
         }
     }
 
-@FXML
-private void handleCreateClick(ActionEvent event) {
-    // Navigate to the page of the event
+    @FXML
+    private void handleCreateClick(ActionEvent event) {
+        // Navigate to the page of the event
 
-    if (createTextField.getText().isEmpty()) {
-        // If it's empty, show the prompt label
-        promptLabel.setVisible(true);
-    } else {
-        // If not empty, navigate to the contact detail page
-        navigateCreateToContactDetailPage();
+        if (createTextField.getText().isEmpty()) {
+            // If it's empty, show the prompt label
+            promptLabel.setVisible(true);
+        } else {
+            // If not empty, navigate to the contact detail page
+            navigateCreateToContactDetailPage();
+        }
     }
-}
 
-private void navigateCreateToContactDetailPage() {
-    try {
-        String userInput = createTextField.getText();
-        Event userEvent = new Event(userInput);
-        //ServerUtils.addEvent(userEvent);
+    private void navigateCreateToContactDetailPage() {
+        try {
+            String userInput = createTextField.getText();
+            Event userEvent = new Event(userInput);
+            //ServerUtils.addEvent(userEvent);
 
-        // Load the Event.fxml file
-        var contactDetailsRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
+            // Load the Event.fxml file
+            var contactDetailsRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
 
-        // Get the controller instance from the loaded FXML file
-        ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
+            // Get the controller instance from the loaded FXML file
+            ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
 
-        // Pass the user input to the DetailOverview controller
-        //controller.setEventName(userInput);
-        controller.setEventCode(userEvent.getInviteCode());
-        controller.setEventName(userEvent.getEventName());
-        controller.setEvent(userEvent);
+            // Pass the user input to the DetailOverview controller
+            //controller.setEventName(userInput);
+            controller.setEventCode(userEvent.getInviteCode());
+            controller.setEventName(userEvent.getEventName());
+            controller.setEvent(userEvent);
 
-        // Create a new scene with the loaded root node
-        var contactScene = new Scene(contactDetailsRoot.getValue());
-        contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-
-        // Get the stage from the current scene
-        var stage = (Stage) createTextField.getScene().getWindow();
+            // Create a new scene with the loaded root node
+            var contactScene = new Scene(contactDetailsRoot.getValue());
+            contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
 
 
+            // Get the stage from the current scene
+            var stage = (Stage) createTextField.getScene().getWindow();
 
-        // Set the new scene to the stage
-        stage.setScene(contactScene);
 
-        // Optionally, set the title of the stage
-        stage.setTitle("Contact Details"); // You can set the event name as the title
 
-        // Show the stage
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
+            // Set the new scene to the stage
+            stage.setScene(contactScene);
+
+            // Optionally, set the title of the stage
+            stage.setTitle("Contact Details"); // You can set the event name as the title
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-}
 
-@FXML
-private void handleJoinClick(ActionEvent event) {
-    // Navigate to the page of the event
+    @FXML
+    private void handleJoinClick(ActionEvent event) {
+        // Navigate to the page of the event
 
-    navigateJoinToContactDetailPage();
-}
-
-private void navigateJoinToContactDetailPage() {
-    try {
-        String userInput = joinTextField.getText();
-
-        // Load the Event.fxml file
-        var contactDetailsRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
-
-        // Get the controller instance from the loaded FXML file
-        ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
-
-        // Pass the user input to the DetailOverview controller
-        String input = joinTextField.getText();
-        Event userEvent = server.getEvent(input);
-        controller.setEventCode(userEvent.getInviteCode());
-        controller.setEventName(userEvent.getEventName());
-        controller.setEvent(userEvent);
-
-
-        // Create a new scene with the loaded root node
-        var contactScene = new Scene(contactDetailsRoot.getValue());
-        contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-
-        // Get the stage from the current scene
-        var stage = (Stage) createTextField.getScene().getWindow();
-
-        // Set the new scene to the stage
-        stage.setScene(contactScene);
-
-        // Optionally, set the title of the stage
-        stage.setTitle("Contact Details"); // You can set the event name as the title
-
-        // Show the stage
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
+        navigateJoinToContactDetailPage();
     }
-}
 
-/**
- * action to go to admin page
- * @param event the event that is connected to the button
- */
-@FXML
-private void handleAdmin(ActionEvent event) {
-    // Navigate to the page of the event
+    private void navigateJoinToContactDetailPage() {
+        try {
+            String userInput = joinTextField.getText();
 
-    navigateToAdminPasswordPage();
-}
+            // Load the Event.fxml file
+            var contactDetailsRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
 
-/**
- * a method to navigate to the admin password page
- */
-private void navigateToAdminPasswordPage(){
-    Stage stage = (Stage) admin.getScene().getWindow();
-    try {
+            // Get the controller instance from the loaded FXML file
+            ContactDetailsCtrl controller = (ContactDetailsCtrl) contactDetailsRoot.getKey();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
-        //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-        Parent adminRoot = loader.load();
-        var adminScene = new Scene(adminRoot);
-        adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        stage.setScene(adminScene);
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
+            // Pass the user input to the DetailOverview controller
+            String input = joinTextField.getText();
+            Event userEvent = server.getEvent(input);
+            controller.setEventCode(userEvent.getInviteCode());
+            controller.setEventName(userEvent.getEventName());
+            controller.setEvent(userEvent);
+
+
+            // Create a new scene with the loaded root node
+            var contactScene = new Scene(contactDetailsRoot.getValue());
+            contactScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+
+            // Get the stage from the current scene
+            var stage = (Stage) createTextField.getScene().getWindow();
+
+            // Set the new scene to the stage
+            stage.setScene(contactScene);
+
+            // Optionally, set the title of the stage
+            stage.setTitle("Contact Details"); // You can set the event name as the title
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-}
+
+    /**
+     * action to go to admin page
+     * @param event the event that is connected to the button
+     */
+    @FXML
+    private void handleAdmin(ActionEvent event) {
+        // Navigate to the page of the event
+
+        navigateToAdminPasswordPage();
+    }
+
+    /**
+     * a method to navigate to the admin password page
+     */
+    private void navigateToAdminPasswordPage(){
+        Stage stage = (Stage) admin.getScene().getWindow();
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
+            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+            Parent adminRoot = loader.load();
+            var adminScene = new Scene(adminRoot);
+            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            stage.setScene(adminScene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleSettings(ActionEvent event) {
+        navigateToSettingsPage();
+    }
+    private void navigateToSettingsPage(){
+        Stage stage = (Stage) settings.getScene().getWindow();
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
+            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+            Parent settingsRoot = loader.load();
+            var settingsScene = new Scene(settingsRoot);
+            settingsScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            stage.setScene(settingsScene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
 
     @Override
     public void setEvent(Event eventName) {
