@@ -35,6 +35,7 @@ public class ContactDetailsCtrl implements EventSetter {
     //this represents if the user is editing a participant
     private boolean edit = false;
     private long participantId;
+    private String origin = "";
 
     @Inject
     ServerUtils server;
@@ -58,6 +59,10 @@ public class ContactDetailsCtrl implements EventSetter {
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
     }
+    public void setOrigin(String origin) {
+        this.origin = origin;
+    }
+
     public void setParticipantDetails(Participant participant) {
         nameTextField.setText(participant.getName());
         emailTextField.setText(participant.getEmail());
@@ -154,7 +159,11 @@ public class ContactDetailsCtrl implements EventSetter {
         // Close the current window and return to the StartPage
         System.out.println("aaa");
         //ServerUtils.removeEvent(userInput);
-        navigateToStartPage();
+
+        if(origin.equals("Event")){
+            navigateToEventPage(eventName);
+            origin = "";
+        }else navigateToStartPage();
     }
 
     private void navigateToStartPage() {

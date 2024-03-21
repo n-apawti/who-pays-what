@@ -186,7 +186,31 @@ public class EventCtrl implements EventSetter{
 
     @FXML
     private void handleAddParticipant() {
-        handleButton("ContactDetails.fxml", "Add Participant", ContactDetailsCtrl.class);
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            var screenRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
+
+            ContactDetailsCtrl controller = screenRoot.getKey();
+
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.setOrigin("Event");
+
+
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            stage.setScene(screenScene);
+
+            stage.setTitle("Edit Participant");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     @FXML
     private void handleEditParticipant() {
@@ -202,6 +226,7 @@ public class EventCtrl implements EventSetter{
             controller.setEventName(event.getEventName());
             controller.setEvent(event);
             controller.setParticipantDetails(selectedParticipant);
+            controller.setOrigin("Event");
 
 
             var screenScene = new Scene(screenRoot.getValue());
