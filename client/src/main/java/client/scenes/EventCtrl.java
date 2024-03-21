@@ -18,6 +18,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
@@ -35,6 +36,8 @@ public class EventCtrl implements EventSetter{
     private Button backButton;
     @FXML
     private ComboBox<String> participantComboBox;
+    @FXML
+    private ComboBox<String> participantComboBox2;
     @FXML
     private ListView<String> expenseListView;
     private String eventName;
@@ -62,6 +65,7 @@ public class EventCtrl implements EventSetter{
         }
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
+        participantComboBox2.setItems(participantNames);
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
@@ -71,6 +75,8 @@ public class EventCtrl implements EventSetter{
                 updateExpensesChooseBox(name);
             }
         });
+
+        participantComboBox2.setOnAction(event -> handleEditParticipant());
 
         toggleExpenseFilter = new ToggleGroup();
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
@@ -163,6 +169,35 @@ public class EventCtrl implements EventSetter{
     @FXML
     private void handleAddParticipant() {
         handleButton("ContactDetails.fxml", "Add Participant", ContactDetailsCtrl.class);
+    }
+    @FXML
+    private void handleEditParticipant() {
+        Participant selectedParticipant = participants.get(participantComboBox2.getSelectionModel().getSelectedIndex());
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            var screenRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
+
+            ContactDetailsCtrl controller = screenRoot.getKey();
+
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.setParticipantDetails(selectedParticipant);
+
+
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            stage.setScene(screenScene);
+
+            stage.setTitle("Edit Participant");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

@@ -17,7 +17,7 @@
             <Font size="18.0" />
          </font>
       </Text>
-        <ComboBox fx:id="participantComboBox" layoutX="28.0" layoutY="180.0" prefHeight="25.0" prefWidth="131.0" />
+        <ComboBox fx:id="participantComboBox2" layoutX="28.0" layoutY="180.0" prefHeight="25.0" prefWidth="131.0" />
       <Button layoutX="487.0" layoutY="59.0" mnemonicParsing="false" onAction="#handleInvitation" prefHeight="36.0" prefWidth="131.0" text="Send Invites" />
       <Text layoutX="33.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses" wrappingWidth="102.13672637939453">
          <font>
@@ -32,7 +32,7 @@
         <Button layoutX="517.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="Add Expense" />
       <Button layoutX="312.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />
       <Button layoutX="132.0" layoutY="139.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="30.0" prefWidth="66.0" text="Add" />
-      <ComboBox fx:id="participantComboBox2" layoutX="28.0" layoutY="266.0" prefHeight="25.0" prefWidth="131.0" />
+      <ComboBox fx:id="participantComboBox" layoutX="28.0" layoutY="266.0" prefHeight="25.0" prefWidth="131.0" />
 
     </children>
 </AnchorPane>

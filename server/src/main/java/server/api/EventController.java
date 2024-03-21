@@ -199,10 +199,10 @@ public class EventController {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
         if (eventOptional.isPresent()) {
             Event event = eventOptional.get();
-            if (participant.getDebts() != null
-                    && isValidEmail(participant.getEmail())
-                    && isValidIban(participant.getIban())
-                    && isValidBic(participant.getBic())) {
+//            if (participant.getDebts() != null
+//                    && isValidEmail(participant.getEmail())
+//                    && isValidIban(participant.getIban())
+//                    && isValidBic(participant.getBic())) {
                 ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
 
                 if (participantResponse.getStatusCode() == OK) {
@@ -219,7 +219,7 @@ public class EventController {
                     eventRepo.save(event);
                     return ResponseEntity.ok(existingParticipant);
                 }
-            }
+            //}
             // The new Participant is not valid
             return ResponseEntity.badRequest().body(participant);
 

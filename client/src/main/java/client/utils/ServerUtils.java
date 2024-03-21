@@ -166,6 +166,20 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
+	public Participant updateParticipant(String eventCode,long participantId, Participant participant) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.put(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	}
+	public Participant removeParticipant(String eventCode, long participantId) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.delete(Participant.class);
+	}
 
 	public Expense addExpense(String eventCode, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
