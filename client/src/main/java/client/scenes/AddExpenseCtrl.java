@@ -308,6 +308,7 @@ public class AddExpenseCtrl implements EventSetter {
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
+            //everytime we add expense to DB first convert to EUR the amount
             if(currency.equals(CurrencyEnum.USD)){
                 money = (double) (amountDouble * server.USDToEUR());
             }else if(currency.equals(CurrencyEnum.CHF)){
