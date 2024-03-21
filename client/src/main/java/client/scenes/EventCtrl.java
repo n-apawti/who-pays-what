@@ -13,11 +13,16 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 
+import javax.swing.text.Element;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,6 +53,14 @@ public class EventCtrl implements EventSetter{
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
+    @FXML
+    private TextField eventNameTextField;
+    @FXML
+    private Button editName;
+    @FXML
+    private Label eventNameLabel;
+    @FXML
+    private Button editText;
     @Inject
     ServerUtils server;
 
@@ -56,6 +69,11 @@ public class EventCtrl implements EventSetter{
     public void initializee() {
         // Retrieve participant names from the database
         this.participants = event.getParticipants();
+
+        eventNameLabel.setText(event.getEventName());
+        eventNameTextField.setText(event.getEventName());
+        eventNameTextField.setVisible(false);
+        editName.setVisible(false);
 
         filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
@@ -312,5 +330,25 @@ public class EventCtrl implements EventSetter{
     public void filterFromExpenses() {
         expenseListFilter = 2;
         updateExpensesListParticipant();
+    }
+
+    public void handleEditEventName(){
+        String newName = eventNameTextField.getText();
+        event.setEventName(newName);
+        server.updateEvent(event.getInviteCode(), event);
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.setTitle(newName);
+        eventNameLabel.setText(newName);
+        eventNameLabel.setVisible(true);
+        editText.setVisible(true);
+        eventNameTextField.setVisible(false);
+        editName.setVisible(false);
+    }
+
+    public void handeEditText() {
+        eventNameLabel.setVisible(false);
+        editText.setVisible(false);
+        eventNameTextField.setVisible(true);
+        editName.setVisible(true);
     }
 }

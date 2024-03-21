@@ -31,6 +31,9 @@
 .radio-button {
     -fx-text-fill: #020202;
 }
+.image-button{
+    -fx-image: url("/icons/pencil.png");
+}
 /* Customize the appearance of buttons */
 .button {
     width: 100%;
