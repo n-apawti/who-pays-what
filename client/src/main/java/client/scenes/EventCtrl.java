@@ -133,12 +133,12 @@ public class EventCtrl implements EventSetter{
 
             //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
             //is not good in this method, should be moved
-//            CurrencyEnum cur = CurrencyEnum.USD; i did this just so i have a currency, in future will be taken from config file
+//            CurrencyEnum cur = CurrencyEnum.USD;
 //            double money = expense.getEuroCents();
 //            if(cur.equals(CurrencyEnum.USD)){
-//                money = money/server.USDToEUR();
+//                money = money/server.USDtoEURbyDate(expense.getDate());
 //            }else if(cur.equals(CurrencyEnum.CHF)){
-//                money = money/server.CHFToEUR();
+//                money = money/server.CHFtoEURbyDate(expense.getDate());
 //            }
 //            money = Math.round(money * 100.0) / 100.0;
 //            expense.setEuroCents(money);

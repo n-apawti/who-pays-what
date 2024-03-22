@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.LocalDate;
 import java.util.List;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
@@ -202,6 +203,24 @@ public class ServerUtils {
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER)
 				.path("exchange/chf")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double USDtoEURbyDate(LocalDate date){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/usd/"+date)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double CHFtoEURbyDate(LocalDate date){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/chf/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.get(Double.class);
