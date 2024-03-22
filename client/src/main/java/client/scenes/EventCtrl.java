@@ -23,6 +23,8 @@ import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
 import javax.swing.text.Element;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -134,11 +136,14 @@ public class EventCtrl implements EventSetter{
             //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
             //is not good in this method, should be moved
 //            CurrencyEnum cur = CurrencyEnum.USD;
+//            LocalDate expenseDate = expense.getDate();
+//            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 //            double money = expense.getEuroCents();
+//            double c = server.USDtoEURbyDate(date);
 //            if(cur.equals(CurrencyEnum.USD)){
-//                money = money/server.USDtoEURbyDate(expense.getDate());
+//                money = money/server.USDtoEURbyDate(date);
 //            }else if(cur.equals(CurrencyEnum.CHF)){
-//                money = money/server.CHFtoEURbyDate(expense.getDate());
+//                money = money/server.CHFtoEURbyDate(date);
 //            }
 //            money = Math.round(money * 100.0) / 100.0;
 //            expense.setEuroCents(money);

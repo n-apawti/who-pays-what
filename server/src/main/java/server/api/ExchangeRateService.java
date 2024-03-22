@@ -79,7 +79,7 @@ public class ExchangeRateService {
     public double converter(String cur, LocalDate date) {
         String apiKey = "0675204ed5f04c26a9469a5510af6a08";
         String formattedDate = date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-        String apiUrl = "https://open.er-api.com/v6/historical/" + formattedDate + "/USD";
+        String apiUrl = "https://openexchangerates.org/api/historical/" + formattedDate + ".json?app_id=" + apiKey+"&base=USD";
 
         try {
             // Make GET request to Open Exchange Rates API
@@ -100,14 +100,19 @@ public class ExchangeRateService {
 
             // Extract exchange rates
             JSONObject rates = jsonResponse.getJSONObject("rates");
-            double usdToEurRate = rates.getDouble("EUR");
-            double usdToChfRate = rates.getDouble("CHF");
+
+            double usdToEurRate = rates.getDouble("EUR"); // Example: USD to EUR rate
+            double eurToUsdRate = 1 / usdToEurRate; // Example: EUR to USD rate
+            double usdToChfRate = rates.getDouble("CHF"); // Example: USD to CHF rate
+            double chfToUsdRate = 1 / usdToChfRate; // Example: CHF to USD rate
+            double chfToEurRate = usdToEurRate / usdToChfRate; // Example: CHF to EUR rate
+
 
             // Now you can use the exchange rates to convert amounts as needed
-            if (cur.equals("EUR")) {
-                return 1 / usdToEurRate;
+            if (cur.equals("USD")) {
+                return usdToEurRate;
             } else if (cur.equals("CHF")) {
-                return 1 / usdToChfRate;
+                return chfToEurRate;
             } else {
                 return 0;
             }
@@ -119,12 +124,11 @@ public class ExchangeRateService {
     }
 
     @GetMapping("/usd/{date}")
-    public double usdToEur(@PathVariable("date") LocalDate date) {
-        return converter("EUR", date);
+    public double USDtoEURbyDate(@PathVariable String date) {
+        return converter("USD", LocalDate.parse(date));
     }
-
     @GetMapping("/chf/{date}")
-    public double chfToEur(@PathVariable("date") LocalDate date) {
-        return converter("CHF", date);
+    public double CHFToEURbyDate(@PathVariable String date) {
+        return converter("CHF", LocalDate.parse(date));
     }
 }

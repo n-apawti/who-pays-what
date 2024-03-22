@@ -208,7 +208,7 @@ public class ServerUtils {
 				.get(Double.class);
 	}
 
-	public double USDtoEURbyDate(LocalDate date){
+	public double USDtoEURbyDate(String date){
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER)
 				.path("exchange/usd/"+date)
@@ -217,7 +217,7 @@ public class ServerUtils {
 				.get(Double.class);
 	}
 
-	public double CHFtoEURbyDate(LocalDate date){
+	public double CHFtoEURbyDate(String date){
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER)
 				.path("exchange/chf/"+date)

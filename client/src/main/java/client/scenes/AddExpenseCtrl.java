@@ -309,10 +309,11 @@ public class AddExpenseCtrl implements EventSetter {
 
 //            ServerUtils.addExpense(eventCode, expense);
             //everytime we add expense to DB first convert to EUR the amount
+            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             if(currency.equals(CurrencyEnum.USD)){
-                money = (double) (amountDouble * server.USDToEUR());
+                money = (double) (amountDouble * server.USDtoEURbyDate(date));
             }else if(currency.equals(CurrencyEnum.CHF)){
-                money = (double) (amountDouble * server.CHFToEUR());
+                money = (double) (amountDouble * server.CHFtoEURbyDate(date));
             }
             expense.setEuroCents(money);
             server.addExpense(eventCode, expense);
