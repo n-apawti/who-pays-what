@@ -2,6 +2,8 @@ package utils;
 
 import client.utils.ServerUtils;
 import commons.Event;
+import commons.Participant;
+import commons.finance.Expense;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.client.WebTarget;
@@ -11,16 +13,13 @@ import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class)
-@AutoConfigureMockMvc
+
 public class ServerUtilsTest {
 
     private Client mockClient;
@@ -59,7 +58,117 @@ public class ServerUtilsTest {
         Assertions.assertEquals(expectedEvents, actualEvents);
     }
 
+    @Test
+    public void testGetEvent() {
+        // Mocking the response from the server
+        Event expectedEvent = new Event("Event 1");
+        expectedEvent.setInviteCode("eventCode");
 
+        // Stubbing the readEntity method to return the expected event
+        when(mockResponse.readEntity(new GenericType<Event>() {})).thenReturn(expectedEvent);
+
+        // Stubbing the get method to return the mocked response
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(Response.class))
+                .thenReturn(mockResponse);
+        // Calling the method under test
+        Event actualEvent = serverUtils.getEvent("eventCode");
+
+        // Asserting the result
+        Assertions.assertEquals(expectedEvent, actualEvent);
+    }
+
+    @Test
+    public void testAddEvent() {
+        Event event = new Event("Event 1");
+        Event expectedEvent = new Event("Event 1");
+        expectedEvent.setInviteCode("eventCode");
+
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .post(any(), eq(Event.class)))
+                .thenReturn(expectedEvent);
+
+        Event actualEvent = serverUtils.addEvent(event);
+
+        Assertions.assertEquals(expectedEvent, actualEvent);
+    }
+
+    @Test
+    public void testRemoveEvent() {
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .delete())
+                .thenReturn(mockResponse);
+
+        Response actualResponse = serverUtils.removeEvent("eventCode");
+
+        Assertions.assertEquals(mockResponse, actualResponse);
+    }
+
+    @Test
+    public void testUpdateEvent() {
+        Event event = new Event("Event 1");
+        Event expectedEvent = new Event("Event 1");
+        expectedEvent.setInviteCode("eventCode");
+
+        // Stubbing for the PUT request
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .put(any(), eq(Response.class))) // Stubbing the PUT request
+                .thenReturn(mockResponse);
+
+        // Stubbing for the response
+        when(mockResponse.getStatus()).thenReturn(200); // Stubbing the HTTP status code
+        when(mockResponse.readEntity(Event.class)).thenReturn(expectedEvent); // Stubbing the response entity
+
+        Event actualEvent = serverUtils.updateEvent("eventCode", event);
+
+        Assertions.assertEquals(expectedEvent, actualEvent);
+    }
+
+    @Test
+    public void testAddParticipant(){
+        Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
+        Event event = new Event("Event 1");
+        event.setInviteCode("test");
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .post(any(), eq(Participant.class)))
+                .thenReturn(testParticipant);
+
+        Participant actualParticipant = serverUtils.addParticipant(event.getInviteCode(),testParticipant);
+        Assertions.assertEquals(actualParticipant, testParticipant);
+    }
+
+    @Test
+    public void testAddExpense(){
+        Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
+        List<Participant> testList = List.of(testParticipant, new Participant("Nathaniel", "tompealuca20@gmail.com", "RO123456789", "INGB123456789"));
+        Event event = new Event("Event 1");
+        event.setInviteCode("eventCode");
+       Expense testExpense = new Expense(10,testParticipant, LocalDate.now(),testList);
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .post(any(), eq(Expense.class)))
+                .thenReturn(testExpense);
+
+        Expense actualExpense = serverUtils.addExpense(event.getInviteCode(), testExpense);
+        Assertions.assertEquals(testExpense, actualExpense);
+    }
 
 
 }
