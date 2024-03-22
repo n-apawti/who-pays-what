@@ -29,10 +29,10 @@ public class ServerUtilsTest {
     private ServerUtils serverUtils;
 
 
-   @BeforeEach
+    @BeforeEach
     public void setUp() {
         //mockClient = mock(Client.class);
-       mockClient = mock(Client.class);
+        mockClient = mock(Client.class);
         mockWebTarget = mock(WebTarget.class);
         mockBuilder = mock(Invocation.Builder.class);
         mockResponse = mock(Response.class);
@@ -43,6 +43,7 @@ public class ServerUtilsTest {
         when(mockWebTarget.request(MediaType.APPLICATION_JSON)).thenReturn(mockBuilder);
         when(mockBuilder.accept(MediaType.APPLICATION_JSON)).thenReturn(mockBuilder);
     }
+
     @Test
     public void testGetEvents() {
         List<Event> expectedEvents = List.of(new Event("Event 1"), new Event("Event 2"), new Event("Event 3"));
@@ -50,7 +51,8 @@ public class ServerUtilsTest {
                 .path(anyString())
                 .request(MediaType.APPLICATION_JSON)
                 .accept(MediaType.APPLICATION_JSON)
-                .get(new GenericType<List<Event>>() {}))
+                .get(new GenericType<List<Event>>() {
+                }))
                 .thenReturn(expectedEvents);
 
         List<Event> actualEvents = serverUtils.getEvents();
@@ -65,7 +67,8 @@ public class ServerUtilsTest {
         expectedEvent.setInviteCode("eventCode");
 
         // Stubbing the readEntity method to return the expected event
-        when(mockResponse.readEntity(new GenericType<Event>() {})).thenReturn(expectedEvent);
+        when(mockResponse.readEntity(new GenericType<Event>() {
+        })).thenReturn(expectedEvent);
 
         // Stubbing the get method to return the mocked response
         when(mockWebTarget
@@ -137,7 +140,7 @@ public class ServerUtilsTest {
     }
 
     @Test
-    public void testAddParticipant(){
+    public void testAddParticipant() {
         Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
         Event event = new Event("Event 1");
         event.setInviteCode("test");
@@ -148,17 +151,17 @@ public class ServerUtilsTest {
                 .post(any(), eq(Participant.class)))
                 .thenReturn(testParticipant);
 
-        Participant actualParticipant = serverUtils.addParticipant(event.getInviteCode(),testParticipant);
+        Participant actualParticipant = serverUtils.addParticipant(event.getInviteCode(), testParticipant);
         Assertions.assertEquals(actualParticipant, testParticipant);
     }
 
     @Test
-    public void testAddExpense(){
+    public void testAddExpense() {
         Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
         List<Participant> testList = List.of(testParticipant, new Participant("Nathaniel", "tompealuca20@gmail.com", "RO123456789", "INGB123456789"));
         Event event = new Event("Event 1");
         event.setInviteCode("eventCode");
-       Expense testExpense = new Expense(10,testParticipant, LocalDate.now(),testList);
+        Expense testExpense = new Expense(10, testParticipant, LocalDate.now(), testList);
         when(mockWebTarget
                 .path(anyString())
                 .request(MediaType.APPLICATION_JSON)
