@@ -19,8 +19,14 @@ import java.util.Map;
 import static com.google.inject.Guice.createInjector;
 
 public class ContactDetailsCtrl implements EventSetter {
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+    @Inject
+    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
     @FXML
     private TextField nameTextField;
     @FXML
@@ -33,8 +39,6 @@ public class ContactDetailsCtrl implements EventSetter {
     private String eventCode;
     private Event event;
 
-    @Inject
-    ServerUtils server;
 
     // Setter method for user input
     @Override
@@ -65,6 +69,7 @@ public class ContactDetailsCtrl implements EventSetter {
         String bic = bicTextField.getText();
         Map<String, Long> debts = new HashMap<>();
 
+        Event event1 = new Event();
         // Check if any of the fields are empty
         if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
             // Display an error message informing the user that all fields are required
@@ -74,23 +79,31 @@ public class ContactDetailsCtrl implements EventSetter {
             alert.setContentText("All contact fields are required.");
             alert.showAndWait();
         } else {
-            if(server.getEvent(eventCode) == null){
-                server.addEvent(event);
-            }
-            eventCode = event.getInviteCode();
+
+//            if(server.getEvent(eventCode) == null){
+//                server.addEvent(event);
+//            }
+//            eventCode = event.getInviteCode();
+
             Participant participant = new Participant(name, email, iban, bic, debts);
 
 //            ServerUtils.addParticipant(eventCode, participant);
-            server.addParticipant(eventCode, participant);
-            this.event = server.getEvent(eventCode);
+            server.addParticipant(mainCtrl.getEventCode(), participant);
+            server.getEvent(eventCode);
 
             System.out.println(name);
             System.out.println(email);
             System.out.println(iban);
             System.out.println(bic);
 
+            nameTextField.setText(null);
+            emailTextField.setText(null);
+            ibanTextField.setText(null);
+            bicTextField.setText(null);
+
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);
+
         }
 
         // Pass contact details to the Event page and add the person as a Participant
@@ -100,37 +113,7 @@ public class ContactDetailsCtrl implements EventSetter {
 
 
     private void navigateToEventPage(String selectedEvent) {
-        try {
-            // Load the Event page FXML file
-            var eventPageRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-
-            // Get the controller instance of the Event page
-            EventCtrl eventPageController = (EventCtrl) eventPageRoot.getKey();
-
-            // Pass information about the selected event to the Event page controller
-            eventPageController.setEventName(selectedEvent);
-            eventPageController.setEvent(event);
-            eventPageController.setEventCode(eventCode);
-            eventPageController.initializee();
-
-            // Create a new scene with the loaded root node
-            var eventPageScene = new Scene(eventPageRoot.getValue());
-
-            // Get the stage from the current scene
-            var stage = (Stage) nameTextField.getScene().getWindow();
-            eventPageScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(eventPageScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle(selectedEvent);
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showEventScreen();
     }
 
     @FXML
@@ -142,32 +125,7 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     private void navigateToStartPage() {
-        try {
-            // Load the Event page FXML file
-            var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-
-            // Get the controller instance of the Event page
-            StartScreenCtrl startScreenCtrl = (StartScreenCtrl) startScreenRoot.getKey();
-
-            // Create a new scene with the loaded root node
-            var startScreenScene = new Scene(startScreenRoot.getValue());
-            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-
-            // Get the stage from the current scene
-            var stage = (Stage) nameTextField.getScene().getWindow();
-
-            // Set the new scene to the stage
-            stage.setScene(startScreenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Start Page");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showStartScreen();
     }
 
 }

@@ -24,9 +24,15 @@ import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
 
-public class AddExpenseCtrl implements EventSetter {
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+public class AddExpenseCtrl {
+    @Inject
+    public AddExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
 
     @FXML
     private ChoiceBox<String> payerChoiceBox;
@@ -67,32 +73,15 @@ public class AddExpenseCtrl implements EventSetter {
     private List<Participant> participantsList;
     private List<Participant> beneficiaries;
 
-    @Inject
-    ServerUtils server;
-
-    @Override
-    public void setEvent(Event event) {
-        this.event = event;
-        // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(event);
-    }
-
-    @Override
-    public void setEventName(String userInput) {
-        this.eventName = userInput;
-        // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(eventName);
-    }
-
-    @Override
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
     }
 
-    public void initializeExpense() {
+    public void refresh() {
         System.out.println("ADDING EXPENSE");
+        event = server.getEvent(mainCtrl.getEventCode());
         this.participantsList = event.getParticipants();
         List<String> payerList = new ArrayList<>();
         this.beneficiaries = new ArrayList<>();
@@ -309,7 +298,7 @@ public class AddExpenseCtrl implements EventSetter {
 
 //            ServerUtils.addExpense(eventCode, expense);
 
-            server.addExpense(eventCode, expense);
+            server.addExpense(mainCtrl.getEventCode(), expense);
             this.event = server.getEvent(eventCode);
 
             System.out.println("Hello");
@@ -334,36 +323,7 @@ public class AddExpenseCtrl implements EventSetter {
 
     @FXML
     private void handleBackToEventPageExpense() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-
-            EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
-
-            // Pass information about the selected event to the Event page controller
-            eventPageController.setEventName(eventName);
-            eventPageController.setEvent(event);
-            eventPageController.setEventCode(eventCode);
-            eventPageController.initializee();
-
-            // Create a new scene with the loaded root node
-            var screenScene = new Scene(screenRoot.getValue());
-            screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(screenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle(eventName);
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showEventScreen();
     }
 }
 

@@ -2,6 +2,8 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
@@ -19,9 +21,16 @@ import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
 
-public class EventCtrl implements EventSetter{
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+public class EventCtrl {
+    @Inject
+    public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
+
     @FXML
     public ToggleButton toggleExpense1;
     @FXML
@@ -42,10 +51,16 @@ public class EventCtrl implements EventSetter{
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
+
+
+
     // Method to initialize the controller
 
-    public void initializee() {
+    public void refresh() {
+        this.event = server.getEvent(mainCtrl.getEventCode());
+
         // Retrieve participant names from the database
+
         this.participants = event.getParticipants();
 
         filterAllExpenses();
@@ -114,135 +129,59 @@ public class EventCtrl implements EventSetter{
         expenseListView.setItems(expenses);
     }
 
-    @Override
-    public void setEvent(Event updatedEvent) {
-        this.event = updatedEvent;
-    }
 
-    @Override
-    public void setEventName(String selectedEvent) {
-        System.out.println(selectedEvent);
-        this.eventName = selectedEvent;
-    }
-
-    @Override
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
-        System.out.println(eventCode);
-    }
 
     @FXML
     private void handleBackToStartScreen() {
-        handleButton("StartScreen.fxml", "Start Screen", StartScreenCtrl.class);
+        mainCtrl.showStartScreen();
     }
 
     @FXML
     private void handleInvitation() {
-        handleButton("Invite.fxml", "Invitation", InviteCtrl.class);
+        mainCtrl.showInviteScreen();
     }
 
     @FXML
     private void handleAddParticipant() {
-        handleButton("ContactDetails.fxml", "Add Participant", ContactDetailsCtrl.class);
+        mainCtrl.showContactDetailsScreen();
     }
 
     @FXML
     private void handleAddExpense() {
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var addExpensePageRoot = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
-
-            // Get the controller instance from the loaded FXML file
-            AddExpenseCtrl controller = (AddExpenseCtrl) addExpensePageRoot.getKey();
-
-            // Pass the user input to the DetailOverview controller
-            controller.setEventCode(event.getInviteCode());
-            controller.setEventName(event.getEventName());
-            controller.setEvent(event);
-            controller.initializeExpense();
-
-
-            // Create a new scene with the loaded root node
-            var screenScene = new Scene(addExpensePageRoot.getValue());
-            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(screenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Add Expense");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showAddExpenseScreen();
     }
 
     @FXML
     private void handleOpenDebts() {
-//        handleButton("OpenDebts.fxml", "Open Debts", OpenDebtsCtrl.class);
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var screenRoot = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
-
-            // Get the controller instance from the loaded FXML file
-            OpenDebtsCtrl controller = screenRoot.getKey();
-
-            // Pass the user input to the DetailOverview controller
-            controller.setEventCode(event.getInviteCode());
-            controller.setEventName(event.getEventName());
-            controller.setEvent(event);
-            controller.initializee();
-
-            // Create a new scene with the loaded root node
-            var screenScene = new Scene(screenRoot.getValue());
-            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(screenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Open Debts");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showOpenDebtsScreen();
     }
 
-    private void handleButton(String file, String title, Class<? extends EventSetter> className) {
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            var screenRoot = FXML.load(className, "client", "scenes", file);
-
-            EventSetter controller = screenRoot.getKey();
-
-            controller.setEventCode(event.getInviteCode());
-            controller.setEventName(event.getEventName());
-            controller.setEvent(event);
-
-
-            var screenScene = new Scene(screenRoot.getValue());
-            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            stage.setScene(screenScene);
-
-            stage.setTitle(title);
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+//    private void handleButton(String file, String title, Class<? extends EventSetter> className) {
+//        Stage stage = (Stage) backButton.getScene().getWindow();
+//
+//        try {
+//            var screenRoot = FXML.load(className, "client", "scenes", file);
+//
+//            EventSetter controller = screenRoot.getKey();
+//
+//            controller.setEventCode(event.getInviteCode());
+//            controller.setEventName(event.getEventName());
+//            controller.setEvent(event);
+//
+//
+//            var screenScene = new Scene(screenRoot.getValue());
+//            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+//
+//            stage.setScene(screenScene);
+//
+//            stage.setTitle(title);
+//
+//            // Show the stage
+//            stage.show();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
 
 
     public void filterAllExpenses() {

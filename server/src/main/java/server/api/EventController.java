@@ -69,9 +69,9 @@ public class EventController {
     @PostMapping(path = {"", "/"})
     public ResponseEntity<Event> addEvent(@RequestBody Event event) {
 
-//        do {
-//            event.setInviteCode(RandomStringUtils.randomAlphanumeric(6));
-//        } while (eventRepo.existsByInviteCode(event.getInviteCode()));
+        do {
+            event.setInviteCode(RandomStringUtils.randomAlphanumeric(6));
+        } while (eventRepo.existsByInviteCode(event.getInviteCode()));
 
         Event saved = eventRepo.save(event);
         return ResponseEntity.ok(saved);

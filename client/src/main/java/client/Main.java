@@ -15,9 +15,9 @@
  */
 package client;
 
-import client.scenes.MainCtrl;
-import client.scenes.StartScreenCtrl;
+import client.scenes.*;
 import client.utils.ServerUtils;
+import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import javafx.application.Application;
@@ -25,6 +25,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -32,25 +33,26 @@ public class Main extends Application {
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
-
+    private static ResourceBundle bundle;
     @Inject
     ServerUtils server;
 
-
-
     /**
      * Main method
+     *
      * @param args
      * @throws URISyntaxException
      * @throws IOException
      */
     public static void main(String[] args) throws URISyntaxException, IOException {
-        //System.out.println(server.getEvents());
+//        Configuration configuration = INJECTOR.getInstance(Configuration.class);
+//        bundle = ResourceBundle.getBundle("bundle");
         launch();
     }
 
     /**
      * Method to start the application
+     *
      * @param primaryStage
      * @throws IOException
      */
@@ -60,11 +62,22 @@ public class Main extends Application {
 //        var overview = FXML.load(QuoteOverviewCtrl.class, "client", "scenes", "QuoteOverview.fxml");
 //        var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
 
+        // Load your FXML file using FXML.load method
 
         var overview = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-        // Load your FXML file using FXML.load method
+        var eventPageRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
+        var addExpense = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+        var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
+        var contactDetails = FXML.load(ContactDetailsCtrl .class, "client", "scenes", "ContactDetails.fxml");
+        var admin = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
+        var adminPassword = FXML.load(AdminPasswordCtrl.class, "client", "scenes", "AdminPasswordPage.fxml");
+        var invite = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
+        var userSettings = FXML.load(UserSettingsCtrl.class, "client", "scenes", "UserSettings.fxml");
+
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-        mainCtrl.initialize(primaryStage, overview);
+
+
+        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
 
 
 //        var scene = new Scene(overview.getValue());
