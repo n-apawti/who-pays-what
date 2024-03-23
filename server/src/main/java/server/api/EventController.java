@@ -38,6 +38,7 @@ public class EventController {
      * @return List of all the events in the repository
      */
     @GetMapping(path = {"", "/"})
+    @ResponseBody
     public List<Event> getAllEvents() {
         return eventRepo.findAll();
     }
@@ -49,6 +50,7 @@ public class EventController {
      * @return Bad request if it doesn't exist, otherwise returns the Event
      */
     @GetMapping("/{inviteCode}")
+    @ResponseBody
     public ResponseEntity<Event> getEvent(@PathVariable("inviteCode")
                                           String inviteCode) {
 

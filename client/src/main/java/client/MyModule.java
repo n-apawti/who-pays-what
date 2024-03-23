@@ -22,6 +22,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
+import jakarta.ws.rs.client.ClientBuilder;
 
 public class MyModule implements Module {
 
@@ -34,6 +35,6 @@ public class MyModule implements Module {
         binder.bind(MainCtrl.class).in(Scopes.SINGLETON);
         binder.bind(AddQuoteCtrl.class).in(Scopes.SINGLETON);
         binder.bind(QuoteOverviewCtrl.class).in(Scopes.SINGLETON);
-        binder.bind(ServerUtils.class).toInstance(new ServerUtils());
+        binder.bind(ServerUtils.class).toInstance(new ServerUtils(ClientBuilder.newClient()));
     }
 }
