@@ -45,27 +45,15 @@ public class AdminPasswordCtrl {
      * Method to initialize the controller
      */
     @FXML
-    public void initialize() {
-        passwordEmptyWarning.setVisible(false);
-        passwordWrongWarning.setVisible(false);
-
-        passwordCode = RandomStringUtils.randomAlphanumeric(8);
-        System.out.println(passwordCode);
-        password.setOnKeyPressed(event -> {
-            if (event.getCode().equals(KeyCode.ENTER)) {
-                handleAdmin(null);
-            }
-        });
-    }
-
     public void refresh(){
-        password.setText(null);
         passwordCode =  RandomStringUtils.randomAlphanumeric(8);
         System.out.println(passwordCode);
         password.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleAdmin(null);
             }});
+        passwordEmptyWarning.setVisible(false);
+        passwordWrongWarning.setVisible(false);
     }
 
 

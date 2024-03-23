@@ -56,16 +56,15 @@ public class StartScreenCtrl {
 
         List<String> recentEvents = new ArrayList<>();
 
-        createWarning.setVisible(false);
-        joinWarning.setVisible(false);
-        // Populate the ListView with the recent events
-
         // the recent events are not user specific so we need to improve this
         recentEventsList.addAll(server.getEvents());
         for (Event event : recentEventsList) {
             recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
+
+        createWarning.setVisible(false);
+        joinWarning.setVisible(false);
     }
 
     public void refresh() {
@@ -77,9 +76,11 @@ public class StartScreenCtrl {
             recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
-        createTextField.setText(null);
-        joinTextField.setText(null);
+        createTextField.setText("");
+        joinTextField.setText("");
 
+        createWarning.setVisible(false);
+        joinWarning.setVisible(false);
     }
 
     @FXML
@@ -115,15 +116,16 @@ public class StartScreenCtrl {
     }
 
     private void navigateCreateToContactDetailPage() {
-
         String userInput = createTextField.getText();
 
 //        Event userEvent = new Event(userInput);
+        ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
 
-        mainCtrl.getContactDetailsCtrl().setCreate(true);
-        mainCtrl.getContactDetailsCtrl().setEventName(userInput);
+        contactDetailsCtrl.setCreate(true);
+        contactDetailsCtrl.setEventName(userInput);
 //        mainCtrl.setEventCode(userEvent.getInviteCode());
 
+        contactDetailsCtrl.refresh();
         mainCtrl.showContactDetailsScreen();
     }
 
@@ -137,14 +139,15 @@ public class StartScreenCtrl {
             navigateJoinToContactDetailPage();
         }
     }
+
     @FXML
     private void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
-    private void navigateToSettingsPage(){
+
+    private void navigateToSettingsPage() {
         Stage stage = (Stage) settings.getScene().getWindow();
         try {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
             //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
             Parent settingsRoot = loader.load();

@@ -31,14 +31,14 @@ public class MainCtrl {
     private Stage primaryStage;
 
     private StartScreenCtrl startScreenCtrl;
-    private EventCtrl eventCtrl;
-    private AddExpenseCtrl addExpenseCtrl;
-    private OpenDebtsCtrl openDebtsCtrl;
-    private UserSettingsCtrl userSettingsCtrl;
-    private AdminCtrl adminCtrl;
-    private AdminPasswordCtrl adminPasswordCtrl;
-    private ContactDetailsCtrl contactDetailsCtrl;
-    private InviteCtrl inviteCtrl;
+    EventCtrl eventCtrl;
+    AddExpenseCtrl addExpenseCtrl;
+    OpenDebtsCtrl openDebtsCtrl;
+    UserSettingsCtrl userSettingsCtrl;
+    AdminCtrl adminCtrl;
+    AdminPasswordCtrl adminPasswordCtrl;
+    ContactDetailsCtrl contactDetailsCtrl;
+    InviteCtrl inviteCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
@@ -73,12 +73,6 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    /**
-     * Method to initialize the main controller
-     * @param primaryStage
-     * @param startScreen
-     */
-    public void initialize(Stage primaryStage, Pair<StartScreenCtrl, Parent> startScreen) {
     public void showEventScreen() {
         primaryStage.setTitle("Events");
         primaryStage.setScene(eventScreen);
@@ -197,6 +191,7 @@ public class MainCtrl {
         primaryStage.setScene(startScreen);
 //      startScreenCtrl.refresh();
     }
+
 
 //    /**
 //     * Method to show the add

@@ -1,23 +1,15 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import static com.google.inject.Guice.createInjector;
 
 public class ContactDetailsCtrl implements EventSetter {
     @Inject
@@ -54,11 +46,8 @@ public class ContactDetailsCtrl implements EventSetter {
     private long participantId;
     private String origin = "";
 
-    @Inject
-    ServerUtils server;
-
     @FXML
-    public void initialize(){
+    public void refresh(){
         nameWarning.setVisible(false);
         emailWarning.setVisible(false);
         ibanWarning.setVisible(false);

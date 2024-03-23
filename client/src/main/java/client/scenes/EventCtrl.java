@@ -126,11 +126,14 @@ public class EventCtrl {
         if (selectedIndex >= 0 && selectedIndex < participants.size()) {
             Participant selectedParticipant = participants.get(selectedIndex);
 
-            mainCtrl.getContactDetailsCtrl().setEventName(event.getEventName());
-            mainCtrl.getContactDetailsCtrl().setEvent(event);
-            mainCtrl.getContactDetailsCtrl().setParticipantDetails(selectedParticipant);
-            mainCtrl.getContactDetailsCtrl().setOrigin("Event");
-            mainCtrl.getContactDetailsCtrl().setEdit(true);
+            ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
+
+            contactDetailsCtrl.setEventName(event.getEventName());
+            contactDetailsCtrl.setEvent(event);
+            contactDetailsCtrl.setParticipantDetails(selectedParticipant);
+            contactDetailsCtrl.setOrigin("Event");
+            contactDetailsCtrl.setEdit(true);
+            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
             // Handle the case where no item is selected or the selected index is out of bounds
@@ -205,6 +208,7 @@ public class EventCtrl {
 
     @FXML
     private void handleAddParticipant() {
+        mainCtrl.getContactDetailsCtrl().refresh();
         mainCtrl.showContactDetailsScreen();
     }
 
