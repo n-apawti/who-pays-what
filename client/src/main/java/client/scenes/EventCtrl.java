@@ -13,7 +13,6 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -72,7 +71,9 @@ public class EventCtrl {
     private Button editText;
 
     // Method to initialize the controller
+    public void initialize(){
 
+    }
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
 
@@ -94,6 +95,8 @@ public class EventCtrl {
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
         participantComboBox2.setItems(participantNames);
+        participantComboBox2.setOnAction(event -> handleEditParticipant());
+        System.out.println("bruh");
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
@@ -104,7 +107,7 @@ public class EventCtrl {
             }
         });
 
-        participantComboBox2.setOnAction(event -> handleEditParticipant());
+
 
         toggleExpenseFilter = new ToggleGroup();
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
@@ -119,16 +122,21 @@ public class EventCtrl {
 
     @FXML
     private void handleEditParticipant() {
-        Participant selectedParticipant = participants.get(participantComboBox2.getSelectionModel().getSelectedIndex());
-        Stage stage = (Stage) backButton.getScene().getWindow();
+        int selectedIndex = participantComboBox2.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0 && selectedIndex < participants.size()) {
+            Participant selectedParticipant = participants.get(selectedIndex);
 
-        ContactDetailsCtrl controller = mainCtrl.getContactDetailsCtrl();
-        controller.setEventName(event.getEventName());
-        controller.setEvent(event);
-        controller.setParticipantDetails(selectedParticipant);
-        controller.setOrigin("Event");
-        controller.setEdit(true);
-        mainCtrl.showContactDetailsScreen();
+            mainCtrl.getContactDetailsCtrl().setEventName(event.getEventName());
+            mainCtrl.getContactDetailsCtrl().setEvent(event);
+            mainCtrl.getContactDetailsCtrl().setParticipantDetails(selectedParticipant);
+            mainCtrl.getContactDetailsCtrl().setOrigin("Event");
+            mainCtrl.getContactDetailsCtrl().setEdit(true);
+            mainCtrl.showContactDetailsScreen();
+        } else {
+            // Handle the case where no item is selected or the selected index is out of bounds
+            // You can show a message or handle it in another appropriate way
+            return;
+        }
     }
     private void updateExpensesChooseBox(String name) {
         toggleExpense2.setText("From " + name);

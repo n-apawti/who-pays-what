@@ -117,7 +117,7 @@ public class ContactDetailsCtrl implements EventSetter {
             }else {
                 server.addParticipant(mainCtrl.getEventCode(), participant);
             }
-            this.event = server.getEvent(eventCode);
+            this.event = server.getEvent(mainCtrl.getEventCode());
 
             System.out.println(name);
             System.out.println(email);
