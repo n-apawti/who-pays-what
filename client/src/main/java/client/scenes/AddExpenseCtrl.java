@@ -116,7 +116,7 @@ public class AddExpenseCtrl {
             {
                 add("EUR");
                 add("USD");
-                add("GBP");
+                add("CHF");
             }
         };
 
@@ -298,7 +298,7 @@ public class AddExpenseCtrl {
         Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
         double amountDouble = Double.parseDouble(amountString);
         CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
-        long money = (long) amountDouble;
+        double money = (double) amountDouble;
 
         if (!isValidPayer(payer) || !isValidExpenseDescription(expenseDescription) || !isValidAmount(amountString) || !isValidCurrency(currencyString) ||
                 !isValidDate(expenseDate) || !isValidSplitType() || !isValidBeneficiarySplit(selectedBeneficiariesList)){
@@ -321,8 +321,15 @@ public class AddExpenseCtrl {
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
-
-            server.addExpense(mainCtrl.getEventCode(), expense);
+            //everytime we add expense to DB first convert to EUR the amount
+            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            if(currency.equals(CurrencyEnum.USD)){
+                money = (double) (amountDouble * server.USDtoEURbyDate(date));
+            }else if(currency.equals(CurrencyEnum.CHF)){
+                money = (double) (amountDouble * server.CHFtoEURbyDate(date));
+            }
+            expense.setEuroCents(money);
+            server.addExpense(eventCode, expense);
             this.event = server.getEvent(eventCode);
 
             System.out.println("Hello");

@@ -45,11 +45,14 @@ public class StartScreenCtrl {
 
     @FXML
     private Button admin;
+    @FXML
+    private Button settings;
 
     @FXML
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
+
         List<String> recentEvents = new ArrayList<>();
 
         promptLabel.setVisible(false);

@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.LocalDate;
 import java.util.List;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
@@ -166,6 +167,20 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
+	public Participant updateParticipant(String eventCode,long participantId, Participant participant) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.put(Entity.entity(participant, APPLICATION_JSON), Participant.class);
+	}
+	public Participant removeParticipant(String eventCode, long participantId) {
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.delete(Participant.class);
+	}
 
 	public Expense addExpense(String eventCode, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
@@ -173,5 +188,41 @@ public class ServerUtils {
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
+	}
+
+	public double USDToEUR() {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/usd")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double CHFToEUR() {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/chf")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double USDtoEURbyDate(String date){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/usd/"+date)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
+	}
+
+	public double CHFtoEURbyDate(String date){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("exchange/chf/"+date)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(Double.class);
 	}
 }

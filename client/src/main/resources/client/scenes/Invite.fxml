@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.InviteCtrl">
    <children>
@@ -21,6 +21,7 @@
       </Text>
       <TextField layoutX="183.0" layoutY="200.0" prefHeight="82.0" prefWidth="234.0" />
       <Button layoutX="341.0" layoutY="293.0" mnemonicParsing="false" text="Send invites" />
-      <Button fx:id = "backButton" layoutX="34.0" layoutY="27.0" mnemonicParsing="false" text="Back to event page" onAction="#handleBackToEventPage" />
+      <Button fx:id="backButton" layoutX="34.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleBackToEventPage" text="Back to event page" />
+      <Label fx:id="inviteLabel" layoutX="259.0" layoutY="112.0" prefHeight="25.0" prefWidth="80.0" />
    </children>
 </AnchorPane>
