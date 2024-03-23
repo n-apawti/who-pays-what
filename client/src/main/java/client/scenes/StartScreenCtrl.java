@@ -77,7 +77,8 @@ public class StartScreenCtrl {
             String selectedEvent = recentEventsListView.getSelectionModel().getSelectedItem();
 
             // Navigate to the Event page, passing information about the selected event
-            mainCtrl.setEventCode(selectedEvent);
+            String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+            mainCtrl.setEventCode(invitecode);
             mainCtrl.showEventScreen();
         }
     }
@@ -136,8 +137,8 @@ public class StartScreenCtrl {
     @FXML
     private void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
-
-        navigateToAdminPasswordPage();
+        mainCtrl.showAdminScreen();
+//        navigateToAdminPasswordPage();
     }
 
     /**

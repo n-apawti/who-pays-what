@@ -17,14 +17,18 @@ import javafx.scene.layout.VBox;
 
 import static com.google.inject.Guice.createInjector;
 
-public class DebtElementCtrl implements EventSetter {
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+public class DebtElementCtrl {
+//    @Inject
+//    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
+//        this.server = server;
+//        this.mainCtrl = mainCtrl;
+//    }
+
+    private ServerUtils server;
+    private MainCtrl mainCtrl;
     private Participant participant1;
     private Participant participant2;
     private Event event;
-    private String eventCode;
-    private String eventName;
 
     private String subText;
 
@@ -51,10 +55,16 @@ public class DebtElementCtrl implements EventSetter {
 
     @FXML
     private Label mainText;
-    @Inject
-    ServerUtils server;
+    @FXML
+    public void initialize(){
+        System.out.println("bruh");
+    }
 
-    public void setUp() {
+    public void DebtElementCtrl(){
+
+    }
+    public void refresh() {
+        event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
         if (participant1 != null
                 && participant2 != null
@@ -94,8 +104,9 @@ public class DebtElementCtrl implements EventSetter {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), (long) 0);
-        server.updateEvent(eventCode, event);
+        participant1.getDebts().put(participant2.getName(), 0L);
+        participant2.getDebts().put(participant1.getName(), 0L);
+        server.updateEvent(mainCtrl.getEventCode(), event);
     }
 
 
@@ -215,19 +226,15 @@ public class DebtElementCtrl implements EventSetter {
         this.mainText = textLabel;
     }
 
-    @Override
     public void setEvent(Event event) {
         this.event = event;
     }
 
-    @Override
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
+    public void setServer(ServerUtils server) {
+        this.server = server;
     }
 
-    @Override
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
+    public void setMainCtrl(MainCtrl mainCtrl) {
+        this.mainCtrl = mainCtrl;
     }
-
 }

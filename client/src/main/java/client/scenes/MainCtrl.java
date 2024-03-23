@@ -96,9 +96,16 @@ public class MainCtrl {
     public void showOpenDebtsScreen() {
         primaryStage.setTitle("Open debts");
         primaryStage.setScene(openDebtsScreen);
+        openDebtsCtrl.refresh();
         primaryStage.show();
     }
 
+    public void showAdminScreen() {
+        primaryStage.setTitle("Admin");
+        primaryStage.setScene(adminScreen);
+
+        primaryStage.show();
+    }
 
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
@@ -136,7 +143,7 @@ public class MainCtrl {
         adminPasswordScreen = new Scene(adminPasswordPair.getValue());
 
         inviteCtrl = invitePair.getKey();
-        inviteScreen= new Scene(invitePair.getValue());
+        inviteScreen = new Scene(invitePair.getValue());
 
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());

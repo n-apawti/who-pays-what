@@ -56,59 +56,43 @@ public class OpenDebtsCtrl {
 
     @FXML
     void handleBackToEventPageDebts() {
+        scrollVbox.getChildren().clear();
+        scrollVbox.requestLayout();
         mainCtrl.showEventScreen();
-//        Stage stage = (Stage) backButton.getScene().getWindow();
-//        try {
-//            var screenRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-//
-//            EventCtrl eventPageController = (EventCtrl) screenRoot.getKey();
-//
-//            eventPageController.setEventName(eventName);
-//            eventPageController.setEvent(event);
-//            eventPageController.setEventCode(eventCode);
-//            eventPageController.initializee();
-//
-//            var screenScene = new Scene(screenRoot.getValue());
-//            screenScene.getStylesheets().add(EventCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-//
-//            stage.setScene(screenScene);
-//
-//            stage.setTitle(eventName);
-//
-//            // Show the stage
-//            stage.show();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
     }
 
 
     @FXML
-    public void initializee() throws IOException {
+    public void refresh() {
 //        ResourceBundle resourceBundle = ResourceBundle.getBundle();
         event = server.getEvent(mainCtrl.getEventCode());
         if (event != null && event.getParticipants() != null) {
             for (Participant p : event.getParticipants()) {
                 p.getDebts().forEach((name, debt) -> {
                     if (debt > 0) {
-                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-                        Parent customElementRoot;
-                        try {
-                            customElementRoot = loader.load();
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
+                        if (!name.equals(p.getName())) {
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+                            Parent customElementRoot;
+                            try {
+                                customElementRoot = loader.load();
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                            DebtElementCtrl controller = loader.getController();
+                            controller.setParticipant1(p);
+                            controller
+                                    .setParticipant2(
+                                            event.getParticipants().stream()
+                                                    .filter(x -> x.getName().equals(name))
+                                                    .toList()
+                                                    .getFirst());
+                            controller.setServer(server);
+                            controller.setMainCtrl(mainCtrl);
+                            controller.refresh();
+                            scrollVbox.getChildren().add(customElementRoot);
                         }
 
-                        DebtElementCtrl controller = loader.getController();
-                        controller.setParticipant1(p);
-                        controller
-                                .setParticipant2(
-                                        event.getParticipants().stream()
-                                                .filter(x -> x.getName().equals(name))
-                                                .toList()
-                                                .getFirst());
-                        controller.setUp();
-                        scrollVbox.getChildren().add(customElementRoot);
                     }
                 });
             }

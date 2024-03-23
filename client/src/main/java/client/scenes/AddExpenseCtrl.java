@@ -80,6 +80,30 @@ public class AddExpenseCtrl {
     }
 
     public void refresh() {
+        expenseDescriptionTextField.setText(null);
+        amountTextField.setText(null);
+        dateDatePicker.setValue(null);
+        payerChoiceBox.getItems().clear();
+        beneficiaryRadioButton.setSelected(false);
+        everyoneRadioButton.setSelected(false);
+        payerChoiceBox.requestLayout();
+
+//        payerChoiceBox.setOnAction(this::getPayer);
+
+//        gets all currencies into the options of currencyChoiceBox
+        currencyChoiceBox.getItems().clear();
+        currencyChoiceBox.requestLayout();
+//        currencyChoiceBox.setOnAction(this::getCurrency);
+
+//        Adds all participants of event to the list of beneficiaries
+        beneficiaryListView.getItems().clear();
+        beneficiaryListView.requestLayout();
+//        Sets selection mode of BeneficiaryList to MULTIPLE, use CTRL click
+//        Make beneficiaryList Hidden by default
+
+        expenseTypeListView.getItems().clear();
+        expenseTypeListView.requestLayout();
+
         System.out.println("ADDING EXPENSE");
         event = server.getEvent(mainCtrl.getEventCode());
         this.participantsList = event.getParticipants();
@@ -323,6 +347,13 @@ public class AddExpenseCtrl {
 
     @FXML
     private void handleBackToEventPageExpense() {
+        expenseDescriptionTextField.setText(null);
+        amountTextField.setText(null);
+        dateDatePicker.setValue(null);
+        payerChoiceBox.getItems().clear();
+        beneficiaryRadioButton.setSelected(false);
+        everyoneRadioButton.setSelected(false);
+        payerChoiceBox.requestLayout();
         mainCtrl.showEventScreen();
     }
 }
