@@ -201,10 +201,10 @@ public class EventController {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
         if (eventOptional.isPresent()) {
             Event event = eventOptional.get();
-            if (participant.getDebts() != null
-                    && isValidEmail(participant.getEmail())
-                    && isValidIban(participant.getIban())
-                    && isValidBic(participant.getBic())) {
+//            if (participant.getDebts() != null
+//                    && isValidEmail(participant.getEmail())
+//                    && isValidIban(participant.getIban())
+//                    && isValidBic(participant.getBic())) {
                 ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
 
                 if (participantResponse.getStatusCode() == OK) {
@@ -221,7 +221,7 @@ public class EventController {
                     eventRepo.save(event);
                     return ResponseEntity.ok(existingParticipant);
                 }
-            }
+            //}
             // The new Participant is not valid
             return ResponseEntity.badRequest().body(participant);
 
@@ -315,18 +315,18 @@ public class EventController {
                 return ResponseEntity.badRequest().build();
             }
             Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
-            long amount = expense.getEuroCents();
+            double amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
 
                 if (!payer.getName().equals(b.getName())){
                     if (!payer.getDebts().containsKey(b.getName())){
-                        payer.getDebts().put(b.getName(), 0L);
+                        payer.getDebts().put(b.getName(), 0D);
                     }
 
                     payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
 
                     if (!b.getDebts().containsKey(payer.getName())){
-                        b.getDebts().put(payer.getName(), 0L);
+                        b.getDebts().put(payer.getName(), 0D);
                     }
 
                     b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
@@ -393,17 +393,17 @@ public class EventController {
                     List<Participant> beneficiaries = expense.getBeneficiaries();
                     int bCount = beneficiaries.size();
                     Participant payer = expense.getPayer();
-                    long amount = expense.getEuroCents();
+                    double amount = expense.getEuroCents();
                     for (Participant b : beneficiaries){
 
                         if (!payer.getDebts().containsKey(b.getName())){
-                            payer.getDebts().put(b.getName(), 0L);
+                            payer.getDebts().put(b.getName(), 0D);
                         }
 
                         payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
 
                         if (!b.getDebts().containsKey(payer.getName())){
-                            b.getDebts().put(payer.getName(), 0L);
+                            b.getDebts().put(payer.getName(), 0D);
                         }
 
                         b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) +  (amount / bCount));

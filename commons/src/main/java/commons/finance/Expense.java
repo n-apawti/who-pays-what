@@ -24,7 +24,7 @@ public class Expense {
             inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private List<Participant> beneficiaries;
 
-    private long euroCents;
+    private double euroCents;
     //int money;
     //The person who paid in the transaction
 
@@ -43,7 +43,7 @@ public class Expense {
      * @param date          date of an expense
      * @param beneficiaries people who are paying afterward in an expense
      */
-    public Expense(long euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -51,7 +51,7 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = null;
     }
-    public Expense(Long euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries, String description) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -71,7 +71,7 @@ public class Expense {
         }
         return false;
     }
-    public boolean isValidMoney(long money){
+    public boolean isValidMoney(double money){
         return money >= 0;
     }
     @JsonIgnore
@@ -115,7 +115,7 @@ public class Expense {
      *
      * @return the money object in a transaction
      */
-    public long getEuroCents() {
+    public double getEuroCents() {
         return euroCents;
     }
 
@@ -124,7 +124,7 @@ public class Expense {
      *
      * @param euroCents the money object in a transaction
      */
-    public void setEuroCents(long euroCents) {
+    public void setEuroCents(double euroCents) {
         this.euroCents = euroCents;
     }
 

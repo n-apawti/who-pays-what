@@ -44,6 +44,10 @@ public class ServerUtilsTest {
         when(mockBuilder.accept(MediaType.APPLICATION_JSON)).thenReturn(mockBuilder);
     }
 
+    /**
+     * test for getting events
+     */
+
     @Test
     public void testGetEvents() {
         List<Event> expectedEvents = List.of(new Event("Event 1"), new Event("Event 2"), new Event("Event 3"));
@@ -60,6 +64,9 @@ public class ServerUtilsTest {
         Assertions.assertEquals(expectedEvents, actualEvents);
     }
 
+    /**
+     * test for getting a single event
+     */
     @Test
     public void testGetEvent() {
         // Mocking the response from the server
@@ -84,6 +91,9 @@ public class ServerUtilsTest {
         Assertions.assertEquals(expectedEvent, actualEvent);
     }
 
+    /**
+     * test for adding an event
+     */
     @Test
     public void testAddEvent() {
         Event event = new Event("Event 1");
@@ -102,6 +112,9 @@ public class ServerUtilsTest {
         Assertions.assertEquals(expectedEvent, actualEvent);
     }
 
+    /**
+     * test for removing an event
+     */
     @Test
     public void testRemoveEvent() {
         when(mockWebTarget
@@ -116,6 +129,9 @@ public class ServerUtilsTest {
         Assertions.assertEquals(mockResponse, actualResponse);
     }
 
+    /**
+     * test for updating an event
+     */
     @Test
     public void testUpdateEvent() {
         Event event = new Event("Event 1");
@@ -139,6 +155,10 @@ public class ServerUtilsTest {
         Assertions.assertEquals(expectedEvent, actualEvent);
     }
 
+    /**
+     * test for getting participants
+     */
+
     @Test
     public void testAddParticipant() {
         Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
@@ -155,6 +175,9 @@ public class ServerUtilsTest {
         Assertions.assertEquals(actualParticipant, testParticipant);
     }
 
+    /**
+     * test for getting participants
+     */
     @Test
     public void testAddExpense() {
         Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
@@ -173,5 +196,107 @@ public class ServerUtilsTest {
         Assertions.assertEquals(testExpense, actualExpense);
     }
 
+/**
+     * test for getting participants
+     */
+    @Test
+    public void testRemoveParticipant() {
+        Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
+        testParticipant.setId(1);
+        Event event = new Event("Event 1");
+        event.setInviteCode("test");
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .delete(Participant.class))
+                .thenReturn(testParticipant);
+        Participant actualParticipant = serverUtils.removeParticipant(event.getInviteCode(), testParticipant.getId());
+        Assertions.assertEquals(actualParticipant, testParticipant);
+
+
+    }
+    /**
+     * test for getting participants
+     */
+    @Test
+    public void testUpdateParticipant() {
+        Participant testParticipant = new Participant("Luca", "tompealuca20@gmail.com", "RO123456789", "INGB123456789");
+        testParticipant.setId(1);
+        testParticipant.setName("Nathaniel");
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .put(any(), eq(Participant.class)))
+                .thenReturn(testParticipant);
+
+        Participant actualParticipant = serverUtils.updateParticipant("eventCode", testParticipant.getId(), testParticipant);
+        Assertions.assertEquals(actualParticipant, testParticipant);
+    }
+
+    /**
+     * test for transforming USD to EUR
+     */
+    @Test
+    public void testUSDToEUR() {
+        double expected = 8.5;
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(Double.class))
+                .thenReturn(expected);
+        double actual = serverUtils.USDToEUR();
+        Assertions.assertEquals(expected, actual);
+    }
+
+    /**
+     * test for transforming CHF to EUR
+     */
+    @Test
+    public void testCHFToEUR() {
+        double expected = 7.5;
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(Double.class))
+                .thenReturn(expected);
+        double actual = serverUtils.CHFToEUR();
+        Assertions.assertEquals(expected, actual);
+    }
+
+    /**
+     * test for transforming USD to EUR by date
+     */
+    @Test
+    public void testUSDtoEURbyDate() {
+        double expected = 8.5;
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(Double.class))
+                .thenReturn(expected);
+        double actual = serverUtils.USDtoEURbyDate("2021-12-12");
+        Assertions.assertEquals(expected, actual);
+    }
+
+    /**
+     * test for transforming CHF to EUR by date
+     */
+    @Test
+    public void testCHFtoEURbyDate() {
+        double expected = 7.5;
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(Double.class))
+                .thenReturn(expected);
+        double actual = serverUtils.CHFtoEURbyDate("2021-12-12");
+        Assertions.assertEquals(expected, actual);
+    }
 
 }

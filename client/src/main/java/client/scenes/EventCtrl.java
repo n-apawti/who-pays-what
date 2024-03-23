@@ -2,19 +2,30 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 
+import javax.swing.text.Element;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.google.inject.Guice.createInjector;
@@ -33,6 +44,8 @@ public class EventCtrl implements EventSetter{
     @FXML
     private ComboBox<String> participantComboBox;
     @FXML
+    private ComboBox<String> participantComboBox2;
+    @FXML
     private ListView<String> expenseListView;
     private String eventName;
     private Event event;
@@ -42,11 +55,27 @@ public class EventCtrl implements EventSetter{
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
+    @FXML
+    private TextField eventNameTextField;
+    @FXML
+    private Button editName;
+    @FXML
+    private Label eventNameLabel;
+    @FXML
+    private Button editText;
+    @Inject
+    ServerUtils server;
+
     // Method to initialize the controller
 
     public void initializee() {
         // Retrieve participant names from the database
         this.participants = event.getParticipants();
+
+        eventNameLabel.setText(event.getEventName());
+        eventNameTextField.setText(event.getEventName());
+        eventNameTextField.setVisible(false);
+        editName.setVisible(false);
 
         filterAllExpenses();
         ObservableList<String> participantNames = FXCollections.observableArrayList();
@@ -56,6 +85,7 @@ public class EventCtrl implements EventSetter{
         }
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
+        participantComboBox2.setItems(participantNames);
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
@@ -65,6 +95,8 @@ public class EventCtrl implements EventSetter{
                 updateExpensesChooseBox(name);
             }
         });
+
+        participantComboBox2.setOnAction(event -> handleEditParticipant());
 
         toggleExpenseFilter = new ToggleGroup();
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
@@ -100,6 +132,22 @@ public class EventCtrl implements EventSetter{
             } else {
                 all = false;
             }
+
+            //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
+            //is not good in this method, should be moved
+//            CurrencyEnum cur = CurrencyEnum.USD;
+//            LocalDate expenseDate = expense.getDate();
+//            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+//            double money = expense.getEuroCents();
+//            double c = server.USDtoEURbyDate(date);
+//            if(cur.equals(CurrencyEnum.USD)){
+//                money = money/server.USDtoEURbyDate(date);
+//            }else if(cur.equals(CurrencyEnum.CHF)){
+//                money = money/server.CHFtoEURbyDate(date);
+//            }
+//            money = Math.round(money * 100.0) / 100.0;
+//            expense.setEuroCents(money);
+
             expenses.add(expense.listExpense(all));
         }
 
@@ -143,7 +191,61 @@ public class EventCtrl implements EventSetter{
 
     @FXML
     private void handleAddParticipant() {
-        handleButton("ContactDetails.fxml", "Add Participant", ContactDetailsCtrl.class);
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            var screenRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
+
+            ContactDetailsCtrl controller = screenRoot.getKey();
+
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.setOrigin("Event");
+
+
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            stage.setScene(screenScene);
+
+            stage.setTitle("Edit Participant");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void handleEditParticipant() {
+        Participant selectedParticipant = participants.get(participantComboBox2.getSelectionModel().getSelectedIndex());
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        try {
+            var screenRoot = FXML.load(ContactDetailsCtrl.class, "client", "scenes", "ContactDetails.fxml");
+
+            ContactDetailsCtrl controller = screenRoot.getKey();
+
+            controller.setEventCode(event.getInviteCode());
+            controller.setEventName(event.getEventName());
+            controller.setEvent(event);
+            controller.setParticipantDetails(selectedParticipant);
+            controller.setOrigin("Event");
+
+
+            var screenScene = new Scene(screenRoot.getValue());
+            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+            stage.setScene(screenScene);
+
+            stage.setTitle("Edit Participant");
+
+            // Show the stage
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -258,5 +360,25 @@ public class EventCtrl implements EventSetter{
     public void filterFromExpenses() {
         expenseListFilter = 2;
         updateExpensesListParticipant();
+    }
+
+    public void handleEditEventName(){
+        String newName = eventNameTextField.getText();
+        event.setEventName(newName);
+        server.updateEvent(event.getInviteCode(), event);
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.setTitle(newName);
+        eventNameLabel.setText(newName);
+        eventNameLabel.setVisible(true);
+        editText.setVisible(true);
+        eventNameTextField.setVisible(false);
+        editName.setVisible(false);
+    }
+
+    public void handeEditText() {
+        eventNameLabel.setVisible(false);
+        editText.setVisible(false);
+        eventNameTextField.setVisible(true);
+        editName.setVisible(true);
     }
 }
