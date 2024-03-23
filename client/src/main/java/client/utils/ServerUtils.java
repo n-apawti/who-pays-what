@@ -42,6 +42,8 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 public class ServerUtils {
 	private static final String SERVER = "http://localhost:8080/";
 
+	private Client client;
+
 	/**
 	 * Method to get quotes the hard way
 	 * @throws IOException
@@ -55,6 +57,9 @@ public class ServerUtils {
 		while ((line = br.readLine()) != null) {
 			System.out.println(line);
 		}
+	}
+	public ServerUtils(Client client){
+		this.client = client;
 	}
 
 	/**
@@ -86,7 +91,7 @@ public class ServerUtils {
 	 * @return list of quotes
 	 */
 	public List<Event> getEvents() {
-		return ClientBuilder.newClient(new ClientConfig()) //
+		return client //
 				.target(SERVER).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
@@ -94,7 +99,7 @@ public class ServerUtils {
 	}
 
 	public Event addEvent(Event event) {
-		return ClientBuilder.newClient(new ClientConfig()) //
+		return client //
 				.target(SERVER).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
@@ -102,7 +107,7 @@ public class ServerUtils {
 	}
 
 	public Response removeEvent(String eventCode) {
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER)
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
@@ -111,12 +116,7 @@ public class ServerUtils {
 	}
 
 	public Event getEvent(String eventCode) {
-//		return ClientBuilder.newClient(new ClientConfig())
-//				.target(SERVER).path("api/events/"+eventCode)
-//				.request(APPLICATION_JSON)
-//				.accept(APPLICATION_JSON)
-//				.get(new GenericType<Event>() {});
-		var res =  ClientBuilder.newClient(new ClientConfig())
+		var res =  client
 				.target(SERVER)
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
@@ -131,12 +131,13 @@ public class ServerUtils {
 	}
 
 	public Event updateEvent(String eventCode, Event updatedEvent) {
-		var res = ClientBuilder.newClient(new ClientConfig())
+		var res = client
 				.target(SERVER)
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(updatedEvent, APPLICATION_JSON), Response.class);
+
 
 		if(res.getStatus()== 204) {
 			System.out.println("Event not found");
@@ -150,32 +151,27 @@ public class ServerUtils {
 			System.out.println("Not found");
 			return null;
 		}
-		try {
+
 			return res.readEntity(Event.class);
-		} catch (Exception e) {
-			Throwable cause = e.getCause();
-			cause.printStackTrace();
-			// Handle the exception or rethrow it as needed
-			return null; // or throw new YourCustomException(cause);
-		}
+
 	}
 
 	public Participant addParticipant(String eventCode, Participant participant) {
-		return ClientBuilder.newClient(new ClientConfig()) //
+		return client //
 				.target(SERVER).path("api/events/"+eventCode+"/participants") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant updateParticipant(String eventCode,long participantId, Participant participant) {
-		return ClientBuilder.newClient(new ClientConfig()) //
+		return client//
 				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.put(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant removeParticipant(String eventCode, long participantId) {
-		return ClientBuilder.newClient(new ClientConfig()) //
+		return client //
 				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
@@ -183,15 +179,16 @@ public class ServerUtils {
 	}
 
 	public Expense addExpense(String eventCode, Expense expense) {
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER).path("api/events/"+eventCode+"/expenses")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
 	}
 
+
 	public double USDToEUR() {
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER)
 				.path("exchange/usd")
 				.request(APPLICATION_JSON)
@@ -200,7 +197,7 @@ public class ServerUtils {
 	}
 
 	public double CHFToEUR() {
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER)
 				.path("exchange/chf")
 				.request(APPLICATION_JSON)
@@ -209,7 +206,7 @@ public class ServerUtils {
 	}
 
 	public double USDtoEURbyDate(String date){
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER)
 				.path("exchange/usd/"+date)
 				.request(APPLICATION_JSON)
@@ -218,11 +215,12 @@ public class ServerUtils {
 	}
 
 	public double CHFtoEURbyDate(String date){
-		return ClientBuilder.newClient(new ClientConfig())
+		return client
 				.target(SERVER)
 				.path("exchange/chf/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.get(Double.class);
 	}
+
 }
