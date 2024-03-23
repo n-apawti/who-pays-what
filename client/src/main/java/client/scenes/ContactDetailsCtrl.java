@@ -32,6 +32,10 @@ public class ContactDetailsCtrl implements EventSetter {
     private String eventName;
     private String eventCode;
     private Event event;
+    //this represents if the user is editing a participant
+    private boolean edit = false;
+    private long participantId;
+    private String origin = "";
 
     @Inject
     ServerUtils server;
@@ -55,6 +59,18 @@ public class ContactDetailsCtrl implements EventSetter {
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
     }
+    public void setOrigin(String origin) {
+        this.origin = origin;
+    }
+
+    public void setParticipantDetails(Participant participant) {
+        nameTextField.setText(participant.getName());
+        emailTextField.setText(participant.getEmail());
+        ibanTextField.setText(participant.getIban());
+        bicTextField.setText(participant.getBic());
+        participantId = participant.getId();
+        edit = true;
+    }
 
     @FXML
     private void handleOkButton() {
@@ -63,7 +79,7 @@ public class ContactDetailsCtrl implements EventSetter {
         String email = emailTextField.getText();
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
-        Map<String, Long> debts = new HashMap<>();
+        Map<String, Double> debts = new HashMap<>();
 
         // Check if any of the fields are empty
         if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
@@ -81,7 +97,12 @@ public class ContactDetailsCtrl implements EventSetter {
             Participant participant = new Participant(name, email, iban, bic, debts);
 
 //            ServerUtils.addParticipant(eventCode, participant);
-            server.addParticipant(eventCode, participant);
+            if(edit){
+                server.updateParticipant(eventCode, participantId, participant);
+                edit = false;
+            }else {
+                server.addParticipant(eventCode, participant);
+            }
             this.event = server.getEvent(eventCode);
 
             System.out.println(name);
@@ -138,7 +159,11 @@ public class ContactDetailsCtrl implements EventSetter {
         // Close the current window and return to the StartPage
         System.out.println("aaa");
         //ServerUtils.removeEvent(userInput);
-        navigateToStartPage();
+
+        if(origin.equals("Event")){
+            navigateToEventPage(eventName);
+            origin = "";
+        }else navigateToStartPage();
     }
 
     private void navigateToStartPage() {

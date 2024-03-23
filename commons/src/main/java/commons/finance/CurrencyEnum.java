@@ -5,7 +5,7 @@ public enum CurrencyEnum {
     ,
     EUR("€") //Euro with sign
     ,
-    GBP("£") //British Pound with sign
+    CHF("₣") //Franc with sign
     ;
 
     //String for the sign

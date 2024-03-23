@@ -109,6 +109,6 @@ public class Money {
 
     @JsonIgnore
     public boolean isValidMoney() {
-        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.USD || currency == CurrencyEnum.GBP);
+        return amount > 0 && (currency == CurrencyEnum.EUR || currency == CurrencyEnum.USD || currency == CurrencyEnum.CHF);
     }
 }
