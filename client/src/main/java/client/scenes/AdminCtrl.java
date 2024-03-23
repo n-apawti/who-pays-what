@@ -78,6 +78,16 @@ public class AdminCtrl implements Initializable {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     }
 
+    public void refresh(){
+        list.clear();
+        list.addAll(server.getEvents());
+        name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
+        date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
+        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
+        activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
+        table.setItems(list);
+        table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+    }
 
     /**
      * method to export the selected event
