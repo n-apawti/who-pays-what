@@ -28,21 +28,21 @@ public class InviteCtrl {
 
     @FXML
     private Button backButton;
+    @FXML
+    private Label inviteLabel;
+
     private String eventName;
     private String eventCode;
     private Event event;
-    @Override
     public void setEvent(Event event) {
         this.event = event;
     }
 
-    @Override
     public void setEventCode(String eventCode) {
         this.eventCode = eventCode;
         inviteLabel.setText(eventCode);
     }
 
-    @Override
     public void setEventName(String eventName) {
         this.eventName = eventName;
     }

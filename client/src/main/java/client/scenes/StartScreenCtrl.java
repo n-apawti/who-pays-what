@@ -116,11 +116,11 @@ public class StartScreenCtrl {
 
         String userInput = createTextField.getText();
 
-        Event userEvent = new Event(userInput);
-        userEvent = server.addEvent(userEvent);
+//        Event userEvent = new Event(userInput);
 
-
-        mainCtrl.setEventCode(userEvent.getInviteCode());
+        mainCtrl.getContactDetailsCtrl().setCreate(true);
+        mainCtrl.getContactDetailsCtrl().setEventName(userInput);
+//        mainCtrl.setEventCode(userEvent.getInviteCode());
 
         mainCtrl.showContactDetailsScreen();
     }
@@ -130,6 +130,26 @@ public class StartScreenCtrl {
         // Navigate to the page of the event
 
         navigateJoinToContactDetailPage();
+    }
+    @FXML
+    private void handleSettings(ActionEvent event) {
+        mainCtrl.showSettingsScreen();
+    }
+    private void navigateToSettingsPage(){
+        Stage stage = (Stage) settings.getScene().getWindow();
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
+            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+            Parent settingsRoot = loader.load();
+            var settingsScene = new Scene(settingsRoot);
+            settingsScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            stage.setScene(settingsScene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
     private void navigateJoinToContactDetailPage() {

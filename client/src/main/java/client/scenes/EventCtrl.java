@@ -70,8 +70,6 @@ public class EventCtrl {
     private Label eventNameLabel;
     @FXML
     private Button editText;
-    @Inject
-    ServerUtils server;
 
     // Method to initialize the controller
 
@@ -119,6 +117,19 @@ public class EventCtrl {
         toggleExpense3.setDisable(true);
     }
 
+    @FXML
+    private void handleEditParticipant() {
+        Participant selectedParticipant = participants.get(participantComboBox2.getSelectionModel().getSelectedIndex());
+        Stage stage = (Stage) backButton.getScene().getWindow();
+
+        ContactDetailsCtrl controller = mainCtrl.getContactDetailsCtrl();
+        controller.setEventName(event.getEventName());
+        controller.setEvent(event);
+        controller.setParticipantDetails(selectedParticipant);
+        controller.setOrigin("Event");
+        controller.setEdit(true);
+        mainCtrl.showContactDetailsScreen();
+    }
     private void updateExpensesChooseBox(String name) {
         toggleExpense2.setText("From " + name);
         toggleExpense2.setDisable(false);

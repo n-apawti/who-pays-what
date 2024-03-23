@@ -104,8 +104,8 @@ public class DebtElementCtrl {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), 0L);
-        participant2.getDebts().put(participant1.getName(), 0L);
+        participant1.getDebts().put(participant2.getName(), 0.0);
+        participant2.getDebts().put(participant1.getName(), 0.0);
         server.updateEvent(mainCtrl.getEventCode(), event);
     }
 

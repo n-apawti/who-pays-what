@@ -115,6 +115,19 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    public void showSettingsScreen(){
+        primaryStage.setTitle("Settings");
+        primaryStage.setScene(userSettingsScreen);
+        primaryStage.show();
+    }
+    public ContactDetailsCtrl getContactDetailsCtrl() {
+        return contactDetailsCtrl;
+    }
+
+    public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
+        this.contactDetailsCtrl = contactDetailsCtrl;
+    }
+
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,

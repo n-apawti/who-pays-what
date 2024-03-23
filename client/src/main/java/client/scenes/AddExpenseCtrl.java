@@ -329,8 +329,8 @@ public class AddExpenseCtrl {
                 money = (double) (amountDouble * server.CHFtoEURbyDate(date));
             }
             expense.setEuroCents(money);
-            server.addExpense(eventCode, expense);
-            this.event = server.getEvent(eventCode);
+            server.addExpense(mainCtrl.getEventCode(), expense);
+            this.event = server.getEvent(mainCtrl.getEventCode());
 
             System.out.println("Hello");
             handleBackToEventPageExpense();

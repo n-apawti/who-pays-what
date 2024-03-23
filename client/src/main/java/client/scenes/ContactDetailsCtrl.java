@@ -39,10 +39,12 @@ public class ContactDetailsCtrl implements EventSetter {
     private String eventCode;
     private Event event;
     //this represents if the user is editing a participant
+    private boolean create = false;
+
     private boolean edit = false;
+
     private long participantId;
     private String origin = "";
-
 
     // Setter method for user input
     @Override
@@ -104,11 +106,16 @@ public class ContactDetailsCtrl implements EventSetter {
             Participant participant = new Participant(name, email, iban, bic, debts);
 
 //            ServerUtils.addParticipant(eventCode, participant);
-            if(edit){
-                server.updateParticipant(eventCode, participantId, participant);
+            if (create){
+                Event newEvent = server.addEvent(new Event(eventName));
+                server.addParticipant(newEvent.getInviteCode(), participant);
+                mainCtrl.setEventCode(newEvent.getInviteCode());
+                create = false;
+            } else if(edit){
+                server.updateParticipant(mainCtrl.getEventCode(), participantId, participant);
                 edit = false;
             }else {
-                server.addParticipant(eventCode, participant);
+                server.addParticipant(mainCtrl.getEventCode(), participant);
             }
             this.event = server.getEvent(eventCode);
 
@@ -151,6 +158,20 @@ public class ContactDetailsCtrl implements EventSetter {
 
     private void navigateToStartPage() {
         mainCtrl.showStartScreen();
+    }
+    public boolean isCreate() {
+        return create;
+    }
+
+    public void setCreate(boolean create) {
+        this.create = create;
+    }
+    public boolean isEdit() {
+        return edit;
+    }
+
+    public void setEdit(boolean edit) {
+        this.edit = edit;
     }
 
 }
