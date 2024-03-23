@@ -64,6 +64,14 @@ public class StartScreenCtrl {
     }
 
     public void refresh() {
+        recentEventsList.clear();
+        recentEventsListView.getItems().clear();
+        List<String> recentEvents = new ArrayList<>();
+        recentEventsList.addAll(server.getEvents());
+        for (Event event : recentEventsList) {
+            recentEvents.add(event.getEventName());
+        }
+        recentEventsListView.getItems().addAll(recentEvents);
         createTextField.setText(null);
         joinTextField.setText(null);
 
@@ -137,7 +145,7 @@ public class StartScreenCtrl {
     @FXML
     private void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
-        mainCtrl.showAdminScreen();
+        mainCtrl.showAdminPasswordScreen();
 //        navigateToAdminPasswordPage();
     }
 

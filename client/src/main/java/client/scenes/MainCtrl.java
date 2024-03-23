@@ -63,6 +63,7 @@ public class MainCtrl {
     public void showStartScreen() {
         primaryStage.setTitle("StartScreen");
         primaryStage.setScene(startScreen);
+        startScreenCtrl.refresh();
         primaryStage.show();
     }
 
@@ -103,7 +104,13 @@ public class MainCtrl {
     public void showAdminScreen() {
         primaryStage.setTitle("Admin");
         primaryStage.setScene(adminScreen);
+        primaryStage.show();
+    }
 
+    public void showAdminPasswordScreen(){
+        primaryStage.setTitle("Admin");
+        primaryStage.setScene(adminPasswordScreen);
+        adminPasswordCtrl.refresh();
         primaryStage.show();
     }
 

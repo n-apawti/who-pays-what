@@ -52,6 +52,16 @@ public class AdminPasswordCtrl {
                     }});
     }
 
+    public void refresh(){
+        password.setText(null);
+        passwordCode =  RandomStringUtils.randomAlphanumeric(8);
+        System.out.println(passwordCode);
+        password.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleAdmin(null);
+            }});
+    }
+
 
     /**
      * action to go back to startScreen
