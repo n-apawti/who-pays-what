@@ -56,7 +56,7 @@ public class StartScreenCtrl {
 
         List<String> recentEvents = new ArrayList<>();
 
-        // the recent events are not user specific so we need to improve this
+        // the recent events are not user specific, so we need to improve this
         recentEventsList.addAll(server.getEvents());
         for (Event event : recentEventsList) {
             recentEvents.add(event.getEventName());

@@ -109,8 +109,6 @@ public class AddExpenseCtrl {
 //        Adds all participants of event to the list of beneficiaries
         beneficiaryListView.getItems().clear();
         beneficiaryListView.requestLayout();
-//        Sets selection mode of BeneficiaryList to MULTIPLE, use CTRL click
-//        Make beneficiaryList Hidden by default
 
         expenseTypeListView.getItems().clear();
         expenseTypeListView.requestLayout();
@@ -173,7 +171,6 @@ public class AddExpenseCtrl {
     }
 
     public boolean isValidAmount(String amountString) {
-
         if (amountString.isEmpty()) {
             amountEmptyWarning.setVisible(true);
             amountInvalidWarning.setVisible(false);
@@ -211,7 +208,7 @@ public class AddExpenseCtrl {
         //Checks if no buttons are selected OR split is selected and no participants have been selected
         if ((!everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected())
                 || (beneficiaryRadioButton.isSelected()
-                    && beneficiaryListView.getSelectionModel().getSelectedItems().isEmpty())) {
+                && beneficiaryListView.getSelectionModel().getSelectedItems().isEmpty())) {
             beneficiaryWarning.setVisible(true);
             return false;
         }
@@ -223,7 +220,7 @@ public class AddExpenseCtrl {
         //Checks if everyone is selected OR split is selected and all participants have been chosen
         return (everyoneRadioButton.isSelected() ||
                 (beneficiaryRadioButton.isSelected()
-                && beneficiaryListView.getSelectionModel().getSelectedItems().size() == participantsList.size()));
+                        && beneficiaryListView.getSelectionModel().getSelectedItems().size() == participantsList.size()));
     }
 
     public void addExpenseType(ActionEvent e) {
@@ -308,5 +305,14 @@ public class AddExpenseCtrl {
     @FXML
     private void handleBackToEventPageExpense() {
         mainCtrl.showEventScreen();
+    }
+
+    @FXML
+    public void handleEveryoneSplit() {
+        beneficiaryListView.setVisible(false);
+    }
+
+    public void handleSomeSplit() {
+        beneficiaryListView.setVisible(true);
     }
 }
