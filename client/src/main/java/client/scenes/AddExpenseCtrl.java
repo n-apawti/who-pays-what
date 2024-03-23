@@ -27,6 +27,8 @@ import static com.google.inject.Guice.createInjector;
 public class AddExpenseCtrl implements EventSetter {
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
+    @FXML
+    public Label payerWarning;
 
     @FXML
     private ChoiceBox<String> payerChoiceBox;
@@ -92,6 +94,8 @@ public class AddExpenseCtrl implements EventSetter {
     }
 
     public void initializeExpense() {
+        payerWarning.setVisible(false);
+
         System.out.println("ADDING EXPENSE");
         this.participantsList = event.getParticipants();
         List<String> payerList = new ArrayList<>();
@@ -145,11 +149,7 @@ public class AddExpenseCtrl implements EventSetter {
 
     public boolean isValidPayer(String payer) {
         if (payer.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("No payer selected!");
-            alert.showAndWait();
-            return false;
+            payerWarning.setVisible(true);
         }
         return true;
     }

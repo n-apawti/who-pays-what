@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
@@ -22,13 +23,14 @@ public class AdminPasswordCtrl {
 
     @FXML
     private Button ok;
-
     @FXML
     private Button backButton;
-
     @FXML
     private TextField password;
-
+    @FXML
+    private Label passwordEmptyWarning;
+    @FXML
+    private Label passwordWrongWarning;
     private String passwordCode;
 
     /**
@@ -36,12 +38,16 @@ public class AdminPasswordCtrl {
      */
     @FXML
     public void initialize() {
-        passwordCode =  RandomStringUtils.randomAlphanumeric(8);
+        passwordEmptyWarning.setVisible(false);
+        passwordWrongWarning.setVisible(false);
+
+        passwordCode = RandomStringUtils.randomAlphanumeric(8);
         System.out.println(passwordCode);
         password.setOnKeyPressed(event -> {
-                    if (event.getCode().equals(KeyCode.ENTER)) {
-                      handleAdmin(null);
-                    }});
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleAdmin(null);
+            }
+        });
     }
 
 
@@ -76,21 +82,24 @@ public class AdminPasswordCtrl {
     }
 
 
-
-/** action to go to admin page
+    /**
+     * action to go to admin page
+     *
      * @param event
      */
     @FXML
     private void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
-        if(password.getText() != null && passwordCode.equals(password.getText())){
-            navigateToAdminPage();
-        } else{
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Wrong password");
-            alert.setContentText("please fill in the correct password!");
-            alert.showAndWait();
+        if (password.getText().isEmpty()) {
+            passwordEmptyWarning.setVisible(true);
+            passwordWrongWarning.setVisible(false);
+        } else {
+            passwordEmptyWarning.setVisible(false);
+            if (passwordCode.equals(password.getText())) {
+                navigateToAdminPage();
+            } else {
+                passwordWrongWarning.setVisible(true);
+            }
         }
 
     }
@@ -98,11 +107,10 @@ public class AdminPasswordCtrl {
     /**
      * Method to navigate to the admin page
      */
-    private void navigateToAdminPage(){
+    private void navigateToAdminPage() {
 
         Stage stage = (Stage) ok.getScene().getWindow();
         try {
-
             var adminRoot = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
             var adminScene = new Scene(adminRoot.getValue());
             adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());

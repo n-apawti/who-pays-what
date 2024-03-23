@@ -36,8 +36,6 @@ public class Main extends Application {
     @Inject
     ServerUtils server;
 
-
-
     /**
      * Main method
      * @param args
@@ -59,7 +57,6 @@ public class Main extends Application {
 
 //        var overview = FXML.load(QuoteOverviewCtrl.class, "client", "scenes", "QuoteOverview.fxml");
 //        var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
-
 
         var overview = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
         // Load your FXML file using FXML.load method

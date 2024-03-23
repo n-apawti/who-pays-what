@@ -8,14 +8,14 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="client.scenes.ContactDetailsCtrl" prefHeight="400.0" prefWidth="600.0">
     <children>
-        <Label fx:id="nameWarning" layoutX="163.0" layoutY="70.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your name" />
         <TextField fx:id="nameTextField" layoutX="163.0" layoutY="50.0" prefHeight="26.0" prefWidth="200.0" promptText="Name" />
-        <Label fx:id="emailWarning" layoutX="163.0" layoutY="120.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your email" />
+        <Label fx:id="nameWarning" layoutX="163.0" layoutY="70.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your name" />
         <TextField fx:id="emailTextField" layoutX="163.0" layoutY="100.0" prefHeight="26.0" prefWidth="200.0" promptText="Email" />
-        <Label fx:id="ibanWarning" layoutX="163.0" layoutY="170.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your IBAN" />
+        <Label fx:id="emailWarning" layoutX="163.0" layoutY="120.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your email" />
         <TextField fx:id="ibanTextField" layoutX="163.0" layoutY="150.0" prefHeight="26.0" prefWidth="200.0" promptText="IBAN" />
-        <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your BIC" />
+        <Label fx:id="ibanWarning" layoutX="163.0" layoutY="170.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your IBAN" />
         <TextField fx:id="bicTextField" layoutX="163.0" layoutY="200.0" prefHeight="26.0" prefWidth="200.0" promptText="BIC" />
+        <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Enter your BIC" />
         <Button layoutX="163.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleOkButton" prefHeight="32.0" prefWidth="79.0" text="Ok" />
         <Button layoutX="300.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleAbortButton" prefHeight="32.0" prefWidth="79.0" text="Abort" />
     </children>

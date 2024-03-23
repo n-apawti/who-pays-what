@@ -49,6 +49,13 @@ public class ContactDetailsCtrl implements EventSetter {
     @Inject
     ServerUtils server;
 
+    @FXML
+    public void initialize(){
+        nameWarning.setVisible(false);
+        emailWarning.setVisible(false);
+        ibanWarning.setVisible(false);
+        bicWarning.setVisible(false);
+    }
     // Setter method for user input
     @Override
     public void setEvent(Event event) {
