@@ -65,19 +65,19 @@ public class UserSettingsCtrl {
      */
     @FXML
     public void initialize() {
-        englishRadioButton.setToggleGroup(languageGroup);
-        dutchRadioButton.setToggleGroup(languageGroup);
-
-        eurRadioButton.setToggleGroup(currencyGroup);
-        usdRadioButton.setToggleGroup(currencyGroup);
-        chfRadioButton.setToggleGroup(currencyGroup);
-
-        defaultRadioButton.setToggleGroup(colorSchemeGroup);
-        colorblindRadioButton.setToggleGroup(colorSchemeGroup);
-
-        englishRadioButton.setSelected(true);
-        eurRadioButton.setSelected(true);
-        defaultRadioButton.setSelected(true);
+//        englishRadioButton.setToggleGroup(languageGroup);
+//        dutchRadioButton.setToggleGroup(languageGroup);
+//
+//        eurRadioButton.setToggleGroup(currencyGroup);
+//        usdRadioButton.setToggleGroup(currencyGroup);
+//        chfRadioButton.setToggleGroup(currencyGroup);
+//
+//        defaultRadioButton.setToggleGroup(colorSchemeGroup);
+//        colorblindRadioButton.setToggleGroup(colorSchemeGroup);
+//
+//        englishRadioButton.setSelected(true);
+//        eurRadioButton.setSelected(true);
+//        defaultRadioButton.setSelected(true);
     }
 
     public void handleSave(){

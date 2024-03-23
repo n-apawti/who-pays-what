@@ -31,13 +31,16 @@ import java.util.*;
 import static com.google.inject.Guice.createInjector;
 
 public class AdminCtrl implements Initializable {
+    @Inject
+    public AdminCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
 
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
     FileChooser fileChooser = new FileChooser();
 
-    @Inject
-    private ServerUtils server;
 
     private ObjectMapper objectMapper = JsonMapper.builder()
             .findAndAddModules()
@@ -65,7 +68,7 @@ public class AdminCtrl implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
+        list.clear();
         list.addAll(server.getEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
         date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
@@ -75,6 +78,16 @@ public class AdminCtrl implements Initializable {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     }
 
+    public void refresh(){
+        list.clear();
+        list.addAll(server.getEvents());
+        name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
+        date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
+        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
+        activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
+        table.setItems(list);
+        table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+    }
 
     /**
      * method to export the selected event
@@ -154,28 +167,7 @@ public class AdminCtrl implements Initializable {
      */
     @FXML
     private void handleBackToStartScreen() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-
-            // Create a new scene with the loaded root node
-            var startScreenScene = new Scene(startScreenRoot.getValue());
-            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(startScreenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Start Screen");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showStartScreen();
     }
 
 

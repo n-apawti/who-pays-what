@@ -2,6 +2,8 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import com.google.inject.Injector;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,8 +20,14 @@ import static com.google.inject.Guice.createInjector;
 
 public class AdminPasswordCtrl {
 
-    private static final Injector INJECTOR = createInjector(new MyModule());
-    private static final MyFXML FXML = new MyFXML(INJECTOR);
+    @Inject
+    public AdminPasswordCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
 
     @FXML
     private Button ok;
@@ -50,6 +58,16 @@ public class AdminPasswordCtrl {
         });
     }
 
+    public void refresh(){
+        password.setText(null);
+        passwordCode =  RandomStringUtils.randomAlphanumeric(8);
+        System.out.println(passwordCode);
+        password.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleAdmin(null);
+            }});
+    }
+
 
     /**
      * action to go back to startScreen
@@ -57,28 +75,7 @@ public class AdminPasswordCtrl {
 
     @FXML
     private void handleBackToStartScreen() {
-        // Close the current window and return to the StartScreen
-        Stage stage = (Stage) backButton.getScene().getWindow();
-
-        try {
-            // Load the StartScreen page FXML file
-            var startScreenRoot = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-
-            // Create a new scene with the loaded root node
-            var startScreenScene = new Scene(startScreenRoot.getValue());
-            startScreenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
-            // Set the new scene to the stage
-            stage.setScene(startScreenScene);
-
-            // Optionally, set the title of the stage
-            stage.setTitle("Start Screen");
-
-            // Show the stage
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.showStartScreen();
     }
 
 
@@ -107,18 +104,7 @@ public class AdminPasswordCtrl {
     /**
      * Method to navigate to the admin page
      */
-    private void navigateToAdminPage() {
-
-        Stage stage = (Stage) ok.getScene().getWindow();
-        try {
-            var adminRoot = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
-            var adminScene = new Scene(adminRoot.getValue());
-            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(adminScene);
-            stage.setTitle("Admin");
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void navigateToAdminPage(){
+        mainCtrl.showAdminScreen();
     }
 }

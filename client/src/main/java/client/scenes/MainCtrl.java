@@ -15,18 +15,63 @@
  */
 package client.scenes;
 
+import commons.Event;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
-public class MainCtrl {
+import java.util.ResourceBundle;
 
+public class MainCtrl {
+    @FXML
+    private ResourceBundle resources;
     private Stage primaryStage;
 
     private StartScreenCtrl startScreenCtrl;
-    private Scene startScreen;
+    private EventCtrl eventCtrl;
+    private AddExpenseCtrl addExpenseCtrl;
+    private OpenDebtsCtrl openDebtsCtrl;
+    private UserSettingsCtrl userSettingsCtrl;
+    private AdminCtrl adminCtrl;
+    private AdminPasswordCtrl adminPasswordCtrl;
+    private ContactDetailsCtrl contactDetailsCtrl;
+    private InviteCtrl inviteCtrl;
 
+    private Scene startScreen;
+    private Scene eventScreen;
+    private Scene openDebtsScreen;
+    private Scene addExpenseScreen;
+    private Scene userSettingsScreen;
+    private Scene adminScreen;
+    private Scene adminPasswordScreen;
+    private Scene contactDetailsScreen;
+    private Scene inviteScreen;
+
+    public String getEventCode() {
+        return eventCode;
+    }
+
+    public void setEventCode(String eventCode) {
+        this.eventCode = eventCode;
+    }
+
+    private String eventCode;
+
+    public void showStartScreen() {
+        primaryStage.setTitle("StartScreen");
+        primaryStage.setScene(startScreen);
+        startScreenCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showInviteScreen() {
+        primaryStage.setTitle("Invite");
+        primaryStage.setScene(inviteScreen);
+        primaryStage.show();
+    }
 
     /**
      * Method to initialize the main controller
@@ -34,10 +79,111 @@ public class MainCtrl {
      * @param startScreen
      */
     public void initialize(Stage primaryStage, Pair<StartScreenCtrl, Parent> startScreen) {
-        this.primaryStage = primaryStage;
-        this.startScreenCtrl = startScreen.getKey();
-        this.startScreen = new Scene(startScreen.getValue());
+    public void showEventScreen() {
+        primaryStage.setTitle("Events");
+        primaryStage.setScene(eventScreen);
+        eventCtrl.refresh();
+        primaryStage.show();
+    }
 
+    public void showContactDetailsScreen() {
+        primaryStage.setTitle("Contact details");
+        primaryStage.setScene(contactDetailsScreen);
+
+        primaryStage.show();
+    }
+
+    public void showAddExpenseScreen() {
+        primaryStage.setTitle("Add expense");
+        primaryStage.setScene(addExpenseScreen);
+        addExpenseCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showOpenDebtsScreen() {
+        primaryStage.setTitle("Open debts");
+        primaryStage.setScene(openDebtsScreen);
+        openDebtsCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showAdminScreen() {
+        primaryStage.setTitle("Admin");
+        primaryStage.setScene(adminScreen);
+        adminCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showAdminPasswordScreen(){
+        primaryStage.setTitle("Admin");
+        primaryStage.setScene(adminPasswordScreen);
+        adminPasswordCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showSettingsScreen(){
+        primaryStage.setTitle("Settings");
+        primaryStage.setScene(userSettingsScreen);
+        primaryStage.show();
+    }
+    public ContactDetailsCtrl getContactDetailsCtrl() {
+        return contactDetailsCtrl;
+    }
+
+    public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
+        this.contactDetailsCtrl = contactDetailsCtrl;
+    }
+
+    public void initialize(Stage primaryStage,
+                           Pair<StartScreenCtrl, Parent> startPair,
+                           Pair<EventCtrl, Parent> eventPair,
+                           Pair<AddExpenseCtrl, Parent> addExpensePair,
+                           Pair<OpenDebtsCtrl, Parent> openDebtsPair,
+                           Pair<ContactDetailsCtrl, Parent> contactPair,
+                           Pair<AdminCtrl, Parent> adminPair,
+                           Pair<AdminPasswordCtrl, Parent> adminPasswordPair,
+                           Pair<InviteCtrl, Parent> invitePair,
+                           Pair<UserSettingsCtrl, Parent> userSettingsPair
+
+    ) {
+        this.primaryStage = primaryStage;
+
+        startScreenCtrl = startPair.getKey();
+        startScreen = new Scene(startPair.getValue());
+
+        eventCtrl = eventPair.getKey();
+        eventScreen = new Scene(eventPair.getValue());
+
+        addExpenseCtrl = addExpensePair.getKey();
+        addExpenseScreen = new Scene(addExpensePair.getValue());
+
+        openDebtsCtrl = openDebtsPair.getKey();
+        openDebtsScreen = new Scene(openDebtsPair.getValue());
+
+        contactDetailsCtrl = contactPair.getKey();
+        contactDetailsScreen = new Scene(contactPair.getValue());
+
+        adminCtrl = adminPair.getKey();
+        adminScreen = new Scene(adminPair.getValue());
+
+        adminPasswordCtrl = adminPasswordPair.getKey();
+        adminPasswordScreen = new Scene(adminPasswordPair.getValue());
+
+        inviteCtrl = invitePair.getKey();
+        inviteScreen = new Scene(invitePair.getValue());
+
+        userSettingsCtrl = userSettingsPair.getKey();
+        userSettingsScreen = new Scene(userSettingsPair.getValue());
+
+        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        eventScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        addExpenseScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        openDebtsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        contactDetailsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        adminScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         showOverview();
         primaryStage.show();
     }
