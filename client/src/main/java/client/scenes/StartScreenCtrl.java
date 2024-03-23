@@ -32,11 +32,12 @@ public class StartScreenCtrl implements EventSetter{
     @FXML
     private TextField joinTextField;
     @FXML
-    private Label promptLabel;
+    private Label createWarning;
+    @FXML
+    private Label joinWarning;
     @FXML
     private ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
-
     @FXML
     private Button admin;
     @FXML
@@ -54,7 +55,8 @@ public class StartScreenCtrl implements EventSetter{
 
         List<String> recentEvents = new ArrayList<>();
 
-        promptLabel.setVisible(false);
+        createWarning.setVisible(false);
+        joinWarning.setVisible(false);
         // Populate the ListView with the recent events
         recentEventsList.addAll(server.getEvents());
         for(Event event : recentEventsList){
@@ -114,7 +116,7 @@ public class StartScreenCtrl implements EventSetter{
 
         if (createTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
-            promptLabel.setVisible(true);
+            createWarning.setVisible(true);
         } else {
             // If not empty, navigate to the contact detail page
             navigateCreateToContactDetailPage();
@@ -165,8 +167,12 @@ public class StartScreenCtrl implements EventSetter{
     @FXML
     private void handleJoinClick(ActionEvent event) {
         // Navigate to the page of the event
-
-        navigateJoinToContactDetailPage();
+        if (joinTextField.getText().isEmpty()) {
+            // If it's empty, show the prompt label
+            joinWarning.setVisible(true);
+        } else {
+            navigateJoinToContactDetailPage();
+        }
     }
 
     private void navigateJoinToContactDetailPage() {

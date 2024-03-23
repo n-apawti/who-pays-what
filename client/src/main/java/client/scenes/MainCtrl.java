@@ -28,9 +28,6 @@ public class MainCtrl {
     private Scene startScreen;
 
 
-
-
-
     /**
      * Method to initialize the main controller
      * @param primaryStage
