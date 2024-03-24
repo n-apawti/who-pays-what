@@ -61,8 +61,33 @@ public class OpenDebtsCtrl implements Initializable {
     }
 
 
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        server.registerForUpdate(p -> {
+            Platform.runLater(() -> {
+                boolean found = false;
+                if(participants == null) {
+                    participants = new ArrayList<>();
+                }
+                for (Participant participant : participants) {
+                    if (participant.getId() == p.getId()) {
+                        participants.remove(participant);
+                        participants.add(p);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    participants.add(p);
+                }
+                System.out.println("Participant added");
+                refresh(); // Update the UI after receiving an update
+            });
+        }, mainCtrl.getEventCode());
+    }
     @FXML
     public void refresh() {
+        scrollVbox.getChildren().clear();
 //        ResourceBundle resourceBundle = ResourceBundle.getBundle();
         event = server.getEvent(mainCtrl.getEventCode());
         if (event != null && event.getParticipants() != null) {
@@ -144,30 +169,6 @@ public class OpenDebtsCtrl implements Initializable {
         this.scrollAnchorPane = scrollAnchorPane;
     }
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        server.registerForUpdate(p -> {
-            Platform.runLater(() -> {
-                boolean found = false;
-                if(participants == null) {
-                    participants = new ArrayList<>();
-                }
-                for (Participant participant : participants) {
-                    if (participant.getId() == p.getId()) {
-                        participants.remove(participant);
-                        participants.add(p);
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
-                    participants.add(p);
-                }
-                System.out.println("Participant added");
-                refresh(); // Update the UI after receiving an update
-            });
-        }, mainCtrl.getEventCode());
-    }
 
     public void stop() {
         server.stopUpdates();

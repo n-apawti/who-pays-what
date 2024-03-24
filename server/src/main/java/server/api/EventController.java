@@ -24,6 +24,8 @@ import static org.springframework.http.HttpStatus.OK;
 public class EventController {
     protected final EventRepository eventRepo;
 
+    private Map<Object, Consumer<Participant>> listeners = new HashMap<>();
+
     /**
      * Constructor for the EventController
      *
@@ -331,7 +333,7 @@ public class EventController {
                     }
 
                     b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
-                    listeners.values().forEach(listener -> listener.accept(b));
+                    listeners.values().forEach(listener -> listener.accept(b)); // this makes sure that the frontend gets updated th
                 }
 
 
@@ -419,7 +421,6 @@ public class EventController {
         return ResponseEntity.badRequest().build();
     }
 
-    private Map<Object, Consumer<Participant>> listeners = new HashMap<>();
 
     @GetMapping("/{inviteCode}/updates")
     public DeferredResult<ResponseEntity<Participant>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
