@@ -52,6 +52,7 @@ public class AdminPasswordCtrl {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleAdmin(null);
             }});
+        password.setText("");
         passwordEmptyWarning.setVisible(false);
         passwordWrongWarning.setVisible(false);
     }

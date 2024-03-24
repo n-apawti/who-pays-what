@@ -40,7 +40,9 @@ public class StartScreenCtrl {
     @FXML
     private Label createWarning;
     @FXML
-    private Label joinWarning;
+    private Label joinEmptyWarning;
+    @FXML
+    private Label joinInvalidWarning;
     @FXML
     private ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
@@ -64,7 +66,8 @@ public class StartScreenCtrl {
         recentEventsListView.getItems().addAll(recentEvents);
 
         createWarning.setVisible(false);
-        joinWarning.setVisible(false);
+        joinEmptyWarning.setVisible(false);
+        joinInvalidWarning.setVisible(false);
     }
 
     public void refresh() {
@@ -80,7 +83,8 @@ public class StartScreenCtrl {
         joinTextField.setText("");
 
         createWarning.setVisible(false);
-        joinWarning.setVisible(false);
+        joinEmptyWarning.setVisible(false);
+        joinInvalidWarning.setVisible(false);
     }
 
     @FXML
@@ -136,8 +140,10 @@ public class StartScreenCtrl {
         // Navigate to the page of the event
         if (joinTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
-            joinWarning.setVisible(true);
+            joinInvalidWarning.setVisible(false);
+            joinEmptyWarning.setVisible(true);
         } else {
+            joinEmptyWarning.setVisible(false);
             navigateJoinToContactDetailPage();
         }
     }
@@ -164,11 +170,13 @@ public class StartScreenCtrl {
     }
 
     private void navigateJoinToContactDetailPage() {
-        String userInput = joinTextField.getText();
-
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
-        mainCtrl.setEventCode(input);
+        if(userEvent == null){
+            joinInvalidWarning.setVisible(true);
+        } else{
+            mainCtrl.setEventCode(input);
+        }
     }
 
     /**
