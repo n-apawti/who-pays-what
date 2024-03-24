@@ -5,14 +5,15 @@ import commons.Participant;
 import commons.finance.Expense;
 import jakarta.servlet.http.Part;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.async.DeferredResult;
 import server.database.EventRepository;
 
 import java.rmi.NoSuchObjectException;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
+import java.util.function.Consumer;
 
 import static commons.Participant.*;
 import static commons.Participant.isValidBic;
@@ -330,7 +331,7 @@ public class EventController {
                     }
 
                     b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
-
+                    listeners.values().forEach(listener -> listener.accept(b));
                 }
 
 
@@ -416,5 +417,21 @@ public class EventController {
             }
         }
         return ResponseEntity.badRequest().build();
+    }
+
+    private Map<Object, Consumer<Participant>> listeners = new HashMap<>();
+
+    @GetMapping("/{inviteCode}/updates")
+    public DeferredResult<ResponseEntity<Participant>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
+        var no_content = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        DeferredResult<ResponseEntity<Participant>> res = new DeferredResult<>(5000L,no_content);
+        Object key = new Object();
+
+        listeners.put(key, participant -> {
+            res.setResult(ResponseEntity.ok(participant));
+        });
+
+        res.onCompletion(() -> listeners.remove(key));
+        return res;
     }
 }
