@@ -235,10 +235,10 @@ public class AddExpenseCtrl {
         String currencyString = currencyChoiceBox.getValue();
         LocalDate expenseDate = datePicker.getValue();
         if (isValidPayer(payer)
-                && isValidAmount(amountString)
-                && isValidDate(expenseDate)
-                && isValidSplitType()
-                && isValidBeneficiarySplit()) {
+                & isValidAmount(amountString)
+                & isValidDate(expenseDate)
+                & isValidSplitType()
+                & isValidBeneficiarySplit()) {
 
             List<Participant> selectedBeneficiariesList = new ArrayList<>();
 
