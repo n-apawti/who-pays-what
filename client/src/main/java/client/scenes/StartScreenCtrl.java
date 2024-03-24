@@ -44,7 +44,7 @@ public class StartScreenCtrl {
     @FXML
     private Label joinInvalidWarning;
     @FXML
-    private ListView<String> recentEventsListView;
+    ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
     @FXML
     private Button admin;
@@ -88,7 +88,7 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    private void handleEventSelection(MouseEvent event) {
+    void handleEventSelection(MouseEvent event) {
         // Check if an event was double-clicked
         try {
             if (event.getClickCount() == 1) {
@@ -103,7 +103,7 @@ public class StartScreenCtrl {
         } catch(Exception e){}
     }
 
-    private void navigateToEventPage(String selectedEvent) {
+    void navigateToEventPage(String selectedEvent) {
         mainCtrl.setEventCode(selectedEvent);
         mainCtrl.showEventScreen();
     }
