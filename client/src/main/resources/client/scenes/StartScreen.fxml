@@ -9,9 +9,10 @@
 <AnchorPane fx:id="startPage" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
    <children>
       <Button layoutX="313.0" layoutY="103.0" mnemonicParsing="false" onAction="#handleCreateClick" prefHeight="32.0" prefWidth="79.0" text="Create" />
-      <Label fx:id="promptLabel" layoutX="163.0" layoutY="86.0" prefHeight="26.0" prefWidth="137.0" style="-fx-text-fill: red;" text="Event cannot ne unnamed" />
       <TextField fx:id="createTextField" layoutX="163.0" layoutY="106.0" prefHeight="26.0" prefWidth="137.0" promptText="Create new event" />
+      <Label fx:id="createWarning" layoutX="163.0" layoutY="126.0" prefHeight="26.0" style="-fx-text-fill: red;" text="Event cannot be unnamed" />
       <TextField fx:id="joinTextField" layoutX="163.0" layoutY="144.0" prefHeight="26.0" prefWidth="137.0" promptText="Join event" />
+      <Label fx:id="joinWarning" layoutX="163.0" layoutY="164.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="Please enter the invite code" />
       <Button layoutX="313.0" layoutY="142.0" mnemonicParsing="false" onAction="#handleJoinClick" prefHeight="31.0" prefWidth="79.0" text="Join" />
       <ListView fx:id="recentEventsListView" layoutX="163.0" layoutY="200.0" onMouseClicked="#handleEventSelection" prefHeight="145.0" prefWidth="234.0" />
       <Button fx:id="admin" layoutX="449.0" layoutY="62.0" mnemonicParsing="false" onAction="#handleAdmin" text="Admin" />

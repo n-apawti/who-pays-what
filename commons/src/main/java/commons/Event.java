@@ -363,7 +363,7 @@ public class Event {
 
         for(Expense expense : expenses){
             beneficiaries = expense.getBeneficiaries();
-            if(beneficiaries.size() + 1 == participantSize
+            if(beneficiaries.size() == participantSize
                     || expense.getPayer().getName().equals(participantName)
                     || beneficiaries.stream().anyMatch(x -> x.getName().equals(participantName))){
                 temp.add(expense);

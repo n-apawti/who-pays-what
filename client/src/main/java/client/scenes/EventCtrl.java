@@ -126,11 +126,14 @@ public class EventCtrl {
         if (selectedIndex >= 0 && selectedIndex < participants.size()) {
             Participant selectedParticipant = participants.get(selectedIndex);
 
-            mainCtrl.getContactDetailsCtrl().setEventName(event.getEventName());
-            mainCtrl.getContactDetailsCtrl().setEvent(event);
-            mainCtrl.getContactDetailsCtrl().setParticipantDetails(selectedParticipant);
-            mainCtrl.getContactDetailsCtrl().setOrigin("Event");
-            mainCtrl.getContactDetailsCtrl().setEdit(true);
+            ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
+
+            contactDetailsCtrl.setEventName(event.getEventName());
+            contactDetailsCtrl.setEvent(event);
+            contactDetailsCtrl.setParticipantDetails(selectedParticipant);
+            contactDetailsCtrl.setOrigin("Event");
+            contactDetailsCtrl.setEdit(true);
+            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
             // Handle the case where no item is selected or the selected index is out of bounds
@@ -147,16 +150,20 @@ public class EventCtrl {
 
     private void updateExpensesListParticipant() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
+        List<Expense> participantExpenses;
 
-        List<Expense> participantExpenses = event.getExpensesFromParticipant(chosenParticipant);
+        if(expenseListFilter == 1) {
+            participantExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
+        } else {
+            participantExpenses = event.getExpensesFromParticipant(chosenParticipant);
+        }
 
         int participantsSize = event.getParticipants().size();
         boolean all;
 
-
         // Assuming Expense class has a method to get expense details as a string
         for (Expense expense : participantExpenses) {
-            if (participantsSize != expense.getBeneficiaries().size() + 1) {
+            if (participantsSize == expense.getBeneficiaries().size()) {
                 all = true;
             } else {
                 all = false;
@@ -186,7 +193,8 @@ public class EventCtrl {
     private void updateExpensesListAll() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         for (Expense expense : event.getExpenses()) {
-            expenses.add(expense.toString());
+            boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
+            expenses.add(expense.listExpense(isAll));
         }
         expenseListView.setItems(expenses);
     }
@@ -205,6 +213,7 @@ public class EventCtrl {
 
     @FXML
     private void handleAddParticipant() {
+        mainCtrl.getContactDetailsCtrl().refresh();
         mainCtrl.showContactDetailsScreen();
     }
 

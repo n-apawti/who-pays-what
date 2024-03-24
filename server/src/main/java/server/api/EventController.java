@@ -3,7 +3,6 @@ package server.api;
 import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
-import jakarta.servlet.http.Part;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,12 +10,15 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.async.DeferredResult;
 import server.database.EventRepository;
 
+
 import java.rmi.NoSuchObjectException;
 import java.util.*;
 import java.util.function.Consumer;
 
-import static commons.Participant.*;
-import static commons.Participant.isValidBic;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
 import static org.springframework.http.HttpStatus.OK;
 
 @RestController

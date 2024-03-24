@@ -38,11 +38,12 @@ public class StartScreenCtrl {
     @FXML
     private TextField joinTextField;
     @FXML
-    private Label promptLabel;
+    private Label createWarning;
+    @FXML
+    private Label joinWarning;
     @FXML
     private ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
-
     @FXML
     private Button admin;
     @FXML
@@ -55,15 +56,15 @@ public class StartScreenCtrl {
 
         List<String> recentEvents = new ArrayList<>();
 
-        promptLabel.setVisible(false);
-        // Populate the ListView with the recent events
-
-        // the recent events are not user specific so we need to improve this
+        // the recent events are not user specific, so we need to improve this
         recentEventsList.addAll(server.getEvents());
         for (Event event : recentEventsList) {
             recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
+
+        createWarning.setVisible(false);
+        joinWarning.setVisible(false);
     }
 
     public void refresh() {
@@ -75,9 +76,11 @@ public class StartScreenCtrl {
             recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
-        createTextField.setText(null);
-        joinTextField.setText(null);
+        createTextField.setText("");
+        joinTextField.setText("");
 
+        createWarning.setVisible(false);
+        joinWarning.setVisible(false);
     }
 
     @FXML
@@ -105,7 +108,7 @@ public class StartScreenCtrl {
 
         if (createTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
-            promptLabel.setVisible(true);
+            createWarning.setVisible(true);
         } else {
             // If not empty, navigate to the contact detail page
             navigateCreateToContactDetailPage();
@@ -113,32 +116,38 @@ public class StartScreenCtrl {
     }
 
     private void navigateCreateToContactDetailPage() {
-
         String userInput = createTextField.getText();
 
 //        Event userEvent = new Event(userInput);
+        ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
 
-        mainCtrl.getContactDetailsCtrl().setCreate(true);
-        mainCtrl.getContactDetailsCtrl().setEventName(userInput);
+        contactDetailsCtrl.setCreate(true);
+        contactDetailsCtrl.setEventName(userInput);
 //        mainCtrl.setEventCode(userEvent.getInviteCode());
 
+        contactDetailsCtrl.refresh();
         mainCtrl.showContactDetailsScreen();
     }
 
     @FXML
     private void handleJoinClick(ActionEvent event) {
         // Navigate to the page of the event
-
-        navigateJoinToContactDetailPage();
+        if (joinTextField.getText().isEmpty()) {
+            // If it's empty, show the prompt label
+            joinWarning.setVisible(true);
+        } else {
+            navigateJoinToContactDetailPage();
+        }
     }
+
     @FXML
     private void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
-    private void navigateToSettingsPage(){
+
+    private void navigateToSettingsPage() {
         Stage stage = (Stage) settings.getScene().getWindow();
         try {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
             //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
             Parent settingsRoot = loader.load();

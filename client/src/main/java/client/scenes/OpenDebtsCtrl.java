@@ -63,12 +63,16 @@ public class OpenDebtsCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        if( event!= null) {
+            participants = event.getParticipants();
+        }
+
+        else {
+            participants = new ArrayList<>();
+        }
         server.registerForUpdate(p -> {
             Platform.runLater(() -> {
                 boolean found = false;
-                if(participants == null) {
-                    participants = new ArrayList<>();
-                }
                 for (Participant participant : participants) {
                     if (participant.getId() == p.getId()) {
                         participants.remove(participant);
