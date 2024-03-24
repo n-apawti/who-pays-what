@@ -1,22 +1,15 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import static com.google.inject.Guice.createInjector;
 
 public class ContactDetailsCtrl implements EventSetter {
     @Inject
@@ -35,6 +28,14 @@ public class ContactDetailsCtrl implements EventSetter {
     private TextField ibanTextField;
     @FXML
     private TextField bicTextField;
+    @FXML
+    private Label nameWarning;
+    @FXML
+    private Label emailWarning;
+    @FXML
+    private Label ibanWarning;
+    @FXML
+    private Label bicWarning;
     private String eventName;
     private String eventCode;
     private Event event;
@@ -42,10 +43,16 @@ public class ContactDetailsCtrl implements EventSetter {
     private boolean create = false;
 
     private boolean edit = false;
-
     private long participantId;
     private String origin = "";
 
+    @FXML
+    public void refresh(){
+        nameWarning.setVisible(false);
+        emailWarning.setVisible(false);
+        ibanWarning.setVisible(false);
+        bicWarning.setVisible(false);
+    }
     // Setter method for user input
     @Override
     public void setEvent(Event event) {
@@ -90,12 +97,26 @@ public class ContactDetailsCtrl implements EventSetter {
         Event event1 = new Event();
         // Check if any of the fields are empty
         if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
-            // Display an error message informing the user that all fields are required
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Empty Fields");
-            alert.setContentText("All contact fields are required.");
-            alert.showAndWait();
+            if(name.isEmpty()){
+                nameWarning.setVisible(true);
+            } else{
+                nameWarning.setVisible(false);
+            }
+            if(email.isEmpty()){
+                emailWarning.setVisible(true);
+            } else{
+                emailWarning.setVisible(false);
+            }
+            if(iban.isEmpty()){
+                ibanWarning.setVisible(true);
+            } else{
+                ibanWarning.setVisible(false);
+            }
+            if(bic.isEmpty()){
+                bicWarning.setVisible(true);
+            } else{
+                bicWarning.setVisible(false);
+            }
         } else {
 
 //            if(server.getEvent(eventCode) == null){
@@ -131,7 +152,6 @@ public class ContactDetailsCtrl implements EventSetter {
 
             // All fields are filled, navigate to the Event page
             navigateToEventPage(eventName);
-
         }
 
         // Pass contact details to the Event page and add the person as a Participant

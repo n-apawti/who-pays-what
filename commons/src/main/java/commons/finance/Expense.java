@@ -229,14 +229,28 @@ public class Expense {
                 '}';
     }
     public String listExpense(boolean isAll){
-        String included = "(all)";
+        String included = "(all";
         if(!isAll){
-            included = "(" + getPayer().getName();
+            included = "(";
             for(Participant participant : getBeneficiaries()){
-                included += ", " + participant.getName();
+                included += participant.getName() + ",";
             }
         }
-        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + getPayer().getName() +
-                " paid " + euroCents + " for (add the type)" + "\n" + included;
+        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
+                getPayer().getName() + " paid " + euroCents + " for (add the type)"
+                + "\n" + included.substring(0,included.length()-1) + ")";
+    }
+    public String listExpense(int participantSize){
+        String included = "(all)";
+        List<Participant> beneficiaries = getBeneficiaries();
+        if(beneficiaries.size() < participantSize){
+            included = "(";
+            for(Participant participant : beneficiaries){
+                included += participant.getName() + ",";
+            }
+        }
+        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
+                getPayer().getName() + " paid " + euroCents + " for (add the type)"
+                + "\n" + included.substring(0,included.length()-1) + ")";
     }
 }

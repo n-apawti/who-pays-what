@@ -37,9 +37,10 @@ public class Main extends Application {
     @Inject
     ServerUtils server;
 
+
+
     /**
      * Main method
-     *
      * @param args
      * @throws URISyntaxException
      * @throws IOException
