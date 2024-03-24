@@ -86,15 +86,17 @@ public class StartScreenCtrl {
     @FXML
     private void handleEventSelection(MouseEvent event) {
         // Check if an event was double-clicked
-        if (event.getClickCount() == 1) {
-            // Retrieve the selected event from the ListView
-            String selectedEvent = recentEventsListView.getSelectionModel().getSelectedItem();
+        try {
+            if (event.getClickCount() == 1) {
+                // Retrieve the selected event from the ListView
+                String selectedEvent = recentEventsListView.getSelectionModel().getSelectedItem();
 
-            // Navigate to the Event page, passing information about the selected event
-            String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
-            mainCtrl.setEventCode(invitecode);
-            mainCtrl.showEventScreen();
-        }
+                // Navigate to the Event page, passing information about the selected event
+                String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                mainCtrl.setEventCode(invitecode);
+                mainCtrl.showEventScreen();
+            }
+        } catch(Exception e){}
     }
 
     private void navigateToEventPage(String selectedEvent) {
