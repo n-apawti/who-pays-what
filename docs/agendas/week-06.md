@@ -1,0 +1,36 @@
+| Key | Value            |
+| --- |------------------|
+| Date: | 16-03-2024       |
+| Time: | 15:45-16:30      |
+| Location: | Flux             |
+| Chair | Nathaniel        |
+| Minute Taker | Zev              |
+| Attendees: | Luca, Lars, Mert |
+
+Agenda Items:
+- Opening by chair (1 min)
+- Check-in: How is everyone doing? (1 min)
+- Announcements by the team (2 min)
+
+- Approval of the agenda - Does anyone have any LATE MINUTE additions? (1 min)
+- Announcements by the TA (2-3 min)
+- - questions?
+- Presentation of the current app to TA (3 min)
+- - Show debts, error handeling, settings page, currency.
+
+- Reviewing feedback (5-10 min)
+- -  testing/hci 
+- - review last weeks problems
+
+- Finish Project what needs there to be done? (15 min)
+- - Check based on backlog.
+- - examples: language, edit/remove/sum expense, hci etc.
+- - Planning and task management
+- - edge-cases.
+- - adding issues and milestones.
+- - 
+- Summarize action points: Who , what , when? (holidays) (5 min)
+- Feedback round: What went well and what can be improved next time? (1-2 min)
+- Planned meeting duration != actual duration? Where/why did you mis -estimate? (1 min) (depends on time left)
+- Question round: Does anyone have anything to add before the meeting closes? (2 min)
+- Closure (1 min)
