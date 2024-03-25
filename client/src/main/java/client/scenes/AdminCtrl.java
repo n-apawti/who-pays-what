@@ -1,19 +1,15 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.FileChooser;
@@ -28,7 +24,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-import static com.google.inject.Guice.createInjector;
 
 public class AdminCtrl implements Initializable {
     @Inject
@@ -112,36 +107,40 @@ public class AdminCtrl implements Initializable {
             } catch (FileNotFoundException e){
                 e.printStackTrace();
             } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
+                System.out.println("Choose a valid JSON file");
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                System.out.println("File cannot be read. It might be corrupted or need administrator permission");
             }
         }
 
     }
 
     /**
-     * a method that is connected to the button, when you press the buton it will import an event
+     * a method that is connected to the button, when you press the button it will import an event
      */
     @FXML
     public void importEvent(){
         File file = fileChooser.showOpenDialog(new Stage());
 
         try{
+            if(file == null) {
+                System.out.println("File not chosen");
+                return;
+            }
             Event event = objectMapper.readValue(file, Event.class);
             server.addEvent(event);
             list.add(event);
         } catch (FileNotFoundException e){
             e.printStackTrace();
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            System.out.println("Choose a valid JSON file");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("File cannot be read. It might be corrupted or need administrator permission");
         }
     }
 
     /**
-     * a method that is connected to the button, when you press the buton it will delete the selected events
+     * a method that is connected to the button, when you press the button it will delete the selected events
      */
     @FXML
     public  void  deleteEvents()  {
@@ -150,7 +149,7 @@ public class AdminCtrl implements Initializable {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Selected Nothing");
-            alert.setContentText("you forgot to select an Event, please select atleast one event before deleting it");
+            alert.setContentText("you forgot to select an Event, please select at least one event before deleting it");
             alert.showAndWait();
         }else{
             List<Event> events = new ArrayList<>(row.getSelectedItems());
