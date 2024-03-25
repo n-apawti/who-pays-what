@@ -18,9 +18,9 @@ Agenda Items:
 - Presentation of the current app to TA (3 min)
 - - Show debts, error handeling, settings page, currency.
 
-- Reviewing feedback (5-10 min)
-- -  testing/hci 
-- - review last weeks problems
+- Reviewing feedback (5 min)
+- -  testing/hci
+- implemented features/ presitation pitch (5 min)
 
 - Finish Project what needs there to be done? (15 min)
 - - Check based on backlog.
