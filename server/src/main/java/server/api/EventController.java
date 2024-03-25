@@ -335,13 +335,15 @@ public class EventController {
                     }
 
                     b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
-                    listeners.values().forEach(listener -> listener.accept(b)); // this makes sure that the frontend gets updated th
-                }
+                     }
 
 
             }
 
             eventRepo.save(event); //May not be needed
+
+            listeners.values().forEach(listener -> listener.accept(payer)); // this makes sure that the frontend gets updated th
+
             return ResponseEntity.ok(expense);
         }
         return ResponseEntity.badRequest().build();

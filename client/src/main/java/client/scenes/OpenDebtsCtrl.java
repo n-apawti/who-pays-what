@@ -72,18 +72,6 @@ public class OpenDebtsCtrl implements Initializable {
         }
         server.registerForUpdate(p -> {
             Platform.runLater(() -> {
-                boolean found = false;
-                for (Participant participant : participants) {
-                    if (participant.getId() == p.getId()) {
-                        participants.remove(participant);
-                        participants.add(p);
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
-                    participants.add(p);
-                }
                 System.out.println("Participant added");
                 refresh(); // Update the UI after receiving an update
             });
