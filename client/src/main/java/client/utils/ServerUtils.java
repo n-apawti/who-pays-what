@@ -226,7 +226,7 @@ public class ServerUtils {
 	}
 	private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
 
-	public void registerForUpdate(Consumer<Participant> consumer, String eventCode) {
+	public void registerForUpdate(Consumer<String> consumer, String eventCode) {
 		EXEC.submit(() ->{
 
 			while (!Thread.interrupted()) {
@@ -238,8 +238,8 @@ public class ServerUtils {
 				if (res.getStatus() == 204) {
 					continue;
 				}
-				var participant = res.readEntity(Participant.class);
-				consumer.accept(participant);
+				var inviteCode = res.readEntity(String.class);
+				consumer.accept(inviteCode);
 			}
 		});
 

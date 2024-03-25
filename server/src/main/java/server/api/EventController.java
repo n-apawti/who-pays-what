@@ -26,7 +26,7 @@ import static org.springframework.http.HttpStatus.OK;
 public class EventController {
     protected final EventRepository eventRepo;
 
-    private Map<Object, Consumer<Participant>> listeners = new HashMap<>();
+    private Map<Object, Consumer<String>> listeners = new HashMap<>();
 
     /**
      * Constructor for the EventController
@@ -342,7 +342,7 @@ public class EventController {
 
             eventRepo.save(event); //May not be needed
 
-            listeners.values().forEach(listener -> listener.accept(payer)); // this makes sure that the frontend gets updated th
+            listeners.values().forEach(listener -> listener.accept(inviteCode)); // this makes sure that the frontend gets updated th
 
             return ResponseEntity.ok(expense);
         }
@@ -427,13 +427,13 @@ public class EventController {
 
 
     @GetMapping("/{inviteCode}/updates")
-    public DeferredResult<ResponseEntity<Participant>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
+    public DeferredResult<ResponseEntity<String>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
         var no_content = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-        DeferredResult<ResponseEntity<Participant>> res = new DeferredResult<>(5000L,no_content);
+        DeferredResult<ResponseEntity<String>> res = new DeferredResult<>(5000L,no_content);
         Object key = new Object();
 
-        listeners.put(key, participant -> {
-            res.setResult(ResponseEntity.ok(participant));
+        listeners.put(key, str -> {
+            res.setResult(ResponseEntity.ok(str));
         });
 
         res.onCompletion(() -> listeners.remove(key));
