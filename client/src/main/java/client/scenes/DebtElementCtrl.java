@@ -67,7 +67,7 @@ public class DebtElementCtrl {
 
     }
     public void refresh(ResourceBundle bundle) {
-        settleButton.setText(bundle.getString("settleDebt"));
+        if(settleButton!=null) settleButton.setText(bundle.getString("settleDebt"));
         if(server != null && mainCtrl != null) {
             event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
