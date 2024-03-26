@@ -48,6 +48,16 @@ public class AddExpenseCtrl {
 
     @FXML
     private TextField expenseDescriptionTextField;
+    @FXML
+    private Label descriptionLabel;
+    @FXML
+    private Label howToSplitLabel;
+    @FXML
+    private Label howMuchLabel;
+    @FXML
+    private Label dateLabel;
+    @FXML
+    private Label whoPaidLabel;
 
     @FXML
     private TextField amountTextField;
@@ -96,10 +106,11 @@ public class AddExpenseCtrl {
         amountInvalidWarning.setText(bundle.getString("enterIntegerWarning"));
         dateWarning.setText(bundle.getString("chooseDateWarning"));
         beneficiaryWarning.setText(bundle.getString("chooseBeneficiariesWarning"));
-        expenseDescriptionTextField.setPromptText(bundle.getString("descriptionLabel"));
-        amountTextField.setPromptText(bundle.getString("howMuchLabel"));
-        datePicker.setPromptText(bundle.getString("dateLabel"));
+        descriptionLabel.setText(bundle.getString("descriptionLabel"));
+        howMuchLabel.setText(bundle.getString("howMuchLabel"));
+        dateLabel.setText(bundle.getString("dateLabel"));
         payerChoiceBox.setAccessibleText(bundle.getString("whoPaidLabel"));
+        whoPaidLabel.setText(bundle.getString("whoPaidLabel"));
         //currencyChoiceBox.setAccessibleText(bundle.getString("currencyLabel"));
         everyoneRadioButton.setText(bundle.getString("splitEvenlyRadioButton"));
         beneficiaryRadioButton.setText(bundle.getString("splitFewRadioButton"));
@@ -108,6 +119,7 @@ public class AddExpenseCtrl {
         addExpenseButton.setText(bundle.getString("addExpenseButton"));
         cancelButton.setText(bundle.getString("cancelButton"));
         expenseSplit.setUserData(bundle.getString("howToSplitLabel"));
+        howToSplitLabel.setText(bundle.getString("howToSplitLabel"));
         expenseTitle.setText(bundle.getString("addExpenseTitle"));
 
     }
