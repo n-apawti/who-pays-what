@@ -65,7 +65,6 @@ public class ContactDetailsCtrl implements EventSetter {
     public void setEventName(String userInput) {
         this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(eventName);
     }
     @Override
     public void setEventCode(String userInput) {
@@ -154,7 +153,6 @@ public class ContactDetailsCtrl implements EventSetter {
     @FXML
     private void handleAbortButton() {
         // Close the current window and return to the StartPage
-        System.out.println("aaa");
         //ServerUtils.removeEvent(userInput);
 
         if(edit){
@@ -163,6 +161,9 @@ public class ContactDetailsCtrl implements EventSetter {
         } else if (create){
             create = false;
             navigateToStartPage();
+        } else {
+            // if adding a participant
+            navigateToEventPage();
         }
     }
 
