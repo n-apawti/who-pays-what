@@ -106,14 +106,14 @@ public class ContactDetailsCtrl implements EventSetter {
             server.updateParticipant(mainCtrl.getEventCode(), participant.getId(), participant);
             edit = false;
         } else if (create){
-            Map<String, Double> debts = new HashMap<>();
+            Map<Long, Double> debts = new HashMap<>();
             Participant newParticipant = new Participant(name, email, iban, bic, debts);
             Event newEvent = server.addEvent(new Event(eventName));
             server.addParticipant(newEvent.getInviteCode(), newParticipant);
             mainCtrl.setEventCode(newEvent.getInviteCode());
             create = false;
         } else {
-            Map<String, Double> debts = new HashMap<>();
+            Map<Long, Double> debts = new HashMap<>();
             Participant newParticipant = new Participant(name, email, iban, bic, debts);
             server.addParticipant(mainCtrl.getEventCode(),newParticipant);
         }

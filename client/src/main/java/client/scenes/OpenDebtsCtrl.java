@@ -81,9 +81,9 @@ public class OpenDebtsCtrl implements Initializable {
         if (event != null && event.getParticipants() != null) {
             participants = event.getParticipants();
             for (Participant p : participants) {
-                p.getDebts().forEach((name, debt) -> {
+                p.getDebts().forEach((id, debt) -> {
                     if (debt > 0) {
-                        if (!name.equals(p.getName())) {
+                        if (!(id == p.getId())) {
                             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
                             Parent customElementRoot;
                             try {
@@ -97,7 +97,7 @@ public class OpenDebtsCtrl implements Initializable {
                             controller
                                     .setParticipant2(
                                             event.getParticipants().stream()
-                                                    .filter(x -> x.getName().equals(name))
+                                                    .filter(x -> x.getId() == id)
                                                     .toList()
                                                     .getFirst());
                             controller.setServer(server);

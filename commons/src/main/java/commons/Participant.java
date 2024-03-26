@@ -38,7 +38,7 @@ public class Participant {
     private String bic;
 
     @ElementCollection
-    private Map<String, Double> debts;
+    private Map<Long, Double> debts;
 
     /**
      * Constructor for the participant without debts Hashmap
@@ -64,7 +64,7 @@ public class Participant {
      * @param debts hashmap with other participants' names and their debts with this participant
      */
     public Participant(String name, String email, String iban,
-                       String bic, Map<String, Double> debts) {
+                       String bic, Map<Long, Double> debts) {
         this.name = name;
         this.email = email;
         this.iban = iban;
@@ -82,11 +82,11 @@ public class Participant {
     /**
      * Adds a new debtor with amount if the debtor is not yet in the map,
      * updates the value otherwise
-     * @param debtorName name of the other participants name
+     * @param debtorId ID of the other participant
      * @param amount amount of debt they have with this participant
      */
-    public void putDebt(String debtorName, double amount){
-        debts.put(debtorName, amount);
+    public void putDebt(Long debtorId, double amount){
+        debts.put(debtorId, amount);
     }
 
     /**
@@ -177,7 +177,7 @@ public class Participant {
      * getter for the debts
      * @return hashmap with name strings as keys and debt values as values
      */
-    public Map<String, Double> getDebts() {
+    public Map<Long, Double> getDebts() {
         return debts;
     }
 
@@ -185,7 +185,7 @@ public class Participant {
      * setter for the debts
      * @param debts hashmap with debts
      */
-    public void setDebts(Map<String, Double> debts) {
+    public void setDebts(Map<Long, Double> debts) {
         this.debts = debts;
     }
 
