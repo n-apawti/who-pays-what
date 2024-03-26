@@ -1,30 +1,27 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
-
 import commons.Participant;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
-
-import javafx.scene.control.ScrollPane;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ResourceBundle;
 
-import static com.google.inject.Guice.createInjector;
-
-public class OpenDebtsCtrl {
+public class OpenDebtsCtrl implements Initializable {
 
     @Inject
     public OpenDebtsCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -34,6 +31,8 @@ public class OpenDebtsCtrl {
 
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+
+    private  List<Participant> participants; // Initialize the participants list
 
     @FXML
     private ResourceBundle resources;
@@ -62,12 +61,26 @@ public class OpenDebtsCtrl {
     }
 
 
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        server.registerForUpdate(str -> {
+            Platform.runLater(() -> {
+                if(event!= null && str.equals(event.getInviteCode())){
+                    System.out.println("Participant added");
+                    refresh(); // Update the UI after receiving an update
+                }
+
+            });
+        }, mainCtrl.getEventCode());
+    }
     @FXML
     public void refresh() {
+        scrollVbox.getChildren().clear();
 //        ResourceBundle resourceBundle = ResourceBundle.getBundle();
         event = server.getEvent(mainCtrl.getEventCode());
         if (event != null && event.getParticipants() != null) {
-            for (Participant p : event.getParticipants()) {
+            participants = event.getParticipants();
+            for (Participant p : participants) {
                 p.getDebts().forEach((name, debt) -> {
                     if (debt > 0) {
                         if (!name.equals(p.getName())) {
@@ -143,4 +156,11 @@ public class OpenDebtsCtrl {
     public void setScrollAnchorPane(AnchorPane scrollAnchorPane) {
         this.scrollAnchorPane = scrollAnchorPane;
     }
+
+
+    public void stop() {
+        server.stopUpdates();
+    }
+
+
 }

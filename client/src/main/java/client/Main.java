@@ -17,7 +17,6 @@ package client;
 
 import client.scenes.*;
 import client.utils.ServerUtils;
-import com.google.inject.Guice;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import javafx.application.Application;
@@ -79,7 +78,10 @@ public class Main extends Application {
 
 
         mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
+        primaryStage.setOnCloseRequest(e -> {
+                openDebts.getKey().stop();
 
+        });
 
 //        var scene = new Scene(overview.getValue());
 //        scene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
