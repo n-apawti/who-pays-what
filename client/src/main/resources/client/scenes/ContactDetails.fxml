@@ -17,7 +17,7 @@
         <Label fx:id="ibanWarning" layoutX="163.0" layoutY="170.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%ibanWarning" />
         <TextField fx:id="bicTextField" layoutX="163.0" layoutY="200.0" prefHeight="26.0" prefWidth="200.0" promptText="%bicPrompt" />
         <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%bicWarning" />
-        <Button layoutX="163.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleOkButton" prefHeight="32.0" prefWidth="79.0" text="%okButton" />
-        <Button layoutX="300.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleAbortButton" prefHeight="32.0" prefWidth="79.0" text="%abortButton" />
+        <Button fx:id="okButton" layoutX="163.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleOkButton" prefHeight="32.0" prefWidth="79.0" text="%okButton" />
+        <Button fx:id="abortButton" layoutX="300.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleAbortButton" prefHeight="32.0" prefWidth="79.0" text="%abortButton" />
     </children>
 </AnchorPane>

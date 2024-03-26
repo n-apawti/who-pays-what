@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
@@ -30,6 +31,8 @@ public class ContactDetailsCtrl implements EventSetter {
         ibanWarning.setText(bundle.getString("ibanWarning"));
         bicTextField.setText(bundle.getString("bicPrompt"));
         bicWarning.setText(bundle.getString("bicWarning"));
+        okButton.setText(bundle.getString("okButton"));
+        abortButton.setText(bundle.getString("abortButton"));
     }
 
     @Inject
@@ -56,6 +59,10 @@ public class ContactDetailsCtrl implements EventSetter {
     private Label ibanWarning;
     @FXML
     private Label bicWarning;
+    @FXML
+    private Button okButton;
+    @FXML
+    private Button abortButton;
     private String eventName;
     private String eventCode;
     private Event event;
