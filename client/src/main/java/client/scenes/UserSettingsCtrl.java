@@ -45,6 +45,12 @@ public class UserSettingsCtrl {
 
     @FXML
     private Text userPreferencesText;
+    @FXML
+    private Text languageText;
+    @FXML
+    private Text currencyText;
+    @FXML
+    private Text colorsText;
 
     @FXML
     private RadioButton englishRadioButton;
@@ -69,6 +75,7 @@ public class UserSettingsCtrl {
 
     @FXML
     private Button saveButton;
+    ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
 
     /**
@@ -89,6 +96,18 @@ public class UserSettingsCtrl {
         englishRadioButton.setSelected(true);
         eurRadioButton.setSelected(true);
         defaultRadioButton.setSelected(true);
+    }
+
+    public void updateLanguage(ResourceBundle bundle) {
+        userPreferencesText.setText(bundle.getString("userPreferencesText"));
+        languageText.setText(bundle.getString("languageText"));
+        currencyText.setText(bundle.getString("currencyText"));
+        colorsText.setText(bundle.getString("colorsText"));
+        englishRadioButton.setText(bundle.getString("englishRadioButton"));
+        dutchRadioButton.setText(bundle.getString("dutchRadioButton"));
+        defaultRadioButton.setText(bundle.getString("defaultRadioButton"));
+        colorblindRadioButton.setText(bundle.getString("colorblindRadioButton"));
+        saveButton.setText(bundle.getString("saveButton"));
     }
 
     public void handleSave() {

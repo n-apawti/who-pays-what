@@ -233,7 +233,14 @@ public class MainCtrl {
 
         EventCtrl eventCtrl = getEventCtrl();
         eventCtrl.updateLanguage(resources);
+
+        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+        userSettingsCtrl.updateLanguage(resources);
         }
+
+    private UserSettingsCtrl getUserSettingsCtrl() {
+        return userSettingsCtrl;
+    }
 
     private EventCtrl getEventCtrl() {
         return eventCtrl;
