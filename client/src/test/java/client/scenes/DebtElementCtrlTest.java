@@ -19,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
+import java.util.ResourceBundle;
 
 public class DebtElementCtrlTest {
 
@@ -52,7 +53,8 @@ public class DebtElementCtrlTest {
         debtElementCtrl.setParticipant2(participant2);
 
         // Call the method to be tested
-        debtElementCtrl.refresh();
+        ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
+        debtElementCtrl.refresh(bundle);
     }
 
     @Test

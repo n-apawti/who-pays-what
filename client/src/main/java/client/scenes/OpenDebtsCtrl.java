@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.net.URL;
@@ -51,6 +52,10 @@ public class OpenDebtsCtrl implements Initializable {
 
     @FXML
     private AnchorPane scrollAnchorPane;
+    @FXML
+    private Text pageTitle;
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
 
     @FXML
@@ -102,7 +107,7 @@ public class OpenDebtsCtrl implements Initializable {
                                                     .getFirst());
                             controller.setServer(server);
                             controller.setMainCtrl(mainCtrl);
-                            controller.refresh();
+                            controller.refresh(bundle);
                             scrollVbox.getChildren().add(customElementRoot);
                         }
 
@@ -110,6 +115,12 @@ public class OpenDebtsCtrl implements Initializable {
                 });
             }
         }
+    }
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        backButton.setText(bundle.getString("backButton"));
+        pageTitle.setText(bundle.getString("openDebts"));
     }
 
 
