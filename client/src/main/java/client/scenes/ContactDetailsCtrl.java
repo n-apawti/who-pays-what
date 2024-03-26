@@ -9,9 +9,29 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 public class ContactDetailsCtrl implements EventSetter {
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+
+    public void updateLanguage(ResourceBundle rb) {
+        // Load resource bundle based on the selected language
+        bundle = rb;
+
+        // Set text for UI components using keys from the resource bundle
+        nameTextField.setText(bundle.getString("namePrompt"));
+        nameWarning.setText(bundle.getString("nameWarning"));
+        emailTextField.setText(bundle.getString("emailPrompt"));
+        emailWarning.setText(bundle.getString("emailWarning"));
+        ibanTextField.setText(bundle.getString("ibanPrompt"));
+        ibanWarning.setText(bundle.getString("ibanWarning"));
+        bicTextField.setText(bundle.getString("bicPrompt"));
+        bicWarning.setText(bundle.getString("bicWarning"));
+    }
+
     @Inject
     public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
