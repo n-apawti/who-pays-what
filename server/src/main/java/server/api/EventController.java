@@ -375,6 +375,7 @@ public class EventController {
                 oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setPayer(expense.getPayer());
                 eventRepo.save(event);
+                listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
             }
         }
@@ -418,6 +419,7 @@ public class EventController {
 
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
+                    listeners.values().forEach(listener -> listener.accept(inviteCode));
                     return ResponseEntity.noContent().build();
                 }
             }
