@@ -43,6 +43,12 @@ public class AdminCtrl implements Initializable {
 
     @FXML
     private Button backButton;
+    @FXML
+    private Button export;
+    @FXML
+    private Button importEvent;
+    @FXML
+    private Button delete;
 
     @FXML
     TableView<Event> table;
@@ -55,6 +61,7 @@ public class AdminCtrl implements Initializable {
     private TableColumn<Event, LocalDateTime> activity;
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     /**
      * Method to initialize the controller
@@ -71,6 +78,16 @@ public class AdminCtrl implements Initializable {
         activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
         table.setItems(list);
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+    }
+    public void updateLanguage(ResourceBundle rb) {
+        bundle = rb;
+        name.setText(bundle.getString("eventNameLabel"));
+        date.setText(bundle.getString("creationDateLabel"));
+        activity.setText(bundle.getString("lastActivityLabel"));
+        backButton.setText(bundle.getString("backButton"));
+        export.setText(bundle.getString("exportButton"));
+        importEvent.setText(bundle.getString("importButton"));
+        delete.setText(bundle.getString("deleteButton"));
     }
 
     public void refresh(){
