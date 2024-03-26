@@ -66,6 +66,7 @@ public class MainCtrl {
     }
 
     public void showInviteScreen() {
+        inviteCtrl.refresh();
         primaryStage.setTitle("Invite");
         primaryStage.setScene(inviteScreen);
         primaryStage.show();
