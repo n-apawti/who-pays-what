@@ -69,10 +69,11 @@ public class EventCtrl {
     private Label eventNameLabel;
     @FXML
     private Button editText;
+    ObservableList<String> participantNames = FXCollections.observableArrayList();
 
-    // Method to initialize the controller
+
     public void initialize(){
-
+        participantComboBox2.setOnAction(this::handleEditParticipant);
     }
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
@@ -87,7 +88,8 @@ public class EventCtrl {
         editName.setVisible(false);
 
         filterAllExpenses();
-        ObservableList<String> participantNames = FXCollections.observableArrayList();
+
+        participantComboBox2.getItems().clear();
 
         for (Participant participant : participants){
             participantNames.add(participant.getName());
@@ -95,8 +97,7 @@ public class EventCtrl {
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
         participantComboBox2.setItems(participantNames);
-        participantComboBox2.setOnAction(event -> handleEditParticipant());
-        System.out.println("bruh");
+
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
@@ -120,8 +121,9 @@ public class EventCtrl {
         toggleExpense3.setDisable(true);
     }
 
-    @FXML
-    private void handleEditParticipant() {
+//    @FXML
+    private void handleEditParticipant(javafx.event.Event fxEvent) {
+        System.out.println(fxEvent);
         int selectedIndex = participantComboBox2.getSelectionModel().getSelectedIndex();
         if (selectedIndex >= 0 && selectedIndex < participants.size()) {
             Participant selectedParticipant = participants.get(selectedIndex);
@@ -133,7 +135,8 @@ public class EventCtrl {
             contactDetailsCtrl.setParticipantDetails(selectedParticipant);
             contactDetailsCtrl.setOrigin("Event");
             contactDetailsCtrl.setEdit(true);
-            contactDetailsCtrl.refresh();
+            contactDetailsCtrl.participant = selectedParticipant;
+//            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
             // Handle the case where no item is selected or the selected index is out of bounds

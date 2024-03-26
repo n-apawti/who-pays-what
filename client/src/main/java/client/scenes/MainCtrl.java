@@ -80,9 +80,9 @@ public class MainCtrl {
     }
 
     public void showContactDetailsScreen() {
+        contactDetailsCtrl.refresh();
         primaryStage.setTitle("Contact details");
         primaryStage.setScene(contactDetailsScreen);
-
         primaryStage.show();
     }
 
