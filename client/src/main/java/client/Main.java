@@ -24,6 +24,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
@@ -75,9 +76,12 @@ public class Main extends Application {
         var userSettings = FXML.load(UserSettingsCtrl.class, "client", "scenes", "UserSettings.fxml");
 
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
+        ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.of(FXML.getLanguage()));
+
 
 
         mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
+        mainCtrl.updateLanguage(bundle);
         primaryStage.setOnCloseRequest(e -> {
                 openDebts.getKey().stop();
 

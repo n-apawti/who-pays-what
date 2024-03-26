@@ -16,6 +16,7 @@
 package client.scenes;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -36,11 +37,13 @@ public class MainCtrl {
     AdminCtrl adminCtrl;
     AdminPasswordCtrl adminPasswordCtrl;
     ContactDetailsCtrl contactDetailsCtrl;
+    DebtElementCtrl debtElementCtrl;
     InviteCtrl inviteCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
     private Scene openDebtsScreen;
+    private Scene debtElementScreen;
     private Scene addExpenseScreen;
     private Scene userSettingsScreen;
     private Scene adminScreen;
@@ -155,6 +158,7 @@ public class MainCtrl {
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
 
+
         contactDetailsCtrl = contactPair.getKey();
         contactDetailsScreen = new Scene(contactPair.getValue());
 
@@ -179,7 +183,6 @@ public class MainCtrl {
         adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
 
         showOverview();
         primaryStage.show();
@@ -210,15 +213,43 @@ public class MainCtrl {
         ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
         contactDetailsCtrl.updateLanguage(resources);
 
-        AddExpenseCtrl eventCtrl = getAddExpenseCtrl();
-        eventCtrl.updateLanguage(resources);
+        AddExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        expenseCtrl.updateLanguage(resources);
 
         AdminCtrl adminCtrl = getAdminCtrl();
         adminCtrl.updateLanguage(resources);
 
         StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
         startScreenCtrl.updateLanguage(resources);
+
+        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+        adminPasswordCtrl.updateLanguage(resources);
+
+        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+        openDebtsCtrl.updateLanguage(resources);
+
+        InviteCtrl inviteCtrl = getInviteCtrl();
+        inviteCtrl.updateLanguage(resources);
+
+        EventCtrl eventCtrl = getEventCtrl();
+        eventCtrl.updateLanguage(resources);
         }
+
+    private EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    private InviteCtrl getInviteCtrl() {
+        return inviteCtrl;
+    }
+
+    private OpenDebtsCtrl getOpenDebtsCtrl() {
+        return openDebtsCtrl;
+    }
+
+    private AdminPasswordCtrl getAdminPasswordCtrl() {
+        return adminPasswordCtrl;
+    }
 
     private StartScreenCtrl getStartScreenCtrl() {
         return startScreenCtrl;
