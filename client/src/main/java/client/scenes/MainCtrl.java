@@ -123,6 +123,9 @@ public class MainCtrl {
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
+    public AddExpenseCtrl getAddExpenseCtrl() {
+        return addExpenseCtrl;
+    }
 
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
         this.contactDetailsCtrl = contactDetailsCtrl;
@@ -178,6 +181,8 @@ public class MainCtrl {
         adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
+
         showOverview();
         primaryStage.show();
     }
@@ -201,4 +206,27 @@ public class MainCtrl {
 //        primaryStage.setScene(add);
 //        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
 //    }
+
+    public void updateLanguage(ResourceBundle resourceBundle){
+        resources = resourceBundle;
+        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+        contactDetailsCtrl.updateLanguage(resources);
+
+        AddExpenseCtrl eventCtrl = getAddExpenseCtrl();
+        eventCtrl.updateLanguage(resources);
+
+        AdminCtrl adminCtrl = getAdminCtrl();
+        adminCtrl.updateLanguage(resources);
+
+        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+        startScreenCtrl.updateLanguage(resources);
+        }
+
+    private StartScreenCtrl getStartScreenCtrl() {
+        return startScreenCtrl;
+    }
+
+    private AdminCtrl getAdminCtrl() {
+        return adminCtrl;
+    }
 }
