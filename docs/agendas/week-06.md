@@ -47,3 +47,25 @@ Notes:
 - - Longpolling, input warnings
 
 - HCI feedback 15:55
+- - We need to check the brightspace file for color contrast
+
+- Deadlines 15:58
+- - Basic requirements need to be finished around this week
+- - We need to prepare for the product pitch for the assignment on thursday
+
+- Finish Project what needs there to be done? 16:01
+- Delete participant edgecases
+- Contact details page needs to be fixed
+- Send invites needs to be fixed
+
+- TA comment: Add tests in the same MR as the features, not as a seperate MR.
+
+- Client side tests: All
+- Fix Contact details send invites: Zev
+- Choose port/server: Nathaniel
+- Edit/Delete expense and sum of expenses: Lars
+- HCI: Mert
+- Fix last weeks client-side tests: Lars
+- Accessibility css: Mert
+- Expense currency & language: Luca
+- Product pitch: Luca
