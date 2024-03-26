@@ -92,10 +92,14 @@ public class ContactDetailsCtrl implements EventSetter {
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
 
-        nameWarning.setVisible(name.isEmpty());
-        emailWarning.setVisible(email.isEmpty());
-        ibanWarning.setVisible(iban.isEmpty());
-        bicWarning.setVisible(bic.isEmpty());
+        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
+            nameWarning.setVisible(name.isEmpty());
+            emailWarning.setVisible(email.isEmpty());
+            ibanWarning.setVisible(iban.isEmpty());
+            bicWarning.setVisible(bic.isEmpty());
+            return;
+        }
+
 
         if (edit){
             participant.setName(name);
@@ -154,6 +158,10 @@ public class ContactDetailsCtrl implements EventSetter {
     private void handleAbortButton() {
         // Close the current window and return to the StartPage
         //ServerUtils.removeEvent(userInput);
+        nameTextField.setText("");
+        emailTextField.setText("");
+        ibanTextField.setText("");
+        bicTextField.setText("");
 
         if(edit){
             edit = false;
