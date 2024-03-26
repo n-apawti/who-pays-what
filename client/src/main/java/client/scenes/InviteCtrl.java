@@ -12,7 +12,10 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -30,10 +33,25 @@ public class InviteCtrl {
     private Button backButton;
     @FXML
     private Label inviteLabel;
+    @FXML
+    private Button sendInvitesButton;
+    @FXML
+    private Text inviteCodeText;
+    @FXML
+    private Text invitePeopleText;
 
     private String eventName;
     private String eventCode;
     private Event event;
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
+
+    public void updateLanguage(ResourceBundle rb) {
+        bundle = rb;
+        sendInvitesButton.setText(bundle.getString("sendInvitesButton"));
+        backButton.setText(bundle.getString("backToEventPageButton"));
+        inviteCodeText.setText(bundle.getString("inviteCodeText"));
+        invitePeopleText.setText(bundle.getString("invitePeopleText"));
+    }
     public void setEvent(Event event) {
         this.event = event;
     }
