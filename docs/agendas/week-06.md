@@ -34,3 +34,16 @@ Agenda Items:
 - Planned meeting duration != actual duration? Where/why did you mis -estimate? (1 min) (depends on time left)
 - Question round: Does anyone have anything to add before the meeting closes? (2 min)
 - Closure (1 min)
+
+
+Notes:
+
+- TA announcement 15:45 
+- - Check your mail to make sure you didn't get kicked out.
+- We should implement both Websockets & Longpolling
+- - We have Longpolling 
+
+- Application showcase 15:50
+- - Longpolling, input warnings
+
+- HCI feedback 15:55
