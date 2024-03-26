@@ -110,8 +110,8 @@ public class AdminCtrl implements Initializable {
         if(row.getSelectedItem() == null){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
-            alert.setHeaderText("Selected Nothing");
-            alert.setContentText("you forgot to select an Event, please select an event first before exporting");
+            alert.setHeaderText(bundle.getString("noSelectionWarning"));
+            alert.setContentText(bundle.getString("noSelectionMessage"));
             alert.showAndWait();
         }else{
             File file = fileChooser.showOpenDialog(new Stage());
@@ -124,9 +124,9 @@ public class AdminCtrl implements Initializable {
             } catch (FileNotFoundException e){
                 e.printStackTrace();
             } catch (JsonProcessingException e) {
-                System.out.println("Choose a valid JSON file");
+                System.out.println(bundle.getString("validJSONWarning"));
             } catch (IOException e) {
-                System.out.println("File cannot be read. It might be corrupted or need administrator permission");
+                System.out.println(bundle.getString("corruptedJSONWarning"));
             }
         }
 
@@ -141,7 +141,7 @@ public class AdminCtrl implements Initializable {
 
         try{
             if(file == null) {
-                System.out.println("File not chosen");
+                System.out.println(bundle.getString("noFileWarning"));
                 return;
             }
             Event event = objectMapper.readValue(file, Event.class);
@@ -150,9 +150,9 @@ public class AdminCtrl implements Initializable {
         } catch (FileNotFoundException e){
             e.printStackTrace();
         } catch (JsonProcessingException e) {
-            System.out.println("Choose a valid JSON file");
+            System.out.println(bundle.getString("validJSONWarning"));
         } catch (IOException e) {
-            System.out.println("File cannot be read. It might be corrupted or need administrator permission");
+            System.out.println(bundle.getString("corruptedJSONWarning"));
         }
     }
 
@@ -165,8 +165,8 @@ public class AdminCtrl implements Initializable {
         if(row.getSelectedItems().isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
-            alert.setHeaderText("Selected Nothing");
-            alert.setContentText("you forgot to select an Event, please select at least one event before deleting it");
+            alert.setHeaderText(bundle.getString("noSelectionWarning"));
+            alert.setContentText(bundle.getString("noSelectionMessage"));
             alert.showAndWait();
         }else{
             List<Event> events = new ArrayList<>(row.getSelectedItems());
