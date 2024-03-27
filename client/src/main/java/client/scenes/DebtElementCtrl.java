@@ -75,7 +75,7 @@ public class DebtElementCtrl {
         ) {
             mainText.setText(participant1.getName()
                     + " gives "
-                    + participant1.getDebts().get(participant2.getName())
+                    + participant1.getDebts().get(participant2.getId())
                     + " to "
                     + participant2.getName());
             extraTextLabel.setText(" ");
@@ -104,8 +104,8 @@ public class DebtElementCtrl {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), 0.0);
-        participant2.getDebts().put(participant1.getName(), 0.0);
+        participant1.getDebts().put(participant2.getId(), 0.0);
+        participant2.getDebts().put(participant1.getId(), 0.0);
         server.updateEvent(mainCtrl.getEventCode(), event);
     }
 

@@ -83,6 +83,13 @@ public class AddExpenseCtrl {
         System.out.println(eventCode);
     }
 
+    public void initialize(){
+        payerWarning.setVisible(false);
+        amountEmptyWarning.setVisible(false);
+        amountInvalidWarning.setVisible(false);
+        dateWarning.setVisible(false);
+        beneficiaryWarning.setVisible(false);
+    }
     public void refresh() {
         expenseDescriptionTextField.setText("");
         amountTextField.setText("");

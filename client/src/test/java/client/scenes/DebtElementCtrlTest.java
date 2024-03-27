@@ -64,7 +64,7 @@ public class DebtElementCtrlTest {
         participant2.setDebts(new HashMap<>());
         participant2.setName("Participant 2");
 
-        participant1.getDebts().put(participant2.getName(), 10.0);
+        participant1.getDebts().put(participant2.getId(), 10.0);
 
         // Set the participants in debtElementCtrl
         debtElementCtrl.setParticipant1(participant1);
@@ -73,7 +73,7 @@ public class DebtElementCtrlTest {
         // Call the method to be tested
         debtElementCtrl.settleDebt(new ActionEvent());
 
-        assertEquals(0.0, participant1.getDebts().get(participant2.getName()));
-        assertEquals(0.0, participant2.getDebts().get(participant1.getName()));
+        assertEquals(0.0, participant1.getDebts().get(participant2.getId()));
+        assertEquals(0.0, participant2.getDebts().get(participant1.getId()));
     }
 }
