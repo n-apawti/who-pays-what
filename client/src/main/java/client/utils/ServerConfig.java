@@ -1,6 +1,8 @@
 package client.utils;
 
 import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Properties;
 
 public class ServerConfig {
@@ -21,7 +23,7 @@ public class ServerConfig {
         return null;
     }
 
-    private void writeServer(String url) {
+    public void writeServer(String url) {
         Properties prop = new Properties();
         if (url == null) {
             return;
@@ -35,4 +37,17 @@ public class ServerConfig {
         }
 
     }
+    public boolean serverExist(String urlString){
+        try{
+            URL url = new URL(urlString);
+            HttpURLConnection huc = (HttpURLConnection) url.openConnection();
+
+            int responseCode = huc.getResponseCode();
+            return responseCode>=200 && responseCode<=399;
+        } catch (IOException e) {
+            return false;
+        }
+
+    }
+
 }
