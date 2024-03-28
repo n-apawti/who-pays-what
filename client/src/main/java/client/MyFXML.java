@@ -15,6 +15,14 @@
  */
 package client;
 
+import com.google.inject.Injector;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.util.Builder;
+import javafx.util.BuilderFactory;
+import javafx.util.Callback;
+import javafx.util.Pair;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URL;
@@ -23,15 +31,6 @@ import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.ResourceBundle;
-
-import com.google.inject.Injector;
-
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.util.Builder;
-import javafx.util.BuilderFactory;
-import javafx.util.Callback;
-import javafx.util.Pair;
 
 public class MyFXML {
 
@@ -73,6 +72,9 @@ public class MyFXML {
             language = properties.getProperty("Language");
         } catch (IOException e) {
             e.printStackTrace();
+        }
+        if(language == null){
+            language = "en";
         }
         if(language.equals("Dutch")){
             language = "nl";
