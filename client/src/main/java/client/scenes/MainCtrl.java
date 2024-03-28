@@ -69,6 +69,7 @@ public class MainCtrl {
     }
 
     public void showInviteScreen() {
+        inviteCtrl.refresh();
         primaryStage.setTitle("Invite");
         primaryStage.setScene(inviteScreen);
         primaryStage.show();
@@ -82,9 +83,9 @@ public class MainCtrl {
     }
 
     public void showContactDetailsScreen() {
+        contactDetailsCtrl.refresh();
         primaryStage.setTitle("Contact details");
         primaryStage.setScene(contactDetailsScreen);
-
         primaryStage.show();
     }
 

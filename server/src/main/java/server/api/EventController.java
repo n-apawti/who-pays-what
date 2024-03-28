@@ -323,18 +323,18 @@ public class EventController {
             double amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
 
-                if (!payer.getName().equals(b.getName())){
-                    if (!payer.getDebts().containsKey(b.getName())){
-                        payer.getDebts().put(b.getName(), 0D);
+                if (!(payer.getId() == b.getId())){
+                    if (!payer.getDebts().containsKey(b.getId())){
+                        payer.getDebts().put(b.getId(), 0D);
                     }
 
-                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                    payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                    if (!b.getDebts().containsKey(payer.getName())){
-                        b.getDebts().put(payer.getName(), 0D);
+                    if (!b.getDebts().containsKey(payer.getId())){
+                        b.getDebts().put(payer.getId(), 0D);
                     }
 
-                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
+                    b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) + (amount / bCount));
                      }
 
 
@@ -404,17 +404,17 @@ public class EventController {
                     double amount = expense.getEuroCents();
                     for (Participant b : beneficiaries){
 
-                        if (!payer.getDebts().containsKey(b.getName())){
-                            payer.getDebts().put(b.getName(), 0D);
+                        if (!payer.getDebts().containsKey(b.getId())){
+                            payer.getDebts().put(b.getId(), 0D);
                         }
 
-                        payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                        payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                        if (!b.getDebts().containsKey(payer.getName())){
-                            b.getDebts().put(payer.getName(), 0D);
+                        if (!b.getDebts().containsKey(payer.getId())){
+                            b.getDebts().put(payer.getId(), 0D);
                         }
 
-                        b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) +  (amount / bCount));
+                        b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) +  (amount / bCount));
                     }
 
                     event.getExpenses().remove(expenseOptional.get());

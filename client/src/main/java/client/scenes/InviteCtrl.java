@@ -52,6 +52,7 @@ public class InviteCtrl {
         inviteLabel.setText(mainCtrl.getEventCode());
     }
 
+
     @FXML
     private void handleBackToEventPage() {
         mainCtrl.showEventScreen();
