@@ -25,6 +25,8 @@ import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
 import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -41,10 +43,12 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 
 @SuppressWarnings("ALL")
+
 public class ServerUtils {
-	private static final String SERVER = "http://localhost:8080/";
+
 
 	private Client client;
+	private  ServerConfig config;
 
 	/**
 	 * Method to get quotes the hard way
@@ -60,8 +64,10 @@ public class ServerUtils {
 			System.out.println(line);
 		}
 	}
-	public ServerUtils(Client client){
+
+	public ServerUtils(Client client, ServerConfig config) {
 		this.client = client;
+		this.config = config;
 	}
 
 	/**
@@ -70,7 +76,7 @@ public class ServerUtils {
 	 */
 	public List<Quote> getQuotes() {
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/quotes") //
+				.target(config.getServer()).path("api/quotes") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Quote>>() {});
@@ -82,19 +88,20 @@ public class ServerUtils {
 	 */
 	public Quote addQuote(Quote quote) {
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/quotes") //
+				.target(config.getServer()).path("api/quotes") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
 	}
 
 	/**
+	 *
 	 * Method to get quotes
 	 * @return list of quotes
 	 */
 	public List<Event> getEvents() {
 		return client //
-				.target(SERVER).path("api/events") //
+				.target(config.getServer()).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Event>>() {});
@@ -102,7 +109,7 @@ public class ServerUtils {
 
 	public Event addEvent(Event event) {
 		return client //
-				.target(SERVER).path("api/events") //
+				.target(config.getServer()).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
@@ -110,7 +117,7 @@ public class ServerUtils {
 
 	public Response removeEvent(String eventCode) {
 		return client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -119,7 +126,7 @@ public class ServerUtils {
 
 	public Event getEvent(String eventCode) {
 		var res =  client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -134,7 +141,7 @@ public class ServerUtils {
 
 	public Event updateEvent(String eventCode, Event updatedEvent) {
 		var res = client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -160,21 +167,21 @@ public class ServerUtils {
 
 	public Participant addParticipant(String eventCode, Participant participant) {
 		return client //
-				.target(SERVER).path("api/events/"+eventCode+"/participants") //
+				.target(config.getServer()).path("api/events/"+eventCode+"/participants") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant updateParticipant(String eventCode,long participantId, Participant participant) {
 		return client//
-				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.target(config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.put(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant removeParticipant(String eventCode, long participantId) {
 		return client //
-				.target(SERVER).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.target(config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.delete(Participant.class);
@@ -182,7 +189,7 @@ public class ServerUtils {
 
 	public Expense addExpense(String eventCode, Expense expense) {
 		return client
-				.target(SERVER).path("api/events/"+eventCode+"/expenses")
+				.target(config.getServer()).path("api/events/"+eventCode+"/expenses")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
@@ -191,7 +198,7 @@ public class ServerUtils {
 
 	public double USDToEUR() {
 		return client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("exchange/usd")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -200,7 +207,7 @@ public class ServerUtils {
 
 	public double CHFToEUR() {
 		return client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("exchange/chf")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -209,7 +216,7 @@ public class ServerUtils {
 
 	public double USDtoEURbyDate(String date){
 		return client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("exchange/usd/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -218,7 +225,7 @@ public class ServerUtils {
 
 	public double CHFtoEURbyDate(String date){
 		return client
-				.target(SERVER)
+				.target(config.getServer())
 				.path("exchange/chf/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -230,7 +237,7 @@ public class ServerUtils {
 		EXEC.submit(() ->{
 
 			while (!Thread.interrupted()) {
-				var res = client.target(SERVER)
+				var res = client.target(config.getServer())
 						.path("api/events/" + eventCode + "/updates")
 						.request(APPLICATION_JSON)
 						.accept(APPLICATION_JSON)

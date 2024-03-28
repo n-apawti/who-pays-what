@@ -1,4 +1,5 @@
 package client.scenes;
+
 import client.MyFXML;
 import client.MyModule;
 import com.google.inject.Injector;
@@ -11,7 +12,6 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-import java.awt.event.ActionEvent;
 import java.io.*;
 import java.util.Objects;
 import java.util.Properties;
