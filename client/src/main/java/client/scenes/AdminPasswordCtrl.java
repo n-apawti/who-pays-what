@@ -1,22 +1,13 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
-import javafx.stage.Stage;
-import org.apache.commons.lang3.RandomStringUtils;
-
-import static com.google.inject.Guice.createInjector;
 
 public class AdminPasswordCtrl {
 
@@ -39,15 +30,13 @@ public class AdminPasswordCtrl {
     private Label passwordEmptyWarning;
     @FXML
     private Label passwordWrongWarning;
-    private String passwordCode;
 
     /**
      * Method to initialize the controller
      */
     @FXML
     public void refresh(){
-        passwordCode =  RandomStringUtils.randomAlphanumeric(8);
-        System.out.println(passwordCode);
+
         password.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleAdmin(null);
@@ -81,7 +70,7 @@ public class AdminPasswordCtrl {
             passwordWrongWarning.setVisible(false);
         } else {
             passwordEmptyWarning.setVisible(false);
-            if (passwordCode.equals(password.getText())) {
+            if (server.getPassword().equals(password.getText())) {
                 navigateToAdminPage();
             } else {
                 passwordWrongWarning.setVisible(true);

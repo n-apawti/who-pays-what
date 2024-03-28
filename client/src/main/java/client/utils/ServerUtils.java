@@ -15,6 +15,7 @@
  */
 package client.utils;
 
+import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
 import commons.Quote;
@@ -56,13 +57,13 @@ public class ServerUtils {
 	 * @throws URISyntaxException
 	 */
 	public void getQuotesTheHardWay() throws IOException, URISyntaxException {
-		var url = new URI("http://localhost:8080/api/quotes").toURL();
-		var is = url.openConnection().getInputStream();
-		var br = new BufferedReader(new InputStreamReader(is));
-		String line;
-		while ((line = br.readLine()) != null) {
-			System.out.println(line);
-		}
+//		var url = new URI("http://localhost:8080/api/quotes").toURL();
+//		var is = url.openConnection().getInputStream();
+//		var br = new BufferedReader(new InputStreamReader(is));
+//		String line;
+//		while ((line = br.readLine()) != null) {
+//			System.out.println(line);
+//		}
 	}
 
 	public ServerUtils(Client client, ServerConfig config) {
@@ -230,6 +231,14 @@ public class ServerUtils {
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.get(Double.class);
+	}
+
+	public String getPassword(){
+		return client.target(config.getServer())
+				.path("api/password")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(String.class);
 	}
 	private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
 

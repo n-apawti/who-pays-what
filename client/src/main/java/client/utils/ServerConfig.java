@@ -5,7 +5,7 @@ import java.util.Properties;
 
 public class ServerConfig {
 
-    private static final String CONFIG_FILE = "client/src/main/resources/config.properties";
+    private static final String CONFIG_FILE = "src/main/resources/config.properties";
 
     public ServerConfig() {
     }
