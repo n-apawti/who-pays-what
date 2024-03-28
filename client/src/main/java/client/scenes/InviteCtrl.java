@@ -40,6 +40,7 @@ public class InviteCtrl {
     @FXML
     private Text invitePeopleText;
 
+
     private String eventName;
     private String eventCode;
     private Event event;
@@ -54,16 +55,12 @@ public class InviteCtrl {
     }
     public void setEvent(Event event) {
         this.event = event;
+
+
+    public void refresh() {
+        inviteLabel.setText(mainCtrl.getEventCode());
     }
 
-    public void setEventCode(String eventCode) {
-        this.eventCode = eventCode;
-        inviteLabel.setText(eventCode);
-    }
-
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
-    }
     @FXML
     private void handleBackToEventPage() {
         mainCtrl.showEventScreen();

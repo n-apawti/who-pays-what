@@ -85,6 +85,7 @@ public class DebtElementCtrl {
                         + participant2.getName());
                 extraTextLabel.setText(" ");
 
+
                 if (participant2.getIban() != null) {
                     subText = bundle.getString("bankInfo")
                             + participant2.getName()
@@ -109,8 +110,8 @@ public class DebtElementCtrl {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), 0.0);
-        participant2.getDebts().put(participant1.getName(), 0.0);
+        participant1.getDebts().put(participant2.getId(), 0.0);
+        participant2.getDebts().put(participant1.getId(), 0.0);
         server.updateEvent(mainCtrl.getEventCode(), event);
     }
 
