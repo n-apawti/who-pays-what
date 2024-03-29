@@ -371,4 +371,12 @@ public class Event {
         }
         return temp;
     }
+
+    public String getSumAllExpenses() {
+        double sum = 0;
+        for (Expense expense : expenses) {
+            sum = sum + expense.getEuroCents();
+        }
+        return Double.toString(sum);
+    }
 }

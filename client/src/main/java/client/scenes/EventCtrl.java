@@ -84,6 +84,8 @@ public class EventCtrl {
     @FXML
     private Label eventNameLabel;
     @FXML
+    private Label sumExpenseLabel;
+    @FXML
     private Button editText;
     ObservableList<String> participantNames = FXCollections.observableArrayList();
 
@@ -130,6 +132,7 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
+        sumExpenseLabel.setText(event.getSumAllExpenses());
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
