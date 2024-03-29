@@ -1,0 +1,5 @@
+#Fri Mar 29 13:05:09 CET 2024
+ColorScheme=AppStyleSheet.css
+Currency=EUR
+Language=English
+splitty.server.url=google.com

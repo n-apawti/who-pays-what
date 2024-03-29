@@ -15,6 +15,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.util.ResourceBundle;
+
 import static com.google.inject.Guice.createInjector;
 
 public class DebtElementCtrl {
@@ -55,6 +57,7 @@ public class DebtElementCtrl {
 
     @FXML
     private Label mainText;
+
     @FXML
     public void initialize(){
         System.out.println("bruh");
@@ -63,42 +66,45 @@ public class DebtElementCtrl {
     public void DebtElementCtrl(){
 
     }
-    public void refresh() {
-        event = server.getEvent(mainCtrl.getEventCode());
+    public void refresh(ResourceBundle bundle) {
+        if(settleButton!=null) settleButton.setText(bundle.getString("settleDebt"));
+        if(server != null && mainCtrl != null) {
+            event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
-        if (participant1 != null
-                && participant2 != null
-                && participant1.getDebts() != null
-                && participant2.getDebts() != null
-                && participant1.getName() != null
-                && participant2.getName() != null
-        ) {
-            mainText.setText(participant1.getName()
-                    + " gives "
-                    + participant1.getDebts().get(participant2.getId())
-                    + " to "
-                    + participant2.getName());
-            extraTextLabel.setText(" ");
+            if (participant1 != null
+                    && participant2 != null
+                    && participant1.getDebts() != null
+                    && participant2.getDebts() != null
+                    && participant1.getName() != null
+                    && participant2.getName() != null
+            ) {
+                mainText.setText(participant1.getName()
+                        +" "+ bundle.getString("gives")
+                        + participant1.getDebts().get(participant2.getName())
+                        +" "+ bundle.getString("to")
+                        + participant2.getName());
+                extraTextLabel.setText(" ");
 
-            if (participant2.getIban() != null) {
-                subText = "Bank information available:\nAccount holder: "
-                        + participant2.getName()
-                        + "\n"
-                        + "IBAN: " + participant2.getIban();
-                if (participant2.getBic() != null) {
-                    subText += "\n"
-                            + "Bic: " + participant2.getBic();
-                }
-                if (participant1.getEmail() != null) {
-                    subText += "\n"
-                            + "E-mail configured: " + participant1.getEmail();
-                }
 
-                extraTextLabel.setText(subText);
-                expandButton.setText(fromUnicode(0x25B8));
+                if (participant2.getIban() != null) {
+                    subText = bundle.getString("bankInfo")
+                            + participant2.getName()
+                            + "\n"
+                            + "IBAN: " + participant2.getIban();
+                    if (participant2.getBic() != null) {
+                        subText += "\n"
+                                + "Bic: " + participant2.getBic();
+                    }
+                    if (participant1.getEmail() != null) {
+                        subText += "\n"
+                                + "E-mail: " + participant1.getEmail();
+                    }
+
+                    extraTextLabel.setText(subText);
+                    expandButton.setText(fromUnicode(0x25B8));
+                }
             }
         }
-
 
     }
 

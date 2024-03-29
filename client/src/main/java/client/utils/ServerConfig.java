@@ -7,7 +7,7 @@ import java.util.Properties;
 
 public class ServerConfig {
 
-    private static final String CONFIG_FILE = "src/main/resources/config.properties";
+    private static final String CONFIG_FILE = "config.txt";
 
     public ServerConfig() {
     }
@@ -16,30 +16,70 @@ public class ServerConfig {
         Properties prop = new Properties();
         try (InputStream input = new FileInputStream(CONFIG_FILE)) {
             prop.load(input);
-            return prop.getProperty("splitty.server.url");
+            if(prop.getProperty("splitty.server.url") != null){
+                return prop.getProperty("splitty.server.url");
+            }
+            else{
+                return "localhost:8080";
+            }
         } catch (IOException ex) {
             ex.printStackTrace();
         }
         return null;
     }
 
-    public void writeServer(String url) {
+    public String getLanguage(){
         Properties prop = new Properties();
-        if (url == null) {
-            return;
-        }
-        prop.setProperty("splitty.server.url", url);
-
-        try (OutputStream output = new FileOutputStream(CONFIG_FILE)) {
-            prop.store(output, null);
+        try (InputStream input = new FileInputStream(CONFIG_FILE)) {
+            prop.load(input);
+            if(prop.getProperty("Language") != null){
+                return prop.getProperty("Language");
+            }
+            else{
+                return "English";
+            }
         } catch (IOException ex) {
             ex.printStackTrace();
         }
-
+        return null;
     }
+
+    public String getCurrency(){
+        Properties prop = new Properties();
+        try (InputStream input = new FileInputStream(CONFIG_FILE)) {
+            prop.load(input);
+            if(prop.getProperty("Currency") != null){
+                return prop.getProperty("Currency");
+            }
+            else{
+                return "EUR";
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        return null;
+    }
+
+    public String getColorScheme(){
+        Properties prop = new Properties();
+        try (InputStream input = new FileInputStream(CONFIG_FILE)) {
+            prop.load(input);
+            if(prop.getProperty("ColorScheme") != null){
+                return prop.getProperty("ColorScheme");
+            }
+            else{
+                return "AppStyleSheet.css";
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        return null;
+    }
+
+
     public boolean serverExist(String urlString){
         try{
-            URL url = new URL(urlString);
+            URL url = new URL("http://"+urlString);
             HttpURLConnection huc = (HttpURLConnection) url.openConnection();
 
             int responseCode = huc.getResponseCode();

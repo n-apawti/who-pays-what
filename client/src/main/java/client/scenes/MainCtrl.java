@@ -36,11 +36,13 @@ public class MainCtrl {
     AdminCtrl adminCtrl;
     AdminPasswordCtrl adminPasswordCtrl;
     ContactDetailsCtrl contactDetailsCtrl;
+    DebtElementCtrl debtElementCtrl;
     InviteCtrl inviteCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
     private Scene openDebtsScreen;
+    private Scene debtElementScreen;
     private Scene addExpenseScreen;
     private Scene userSettingsScreen;
     private Scene adminScreen;
@@ -117,10 +119,14 @@ public class MainCtrl {
     public void showSettingsScreen(){
         primaryStage.setTitle("Settings");
         primaryStage.setScene(userSettingsScreen);
+        userSettingsCtrl.refresh();
         primaryStage.show();
     }
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
+    }
+    public AddExpenseCtrl getAddExpenseCtrl() {
+        return addExpenseCtrl;
     }
 
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
@@ -153,6 +159,7 @@ public class MainCtrl {
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
 
+
         contactDetailsCtrl = contactPair.getKey();
         contactDetailsScreen = new Scene(contactPair.getValue());
 
@@ -177,6 +184,7 @@ public class MainCtrl {
         adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+
         showOverview();
         primaryStage.show();
     }
@@ -200,4 +208,62 @@ public class MainCtrl {
 //        primaryStage.setScene(add);
 //        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
 //    }
+
+    public void updateLanguage(ResourceBundle resourceBundle){
+        resources = resourceBundle;
+        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+        contactDetailsCtrl.updateLanguage(resources);
+
+        AddExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        expenseCtrl.updateLanguage(resources);
+
+        AdminCtrl adminCtrl = getAdminCtrl();
+        adminCtrl.updateLanguage(resources);
+
+        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+        startScreenCtrl.updateLanguage(resources);
+
+        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+        adminPasswordCtrl.updateLanguage(resources);
+
+        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+        openDebtsCtrl.updateLanguage(resources);
+
+        InviteCtrl inviteCtrl = getInviteCtrl();
+        inviteCtrl.updateLanguage(resources);
+
+        EventCtrl eventCtrl = getEventCtrl();
+        eventCtrl.updateLanguage(resources);
+
+        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+        userSettingsCtrl.updateLanguage(resources);
+        }
+
+    private UserSettingsCtrl getUserSettingsCtrl() {
+        return userSettingsCtrl;
+    }
+
+    private EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    private InviteCtrl getInviteCtrl() {
+        return inviteCtrl;
+    }
+
+    private OpenDebtsCtrl getOpenDebtsCtrl() {
+        return openDebtsCtrl;
+    }
+
+    private AdminPasswordCtrl getAdminPasswordCtrl() {
+        return adminPasswordCtrl;
+    }
+
+    private StartScreenCtrl getStartScreenCtrl() {
+        return startScreenCtrl;
+    }
+
+    private AdminCtrl getAdminCtrl() {
+        return adminCtrl;
+    }
 }

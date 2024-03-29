@@ -9,6 +9,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 
+import javafx.stage.Stage;
+import org.apache.commons.lang3.RandomStringUtils;
+
+import java.util.ResourceBundle;
+
+import static com.google.inject.Guice.createInjector;
+
+
 public class AdminPasswordCtrl {
 
     @Inject
@@ -30,6 +38,18 @@ public class AdminPasswordCtrl {
     private Label passwordEmptyWarning;
     @FXML
     private Label passwordWrongWarning;
+
+    private String passwordCode;
+    ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        password.setPromptText(bundle.getString("password"));
+        passwordEmptyWarning.setText(bundle.getString("passwordEmptyWarning"));
+        passwordWrongWarning.setText(bundle.getString("passwordWrongWarning"));
+        ok.setText(bundle.getString("okButton"));
+        backButton.setText(bundle.getString("backButton"));
+    }
 
     /**
      * Method to initialize the controller

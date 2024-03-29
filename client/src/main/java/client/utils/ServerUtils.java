@@ -77,7 +77,7 @@ public class ServerUtils {
 	 */
 	public List<Quote> getQuotes() {
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(config.getServer()).path("api/quotes") //
+				.target("http://"+config.getServer()).path("api/quotes") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Quote>>() {});
@@ -89,7 +89,7 @@ public class ServerUtils {
 	 */
 	public Quote addQuote(Quote quote) {
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(config.getServer()).path("api/quotes") //
+				.target("http://"+config.getServer()).path("api/quotes") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
@@ -102,7 +102,7 @@ public class ServerUtils {
 	 */
 	public List<Event> getEvents() {
 		return client //
-				.target(config.getServer()).path("api/events") //
+				.target("http://"+config.getServer()).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Event>>() {});
@@ -110,7 +110,7 @@ public class ServerUtils {
 
 	public Event addEvent(Event event) {
 		return client //
-				.target(config.getServer()).path("api/events") //
+				.target("http://"+config.getServer()).path("api/events") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(event, APPLICATION_JSON), Event.class);
@@ -118,7 +118,7 @@ public class ServerUtils {
 
 	public Response removeEvent(String eventCode) {
 		return client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -127,7 +127,7 @@ public class ServerUtils {
 
 	public Event getEvent(String eventCode) {
 		var res =  client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -142,7 +142,7 @@ public class ServerUtils {
 
 	public Event updateEvent(String eventCode, Event updatedEvent) {
 		var res = client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("api/events/" + eventCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -168,21 +168,21 @@ public class ServerUtils {
 
 	public Participant addParticipant(String eventCode, Participant participant) {
 		return client //
-				.target(config.getServer()).path("api/events/"+eventCode+"/participants") //
+				.target("http://"+config.getServer()).path("api/events/"+eventCode+"/participants") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant updateParticipant(String eventCode,long participantId, Participant participant) {
 		return client//
-				.target(config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.target("http://"+config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.put(Entity.entity(participant, APPLICATION_JSON), Participant.class);
 	}
 	public Participant removeParticipant(String eventCode, long participantId) {
 		return client //
-				.target(config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
+				.target("http://"+config.getServer()).path("api/events/"+eventCode+"/participants/"+participantId) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.delete(Participant.class);
@@ -190,7 +190,7 @@ public class ServerUtils {
 
 	public Expense addExpense(String eventCode, Expense expense) {
 		return client
-				.target(config.getServer()).path("api/events/"+eventCode+"/expenses")
+				.target("http://"+config.getServer()).path("api/events/"+eventCode+"/expenses")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
@@ -199,7 +199,7 @@ public class ServerUtils {
 
 	public double USDToEUR() {
 		return client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("exchange/usd")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -208,7 +208,7 @@ public class ServerUtils {
 
 	public double CHFToEUR() {
 		return client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("exchange/chf")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -217,7 +217,7 @@ public class ServerUtils {
 
 	public double USDtoEURbyDate(String date){
 		return client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("exchange/usd/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -226,7 +226,7 @@ public class ServerUtils {
 
 	public double CHFtoEURbyDate(String date){
 		return client
-				.target(config.getServer())
+				.target("http://"+config.getServer())
 				.path("exchange/chf/"+date)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -234,7 +234,7 @@ public class ServerUtils {
 	}
 
 	public String getPassword(){
-		return client.target(config.getServer())
+		return client.target("http://"+config.getServer())
 				.path("api/password")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
@@ -246,7 +246,7 @@ public class ServerUtils {
 		EXEC.submit(() ->{
 
 			while (!Thread.interrupted()) {
-				var res = client.target(config.getServer())
+				var res = client.target("http://"+config.getServer())
 						.path("api/events/" + eventCode + "/updates")
 						.request(APPLICATION_JSON)
 						.accept(APPLICATION_JSON)

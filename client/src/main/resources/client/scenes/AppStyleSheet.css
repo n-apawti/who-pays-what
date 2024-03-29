@@ -30,6 +30,7 @@
 }
 .radio-button {
     -fx-text-fill: #020202;
+    -fx-background-color: #2C3E50;
 }
 .image-button{
     -fx-image: url("/icons/pencil.png");
