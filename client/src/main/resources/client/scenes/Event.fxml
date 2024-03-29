@@ -46,7 +46,7 @@
         <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="308.0" layoutY="22.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="%label" />
       <Button fx:id="editText" layoutX="387.0" layoutY="24.0" mnemonicParsing="false" onAction="#handeEditText" text="%edit" />
       <Label fx:id="sumExpenseLabel" alignment="CENTER" layoutX="575.0" layoutY="224.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="%label" />
-      <Text fx:id="expenses2" layoutX="575.0" layoutY="201.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%totalExpenseText" wrappingWidth="93.33673858642578">
+      <Text fx:id="totalExpenses" layoutX="575.0" layoutY="201.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%totalExpenseText" wrappingWidth="93.33673858642578">
          <font>
             <Font size="18.0" />
          </font>
