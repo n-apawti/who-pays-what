@@ -118,6 +118,7 @@ public class UserSettingsCtrl {
         connectionText.setVisible(false);
         noConnectionText.setVisible(false);
         changedConnectionText.setVisible(false);
+        serverUrlText.setText("");
     }
 
     public void updateLanguage(ResourceBundle bundle) {
