@@ -17,6 +17,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
@@ -26,6 +27,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -53,6 +56,19 @@ public class EventCtrl {
     private ComboBox<String> participantComboBox2;
     @FXML
     private ListView<String> expenseListView;
+    @FXML
+    private Button sendInviteButton;
+    @FXML
+    private Button addExpenseButton;
+    @FXML
+    private Button addParticipantButton;
+    @FXML
+    private Button settleDebtsButton;
+    @FXML
+    private Text expenses;
+    @FXML
+    private Text participant;
+
     private String eventName;
     private Event event;
     private String eventCode;
@@ -72,8 +88,39 @@ public class EventCtrl {
     ObservableList<String> participantNames = FXCollections.observableArrayList();
 
 
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+
+    // Method to initialize the controller
     public void initialize(){
         participantComboBox2.setOnAction(this::handleEditParticipant);
+    }
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        backButton.setText(bundle.getString("backToStartScreenButton"));
+        participant.setText(bundle.getString("participantsText"));
+        sendInviteButton.setText(bundle.getString("sendInvitesButtonEvent"));
+        expenses.setText(bundle.getString("expensesText"));
+        addExpenseButton.setText(bundle.getString("addExpenseButton"));
+        // Similarly, update the text for other UI elements
+
+        // Update the text field prompt text directly
+        eventNameTextField.setPromptText(bundle.getString("initialEventNameTextField"));
+
+        // Update the button text directly
+        editName.setText(bundle.getString("confirmButtonText"));
+        editText.setText(bundle.getString("edit"));
+        settleDebtsButton.setText(bundle.getString("settleDebtsButton"));
+        addParticipantButton.setText(bundle.getString("addParticipantButton"));
+
+        // Update the toggle buttons text directly
+        toggleExpense1.setText(bundle.getString("allToggleButton"));
+        toggleExpense2.setText(bundle.getString("fromToggleButton"));
+        toggleExpense3.setText(bundle.getString("includingToggleButton"));
+
+        // Update the label text directly
+        eventNameLabel.setText(bundle.getString("label"));
     }
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
@@ -145,9 +192,9 @@ public class EventCtrl {
         }
     }
     private void updateExpensesChooseBox(String name) {
-        toggleExpense2.setText("From " + name);
+        toggleExpense2.setText(bundle.getString("from") + name);
         toggleExpense2.setDisable(false);
-        toggleExpense3.setText("Including " + name);
+        toggleExpense3.setText(bundle.getString("including") + name);
         toggleExpense3.setDisable(false);
     }
 
@@ -187,7 +234,7 @@ public class EventCtrl {
 //            money = Math.round(money * 100.0) / 100.0;
 //            expense.setEuroCents(money);
 
-            expenses.add(expense.listExpense(all));
+            expenses.add(expense.listExpense(all, bundle));
         }
 
         expenseListView.setItems(expenses);
@@ -197,7 +244,7 @@ public class EventCtrl {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         for (Expense expense : event.getExpenses()) {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
-            expenses.add(expense.listExpense(isAll));
+            expenses.add(expense.listExpense(isAll, bundle));
         }
         expenseListView.setItems(expenses);
     }

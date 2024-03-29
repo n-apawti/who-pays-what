@@ -1,0 +1,4 @@
+#Thu Mar 28 17:32:13 CET 2024
+ColorScheme=ColorBlindStyleSheet.css
+Currency=EUR
+Language=Engels

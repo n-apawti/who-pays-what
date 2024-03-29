@@ -11,11 +11,14 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
+import javafx.scene.text.Text;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -39,10 +42,22 @@ public class AddExpenseCtrl {
     @FXML
     public Label beneficiaryWarning;
     @FXML
+    public Text expenseTitle;
+    @FXML
     private ChoiceBox<String> payerChoiceBox;
 
     @FXML
     private TextField expenseDescriptionTextField;
+    @FXML
+    private Label descriptionLabel;
+    @FXML
+    private Label howToSplitLabel;
+    @FXML
+    private Label howMuchLabel;
+    @FXML
+    private Label dateLabel;
+    @FXML
+    private Label whoPaidLabel;
 
     @FXML
     private TextField amountTextField;
@@ -76,11 +91,37 @@ public class AddExpenseCtrl {
     private String eventName;
     private List<Participant> participantsList;
     private List<Participant> beneficiaries;
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
+    }
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+
+        payerWarning.setText(bundle.getString("choosePayerWarning"));
+        amountEmptyWarning.setText(bundle.getString("enterAmountWarning"));
+        amountInvalidWarning.setText(bundle.getString("enterIntegerWarning"));
+        dateWarning.setText(bundle.getString("chooseDateWarning"));
+        beneficiaryWarning.setText(bundle.getString("chooseBeneficiariesWarning"));
+        descriptionLabel.setText(bundle.getString("descriptionLabel"));
+        howMuchLabel.setText(bundle.getString("howMuchLabel"));
+        dateLabel.setText(bundle.getString("dateLabel"));
+        payerChoiceBox.setAccessibleText(bundle.getString("whoPaidLabel"));
+        whoPaidLabel.setText(bundle.getString("whoPaidLabel"));
+        //currencyChoiceBox.setAccessibleText(bundle.getString("currencyLabel"));
+        everyoneRadioButton.setText(bundle.getString("splitEvenlyRadioButton"));
+        beneficiaryRadioButton.setText(bundle.getString("splitFewRadioButton"));
+        //expenseTypeTextField.setPromptText(bundle.getString("addExpenseTypeButton"));
+        expenseTypeButton.setText(bundle.getString("addExpenseTypeButton"));
+        addExpenseButton.setText(bundle.getString("addExpenseButton"));
+        cancelButton.setText(bundle.getString("cancelButton"));
+        expenseSplit.setUserData(bundle.getString("howToSplitLabel"));
+        howToSplitLabel.setText(bundle.getString("howToSplitLabel"));
+        expenseTitle.setText(bundle.getString("addExpenseTitle"));
+
     }
 
     public void initialize(){
