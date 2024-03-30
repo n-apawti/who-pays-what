@@ -67,6 +67,8 @@ public class EventCtrl {
     @FXML
     private Text expenses;
     @FXML
+    private Text totalExpenses;
+    @FXML
     private Text participant;
 
     private String eventName;
@@ -83,6 +85,8 @@ public class EventCtrl {
     private Button editName;
     @FXML
     private Label eventNameLabel;
+    @FXML
+    private Label sumExpenseLabel;
     @FXML
     private Button editText;
     ObservableList<String> participantNames = FXCollections.observableArrayList();
@@ -102,6 +106,7 @@ public class EventCtrl {
         participant.setText(bundle.getString("participantsText"));
         sendInviteButton.setText(bundle.getString("sendInvitesButtonEvent"));
         expenses.setText(bundle.getString("expensesText"));
+        totalExpenses.setText(bundle.getString("totalExpenseText"));
         addExpenseButton.setText(bundle.getString("addExpenseButton"));
         // Similarly, update the text for other UI elements
 
@@ -130,6 +135,7 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
+        sumExpenseLabel.setText(Long.toString(event.calculateTotalExpense()));
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
