@@ -1,18 +1,15 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.Locale;
@@ -20,16 +17,17 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
-import static com.google.inject.Guice.createInjector;
-
 public class UserSettingsCtrl {
     @Inject
-    public UserSettingsCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public UserSettingsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.config = config;
     }
 
     private final ServerUtils server;
+
+    private final ServerConfig config;
     private final MainCtrl mainCtrl;
 
     private final ToggleGroup languageGroup = new ToggleGroup();
@@ -74,8 +72,26 @@ public class UserSettingsCtrl {
     private RadioButton colorblindRadioButton;
 
     @FXML
+    private TextField serverUrlText;
+
+    @FXML
+    private Button connectButton;
+
+    @FXML
+    private Text domainText;
+
+    @FXML
+    private Text connectionText;
+
+    @FXML
+    private Text noConnectionText;
+
+    @FXML
+    private Text changedConnectionText;
+    @FXML
     private Button saveButton;
     ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+
 
 
     /**
@@ -98,6 +114,13 @@ public class UserSettingsCtrl {
         defaultRadioButton.setSelected(true);
     }
 
+    public void refresh(){
+        connectionText.setVisible(false);
+        noConnectionText.setVisible(false);
+        changedConnectionText.setVisible(false);
+        serverUrlText.setText("");
+    }
+
     public void updateLanguage(ResourceBundle bundle) {
         userPreferencesText.setText(bundle.getString("userPreferencesText"));
         languageText.setText(bundle.getString("languageText"));
@@ -108,6 +131,12 @@ public class UserSettingsCtrl {
         defaultRadioButton.setText(bundle.getString("defaultRadioButton"));
         colorblindRadioButton.setText(bundle.getString("colorblindRadioButton"));
         saveButton.setText(bundle.getString("saveButton"));
+        connectionText.setText(bundle.getString("connectionText"));
+        noConnectionText.setText(bundle.getString("noConnectionText"));
+        connectButton.setText(bundle.getString("connectButton"));
+        domainText.setText(bundle.getString("domainText"));
+        changedConnectionText.setText(bundle.getString("changedConnectionText"));
+
     }
 
     public void handleSave() {
@@ -119,28 +148,32 @@ public class UserSettingsCtrl {
      */
     @FXML
     public void saveSettings() {
-        language = ((RadioButton) languageGroup.getSelectedToggle()).getText();
-        currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
-        if (((RadioButton) colorSchemeGroup.getSelectedToggle()).getText().equals("Default")) {
-            colorScheme = "AppStyleSheet.css";
-        } else {
-            colorScheme = "ColorBlindStyleSheet.css";
-        }
-        writeConfig();
+        try {
+            language = ((RadioButton) languageGroup.getSelectedToggle()).getText();
+            currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
+            if (((RadioButton) colorSchemeGroup.getSelectedToggle()).getText().equals("Default")) {
+                colorScheme = "AppStyleSheet.css";
+            } else {
+                colorScheme = "ColorBlindStyleSheet.css";
+            }
+            writeConfig();
 
-        Locale locale = Locale.ENGLISH;
-        if(language.equals("Dutch")) {
-            locale = Locale.forLanguageTag("nl-NL");
-        }else if(language.equals("English")) {
-            locale = Locale.ENGLISH;
-        }
-        ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
-        mainCtrl.updateLanguage(resourceBundle);
+            Locale locale = Locale.ENGLISH;
+            if (language.equals("Dutch")) {
+                locale = Locale.forLanguageTag("nl-NL");
+            } else if (language.equals("English")) {
+                locale = Locale.ENGLISH;
+            }
+            ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
+            mainCtrl.updateLanguage(resourceBundle);
 
-        handleBackToStartPage();
-        System.out.println("Language: " + language);
-        System.out.println("Currency: " + currency);
-        System.out.println("Color Scheme: " + colorScheme);
+            handleBackToStartPage();
+            System.out.println("Language: " + language);
+            System.out.println("Currency: " + currency);
+            System.out.println("Color Scheme: " + colorScheme);
+        }catch (Exception e){
+            changedConnectionText.setVisible(true);
+        }
     }
 
     private void handleBackToStartPage() {
@@ -151,6 +184,7 @@ public class UserSettingsCtrl {
      * Writer for a config file
      */
     public void writeConfig() {
+        String tempoUrl = config.getServer();
         File appConfig = new File("config.txt");
 
         try (FileOutputStream outputStream = new FileOutputStream(appConfig);
@@ -159,11 +193,42 @@ public class UserSettingsCtrl {
             prop.setProperty("Language", getlanguage());
             prop.setProperty("Currency", getcurrency());
             prop.setProperty("ColorScheme", getcolorScheme());
+            prop.setProperty("splitty.server.url",tempoUrl);
+
             prop.store(writer, null);
         } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
+
+    public void connectUrl(){
+        if(config.serverExist(serverUrlText.getText())){
+            noConnectionText.setVisible(false);
+            connectionText.setVisible(true);
+            String tempoLanguage = config.getLanguage();
+            String tempoCurrency = config.getCurrency();
+            String tempoColorScheme = config.getColorScheme();
+            File appConfig = new File("config.txt");
+
+            try (FileOutputStream outputStream = new FileOutputStream(appConfig);
+                 Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {
+                Properties prop = new Properties();
+                prop.setProperty("Language", tempoLanguage);
+                prop.setProperty("Currency", tempoCurrency);
+                prop.setProperty("ColorScheme", tempoColorScheme);
+                prop.setProperty("splitty.server.url",serverUrlText.getText());
+
+                prop.store(writer, null);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        }
+        else{
+            connectionText.setVisible(false);
+            noConnectionText.setVisible(true);
+        }
+    }
+
 
     /**
      * Getter for language variable after save

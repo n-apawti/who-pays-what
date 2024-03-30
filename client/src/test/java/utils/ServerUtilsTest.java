@@ -1,5 +1,6 @@
 package utils;
 
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Participant;
@@ -27,16 +28,21 @@ public class ServerUtilsTest {
     private Invocation.Builder mockBuilder;
     private Response mockResponse;
     private ServerUtils serverUtils;
+    private ServerConfig config;
 
 
     @BeforeEach
     public void setUp() {
         //mockClient = mock(Client.class);
+        config = mock(ServerConfig.class);
         mockClient = mock(Client.class);
         mockWebTarget = mock(WebTarget.class);
         mockBuilder = mock(Invocation.Builder.class);
         mockResponse = mock(Response.class);
-        serverUtils = new ServerUtils(mockClient);
+        serverUtils = new ServerUtils(mockClient, config);
+
+        when(config.getServer()).thenReturn("localhost:8080");
+
 
         when(mockClient.target(anyString())).thenReturn(mockWebTarget);
         when(mockWebTarget.path(anyString())).thenReturn(mockWebTarget);
@@ -296,6 +302,22 @@ public class ServerUtilsTest {
                 .get(Double.class))
                 .thenReturn(expected);
         double actual = serverUtils.CHFtoEURbyDate("2021-12-12");
+        Assertions.assertEquals(expected, actual);
+    }
+
+    /**
+     * test for getting the password
+     */
+    @Test
+    public void testGetPassword() {
+        String expected = "password";
+        when(mockWebTarget
+                .path(anyString())
+                .request(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .get(String.class))
+                .thenReturn(expected);
+        String actual = serverUtils.getPassword();
         Assertions.assertEquals(expected, actual);
     }
 

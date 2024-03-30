@@ -16,7 +16,6 @@
 package client.scenes;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -120,6 +119,7 @@ public class MainCtrl {
     public void showSettingsScreen(){
         primaryStage.setTitle("Settings");
         primaryStage.setScene(userSettingsScreen);
+        userSettingsCtrl.refresh();
         primaryStage.show();
     }
     public ContactDetailsCtrl getContactDetailsCtrl() {
