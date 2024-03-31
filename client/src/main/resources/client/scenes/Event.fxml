@@ -6,6 +6,8 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
@@ -15,35 +17,38 @@
     <children>
         <!-- Add a button for navigating back to the StartScreen -->
         <Button fx:id="backButton" layoutX="34.0" layoutY="59.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" prefHeight="36.0" prefWidth="131.0" text="Back to Start Screen" />
-      <Text layoutX="28.0" layoutY="162.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Participants" wrappingWidth="93.33673858642578">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Text>
+        <Text layoutX="28.0" layoutY="162.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Participants" wrappingWidth="93.33673858642578">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Text>
         <ComboBox fx:id="participantComboBox2" layoutX="28.0" layoutY="180.0" prefHeight="25.0" prefWidth="131.0" />
-      <Button layoutX="487.0" layoutY="59.0" mnemonicParsing="false" onAction="#handleInvitation" prefHeight="36.0" prefWidth="131.0" text="Send Invites" />
-      <Text layoutX="33.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses" wrappingWidth="102.13672637939453">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Text>
+        <Button layoutX="487.0" layoutY="59.0" mnemonicParsing="false" onAction="#handleInvitation" prefHeight="36.0" prefWidth="131.0" text="Send Invites" />
+        <Text layoutX="33.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses" wrappingWidth="102.13672637939453">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Text>
         <ListView fx:id="expenseListView" layoutX="232.0" layoutY="166.0" prefHeight="166.0" prefWidth="296.0" />
         <ToggleButton fx:id="toggleExpense1" layoutX="232.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterAllExpenses" prefHeight="36.0" prefWidth="58.0" text="All" />
         <ToggleButton fx:id="toggleExpense2" layoutX="296.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterFromExpenses" prefHeight="36.0" prefWidth="109.0" text="From.." />
         <ToggleButton fx:id="toggleExpense3" layoutX="411.0" layoutY="122.0" mnemonicParsing="false" onAction="#filterIncludingExpenses" prefHeight="36.0" prefWidth="118.0" text="Including..." />
 
         <Button layoutX="517.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="Add Expense" />
-      <Button layoutX="312.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />
-      <Button layoutX="132.0" layoutY="139.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="30.0" prefWidth="66.0" text="Add" />
-      <ComboBox fx:id="participantComboBox" layoutX="28.0" layoutY="266.0" prefHeight="25.0" prefWidth="131.0" />
+        <Button layoutX="312.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="Settle Debts" />
+        <Button layoutX="132.0" layoutY="139.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="30.0" prefWidth="66.0" text="Add" />
+        <ComboBox fx:id="participantComboBox" layoutX="28.0" layoutY="266.0" prefHeight="25.0" prefWidth="131.0" />
         <TextField fx:id="eventNameTextField" alignment="CENTER" layoutX="269.0" layoutY="24.0" text="Initial Event Name" />
 
         <!-- HBox to contain buttons -->
         <HBox spacing="10" />
 
-         <!-- Button to change the text in the TextField -->
-         <Button fx:id="editName" layoutX="423.0" layoutY="24.0" onAction="#handleEditEventName" prefHeight="25.0" prefWidth="58.0" styleClass="image-button" text="confirm" />
-      <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="308.0" layoutY="22.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="Label" />
-      <Button fx:id="editText" layoutX="387.0" layoutY="24.0" mnemonicParsing="false" onAction="#handeEditText" text="Edit" />
+        <!-- Button to change the text in the TextField -->
+        <Button fx:id="editName" layoutX="423.0" layoutY="24.0" onAction="#handleEditEventName" prefHeight="25.0" prefWidth="58.0" styleClass="image-button" text="confirm" />
+        <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="308.0" layoutY="22.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="Label" />
+        <Button fx:id="editText" layoutX="387.0" layoutY="22.0" mnemonicParsing="false" onAction="#handeEditText" prefHeight="26.0" prefWidth="30.0" />
+        <ImageView fx:id="editImage" fitHeight="15.0" fitWidth="15.0" layoutX="198.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
+            <Image url="@../../icons/pencil.png" />
+        </ImageView>
     </children>
 </AnchorPane>

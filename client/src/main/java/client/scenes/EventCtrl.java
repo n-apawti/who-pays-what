@@ -1,40 +1,25 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
-import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
-import javax.swing.text.Element;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 
-import static com.google.inject.Guice.createInjector;
-
 public class EventCtrl {
-    @Inject
-    public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
-        this.server = server;
-        this.mainCtrl = mainCtrl;
-    }
+    @FXML
+    public ImageView editImage;
 
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
@@ -70,6 +55,12 @@ public class EventCtrl {
     @FXML
     private Button editText;
 
+    @Inject
+    public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
     // Method to initialize the controller
     public void initialize(){
 
@@ -77,6 +68,8 @@ public class EventCtrl {
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
 
+        editImage.toFront();
+        editImage.setVisible(true);
         // Retrieve participant names from the database
 
         this.participants = event.getParticipants();
