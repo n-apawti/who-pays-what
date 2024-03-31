@@ -22,6 +22,7 @@
         </TableView>
         <Button fx:id="importEvent" layoutX="387.0" layoutY="321.0" mnemonicParsing="false" onAction="#importEvent" text="%importButton" />
         <Label fx:id="deleteWarning" layoutX="245.0" layoutY="291.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%deleteWarning" />
-        <Button fx:id="delete" layoutX="241.0" layoutY="321.0" mnemonicParsing="false" onAction="#deleteEvents" text="%deleteButton" />
+        <Button fx:id="delete" layoutX="252.0" layoutY="321.0" mnemonicParsing="false" onAction="#deleteEvents" text="%deleteButton" />
+        <Label fx:id="deleteSuccessful" layoutX="245.0" layoutY="291.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%deleteSuccessful" />
     </children>
 </AnchorPane>

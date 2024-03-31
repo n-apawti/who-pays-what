@@ -28,6 +28,8 @@ import java.util.*;
 public class AdminCtrl implements Initializable {
     @FXML
     public Label deleteWarning;
+    @FXML
+    public Label deleteSuccessful;
 
     @Inject
     public AdminCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -82,6 +84,7 @@ public class AdminCtrl implements Initializable {
         table.setItems(list);
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         deleteWarning.setVisible(false);
+        deleteSuccessful.setVisible(false);
     }
     public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
@@ -159,7 +162,7 @@ public class AdminCtrl implements Initializable {
             System.out.println(bundle.getString("corruptedJSONWarning"));
         }
     }
-
+    private Thread timerThread;
     /**
      * a method that is connected to the button, when you press the button it will delete the selected events
      */
@@ -167,6 +170,13 @@ public class AdminCtrl implements Initializable {
     public  void  deleteEvents()  {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
         if(row.getSelectedItems().isEmpty()){
+            if(timerThread != null) {
+                try {
+                    timerThread.join();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
             deleteWarning.setVisible(true);
         }else{
             deleteWarning.setVisible(false);
@@ -184,6 +194,18 @@ public class AdminCtrl implements Initializable {
                         for (Event event : events) {
                             server.removeEvent(event.getInviteCode());
                         }
+                        deleteSuccessful.setVisible(true);
+
+                        timerThread = new Thread(() -> {
+                            try {
+                                Thread.sleep(3000); //Wait for 3 sec
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                            System.out.println("Timer ended.");
+                            deleteSuccessful.setVisible(false);
+                        });
+                        timerThread.start();
                     } else {
                         System.out.println("Cancelled event deletion");
                     }
