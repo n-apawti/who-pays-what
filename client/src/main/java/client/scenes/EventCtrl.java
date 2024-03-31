@@ -196,6 +196,7 @@ public class EventCtrl {
         }
     }
     private void updateExpensesChooseBox(String name) {
+        if(name == null) name = "..";
         toggleExpense2.setText(bundle.getString("from") + name);
         toggleExpense2.setDisable(false);
         toggleExpense3.setText(bundle.getString("including") + name);
