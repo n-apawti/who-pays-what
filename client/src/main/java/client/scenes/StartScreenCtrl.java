@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -50,6 +51,11 @@ public class StartScreenCtrl {
     private Button admin;
     @FXML
     private Button settings;
+    @FXML
+    private Button createButton;
+    @FXML
+    private Button joinButton;
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
     @FXML
     private void initialize() {
@@ -68,6 +74,20 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+    }
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        createButton.setText(bundle.getString("createButton"));
+        joinButton.setText(bundle.getString("joinButton"));
+        admin.setText(bundle.getString("adminButton"));
+        settings.setText(bundle.getString("settingsButton"));
+        createTextField.setPromptText(bundle.getString("createTextField"));
+        joinTextField.setPromptText(bundle.getString("joinTextField"));
+        createWarning.setText(bundle.getString("createWarning"));
+        joinEmptyWarning.setText(bundle.getString("joinEmptyWarning"));
+        joinInvalidWarning.setText(bundle.getString("joinInvalidWarning"));
+        refresh();
     }
 
     public void refresh() {

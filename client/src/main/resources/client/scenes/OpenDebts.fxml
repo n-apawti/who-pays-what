@@ -17,7 +17,7 @@
          </children>
       </HBox>
 
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Open Debts">
+      <Text fx:id="pageTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="openDebt">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>

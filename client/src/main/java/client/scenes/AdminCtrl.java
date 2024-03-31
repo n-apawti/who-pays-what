@@ -43,6 +43,12 @@ public class AdminCtrl implements Initializable {
 
     @FXML
     private Button backButton;
+    @FXML
+    private Button export;
+    @FXML
+    private Button importEvent;
+    @FXML
+    private Button delete;
 
     @FXML
     TableView<Event> table;
@@ -55,6 +61,7 @@ public class AdminCtrl implements Initializable {
     private TableColumn<Event, LocalDateTime> activity;
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     /**
      * Method to initialize the controller
@@ -71,6 +78,16 @@ public class AdminCtrl implements Initializable {
         activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
         table.setItems(list);
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+    }
+    public void updateLanguage(ResourceBundle rb) {
+        bundle = rb;
+        name.setText(bundle.getString("eventNameLabel"));
+        date.setText(bundle.getString("creationDateLabel"));
+        activity.setText(bundle.getString("lastActivityLabel"));
+        backButton.setText(bundle.getString("backButton"));
+        export.setText(bundle.getString("exportButton"));
+        importEvent.setText(bundle.getString("importButton"));
+        delete.setText(bundle.getString("deleteButton"));
     }
 
     public void refresh(){
@@ -93,8 +110,8 @@ public class AdminCtrl implements Initializable {
         if(row.getSelectedItem() == null){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
-            alert.setHeaderText("Selected Nothing");
-            alert.setContentText("you forgot to select an Event, please select an event first before exporting");
+            alert.setHeaderText(bundle.getString("noSelectionWarning"));
+            alert.setContentText(bundle.getString("noSelectionMessage"));
             alert.showAndWait();
         }else{
             File file = fileChooser.showOpenDialog(new Stage());
@@ -107,9 +124,9 @@ public class AdminCtrl implements Initializable {
             } catch (FileNotFoundException e){
                 e.printStackTrace();
             } catch (JsonProcessingException e) {
-                System.out.println("Choose a valid JSON file");
+                System.out.println(bundle.getString("validJSONWarning"));
             } catch (IOException e) {
-                System.out.println("File cannot be read. It might be corrupted or need administrator permission");
+                System.out.println(bundle.getString("corruptedJSONWarning"));
             }
         }
 
@@ -124,7 +141,7 @@ public class AdminCtrl implements Initializable {
 
         try{
             if(file == null) {
-                System.out.println("File not chosen");
+                System.out.println(bundle.getString("noFileWarning"));
                 return;
             }
             Event event = objectMapper.readValue(file, Event.class);
@@ -133,9 +150,9 @@ public class AdminCtrl implements Initializable {
         } catch (FileNotFoundException e){
             e.printStackTrace();
         } catch (JsonProcessingException e) {
-            System.out.println("Choose a valid JSON file");
+            System.out.println(bundle.getString("validJSONWarning"));
         } catch (IOException e) {
-            System.out.println("File cannot be read. It might be corrupted or need administrator permission");
+            System.out.println(bundle.getString("corruptedJSONWarning"));
         }
     }
 
@@ -148,8 +165,8 @@ public class AdminCtrl implements Initializable {
         if(row.getSelectedItems().isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
-            alert.setHeaderText("Selected Nothing");
-            alert.setContentText("you forgot to select an Event, please select at least one event before deleting it");
+            alert.setHeaderText(bundle.getString("noSelectionWarning"));
+            alert.setContentText(bundle.getString("noSelectionMessage"));
             alert.showAndWait();
         }else{
             List<Event> events = new ArrayList<>(row.getSelectedItems());

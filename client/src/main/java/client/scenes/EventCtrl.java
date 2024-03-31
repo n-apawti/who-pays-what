@@ -12,12 +12,15 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class EventCtrl {
     @Inject
@@ -45,6 +48,21 @@ public class EventCtrl {
     private ComboBox<String> participantComboBox2;
     @FXML
     private ListView<String> expenseListView;
+    @FXML
+    private Button sendInviteButton;
+    @FXML
+    private Button addExpenseButton;
+    @FXML
+    private Button addParticipantButton;
+    @FXML
+    private Button settleDebtsButton;
+    @FXML
+    private Text expenses;
+    @FXML
+    private Text totalExpenses;
+    @FXML
+    private Text participant;
+
     private String eventName;
     private Event event;
     private String eventCode;
@@ -60,7 +78,14 @@ public class EventCtrl {
     @FXML
     private Label eventNameLabel;
     @FXML
+    private Label sumExpenseLabel;
+    @FXML
     private Button editText;
+    ObservableList<String> participantNames = FXCollections.observableArrayList();
+
+
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
 
     // Method to initialize the controller
@@ -68,6 +93,35 @@ public class EventCtrl {
         File file = new File("/icons/pencil.png");
         Image image = new Image(file.toURI().toString());
         editImage.setImage(image);
+        participantComboBox2.setOnAction(this::handleEditParticipant);
+    }
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        backButton.setText(bundle.getString("backToStartScreenButton"));
+        participant.setText(bundle.getString("participantsText"));
+        sendInviteButton.setText(bundle.getString("sendInvitesButtonEvent"));
+        expenses.setText(bundle.getString("expensesText"));
+        totalExpenses.setText(bundle.getString("totalExpenseText"));
+        addExpenseButton.setText(bundle.getString("addExpenseButton"));
+        // Similarly, update the text for other UI elements
+
+        // Update the text field prompt text directly
+        eventNameTextField.setPromptText(bundle.getString("initialEventNameTextField"));
+
+        // Update the button text directly
+        editName.setText(bundle.getString("confirmButtonText"));
+        editText.setText(bundle.getString("edit"));
+        settleDebtsButton.setText(bundle.getString("settleDebtsButton"));
+        addParticipantButton.setText(bundle.getString("addParticipantButton"));
+
+        // Update the toggle buttons text directly
+        toggleExpense1.setText(bundle.getString("allToggleButton"));
+        toggleExpense2.setText(bundle.getString("fromToggleButton"));
+        toggleExpense3.setText(bundle.getString("includingToggleButton"));
+
+        // Update the label text directly
+        eventNameLabel.setText(bundle.getString("label"));
     }
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
@@ -79,12 +133,14 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
+        sumExpenseLabel.setText(Long.toString(event.calculateTotalExpense()));
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
 
         filterAllExpenses();
-        ObservableList<String> participantNames = FXCollections.observableArrayList();
+
+        participantComboBox2.getItems().clear();
 
         for (Participant participant : participants){
             participantNames.add(participant.getName());
@@ -92,8 +148,7 @@ public class EventCtrl {
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
         participantComboBox2.setItems(participantNames);
-        participantComboBox2.setOnAction(event -> handleEditParticipant());
-        System.out.println("bruh");
+
         participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
@@ -117,8 +172,9 @@ public class EventCtrl {
         toggleExpense3.setDisable(true);
     }
 
-    @FXML
-    private void handleEditParticipant() {
+//    @FXML
+    private void handleEditParticipant(javafx.event.Event fxEvent) {
+        System.out.println(fxEvent);
         int selectedIndex = participantComboBox2.getSelectionModel().getSelectedIndex();
         if (selectedIndex >= 0 && selectedIndex < participants.size()) {
             Participant selectedParticipant = participants.get(selectedIndex);
@@ -130,7 +186,8 @@ public class EventCtrl {
             contactDetailsCtrl.setParticipantDetails(selectedParticipant);
             contactDetailsCtrl.setOrigin("Event");
             contactDetailsCtrl.setEdit(true);
-            contactDetailsCtrl.refresh();
+            contactDetailsCtrl.participant = selectedParticipant;
+//            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
             // Handle the case where no item is selected or the selected index is out of bounds
@@ -139,9 +196,9 @@ public class EventCtrl {
         }
     }
     private void updateExpensesChooseBox(String name) {
-        toggleExpense2.setText("From " + name);
+        toggleExpense2.setText(bundle.getString("from") + name);
         toggleExpense2.setDisable(false);
-        toggleExpense3.setText("Including " + name);
+        toggleExpense3.setText(bundle.getString("including") + name);
         toggleExpense3.setDisable(false);
     }
 
@@ -181,7 +238,7 @@ public class EventCtrl {
 //            money = Math.round(money * 100.0) / 100.0;
 //            expense.setEuroCents(money);
 
-            expenses.add(expense.listExpense(all));
+            expenses.add(expense.listExpense(all, bundle));
         }
 
         expenseListView.setItems(expenses);
@@ -191,7 +248,7 @@ public class EventCtrl {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         for (Expense expense : event.getExpenses()) {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
-            expenses.add(expense.listExpense(isAll));
+            expenses.add(expense.listExpense(isAll, bundle));
         }
         expenseListView.setItems(expenses);
     }

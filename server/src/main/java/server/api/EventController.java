@@ -4,9 +4,17 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.async.DeferredResult;
+import server.Main;
 import server.database.EventRepository;
+
+
+import java.rmi.NoSuchObjectException;
+import java.util.*;
+import java.util.function.Consumer;
 
 import java.util.List;
 import java.util.Objects;
@@ -18,6 +26,8 @@ import static org.springframework.http.HttpStatus.OK;
 @RequestMapping("/api/events")
 public class EventController {
     protected final EventRepository eventRepo;
+
+    private Map<Object, Consumer<String>> listeners = new HashMap<>();
 
     /**
      * Constructor for the EventController
@@ -314,25 +324,27 @@ public class EventController {
             double amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
 
-                if (!payer.getName().equals(b.getName())){
-                    if (!payer.getDebts().containsKey(b.getName())){
-                        payer.getDebts().put(b.getName(), 0D);
+                if (!(payer.getId() == b.getId())){
+                    if (!payer.getDebts().containsKey(b.getId())){
+                        payer.getDebts().put(b.getId(), 0D);
                     }
 
-                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                    payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                    if (!b.getDebts().containsKey(payer.getName())){
-                        b.getDebts().put(payer.getName(), 0D);
+                    if (!b.getDebts().containsKey(payer.getId())){
+                        b.getDebts().put(payer.getId(), 0D);
                     }
 
-                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
-
-                }
+                    b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) + (amount / bCount));
+                     }
 
 
             }
 
             eventRepo.save(event); //May not be needed
+
+            listeners.values().forEach(listener -> listener.accept(inviteCode)); // this makes sure that the frontend gets updated th
+
             return ResponseEntity.ok(expense);
         }
         return ResponseEntity.badRequest().build();
@@ -364,6 +376,7 @@ public class EventController {
                 oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setPayer(expense.getPayer());
                 eventRepo.save(event);
+                listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
             }
         }
@@ -392,25 +405,41 @@ public class EventController {
                     double amount = expense.getEuroCents();
                     for (Participant b : beneficiaries){
 
-                        if (!payer.getDebts().containsKey(b.getName())){
-                            payer.getDebts().put(b.getName(), 0D);
+                        if (!payer.getDebts().containsKey(b.getId())){
+                            payer.getDebts().put(b.getId(), 0D);
                         }
 
-                        payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                        payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                        if (!b.getDebts().containsKey(payer.getName())){
-                            b.getDebts().put(payer.getName(), 0D);
+                        if (!b.getDebts().containsKey(payer.getId())){
+                            b.getDebts().put(payer.getId(), 0D);
                         }
 
-                        b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) +  (amount / bCount));
+                        b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) +  (amount / bCount));
                     }
 
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
+                    listeners.values().forEach(listener -> listener.accept(inviteCode));
                     return ResponseEntity.noContent().build();
                 }
             }
         }
         return ResponseEntity.badRequest().build();
+    }
+
+
+    @GetMapping("/{inviteCode}/updates")
+    public DeferredResult<ResponseEntity<String>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
+        var no_content = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        DeferredResult<ResponseEntity<String>> res = new DeferredResult<>(5000L,no_content);
+        Object key = new Object();
+
+        listeners.put(key, str -> {
+            res.setResult(ResponseEntity.ok(str));
+        });
+
+        res.onCompletion(() -> listeners.remove(key));
+        return res;
     }
 }
