@@ -344,4 +344,8 @@ public class EventCtrl {
         eventNameTextField.setVisible(true);
         editName.setVisible(true);
     }
+
+    public void handleOpenStatistics(){
+        mainCtrl.showPieChartScreen();
+    }
 }

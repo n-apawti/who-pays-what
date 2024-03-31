@@ -44,6 +44,7 @@ public class MainCtrl {
     ContactDetailsCtrl contactDetailsCtrl;
     DebtElementCtrl debtElementCtrl;
     InviteCtrl inviteCtrl;
+    PieChartCtrl pieChartCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
@@ -57,6 +58,7 @@ public class MainCtrl {
     private Scene inviteScreen;
     List<Scene> allScenes = new ArrayList<>();
 
+private Scene pieChartScreen;
     public String getEventCode() {
         return eventCode;
     }
@@ -130,6 +132,13 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+
+    public void showPieChartScreen(){
+        primaryStage.setTitle("Statistics");
+        primaryStage.setScene(pieChartScreen);
+        pieChartCtrl.refresh();
+        primaryStage.show();
+    }
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
@@ -155,8 +164,8 @@ public class MainCtrl {
                            Pair<AdminCtrl, Parent> adminPair,
                            Pair<AdminPasswordCtrl, Parent> adminPasswordPair,
                            Pair<InviteCtrl, Parent> invitePair,
-                           Pair<UserSettingsCtrl, Parent> userSettingsPair
-
+                           Pair<UserSettingsCtrl, Parent> userSettingsPair,
+                           Pair<PieChartCtrl, Parent> pieChartPair
     ) {
         this.primaryStage = primaryStage;
 
@@ -187,6 +196,9 @@ public class MainCtrl {
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());
 
+        pieChartCtrl = pieChartPair.getKey();
+        pieChartScreen = new Scene(pieChartPair.getValue());
+
         allScenes.add(startScreen);
         allScenes.add(eventScreen);
         allScenes.add(openDebtsScreen);
@@ -196,6 +208,7 @@ public class MainCtrl {
         allScenes.add(adminPasswordScreen);
         allScenes.add(contactDetailsScreen);
         allScenes.add(inviteScreen);
+        allScenes.add(pieChartScreen);
 
         styleSheet = readConfigValue("ColorScheme");
         String url = StartScreenCtrl.class.getResource(styleSheet).toExternalForm();

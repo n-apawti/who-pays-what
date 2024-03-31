@@ -282,6 +282,7 @@ public class AddExpenseCtrl {
         String amountString = amountTextField.getText();
         String currencyString = currencyChoiceBox.getValue();
         LocalDate expenseDate = datePicker.getValue();
+        String expenseType = expenseTypeListView.getSelectionModel().getSelectedItem();
         if (isValidPayer(payer)
                 & isValidAmount(amountString)
                 & isValidDate(expenseDate)
@@ -315,6 +316,9 @@ public class AddExpenseCtrl {
                 expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList, expenseDescription);
             } else {
                 expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList);
+            }
+            if (expenseType != null){
+                expense.setCategory(expenseType);
             }
 
 //            ServerUtils.addExpense(eventCode, expense);
