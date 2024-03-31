@@ -86,3 +86,7 @@
 #totalExpenses {
     -fx-fill: white; /* Sets the text color to white */
 }
+
+#domainText {
+    -fx-fill: white; /* Sets the text color to white */
+}
