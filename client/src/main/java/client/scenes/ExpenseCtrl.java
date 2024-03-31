@@ -419,15 +419,17 @@ public class ExpenseCtrl {
 
         expense.setDate(datePicker.getValue());
 
-        List<Participant> beneficiaries = beneficiaryListView.getItems().stream()
-                .map(name -> participantsList.stream()
-                        .filter(participant -> participant.getName().equals(name))
-                        .findFirst()
-                        .orElse(null))
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
-
-        expense.setBeneficiaries(beneficiaries);
+        List<Participant> selectedBeneficiaries = new ArrayList<>();
+        for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
+            Participant beneficiary = participantsList.stream()
+                    .filter(participant -> participant.getName().equals(selectedBeneficiary))
+                    .findFirst()
+                    .orElse(null);
+            if (beneficiary != null) {
+                selectedBeneficiaries.add(beneficiary);
+            }
+        }
+        expense.setBeneficiaries(selectedBeneficiaries);
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }
