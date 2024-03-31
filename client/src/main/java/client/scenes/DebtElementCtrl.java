@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -143,7 +144,6 @@ public class DebtElementCtrl {
 
         if (expandedTextVBox.isVisible()) {
             expandButton.setText(fromUnicode(0x25BE));
-            System.out.println(extraTextLabel.getText());
         } else {
             expandButton.setText(fromUnicode(0x25B8));
         }
