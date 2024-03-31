@@ -429,7 +429,7 @@ public class ExpenseCtrl {
 
         expense.setBeneficiaries(beneficiaries);
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
-
+        handleBackToEventPageExpense();
     }
     @FXML
     private void handleRemoveButton() {

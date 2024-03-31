@@ -371,7 +371,6 @@ public class EventController {
                     .findAny();
             if (expenseOptional.isPresent()) {
                 Expense oldExpense = expenseOptional.get();
-
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
                 oldExpense.setEuroCents(expense.getEuroCents());
