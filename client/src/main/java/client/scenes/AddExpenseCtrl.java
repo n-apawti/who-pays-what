@@ -224,8 +224,8 @@ public class AddExpenseCtrl {
             amountInvalidWarning.setVisible(false);
         } else {
             try {
-                Integer.parseInt(amountString);
-                return true;
+                int num = Integer.parseInt(amountString);
+                if(num <= 0) throw new NumberFormatException();
             } catch (Exception e) {
                 amountEmptyWarning.setVisible(false);
                 amountInvalidWarning.setVisible(true);
