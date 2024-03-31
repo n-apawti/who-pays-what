@@ -361,7 +361,8 @@ public class EventController {
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
         if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()
-                && expense.isValidExpense()) {
+        //        && expense.isValidExpense()
+        ) {
             Event event = eventRepo.findById(inviteCode).get();
 
             Optional<Expense> expenseOptional = event.getExpenses()
