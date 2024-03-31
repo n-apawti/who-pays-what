@@ -62,7 +62,6 @@ public class DebtElementCtrl {
 
     @FXML
     public void initialize(){
-        System.out.println("bruh");
     }
     ResourceBundle currentBundle;
     public void DebtElementCtrl(){
@@ -87,9 +86,10 @@ public class DebtElementCtrl {
                         + participant2.getName());
                 extraTextLabel.setText(" ");
 
-
-                if (participant2.getIban() != null) {
-                    subText = bundle.getString("bankInfo")
+                subText = "";
+                if (participant2.getIban() != null || participant2.getBic() != null) {
+                    subText += bundle.getString("bankInfo")
+                            + " "
                             + participant2.getName()
                             + "\n"
                             + "IBAN: " + participant2.getIban();
@@ -97,14 +97,15 @@ public class DebtElementCtrl {
                         subText += "\n"
                                 + "Bic: " + participant2.getBic();
                     }
-                    if (participant1.getEmail() != null) {
-                        subText += "\n"
-                                + "E-mail: " + participant1.getEmail();
-                    }
-
-                    extraTextLabel.setText(subText);
-                    expandButton.setText(fromUnicode(0x25B8));
                 }
+
+                if (participant1.getEmail() != null) {
+                    subText += "\n"
+                            + "E-mail: " + participant2.getEmail();
+                }
+
+                extraTextLabel.setText(subText);
+                expandButton.setText(fromUnicode(0x25B8));
             }
         }
 
@@ -138,10 +139,8 @@ public class DebtElementCtrl {
     }
     @FXML
     void expandElement(ActionEvent event) {
-        // Toggle visibility of the expanded content
         expandedTextVBox.setVisible(!expandedTextVBox.isVisible());
 
-        // Set the extra text
         if (expandedTextVBox.isVisible()) {
             expandButton.setText(fromUnicode(0x25BE));
             System.out.println(extraTextLabel.getText());
@@ -149,16 +148,13 @@ public class DebtElementCtrl {
             expandButton.setText(fromUnicode(0x25B8));
         }
 
-        // Get the parent container (HBox)
         HBox parentContainer = root;
 
-        // If the expanded content is visible, increase the preferred height of the parent container
         if (expandedTextVBox.isVisible()) {
             parentContainer.setPrefHeight(140);
             expandedTextVBox.setPrefHeight(130);
             extraTextLabel.setPrefHeight(170);
         } else {
-            // If the expanded content is not visible, decrease the preferred height of the parent container
             parentContainer.setPrefHeight(40);
         }
     }
