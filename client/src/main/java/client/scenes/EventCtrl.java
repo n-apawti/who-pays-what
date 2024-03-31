@@ -20,6 +20,11 @@ import java.io.File;
 import java.util.List;
 
 public class EventCtrl {
+    @Inject
+    public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
     @FXML
     public ImageView editImage;
 
@@ -57,11 +62,6 @@ public class EventCtrl {
     @FXML
     private Button editText;
 
-    @Inject
-    public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
-        this.server = server;
-        this.mainCtrl = mainCtrl;
-    }
 
     // Method to initialize the controller
     public void initialize(){
