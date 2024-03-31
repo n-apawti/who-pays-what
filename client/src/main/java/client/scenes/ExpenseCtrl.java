@@ -391,6 +391,7 @@ public class ExpenseCtrl {
         //type
     }
 
+    @FXML
     private void handleUpdateButton() {
 //        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
 //            nameWarning.setVisible(name.isEmpty());
@@ -402,7 +403,7 @@ public class ExpenseCtrl {
             expense.setDescription(expenseDescriptionTextField.getText());
             server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
     }
-
+    @FXML
     private void handleRemoveButton() {
 //        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
 //            nameWarning.setVisible(name.isEmpty());
