@@ -142,6 +142,10 @@ public class MainCtrl {
         this.contactDetailsCtrl = contactDetailsCtrl;
     }
 
+    public List<Scene> getAllScenes() {
+        return allScenes;
+    }
+
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,
@@ -199,6 +203,10 @@ public class MainCtrl {
 
         showOverview();
         primaryStage.show();
+    }
+
+    public void setAllScenes(List<Scene> allScenes) {
+        this.allScenes = allScenes;
     }
 
     public static String readConfigValue(String key) {

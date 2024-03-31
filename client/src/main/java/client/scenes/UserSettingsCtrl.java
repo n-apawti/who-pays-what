@@ -30,7 +30,7 @@ public class UserSettingsCtrl {
     private final ServerUtils server;
 
     private final ServerConfig config;
-    private final MainCtrl mainCtrl;
+    private MainCtrl mainCtrl;
 
     private final ToggleGroup languageGroup = new ToggleGroup();
     private final ToggleGroup currencyGroup = new ToggleGroup();
@@ -94,7 +94,13 @@ public class UserSettingsCtrl {
     private Button saveButton;
     ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
-
+    /**
+     * Only added for testing purposes
+     */
+    public UserSettingsCtrl(){
+        config = null;
+        server = null;
+    }
 
     /**
      * Initialize the page for settings
@@ -143,6 +149,10 @@ public class UserSettingsCtrl {
 
     }
 
+    public void setMainCtrl(MainCtrl mainCtrl){
+        this.mainCtrl = mainCtrl;
+    }
+
     public void handleSave() {
         saveSettings();
     }
@@ -156,17 +166,8 @@ public class UserSettingsCtrl {
             language = ((RadioButton) languageGroup.getSelectedToggle()).getText();
             currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
             String selectedSchema = ((RadioButton) colorSchemeGroup.getSelectedToggle()).getText();
-            String temp = colorScheme;
-            if (selectedSchema.equals("Default")) {
-                colorScheme = "/client/scenes/AppStyleSheet.css";
-            } else if (selectedSchema.equals("Colorblind")){
-                colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
-            } else{
-                colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
-            }
-            if(temp ==null || !temp.equals(colorScheme)){
-                mainCtrl.changeStyleSheet(colorScheme);
-            }
+
+            saveStyleSheet(selectedSchema);
             writeConfig();
 
             Locale locale = Locale.ENGLISH;
@@ -184,6 +185,20 @@ public class UserSettingsCtrl {
             System.out.println("Color Scheme: " + colorScheme);
         }catch (Exception e){
             changedConnectionText.setVisible(true);
+        }
+    }
+
+    public void saveStyleSheet(String selectedSchema) {
+        String temp = colorScheme;
+        if (selectedSchema.equals("Default")) {
+            colorScheme = "/client/scenes/AppStyleSheet.css";
+        } else if (selectedSchema.equals("Colorblind")){
+            colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
+        } else if (selectedSchema.equals("BlackAndWhite")){
+            colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
+        }
+        if(temp ==null || !temp.equals(colorScheme)){
+            mainCtrl.changeStyleSheet(colorScheme);
         }
     }
 
