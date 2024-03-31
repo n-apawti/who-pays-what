@@ -375,7 +375,7 @@ public class ExpenseCtrl {
     }
 
     public void setExpenseDetails(Expense expense) {
-
+        refresh();
         //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
         expenseDescriptionTextField.setText(expense.getDescription());

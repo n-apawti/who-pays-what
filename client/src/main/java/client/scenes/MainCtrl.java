@@ -100,7 +100,6 @@ public class MainCtrl {
     public void showEditExpenseScreen() {
         primaryStage.setTitle("Edit expense");
         primaryStage.setScene(editExpenseScreen);
-        editExpenseCtrl.refresh();
         primaryStage.show();
     }
 
