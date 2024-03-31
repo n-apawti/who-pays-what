@@ -18,6 +18,7 @@ import javassist.NotFoundException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.google.inject.Guice.createInjector;
 import static java.util.List.*;
@@ -400,30 +401,35 @@ public class ExpenseCtrl {
 
     @FXML
     private void handleUpdateButton() {
-        //Lacking of functionality
-        Participant payer = expense.getPayer();
-        for (Participant participant : event.getParticipants()) {
-            if (participant.getName().equals(payerChoiceBox.getValue())) {
-                payer = participant;
-                break;
-            }
-        }
+        String payerName = payerChoiceBox.getValue();
+        Participant payer = event.getParticipants().stream()
+                .filter(participant -> participant.getName().equals(payerName))
+                .findFirst()
+                .orElse(expense.getPayer());
+
         expense.setPayer(payer);
         expense.setDescription(expenseDescriptionTextField.getText());
-        expense.setEuroCents(Double.parseDouble(amountTextField.getText()));
-        expense.setDate(datePicker.getValue());
-        ObservableList<String> beneficiaryNames = beneficiaryListView.getItems();
-        List<Participant> beneficiaries = new ArrayList<>();
-        for (String name : beneficiaryNames) {
-            for (Participant participant : participantsList) {
-                if (participant.getName().equals(name)) {
-                    beneficiaries.add(participant);
-                    break;
-                }
-            }
+
+        try {
+            double amount = Double.parseDouble(amountTextField.getText());
+            expense.setEuroCents(amount);
+        } catch (NumberFormatException e) {
+            // Handle parsing error (e.g., show error message to the user)
         }
+
+        expense.setDate(datePicker.getValue());
+
+        List<Participant> beneficiaries = beneficiaryListView.getItems().stream()
+                .map(name -> participantsList.stream()
+                        .filter(participant -> participant.getName().equals(name))
+                        .findFirst()
+                        .orElse(null))
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
         expense.setBeneficiaries(beneficiaries);
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
+
     }
     @FXML
     private void handleRemoveButton() {
