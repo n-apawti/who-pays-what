@@ -405,15 +405,8 @@ public class ExpenseCtrl {
     }
     @FXML
     private void handleRemoveButton() {
-//        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
-//            nameWarning.setVisible(name.isEmpty());
-//            emailWarning.setVisible(email.isEmpty());
-//            ibanWarning.setVisible(iban.isEmpty());
-//            bicWarning.setVisible(bic.isEmpty());
-//            return;
-//        }
-        expense.setDescription(expenseDescriptionTextField.getText());
-        server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
+        server.deleteExpense(mainCtrl.getEventCode(), expense.getId());
+        handleBackToEventPageExpense();
     }
 
     public ServerUtils getServer() {
