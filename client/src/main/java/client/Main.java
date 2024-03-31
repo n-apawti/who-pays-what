@@ -75,7 +75,7 @@ public class Main extends Application {
         var adminPassword = FXML.load(AdminPasswordCtrl.class, "client", "scenes", "AdminPasswordPage.fxml");
         var invite = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
         var userSettings = FXML.load(UserSettingsCtrl.class, "client", "scenes", "UserSettings.fxml");
-
+        var statistics = FXML.load(PieChartCtrl.class, "client", "scenes", "Statistics.fxml");
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
         ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.of(FXML.getLanguage()));
 

@@ -39,6 +39,7 @@ public class MainCtrl {
     ContactDetailsCtrl contactDetailsCtrl;
     DebtElementCtrl debtElementCtrl;
     InviteCtrl inviteCtrl;
+    PieChartCtrl pieChartCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
@@ -51,7 +52,7 @@ public class MainCtrl {
     private Scene adminPasswordScreen;
     private Scene contactDetailsScreen;
     private Scene inviteScreen;
-
+private Scene pieChartScreen;
     public String getEventCode() {
         return eventCode;
     }
@@ -130,6 +131,13 @@ public class MainCtrl {
         userSettingsCtrl.refresh();
         primaryStage.show();
     }
+
+    public void showPieChartScreen(){
+        primaryStage.setTitle("Statistics");
+        primaryStage.setScene(pieChartScreen);
+        pieChartCtrl.refresh();
+        primaryStage.show();
+    }
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
@@ -154,8 +162,8 @@ public class MainCtrl {
                            Pair<AdminCtrl, Parent> adminPair,
                            Pair<AdminPasswordCtrl, Parent> adminPasswordPair,
                            Pair<InviteCtrl, Parent> invitePair,
-                           Pair<UserSettingsCtrl, Parent> userSettingsPair
-
+                           Pair<UserSettingsCtrl, Parent> userSettingsPair,
+                           Pair<PieChartCtrl, Parent> pieChartPair
     ) {
         this.primaryStage = primaryStage;
 
@@ -190,6 +198,9 @@ public class MainCtrl {
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());
 
+        pieChartCtrl = pieChartPair.getKey();
+        pieChartScreen = new Scene(pieChartPair.getValue());
+
         startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         eventScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         addExpenseScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
@@ -200,7 +211,7 @@ public class MainCtrl {
         adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-
+        pieChartScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         showOverview();
         primaryStage.show();
     }
