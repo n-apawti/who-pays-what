@@ -48,7 +48,7 @@
         <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="308.0" layoutY="22.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="Label" />
         <Button fx:id="editText" layoutX="387.0" layoutY="22.0" mnemonicParsing="false" onAction="#handeEditText" prefHeight="26.0" prefWidth="30.0" />
         <ImageView fx:id="editImage" fitHeight="15.0" fitWidth="15.0" layoutX="198.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
-            <Image url="@../../icons/pencil.png" />
+            <Image url="/icons/pencil.png" />
         </ImageView>
     </children>
 </AnchorPane>

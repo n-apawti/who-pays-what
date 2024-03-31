@@ -11,10 +11,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
+import java.io.File;
 import java.util.List;
 
 public class EventCtrl {
@@ -63,7 +65,9 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
-
+        File file = new File("/icons/pencil.png");
+        Image image = new Image(file.toURI().toString());
+        editImage.setImage(image);
     }
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());

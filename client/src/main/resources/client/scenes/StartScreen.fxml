@@ -21,7 +21,7 @@
       <Button fx:id="admin" layoutX="449.0" layoutY="62.0" mnemonicParsing="false" onAction="#handleAdmin" text="Admin" />
       <Button fx:id="settings" layoutX="49.0" layoutY="62.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="63.0" onAction="#handleSettings" text="Settings" />
       <ImageView fitHeight="15.0" fitWidth="15.0" layoutX="198.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
-         <Image url="@../../icons/logo.jpg" />
+         <Image url="/icons/logo.png" />
       </ImageView>
    </children>
 </AnchorPane>
