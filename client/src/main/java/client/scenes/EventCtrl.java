@@ -98,6 +98,15 @@ public class EventCtrl {
     // Method to initialize the controller
     public void initialize(){
         participantComboBox2.setOnAction(this::handleEditParticipant);
+        //double click in the listview will open the edit page
+        expenseListView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+                if (selectedExpenseString != null) {
+                    openEditExpensePage();
+                }
+            }
+        });
     }
 
     public void updateLanguage(ResourceBundle rb){
@@ -344,5 +353,9 @@ public class EventCtrl {
         editText.setVisible(false);
         eventNameTextField.setVisible(true);
         editName.setVisible(true);
+    }
+
+    private void openEditExpensePage() {
+        mainCtrl.showEditExpenseScreen();
     }
 }
