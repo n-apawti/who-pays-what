@@ -15,6 +15,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
@@ -62,7 +64,7 @@ public class DebtElementCtrl {
     public void initialize(){
         System.out.println("bruh");
     }
-
+    ResourceBundle currentBundle;
     public void DebtElementCtrl(){
 
     }
@@ -80,7 +82,7 @@ public class DebtElementCtrl {
             ) {
                 mainText.setText(participant1.getName()
                         +" "+ bundle.getString("gives")
-                        + participant1.getDebts().get(participant2.getName())
+                        + participant1.getDebts().get(participant2.getId())
                         +" "+ bundle.getString("to")
                         + participant2.getName());
                 extraTextLabel.setText(" ");
@@ -110,12 +112,30 @@ public class DebtElementCtrl {
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getId(), 0.0);
-        participant2.getDebts().put(participant1.getId(), 0.0);
-        server.updateEvent(mainCtrl.getEventCode(), event);
+        Event currentEvent = server.getEvent(mainCtrl.getEventCode());
+
+        currentEvent.getParticipants().stream()
+                .filter(participant -> participant.getId() == participant1.getId()).toList()
+                .get(0)
+                .getDebts()
+                .put(participant2.getId(), 0D);
+        currentEvent.getParticipants().stream()
+                .filter(participant -> participant.getId() == participant2.getId()).toList()
+                .get(0)
+                .getDebts()
+                .put(participant1.getId(), 0D);
+
+        server.updateEvent(mainCtrl.getEventCode(), currentEvent);
+        remove();
     }
 
+    private void remove() {
 
+        var parent = root.getParent();
+        if (parent instanceof VBox vbox) {
+            vbox.getChildren().remove(root);
+        }
+    }
     @FXML
     void expandElement(ActionEvent event) {
         // Toggle visibility of the expanded content
