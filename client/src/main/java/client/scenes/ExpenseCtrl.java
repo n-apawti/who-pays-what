@@ -15,10 +15,7 @@ import javafx.scene.text.Text;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -50,6 +47,8 @@ public class ExpenseCtrl {
 
     @FXML
     private TextField expenseDescriptionTextField;
+    @FXML
+    private TextField expenseName;
     @FXML
     private Label descriptionLabel;
     @FXML
@@ -97,7 +96,6 @@ public class ExpenseCtrl {
 
     //idk what these do
     private String origin = "";
-    private boolean edit = false;
     Expense expense;
 
     public void setEventCode(String userInput) {
@@ -376,7 +374,8 @@ public class ExpenseCtrl {
     }
 
     public void setExpenseDetails(Expense expense) {
-        //expensetitle, payerchoicebox
+
+        //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
         expenseDescriptionTextField.setText(expense.getDescription());
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
@@ -389,8 +388,31 @@ public class ExpenseCtrl {
             beneficiaryRadioButton.setSelected(true);
             //beneficiaryListView.setItems();
         }
+        //type
+    }
 
-        //etc to do
+    private void handleUpdateButton() {
+//        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
+//            nameWarning.setVisible(name.isEmpty());
+//            emailWarning.setVisible(email.isEmpty());
+//            ibanWarning.setVisible(iban.isEmpty());
+//            bicWarning.setVisible(bic.isEmpty());
+//            return;
+//        }
+            expense.setDescription(expenseDescriptionTextField.getText());
+            server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
+    }
+
+    private void handleRemoveButton() {
+//        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
+//            nameWarning.setVisible(name.isEmpty());
+//            emailWarning.setVisible(email.isEmpty());
+//            ibanWarning.setVisible(iban.isEmpty());
+//            bicWarning.setVisible(bic.isEmpty());
+//            return;
+//        }
+        expense.setDescription(expenseDescriptionTextField.getText());
+        server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
     }
 
     public ServerUtils getServer() {
@@ -643,8 +665,5 @@ public class ExpenseCtrl {
 
     public void setOrigin(String origin) {
         this.origin = origin;
-    }
-    public void setEdit(boolean edit) {
-        this.edit = edit;
     }
 }
