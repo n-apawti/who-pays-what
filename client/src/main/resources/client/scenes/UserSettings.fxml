@@ -36,6 +36,7 @@
             <ToggleGroup fx:id="ColorSchemeGroup" />
          </toggleGroup></RadioButton>
       <RadioButton fx:id="colorblindRadioButton" layoutX="420.0" layoutY="141.0" mnemonicParsing="false" text="%colorblindRadioButton" toggleGroup="$ColorSchemeGroup" />
+      <RadioButton fx:id="bnwRadioButton" layoutX="420.0" layoutY="159.0" mnemonicParsing="false" text="%bnwRadioButton"/>
       <Button fx:id="saveButton" layoutX="277.0" layoutY="360.0" mnemonicParsing="false" onAction="#handleSave" text="%saveButton" />
       <TextField fx:id="serverUrlText" layoutX="223.0" layoutY="239.0" promptText="localhost:8080" />
       <Text fx:id="domainText" layoutX="79.0" layoutY="256.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%domainText" />
