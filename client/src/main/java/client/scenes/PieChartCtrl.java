@@ -6,8 +6,11 @@ import commons.Event;
 import commons.finance.Expense;
 import javafx.fxml.FXML;
 import javafx.scene.chart.PieChart;
+import javafx.scene.control.Button;
 
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class PieChartCtrl {
     @Inject
@@ -18,12 +21,17 @@ public class PieChartCtrl {
 
     @FXML
     private PieChart piechart;
+
+    @FXML
+    private Button backButton;
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
 
     public void refresh(){
+        piechart.getData().clear();
+        backButton.setText(bundle.getString("backButton"));
         Event event = server.getEvent(mainCtrl.getEventCode());
         Map<String, Double> categoryTotalMap = new HashMap<>();
         List<Expense> expenses = event.getExpenses();
@@ -39,6 +47,11 @@ public class PieChartCtrl {
             PieChart.Data slice = new PieChart.Data(category, totalAmount);
             piechart.getData().add(slice);
         }
+    }
+
+    public void handleBackToEventPage(){
+        piechart.getData().clear();
+        mainCtrl.showEventScreen();
     }
 
 }
