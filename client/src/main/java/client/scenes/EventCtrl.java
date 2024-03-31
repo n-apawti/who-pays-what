@@ -356,6 +356,19 @@ public class EventCtrl {
     }
 
     private void openEditExpensePage() {
-        mainCtrl.showEditExpenseScreen();
+        int selectedIndex = expenseListView.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0 && selectedIndex < event.getExpenses().size()) {
+            Expense selectedExpense = event.getExpenses().get(selectedIndex);
+
+            ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
+
+            expenseCtrl.setEvent(event);
+            expenseCtrl.setExpenseDetails(selectedExpense);
+            expenseCtrl.setOrigin("Event");
+            expenseCtrl.setEdit(true);
+            expenseCtrl.expense = selectedExpense;
+//            expenseCtrl.refresh();
+            mainCtrl.showEditExpenseScreen();
+        }
     }
 }

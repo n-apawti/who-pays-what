@@ -23,6 +23,8 @@ import java.util.ResourceBundle;
 import static com.google.inject.Guice.createInjector;
 
 public class ExpenseCtrl {
+
+
     @Inject
     public ExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -92,6 +94,11 @@ public class ExpenseCtrl {
     private List<Participant> participantsList;
     private List<Participant> beneficiaries;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+
+    //idk what these do
+    private String origin = "";
+    private boolean edit = false;
+    Expense expense;
 
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
@@ -362,5 +369,282 @@ public class ExpenseCtrl {
 
     public void handleSomeSplit() {
         beneficiaryListView.setVisible(true);
+    }
+
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
+    public void setExpenseDetails(Expense expense) {
+        //expensetitle, payerchoicebox
+        payerChoiceBox.setValue(expense.getPayer().getName());
+        expenseDescriptionTextField.setText(expense.getDescription());
+        amountTextField.setText(String.valueOf(expense.getEuroCents()));
+        datePicker.setValue(expense.getDate());
+        if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
+            everyoneRadioButton.setSelected(true);
+            beneficiaryRadioButton.setSelected(false);
+        } else {
+            everyoneRadioButton.setSelected(false);
+            beneficiaryRadioButton.setSelected(true);
+            //beneficiaryListView.setItems();
+        }
+
+        //etc to do
+    }
+
+    public ServerUtils getServer() {
+        return server;
+    }
+
+    public MainCtrl getMainCtrl() {
+        return mainCtrl;
+    }
+
+    public Label getPayerWarning() {
+        return payerWarning;
+    }
+
+    public void setPayerWarning(Label payerWarning) {
+        this.payerWarning = payerWarning;
+    }
+
+    public Label getAmountEmptyWarning() {
+        return amountEmptyWarning;
+    }
+
+    public void setAmountEmptyWarning(Label amountEmptyWarning) {
+        this.amountEmptyWarning = amountEmptyWarning;
+    }
+
+    public Label getAmountInvalidWarning() {
+        return amountInvalidWarning;
+    }
+
+    public void setAmountInvalidWarning(Label amountInvalidWarning) {
+        this.amountInvalidWarning = amountInvalidWarning;
+    }
+
+    public Label getDateWarning() {
+        return dateWarning;
+    }
+
+    public void setDateWarning(Label dateWarning) {
+        this.dateWarning = dateWarning;
+    }
+
+    public Label getBeneficiaryWarning() {
+        return beneficiaryWarning;
+    }
+
+    public void setBeneficiaryWarning(Label beneficiaryWarning) {
+        this.beneficiaryWarning = beneficiaryWarning;
+    }
+
+    public Button getAddExpenseButton() {
+        return addExpenseButton;
+    }
+
+    public void setAddExpenseButton(Button addExpenseButton) {
+        this.addExpenseButton = addExpenseButton;
+    }
+
+    public Button getCancelButton() {
+        return cancelButton;
+    }
+
+    public void setCancelButton(Button cancelButton) {
+        this.cancelButton = cancelButton;
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public String getEventCode() {
+        return eventCode;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public List<Participant> getParticipantsList() {
+        return participantsList;
+    }
+
+    public void setParticipantsList(List<Participant> participantsList) {
+        this.participantsList = participantsList;
+    }
+
+    public List<Participant> getBeneficiaries() {
+        return beneficiaries;
+    }
+
+    public void setBeneficiaries(List<Participant> beneficiaries) {
+        this.beneficiaries = beneficiaries;
+    }
+
+    public ResourceBundle getBundle() {
+        return bundle;
+    }
+
+    public void setBundle(ResourceBundle bundle) {
+        this.bundle = bundle;
+    }
+
+    public Text getExpenseTitle() {
+        return expenseTitle;
+    }
+
+    public void setExpenseTitle(Text expenseTitle) {
+        this.expenseTitle = expenseTitle;
+    }
+
+    public ChoiceBox<String> getPayerChoiceBox() {
+        return payerChoiceBox;
+    }
+
+    public void setPayerChoiceBox(ChoiceBox<String> payerChoiceBox) {
+        this.payerChoiceBox = payerChoiceBox;
+    }
+
+    public TextField getExpenseDescriptionTextField() {
+        return expenseDescriptionTextField;
+    }
+
+    public void setExpenseDescriptionTextField(TextField expenseDescriptionTextField) {
+        this.expenseDescriptionTextField = expenseDescriptionTextField;
+    }
+
+    public Label getDescriptionLabel() {
+        return descriptionLabel;
+    }
+
+    public void setDescriptionLabel(Label descriptionLabel) {
+        this.descriptionLabel = descriptionLabel;
+    }
+
+    public Label getHowToSplitLabel() {
+        return howToSplitLabel;
+    }
+
+    public void setHowToSplitLabel(Label howToSplitLabel) {
+        this.howToSplitLabel = howToSplitLabel;
+    }
+
+    public Label getHowMuchLabel() {
+        return howMuchLabel;
+    }
+
+    public void setHowMuchLabel(Label howMuchLabel) {
+        this.howMuchLabel = howMuchLabel;
+    }
+
+    public Label getDateLabel() {
+        return dateLabel;
+    }
+
+    public void setDateLabel(Label dateLabel) {
+        this.dateLabel = dateLabel;
+    }
+
+    public Label getWhoPaidLabel() {
+        return whoPaidLabel;
+    }
+
+    public void setWhoPaidLabel(Label whoPaidLabel) {
+        this.whoPaidLabel = whoPaidLabel;
+    }
+
+    public TextField getAmountTextField() {
+        return amountTextField;
+    }
+
+    public void setAmountTextField(TextField amountTextField) {
+        this.amountTextField = amountTextField;
+    }
+
+    public ChoiceBox<String> getCurrencyChoiceBox() {
+        return currencyChoiceBox;
+    }
+
+    public void setCurrencyChoiceBox(ChoiceBox<String> currencyChoiceBox) {
+        this.currencyChoiceBox = currencyChoiceBox;
+    }
+
+    public DatePicker getDatePicker() {
+        return datePicker;
+    }
+
+    public void setDatePicker(DatePicker datePicker) {
+        this.datePicker = datePicker;
+    }
+
+    public RadioButton getEveryoneRadioButton() {
+        return everyoneRadioButton;
+    }
+
+    public void setEveryoneRadioButton(RadioButton everyoneRadioButton) {
+        this.everyoneRadioButton = everyoneRadioButton;
+    }
+
+    public RadioButton getBeneficiaryRadioButton() {
+        return beneficiaryRadioButton;
+    }
+
+    public void setBeneficiaryRadioButton(RadioButton beneficiaryRadioButton) {
+        this.beneficiaryRadioButton = beneficiaryRadioButton;
+    }
+
+    public ToggleGroup getExpenseSplit() {
+        return expenseSplit;
+    }
+
+    public void setExpenseSplit(ToggleGroup expenseSplit) {
+        this.expenseSplit = expenseSplit;
+    }
+
+    public ListView<String> getBeneficiaryListView() {
+        return beneficiaryListView;
+    }
+
+    public void setBeneficiaryListView(ListView<String> beneficiaryListView) {
+        this.beneficiaryListView = beneficiaryListView;
+    }
+
+    public TextField getExpenseTypeTextField() {
+        return expenseTypeTextField;
+    }
+
+    public void setExpenseTypeTextField(TextField expenseTypeTextField) {
+        this.expenseTypeTextField = expenseTypeTextField;
+    }
+
+    public ListView<String> getExpenseTypeListView() {
+        return expenseTypeListView;
+    }
+
+    public void setExpenseTypeListView(ListView<String> expenseTypeListView) {
+        this.expenseTypeListView = expenseTypeListView;
+    }
+
+    public Button getExpenseTypeButton() {
+        return expenseTypeButton;
+    }
+
+    public void setExpenseTypeButton(Button expenseTypeButton) {
+        this.expenseTypeButton = expenseTypeButton;
+    }
+
+    public void setOrigin(String origin) {
+        this.origin = origin;
+    }
+    public void setEdit(boolean edit) {
+        this.edit = edit;
     }
 }

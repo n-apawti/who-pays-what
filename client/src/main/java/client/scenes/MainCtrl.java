@@ -137,6 +137,9 @@ public class MainCtrl {
     public ExpenseCtrl getAddExpenseCtrl() {
         return addExpenseCtrl;
     }
+    public ExpenseCtrl getEditExpenseCtrl() {
+        return editExpenseCtrl;
+    }
 
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
         this.contactDetailsCtrl = contactDetailsCtrl;
