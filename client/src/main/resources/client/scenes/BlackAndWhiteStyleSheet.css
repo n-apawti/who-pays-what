@@ -83,10 +83,16 @@
     color: #FFFFFF; /* White */
 }
 
-#totalExpenses {
-    -fx-fill: white; /* Sets the text color to white */
-}
-
-#domainText {
+#serverUrlText,
+#languageText,
+#currencyText,
+#colorsText,
+#userPreferencesText,
+#connectionText,
+#noConnectionText,
+#changedConnectionText,
+#pageTitle,
+#domainText,
+#totalExpenses{
     -fx-fill: white; /* Sets the text color to white */
 }
