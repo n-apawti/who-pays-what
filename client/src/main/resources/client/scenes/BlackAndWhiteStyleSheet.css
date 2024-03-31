@@ -33,6 +33,10 @@
     -fx-text-fill: #FFFFFF; /* White */
 }
 
+.choice-box .label {
+    -fx-text-fill: black; /* Sets the text color to black */
+}
+
 /* Customize the appearance of radio buttons */
 .radio-button {
     -fx-text-fill: #FFFFFF; /* White */
