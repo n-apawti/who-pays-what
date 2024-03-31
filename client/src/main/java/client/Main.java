@@ -75,13 +75,13 @@ public class Main extends Application {
         var adminPassword = FXML.load(AdminPasswordCtrl.class, "client", "scenes", "AdminPasswordPage.fxml");
         var invite = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
         var userSettings = FXML.load(UserSettingsCtrl.class, "client", "scenes", "UserSettings.fxml");
-        var statistics = FXML.load(PieChartCtrl.class, "client", "scenes", "Statistics.fxml");
+
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
         ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.of(FXML.getLanguage()));
 
 
 
-        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
+        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
         mainCtrl.updateLanguage(bundle);
         primaryStage.setOnCloseRequest(e -> {
                 openDebts.getKey().stop();

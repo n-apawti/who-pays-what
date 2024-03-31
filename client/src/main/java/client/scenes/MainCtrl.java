@@ -162,8 +162,7 @@ private Scene pieChartScreen;
                            Pair<AdminCtrl, Parent> adminPair,
                            Pair<AdminPasswordCtrl, Parent> adminPasswordPair,
                            Pair<InviteCtrl, Parent> invitePair,
-                           Pair<UserSettingsCtrl, Parent> userSettingsPair,
-                           Pair<PieChartCtrl, Parent> pieChartPair
+                           Pair<UserSettingsCtrl, Parent> userSettingsPair
     ) {
         this.primaryStage = primaryStage;
 
@@ -197,9 +196,6 @@ private Scene pieChartScreen;
 
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());
-
-        pieChartCtrl = pieChartPair.getKey();
-        pieChartScreen = new Scene(pieChartPair.getValue());
 
         startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         eventScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
