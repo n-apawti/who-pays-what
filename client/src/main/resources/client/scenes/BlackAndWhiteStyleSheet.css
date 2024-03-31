@@ -24,20 +24,23 @@
     border-radius: 5px;
     box-sizing: border-box;
     transition: border-color 0.3s ease;
-    -fx-text-fill: #FFFFFF; /* White */
-    -fx-background-color: #000000; /* Black */
+    -fx-text-fill: #000000; /* Black text color */
+    -fx-background-color: #FFFFFF; /* White background color */
 }
 
+/* Customize the appearance of labels */
 .label {
     -fx-text-fill: #FFFFFF; /* White */
 }
 
+/* Customize the appearance of radio buttons */
 .radio-button {
     -fx-text-fill: #FFFFFF; /* White */
     -fx-background-color: #000000; /* Black */
 }
 
-.image-button{
+/* Customize the appearance of image buttons */
+.image-button {
     -fx-image: url("/icons/pencil.png");
 }
 
@@ -73,5 +76,9 @@
     padding: 20px;
     background-color: #FFFFFF; /* White */
     border-radius: 5px;
-    color: #000000; /* Black */
+    color: #FFFFFF; /* White */
+}
+
+#totalExpenses {
+    -fx-fill: white; /* Sets the text color to white */
 }
