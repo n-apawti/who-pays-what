@@ -373,6 +373,7 @@ public class EventController {
                 Expense oldExpense = expenseOptional.get();
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
+                oldExpense.setDescription(expense.getDescription());
                 oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setPayer(expense.getPayer());
                 eventRepo.save(event);
