@@ -6,6 +6,7 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
+import jakarta.servlet.http.Part;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,6 +20,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 import static com.google.inject.Guice.createInjector;
+import static java.util.List.*;
 
 public class ExpenseCtrl {
 
@@ -375,6 +377,7 @@ public class ExpenseCtrl {
     }
 
     public void setExpenseDetails(Expense expense) {
+        //Lacking of expenseType
         refresh();
         //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
@@ -388,33 +391,39 @@ public class ExpenseCtrl {
         } else {
             everyoneRadioButton.setSelected(false);
             beneficiaryRadioButton.setSelected(true);
-            //beneficiaryListView.setItems();
+            for (Participant participant: expense.getBeneficiaries()) {
+                beneficiaryListView.getSelectionModel().select(participant.getName());
+            }
         }
         //type
     }
 
     @FXML
     private void handleUpdateButton() {
-//but then for this case
-//        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
-//            nameWarning.setVisible(name.isEmpty());
-//            emailWarning.setVisible(email.isEmpty());
-//            ibanWarning.setVisible(iban.isEmpty());
-//            bicWarning.setVisible(bic.isEmpty());
-//            return;
-//        }
-        //payer finder
+        //Lacking of functionality
         Participant payer = expense.getPayer();
         for (Participant participant : event.getParticipants()) {
-            System.out.println(participant.getName()+"  "+payerChoiceBox.getValue());
-            if (participant.getName() == payerChoiceBox.getValue()) payer = participant;
+            if (participant.getName().equals(payerChoiceBox.getValue())) {
+                payer = participant;
+                break;
+            }
         }
-        //
         expense.setPayer(payer);
         expense.setDescription(expenseDescriptionTextField.getText());
         expense.setEuroCents(Double.parseDouble(amountTextField.getText()));
         expense.setDate(datePicker.getValue());
-        server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
+        ObservableList<String> beneficiaryNames = beneficiaryListView.getItems();
+        List<Participant> beneficiaries = new ArrayList<>();
+        for (String name : beneficiaryNames) {
+            for (Participant participant : participantsList) {
+                if (participant.getName().equals(name)) {
+                    beneficiaries.add(participant);
+                    break;
+                }
+            }
+        }
+        expense.setBeneficiaries(beneficiaries);
+        Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
     }
     @FXML
     private void handleRemoveButton() {
@@ -430,244 +439,8 @@ public class ExpenseCtrl {
         return mainCtrl;
     }
 
-    public Label getPayerWarning() {
-        return payerWarning;
-    }
-
-    public void setPayerWarning(Label payerWarning) {
-        this.payerWarning = payerWarning;
-    }
-
-    public Label getAmountEmptyWarning() {
-        return amountEmptyWarning;
-    }
-
-    public void setAmountEmptyWarning(Label amountEmptyWarning) {
-        this.amountEmptyWarning = amountEmptyWarning;
-    }
-
-    public Label getAmountInvalidWarning() {
-        return amountInvalidWarning;
-    }
-
-    public void setAmountInvalidWarning(Label amountInvalidWarning) {
-        this.amountInvalidWarning = amountInvalidWarning;
-    }
-
-    public Label getDateWarning() {
-        return dateWarning;
-    }
-
-    public void setDateWarning(Label dateWarning) {
-        this.dateWarning = dateWarning;
-    }
-
-    public Label getBeneficiaryWarning() {
-        return beneficiaryWarning;
-    }
-
-    public void setBeneficiaryWarning(Label beneficiaryWarning) {
-        this.beneficiaryWarning = beneficiaryWarning;
-    }
-
-    public Button getAddExpenseButton() {
-        return addExpenseButton;
-    }
-
-    public void setAddExpenseButton(Button addExpenseButton) {
-        this.addExpenseButton = addExpenseButton;
-    }
-
-    public Button getCancelButton() {
-        return cancelButton;
-    }
-
-    public void setCancelButton(Button cancelButton) {
-        this.cancelButton = cancelButton;
-    }
-
     public Event getEvent() {
         return event;
-    }
-
-    public String getEventCode() {
-        return eventCode;
-    }
-
-    public String getEventName() {
-        return eventName;
-    }
-
-    public void setEventName(String eventName) {
-        this.eventName = eventName;
-    }
-
-    public List<Participant> getParticipantsList() {
-        return participantsList;
-    }
-
-    public void setParticipantsList(List<Participant> participantsList) {
-        this.participantsList = participantsList;
-    }
-
-    public List<Participant> getBeneficiaries() {
-        return beneficiaries;
-    }
-
-    public void setBeneficiaries(List<Participant> beneficiaries) {
-        this.beneficiaries = beneficiaries;
-    }
-
-    public ResourceBundle getBundle() {
-        return bundle;
-    }
-
-    public void setBundle(ResourceBundle bundle) {
-        this.bundle = bundle;
-    }
-
-    public Text getExpenseTitle() {
-        return expenseTitle;
-    }
-
-    public void setExpenseTitle(Text expenseTitle) {
-        this.expenseTitle = expenseTitle;
-    }
-
-    public ChoiceBox<String> getPayerChoiceBox() {
-        return payerChoiceBox;
-    }
-
-    public void setPayerChoiceBox(ChoiceBox<String> payerChoiceBox) {
-        this.payerChoiceBox = payerChoiceBox;
-    }
-
-    public TextField getExpenseDescriptionTextField() {
-        return expenseDescriptionTextField;
-    }
-
-    public void setExpenseDescriptionTextField(TextField expenseDescriptionTextField) {
-        this.expenseDescriptionTextField = expenseDescriptionTextField;
-    }
-
-    public Label getDescriptionLabel() {
-        return descriptionLabel;
-    }
-
-    public void setDescriptionLabel(Label descriptionLabel) {
-        this.descriptionLabel = descriptionLabel;
-    }
-
-    public Label getHowToSplitLabel() {
-        return howToSplitLabel;
-    }
-
-    public void setHowToSplitLabel(Label howToSplitLabel) {
-        this.howToSplitLabel = howToSplitLabel;
-    }
-
-    public Label getHowMuchLabel() {
-        return howMuchLabel;
-    }
-
-    public void setHowMuchLabel(Label howMuchLabel) {
-        this.howMuchLabel = howMuchLabel;
-    }
-
-    public Label getDateLabel() {
-        return dateLabel;
-    }
-
-    public void setDateLabel(Label dateLabel) {
-        this.dateLabel = dateLabel;
-    }
-
-    public Label getWhoPaidLabel() {
-        return whoPaidLabel;
-    }
-
-    public void setWhoPaidLabel(Label whoPaidLabel) {
-        this.whoPaidLabel = whoPaidLabel;
-    }
-
-    public TextField getAmountTextField() {
-        return amountTextField;
-    }
-
-    public void setAmountTextField(TextField amountTextField) {
-        this.amountTextField = amountTextField;
-    }
-
-    public ChoiceBox<String> getCurrencyChoiceBox() {
-        return currencyChoiceBox;
-    }
-
-    public void setCurrencyChoiceBox(ChoiceBox<String> currencyChoiceBox) {
-        this.currencyChoiceBox = currencyChoiceBox;
-    }
-
-    public DatePicker getDatePicker() {
-        return datePicker;
-    }
-
-    public void setDatePicker(DatePicker datePicker) {
-        this.datePicker = datePicker;
-    }
-
-    public RadioButton getEveryoneRadioButton() {
-        return everyoneRadioButton;
-    }
-
-    public void setEveryoneRadioButton(RadioButton everyoneRadioButton) {
-        this.everyoneRadioButton = everyoneRadioButton;
-    }
-
-    public RadioButton getBeneficiaryRadioButton() {
-        return beneficiaryRadioButton;
-    }
-
-    public void setBeneficiaryRadioButton(RadioButton beneficiaryRadioButton) {
-        this.beneficiaryRadioButton = beneficiaryRadioButton;
-    }
-
-    public ToggleGroup getExpenseSplit() {
-        return expenseSplit;
-    }
-
-    public void setExpenseSplit(ToggleGroup expenseSplit) {
-        this.expenseSplit = expenseSplit;
-    }
-
-    public ListView<String> getBeneficiaryListView() {
-        return beneficiaryListView;
-    }
-
-    public void setBeneficiaryListView(ListView<String> beneficiaryListView) {
-        this.beneficiaryListView = beneficiaryListView;
-    }
-
-    public TextField getExpenseTypeTextField() {
-        return expenseTypeTextField;
-    }
-
-    public void setExpenseTypeTextField(TextField expenseTypeTextField) {
-        this.expenseTypeTextField = expenseTypeTextField;
-    }
-
-    public ListView<String> getExpenseTypeListView() {
-        return expenseTypeListView;
-    }
-
-    public void setExpenseTypeListView(ListView<String> expenseTypeListView) {
-        this.expenseTypeListView = expenseTypeListView;
-    }
-
-    public Button getExpenseTypeButton() {
-        return expenseTypeButton;
-    }
-
-    public void setExpenseTypeButton(Button expenseTypeButton) {
-        this.expenseTypeButton = expenseTypeButton;
     }
 
     public void setOrigin(String origin) {
