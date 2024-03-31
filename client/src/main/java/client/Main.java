@@ -67,7 +67,8 @@ public class Main extends Application {
 
         var overview = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
         var eventPageRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-        var addExpense = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+        var addExpense = FXML.load(ExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+        var editExpense = FXML.load(ExpenseCtrl.class, "client", "scenes", "EditExpense.fxml");
         var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
         var contactDetails = FXML.load(ContactDetailsCtrl .class, "client", "scenes", "ContactDetails.fxml");
         var admin = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
@@ -80,7 +81,7 @@ public class Main extends Application {
 
 
 
-        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
+        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
         mainCtrl.updateLanguage(bundle);
         primaryStage.setOnCloseRequest(e -> {
                 openDebts.getKey().stop();

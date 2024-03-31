@@ -30,7 +30,8 @@ public class MainCtrl {
 
     private StartScreenCtrl startScreenCtrl;
     EventCtrl eventCtrl;
-    AddExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl editExpenseCtrl;
     OpenDebtsCtrl openDebtsCtrl;
     UserSettingsCtrl userSettingsCtrl;
     AdminCtrl adminCtrl;
@@ -44,6 +45,7 @@ public class MainCtrl {
     private Scene openDebtsScreen;
     private Scene debtElementScreen;
     private Scene addExpenseScreen;
+    private Scene editExpenseScreen;
     private Scene userSettingsScreen;
     private Scene adminScreen;
     private Scene adminPasswordScreen;
@@ -95,6 +97,13 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    public void showEditExpenseScreen() {
+        primaryStage.setTitle("Edit expense");
+        primaryStage.setScene(editExpenseScreen);
+        addExpenseCtrl.refresh();
+        primaryStage.show();
+    }
+
     public void showOpenDebtsScreen() {
         primaryStage.setTitle("Open debts");
         primaryStage.setScene(openDebtsScreen);
@@ -125,7 +134,7 @@ public class MainCtrl {
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
-    public AddExpenseCtrl getAddExpenseCtrl() {
+    public ExpenseCtrl getAddExpenseCtrl() {
         return addExpenseCtrl;
     }
 
@@ -136,7 +145,8 @@ public class MainCtrl {
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,
-                           Pair<AddExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> editExpensePair,
                            Pair<OpenDebtsCtrl, Parent> openDebtsPair,
                            Pair<ContactDetailsCtrl, Parent> contactPair,
                            Pair<AdminCtrl, Parent> adminPair,
@@ -155,6 +165,9 @@ public class MainCtrl {
 
         addExpenseCtrl = addExpensePair.getKey();
         addExpenseScreen = new Scene(addExpensePair.getValue());
+
+        editExpenseCtrl = editExpensePair.getKey();
+        editExpenseScreen = new Scene(editExpensePair.getValue());
 
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
@@ -178,6 +191,7 @@ public class MainCtrl {
         startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         eventScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         addExpenseScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        editExpenseScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         openDebtsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         contactDetailsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
         adminScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
@@ -214,7 +228,7 @@ public class MainCtrl {
         ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
         contactDetailsCtrl.updateLanguage(resources);
 
-        AddExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
         expenseCtrl.updateLanguage(resources);
 
         AdminCtrl adminCtrl = getAdminCtrl();

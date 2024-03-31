@@ -22,9 +22,9 @@ import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
-public class AddExpenseCtrl {
+public class ExpenseCtrl {
     @Inject
-    public AddExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public ExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
