@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
 import javafx.scene.text.Text;
+import javassist.NotFoundException;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -379,6 +380,7 @@ public class ExpenseCtrl {
         payerChoiceBox.setValue(expense.getPayer().getName());
         expenseDescriptionTextField.setText(expense.getDescription());
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
+        currencyChoiceBox.setValue("EUR");
         datePicker.setValue(expense.getDate());
         if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
             everyoneRadioButton.setSelected(true);
@@ -393,6 +395,7 @@ public class ExpenseCtrl {
 
     @FXML
     private void handleUpdateButton() {
+//but then for this case
 //        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
 //            nameWarning.setVisible(name.isEmpty());
 //            emailWarning.setVisible(email.isEmpty());
@@ -400,8 +403,18 @@ public class ExpenseCtrl {
 //            bicWarning.setVisible(bic.isEmpty());
 //            return;
 //        }
-            expense.setDescription(expenseDescriptionTextField.getText());
-            server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
+        //payer finder
+        Participant payer = expense.getPayer();
+        for (Participant participant : event.getParticipants()) {
+            System.out.println(participant.getName()+"  "+payerChoiceBox.getValue());
+            if (participant.getName() == payerChoiceBox.getValue()) payer = participant;
+        }
+        //
+        expense.setPayer(payer);
+        expense.setDescription(expenseDescriptionTextField.getText());
+        expense.setEuroCents(Double.parseDouble(amountTextField.getText()));
+        expense.setDate(datePicker.getValue());
+        server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
     }
     @FXML
     private void handleRemoveButton() {

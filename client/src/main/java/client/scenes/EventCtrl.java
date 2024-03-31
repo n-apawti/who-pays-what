@@ -366,6 +366,7 @@ public class EventCtrl {
             expenseCtrl.setExpenseDetails(selectedExpense);
             expenseCtrl.setOrigin("Event");
             expenseCtrl.expense = selectedExpense;
+            refresh();
             mainCtrl.showEditExpenseScreen();
         }
     }
