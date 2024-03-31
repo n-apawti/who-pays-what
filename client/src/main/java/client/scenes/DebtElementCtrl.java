@@ -115,20 +115,24 @@ public class DebtElementCtrl {
     @FXML
     void settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
+        participant1.getDebts().put(participant2.getId(), 0D);
+        participant2.getDebts().put(participant2.getId(), 0D);
+        if (currentEvent != null) {
+            currentEvent.getParticipants().stream()
+                    .filter(participant -> participant.getId() == participant1.getId()).toList()
+                    .get(0)
+                    .getDebts()
+                    .put(participant2.getId(), 0D);
+            currentEvent.getParticipants().stream()
+                    .filter(participant -> participant.getId() == participant2.getId()).toList()
+                    .get(0)
+                    .getDebts()
+                    .put(participant1.getId(), 0D);
 
-        currentEvent.getParticipants().stream()
-                .filter(participant -> participant.getId() == participant1.getId()).toList()
-                .get(0)
-                .getDebts()
-                .put(participant2.getId(), 0D);
-        currentEvent.getParticipants().stream()
-                .filter(participant -> participant.getId() == participant2.getId()).toList()
-                .get(0)
-                .getDebts()
-                .put(participant1.getId(), 0D);
+            server.updateEvent(mainCtrl.getEventCode(), currentEvent);
 
-        server.updateEvent(mainCtrl.getEventCode(), currentEvent);
-        remove();
+            remove();
+        }
     }
 
     private void remove() {
