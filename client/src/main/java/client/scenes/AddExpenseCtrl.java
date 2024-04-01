@@ -355,7 +355,7 @@ public class AddExpenseCtrl {
     }
 
     @FXML
-    private void handleBackToEventPageExpense() {
+    public void handleBackToEventPageExpense() {
         mainCtrl.showEventScreen();
     }
 

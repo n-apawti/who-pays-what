@@ -267,13 +267,13 @@ public class EventCtrl {
     }
 
     @FXML
-    private void handleAddParticipant() {
+    public void handleAddParticipant() {
         mainCtrl.getContactDetailsCtrl().refresh();
         mainCtrl.showContactDetailsScreen();
     }
 
     @FXML
-    private void handleAddExpense() {
+    public void handleAddExpense() {
         mainCtrl.showAddExpenseScreen();
     }
 

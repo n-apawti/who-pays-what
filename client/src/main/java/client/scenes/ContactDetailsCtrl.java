@@ -113,7 +113,7 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     @FXML
-    private void handleOkButton() {
+    public void handleOkButton() {
         String name = nameTextField.getText();
         String email = emailTextField.getText();
         String iban = ibanTextField.getText();
@@ -182,7 +182,7 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     @FXML
-    private void handleAbortButton() {
+    public void handleAbortButton() {
         // Close the current window and return to the StartPage
         //ServerUtils.removeEvent(userInput);
         nameTextField.setText("");
