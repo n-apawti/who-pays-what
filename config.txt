@@ -1,0 +1,5 @@
+#Sun Mar 31 15:02:51 CEST 2024
+ColorScheme=AppStyleSheet.css
+Currency=EUR
+Language=English
+splitty.server.url=localhost\:8080
