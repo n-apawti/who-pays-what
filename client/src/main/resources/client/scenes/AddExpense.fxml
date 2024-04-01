@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="client.scenes.AddExpenseCtrl">
+            fx:controller="client.scenes.ExpenseCtrl">
    <Text fx:id="expenseTitle" layoutX="277.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%addExpenseTitle"/>
    <ChoiceBox fx:id="payerChoiceBox" layoutX="227.0" layoutY="91.0" onDragDone="#getPayer" prefWidth="150.0"/>
    <Label fx:id="whoPaidLabel" layoutX="161.0" layoutY="95.0" text="%whoPaidLabel"/>
@@ -37,11 +37,12 @@
    <ListView fx:id="beneficiaryListView" layoutX="400.0" layoutY="79.0" prefHeight="200.0" prefWidth="200.0" />
    <Button fx:id="expenseTypeButton" layoutX="235.0" layoutY="319.0" mnemonicParsing="false" onAction="#addExpenseType"
            text="%addExpenseTypeButton"/>
+   <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0"
+             visible="false"/>
    <Button fx:id="addExpenseButton" layoutX="458.0" layoutY="350.0" mnemonicParsing="false"
            onAction="#handleAddExpenseButton" text="%addExpenseButton"/>
    <Button fx:id="cancelButton" layoutX="69.0" layoutY="363.0" mnemonicParsing="false"
            onAction="#handleBackToEventPageExpense" text="%cancelButton"/>
 
-   <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0"
-             visible="false"/>
+
 </AnchorPane>
