@@ -13,11 +13,13 @@ import javafx.scene.text.Text;
 
 import java.io.*;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
 public class UserSettingsCtrl {
+    @FXML
+    public RadioButton bnwRadioButton;
+
     @Inject
     public UserSettingsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
@@ -28,7 +30,7 @@ public class UserSettingsCtrl {
     private final ServerUtils server;
 
     private final ServerConfig config;
-    private final MainCtrl mainCtrl;
+    private MainCtrl mainCtrl;
 
     private final ToggleGroup languageGroup = new ToggleGroup();
     private final ToggleGroup currencyGroup = new ToggleGroup();
@@ -92,7 +94,13 @@ public class UserSettingsCtrl {
     private Button saveButton;
     ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
-
+    /**
+     * Only added for testing purposes
+     */
+    public UserSettingsCtrl(){
+        config = null;
+        server = null;
+    }
 
     /**
      * Initialize the page for settings
@@ -108,6 +116,7 @@ public class UserSettingsCtrl {
 
         defaultRadioButton.setToggleGroup(colorSchemeGroup);
         colorblindRadioButton.setToggleGroup(colorSchemeGroup);
+        bnwRadioButton.setToggleGroup(colorSchemeGroup);
 
         englishRadioButton.setSelected(true);
         eurRadioButton.setSelected(true);
@@ -130,6 +139,7 @@ public class UserSettingsCtrl {
         dutchRadioButton.setText(bundle.getString("dutchRadioButton"));
         defaultRadioButton.setText(bundle.getString("defaultRadioButton"));
         colorblindRadioButton.setText(bundle.getString("colorblindRadioButton"));
+        bnwRadioButton.setText(bundle.getString("bnwRadioButton"));
         saveButton.setText(bundle.getString("saveButton"));
         connectionText.setText(bundle.getString("connectionText"));
         noConnectionText.setText(bundle.getString("noConnectionText"));
@@ -137,6 +147,10 @@ public class UserSettingsCtrl {
         domainText.setText(bundle.getString("domainText"));
         changedConnectionText.setText(bundle.getString("changedConnectionText"));
 
+    }
+
+    public void setMainCtrl(MainCtrl mainCtrl){
+        this.mainCtrl = mainCtrl;
     }
 
     public void handleSave() {
@@ -151,11 +165,9 @@ public class UserSettingsCtrl {
         try {
             language = ((RadioButton) languageGroup.getSelectedToggle()).getText();
             currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
-            if (((RadioButton) colorSchemeGroup.getSelectedToggle()).getText().equals("Default")) {
-                colorScheme = "AppStyleSheet.css";
-            } else {
-                colorScheme = "ColorBlindStyleSheet.css";
-            }
+            String selectedSchema = ((RadioButton) colorSchemeGroup.getSelectedToggle()).getText();
+
+            saveStyleSheet(selectedSchema);
             writeConfig();
 
             Locale locale = Locale.ENGLISH;
@@ -176,6 +188,20 @@ public class UserSettingsCtrl {
         }
     }
 
+    public void saveStyleSheet(String selectedSchema) {
+        String temp = colorScheme;
+        if (selectedSchema.equals("Default")) {
+            colorScheme = "/client/scenes/AppStyleSheet.css";
+        } else if (selectedSchema.equals("Colorblind")){
+            colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
+        } else if (selectedSchema.equals("BlackAndWhite")){
+            colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
+        }
+        if(temp ==null || !temp.equals(colorScheme)){
+            mainCtrl.changeStyleSheet(colorScheme);
+        }
+    }
+
     private void handleBackToStartPage() {
        mainCtrl.showStartScreen();
     }
@@ -190,9 +216,9 @@ public class UserSettingsCtrl {
         try (FileOutputStream outputStream = new FileOutputStream(appConfig);
              Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {
             Properties prop = new Properties();
-            prop.setProperty("Language", getlanguage());
-            prop.setProperty("Currency", getcurrency());
-            prop.setProperty("ColorScheme", getcolorScheme());
+            prop.setProperty("Language", getLanguage());
+            prop.setProperty("Currency", getCurrency());
+            prop.setProperty("ColorScheme", getColorScheme());
             prop.setProperty("splitty.server.url",tempoUrl);
 
             prop.store(writer, null);
@@ -235,7 +261,7 @@ public class UserSettingsCtrl {
      *
      * @return language
      */
-    public String getlanguage() {
+    public String getLanguage() {
         return language;
     }
 
@@ -244,7 +270,7 @@ public class UserSettingsCtrl {
      *
      * @return currency
      */
-    public String getcurrency() {
+    public String getCurrency() {
         return currency;
     }
 
@@ -253,35 +279,8 @@ public class UserSettingsCtrl {
      *
      * @return color scheme
      */
-    public String getcolorScheme() {
+    public String getColorScheme() {
         return colorScheme;
     }
 
-    /**
-     * Equals method
-     * @param o
-     * @return
-     */
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        UserSettingsCtrl that = (UserSettingsCtrl) o;
-        return Objects.equals(languageGroup, that.languageGroup)
-                && Objects.equals(currencyGroup, that.currencyGroup)
-                && Objects.equals(colorSchemeGroup, that.colorSchemeGroup)
-                && Objects.equals(root, that.root)
-                && Objects.equals(language, that.language)
-                && Objects.equals(colorScheme, that.colorScheme)
-                && Objects.equals(currency, that.currency)
-                && Objects.equals(userPreferencesText, that.userPreferencesText)
-                && Objects.equals(englishRadioButton, that.englishRadioButton)
-                && Objects.equals(dutchRadioButton, that.dutchRadioButton)
-                && Objects.equals(eurRadioButton, that.eurRadioButton)
-                && Objects.equals(usdRadioButton, that.usdRadioButton)
-                && Objects.equals(chfRadioButton, that.chfRadioButton)
-                && Objects.equals(defaultRadioButton, that.defaultRadioButton)
-                && Objects.equals(colorblindRadioButton, that.colorblindRadioButton)
-                && Objects.equals(saveButton, that.saveButton);
-    }
 }

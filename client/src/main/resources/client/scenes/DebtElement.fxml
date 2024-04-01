@@ -5,10 +5,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="root" centerShape="false" prefHeight="40.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
+<HBox fx:id="root" centerShape="false" maxWidth="500.0" prefHeight="40.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.DebtElementCtrl">
     <!-- Arrow pointing right -->
     <Button fx:id="expandButton" onAction="#expandElement" prefHeight="37.0" prefWidth="34.0" text="▸" textOverrun="CLIP">
       <HBox.margin>
@@ -55,6 +56,7 @@
          <Insets right="5.0" top="9.0" />
       </HBox.margin>
    </ImageView>
+   <Region prefHeight="44.0" prefWidth="38.0" HBox.hgrow="ALWAYS" />
 
     <!-- Button -->
     <Button fx:id="settleButton" onAction="#settleDebt" text="Settle">

@@ -1,20 +1,15 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
-import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.text.Text;
@@ -22,15 +17,10 @@ import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
-import javax.swing.text.Element;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
+import java.io.File;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
-
-import static com.google.inject.Guice.createInjector;
 
 public class EventCtrl {
     @Inject
@@ -38,6 +28,8 @@ public class EventCtrl {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
+    @FXML
+    public ImageView editImage;
 
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
@@ -95,8 +87,12 @@ public class EventCtrl {
 
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
+
     // Method to initialize the controller
     public void initialize(){
+        File file = new File("/icons/pencil.png");
+        Image image = new Image(file.toURI().toString());
+        editImage.setImage(image);
         participantComboBox2.setOnAction(this::handleEditParticipant);
     }
 
@@ -130,6 +126,8 @@ public class EventCtrl {
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
 
+        editImage.toFront();
+        editImage.setVisible(true);
         // Retrieve participant names from the database
 
         this.participants = event.getParticipants();
@@ -198,6 +196,7 @@ public class EventCtrl {
         }
     }
     private void updateExpensesChooseBox(String name) {
+        if(name == null) name = "..";
         toggleExpense2.setText(bundle.getString("from") + name);
         toggleExpense2.setDisable(false);
         toggleExpense3.setText(bundle.getString("including") + name);
@@ -344,5 +343,9 @@ public class EventCtrl {
         editText.setVisible(false);
         eventNameTextField.setVisible(true);
         editName.setVisible(true);
+    }
+
+    public void handleOpenStatistics(){
+        mainCtrl.showPieChartScreen();
     }
 }
