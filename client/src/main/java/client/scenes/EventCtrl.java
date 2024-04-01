@@ -12,6 +12,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
@@ -158,6 +159,22 @@ public class EventCtrl {
                 updateExpensesChooseBox(name);
             }
         });
+
+        participantComboBox.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox.hide();
+            }});
+
+        participantComboBox2.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox2.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox2.hide();
+            }});
 
 
 

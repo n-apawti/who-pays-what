@@ -15,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
@@ -105,6 +107,31 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+
+        createTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.isControlDown() && event.getCode() == KeyCode.C) {
+                // Perform the copy operation here (e.g., textField.copy())
+                createTextField.requestFocus();
+                event.consume(); // Consume the event to prevent further handling
+            }
+        });
+        createTextField.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleCreateClick(null);
+            }
+        });
+        joinTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.isControlDown() && event.getCode() == KeyCode.J) {
+
+                joinTextField.requestFocus();
+                event.consume(); // Consume the event to prevent further handling
+            }
+        });
+        joinTextField.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleJoinClick(null);
+            }
+        });
     }
 
     @FXML
