@@ -196,6 +196,21 @@ public class ServerUtils {
 				.post(Entity.entity(expense, APPLICATION_JSON), Expense.class);
 	}
 
+	public Expense editExpense(String eventCode, long expenseId, Expense updatedExpense) {
+		return client
+				.target("http://" + config.getServer()).path("api/events/"+eventCode+"/expenses/"+expenseId)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(updatedExpense, APPLICATION_JSON), Expense.class);
+	}
+
+	public Response deleteExpense(String eventCode, long expenseId) {
+		return client
+				.target("http://"+config.getServer()).path("api/events/"+eventCode+"/expenses/"+expenseId)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.delete();
+	}
 
 	public double USDToEUR() {
 		return client
