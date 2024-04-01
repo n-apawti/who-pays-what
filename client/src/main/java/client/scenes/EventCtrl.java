@@ -95,6 +95,28 @@ public class EventCtrl {
         Image image = new Image(file.toURI().toString());
         editImage.setImage(image);
         participantComboBox2.setOnAction(this::handleEditParticipant);
+        participantComboBox.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox.hide();
+            }});
+
+        participantComboBox2.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox2.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox2.hide();
+            }});
+
+        expenseListView.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+
+            }
+        });
+
     }
 
     public void updateLanguage(ResourceBundle rb){
@@ -160,21 +182,7 @@ public class EventCtrl {
             }
         });
 
-        participantComboBox.setOnKeyPressed(event -> {
-            if (event.getCode().equals(KeyCode.ENTER)) {
-                participantComboBox.show();
-            } else if (event.getCode().equals(KeyCode.Q)) {
 
-                participantComboBox.hide();
-            }});
-
-        participantComboBox2.setOnKeyPressed(event -> {
-            if (event.getCode().equals(KeyCode.ENTER)) {
-                participantComboBox2.show();
-            } else if (event.getCode().equals(KeyCode.Q)) {
-
-                participantComboBox2.hide();
-            }});
 
 
 

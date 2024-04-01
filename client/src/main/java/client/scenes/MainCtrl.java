@@ -240,7 +240,14 @@ private Scene pieChartScreen;
                 KeyCombination.keyCombination("ctrl+d"),
                 this::showOpenDebtsScreen
         );
-        // event Shortcuts
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+i"),
+                this::showInviteScreen
+        );
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+s"),
+                this::showPieChartScreen
+        );
         eventScreen.getAccelerators().put(
                 KeyCombination.keyCombination("ctrl+p"),
                 () -> eventCtrl.handleAddParticipant()
