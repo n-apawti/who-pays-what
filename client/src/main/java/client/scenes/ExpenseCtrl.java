@@ -481,7 +481,6 @@ public class ExpenseCtrl {
             }
         }
         expense.setBeneficiaries(selectedBeneficiaries);
-        expense.setCategory(ca)
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }

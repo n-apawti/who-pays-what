@@ -295,10 +295,15 @@ private Scene pieChartScreen;
                 KeyCombination.keyCombination("ctrl+o"),
                 () -> contactDetailsCtrl.handleOkButton()
         );
-
+// opendebts shortcut
         openDebtsScreen.getAccelerators().put(
                 KeyCombination.keyCombination("esc"),
                 () -> openDebtsCtrl.handleBackToEventPageDebts()
+        );
+        // piechart shortcut
+        pieChartScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> pieChartCtrl.handleBackToEventPage()
         );
 
 
