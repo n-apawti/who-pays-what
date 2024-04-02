@@ -36,7 +36,8 @@ public class MainCtrl {
     private String styleSheet = "AppStyleSheet.css";
     private StartScreenCtrl startScreenCtrl;
     EventCtrl eventCtrl;
-    AddExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl editExpenseCtrl;
     OpenDebtsCtrl openDebtsCtrl;
     UserSettingsCtrl userSettingsCtrl;
     AdminCtrl adminCtrl;
@@ -51,6 +52,7 @@ public class MainCtrl {
     private Scene openDebtsScreen;
     private Scene debtElementScreen;
     private Scene addExpenseScreen;
+    private Scene editExpenseScreen;
     private Scene userSettingsScreen;
     private Scene adminScreen;
     private Scene adminPasswordScreen;
@@ -104,6 +106,12 @@ private Scene pieChartScreen;
         primaryStage.show();
     }
 
+    public void showEditExpenseScreen() {
+        primaryStage.setTitle("Edit expense");
+        primaryStage.setScene(editExpenseScreen);
+        primaryStage.show();
+    }
+
     public void showOpenDebtsScreen() {
         primaryStage.setTitle("Open debts");
         primaryStage.setScene(openDebtsScreen);
@@ -143,8 +151,12 @@ private Scene pieChartScreen;
         return contactDetailsCtrl;
     }
 
-    public AddExpenseCtrl getAddExpenseCtrl() {
+
+    public ExpenseCtrl getAddExpenseCtrl() {
         return addExpenseCtrl;
+    }
+    public ExpenseCtrl getEditExpenseCtrl() {
+        return editExpenseCtrl;
     }
 
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
@@ -158,7 +170,8 @@ private Scene pieChartScreen;
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,
-                           Pair<AddExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> editExpensePair,
                            Pair<OpenDebtsCtrl, Parent> openDebtsPair,
                            Pair<ContactDetailsCtrl, Parent> contactPair,
                            Pair<AdminCtrl, Parent> adminPair,
@@ -166,6 +179,7 @@ private Scene pieChartScreen;
                            Pair<InviteCtrl, Parent> invitePair,
                            Pair<UserSettingsCtrl, Parent> userSettingsPair,
                            Pair<PieChartCtrl, Parent> pieChartPair
+
     ) {
         this.primaryStage = primaryStage;
 
@@ -177,6 +191,9 @@ private Scene pieChartScreen;
 
         addExpenseCtrl = addExpensePair.getKey();
         addExpenseScreen = new Scene(addExpensePair.getValue());
+
+        editExpenseCtrl = editExpensePair.getKey();
+        editExpenseScreen = new Scene(editExpensePair.getValue());
 
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
@@ -213,6 +230,7 @@ private Scene pieChartScreen;
         styleSheet = readConfigValue("ColorScheme");
         String url = StartScreenCtrl.class.getResource(styleSheet).toExternalForm();
         allScenes.forEach(x -> x.getStylesheets().add(url));
+
 
         showOverview();
         primaryStage.show();
@@ -263,7 +281,7 @@ private Scene pieChartScreen;
         ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
         contactDetailsCtrl.updateLanguage(resources);
 
-        AddExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
         expenseCtrl.updateLanguage(resources);
 
         AdminCtrl adminCtrl = getAdminCtrl();

@@ -94,6 +94,15 @@ public class EventCtrl {
         Image image = new Image(file.toURI().toString());
         editImage.setImage(image);
         participantComboBox2.setOnAction(this::handleEditParticipant);
+        //double click in the listview will open the edit page
+        expenseListView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+                if (selectedExpenseString != null) {
+                    openEditExpensePage();
+                }
+            }
+        });
     }
 
     public void updateLanguage(ResourceBundle rb){
@@ -133,7 +142,7 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
-        sumExpenseLabel.setText(Long.toString(event.calculateTotalExpense()));
+        sumExpenseLabel.setText(Long.toString(event.calculateTotalExpense())+" EUR");
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
@@ -343,6 +352,21 @@ public class EventCtrl {
         editText.setVisible(false);
         eventNameTextField.setVisible(true);
         editName.setVisible(true);
+    }
+
+    private void openEditExpensePage() {
+        int selectedIndex = expenseListView.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0 && selectedIndex < event.getExpenses().size()) {
+            Expense selectedExpense = event.getExpenses().get(selectedIndex);
+
+            ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
+
+            expenseCtrl.setEvent(event);
+            expenseCtrl.setExpenseDetails(selectedExpense);
+            expenseCtrl.setOrigin("Event");
+            expenseCtrl.expense = selectedExpense;
+            mainCtrl.showEditExpenseScreen();
+        }
     }
 
     public void handleOpenStatistics(){
