@@ -241,6 +241,7 @@ public class Expense {
                 '}';
     }
     public String listExpense(boolean isAll, ResourceBundle bundle){
+        euroCents = Math.round(euroCents * 100.0) / 100.0;
         String included = "(" + bundle.getString("all");
         if(!isAll){
             included = "(";
@@ -249,10 +250,11 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
-                getPayer().getName() + " " + bundle.getString("paid") + euroCents +" "+ bundle.getString("for") + "(add the type)"
+                getPayer().getName() + " " + bundle.getString("paid") + euroCents +" "+ bundle.getString("for") + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
     public String listExpense(int participantSize){
+        euroCents = Math.round(euroCents * 100.0) / 100.0;
         String included = "(all)";
         List<Participant> beneficiaries = getBeneficiaries();
         if(beneficiaries.size() < participantSize){
@@ -262,7 +264,7 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
-                getPayer().getName() + " paid " + euroCents + " for (add the type)"
+                getPayer().getName() + " paid " + euroCents + " for " + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
     public String getCategory() {
