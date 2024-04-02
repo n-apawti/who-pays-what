@@ -27,6 +27,9 @@ class ExpenseTest {
 
     @Test
     void isValidExpense() {
+        assertTrue(e1.isValidExpense());
+        e1.setEuroCents(-2);
+        assertFalse(e1.isValidExpense());
     }
 
     @Test
