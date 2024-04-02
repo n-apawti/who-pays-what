@@ -12,6 +12,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
@@ -94,6 +95,29 @@ public class EventCtrl {
         Image image = new Image(file.toURI().toString());
         editImage.setImage(image);
         participantComboBox2.setOnAction(this::handleEditParticipant);
+
+        participantComboBox.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox.hide();
+            }});
+
+        participantComboBox2.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                participantComboBox2.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                participantComboBox2.hide();
+            }});
+
+        expenseListView.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+
+            }
+        });
+
         //double click in the listview will open the edit page
         expenseListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
@@ -103,6 +127,16 @@ public class EventCtrl {
                 }
             }
         });
+
+        expenseListView.setOnKeyPressed(event ->{
+            if(event.getCode().equals(KeyCode.ENTER)){
+                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+                if (selectedExpenseString != null) {
+                    openEditExpensePage();
+                }
+            }
+        });
+
     }
 
     public void updateLanguage(ResourceBundle rb){
@@ -167,6 +201,8 @@ public class EventCtrl {
                 updateExpensesChooseBox(name);
             }
         });
+
+
 
 
 
@@ -276,13 +312,13 @@ public class EventCtrl {
     }
 
     @FXML
-    private void handleAddParticipant() {
+    public void handleAddParticipant() {
         mainCtrl.getContactDetailsCtrl().refresh();
         mainCtrl.showContactDetailsScreen();
     }
 
     @FXML
-    private void handleAddExpense() {
+    public void handleAddExpense() {
         mainCtrl.showAddExpenseScreen();
     }
 

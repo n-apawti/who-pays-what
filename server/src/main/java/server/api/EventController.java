@@ -360,7 +360,8 @@ public class EventController {
     public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
-        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent() && expense.isValidExpense()
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()
+                && expense.isValidExpense()
         ) {
             Event event = eventRepo.findById(inviteCode).get();
 
