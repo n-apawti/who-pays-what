@@ -15,19 +15,22 @@
  */
 package client;
 
-import java.io.IOException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
-
 import com.google.inject.Injector;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.util.Builder;
 import javafx.util.BuilderFactory;
 import javafx.util.Callback;
 import javafx.util.Pair;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.Locale;
+import java.util.Properties;
+import java.util.ResourceBundle;
 
 public class MyFXML {
 
@@ -50,7 +53,8 @@ public class MyFXML {
      */
     public <T> Pair<T, Parent> load(Class<T> c, String... parts) {
         try {
-            var loader = new FXMLLoader(getLocation(parts), null,
+            ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.of(getLanguage()));
+            var loader = new FXMLLoader(getLocation(parts), bundle,
                     null, new MyFactory(), StandardCharsets.UTF_8);
             Parent parent = loader.load();
             T ctrl = loader.getController();
@@ -59,6 +63,27 @@ public class MyFXML {
             throw new RuntimeException(e);
         }
     }
+
+    public String getLanguage() {
+        String language = "en";
+        Properties properties = new Properties();
+        try (FileInputStream inputStream = new FileInputStream("config.txt")) {
+            properties.load(inputStream);
+            language = properties.getProperty("Language");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        if(language == null){
+            language = "en";
+        }
+        if(language.equals("Dutch")){
+            language = "nl";
+        }else if(language.equals("English")){
+            language = "en";
+        }
+        return language;
+    }
+
 
     /**
      * Method to get the location of a FXML file

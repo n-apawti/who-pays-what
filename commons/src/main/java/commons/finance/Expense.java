@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
+import java.util.ResourceBundle;
 
 @Entity
 public class Expense {
@@ -34,6 +35,7 @@ public class Expense {
     @JsonProperty("timestamp")
     protected LocalDate date;
     protected String description;
+    private String category;
 
     /**
      * Constructor for an expense object
@@ -59,6 +61,16 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = description;
     }
+    public Expense(double euroCents, Participant payer, LocalDate date
+            , List<Participant> beneficiaries, String description, String category) {
+        this.euroCents = euroCents;
+        this.payer = payer;
+        this.date = date;
+        this.beneficiaries = beneficiaries;
+        this.description = description;
+        this.category = category;
+    }
+
 
     public Expense() {
 
@@ -228,8 +240,8 @@ public class Expense {
                 ", date=" + date +
                 '}';
     }
-    public String listExpense(boolean isAll){
-        String included = "(all";
+    public String listExpense(boolean isAll, ResourceBundle bundle){
+        String included = "(" + bundle.getString("all");
         if(!isAll){
             included = "(";
             for(Participant participant : getBeneficiaries()){
@@ -237,7 +249,7 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
-                getPayer().getName() + " paid " + euroCents + " for (add the type)"
+                getPayer().getName() + " " + bundle.getString("paid") + euroCents +" "+ bundle.getString("for") + "(add the type)"
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
     public String listExpense(int participantSize){
@@ -253,4 +265,12 @@ public class Expense {
                 getPayer().getName() + " paid " + euroCents + " for (add the type)"
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
 }

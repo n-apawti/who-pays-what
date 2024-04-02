@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.async.DeferredResult;
+import server.Main;
 import server.database.EventRepository;
 
 
@@ -323,18 +324,18 @@ public class EventController {
             double amount = expense.getEuroCents();
             for (Participant b : beneficiaries){
 
-                if (!payer.getName().equals(b.getName())){
-                    if (!payer.getDebts().containsKey(b.getName())){
-                        payer.getDebts().put(b.getName(), 0D);
+                if (!(payer.getId() == b.getId())){
+                    if (!payer.getDebts().containsKey(b.getId())){
+                        payer.getDebts().put(b.getId(), 0D);
                     }
 
-                    payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                    payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                    if (!b.getDebts().containsKey(payer.getName())){
-                        b.getDebts().put(payer.getName(), 0D);
+                    if (!b.getDebts().containsKey(payer.getId())){
+                        b.getDebts().put(payer.getId(), 0D);
                     }
 
-                    b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) + (amount / bCount));
+                    b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) + (amount / bCount));
                      }
 
 
@@ -359,8 +360,8 @@ public class EventController {
     public ResponseEntity<Expense> updateExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId,
                                                  @RequestBody Expense expense) {
-        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent()
-                && expense.isValidExpense()) {
+        if (eventRepo.existsById(inviteCode) && eventRepo.findById(inviteCode).isPresent() && expense.isValidExpense()
+        ) {
             Event event = eventRepo.findById(inviteCode).get();
 
             Optional<Expense> expenseOptional = event.getExpenses()
@@ -369,10 +370,10 @@ public class EventController {
                     .findAny();
             if (expenseOptional.isPresent()) {
                 Expense oldExpense = expenseOptional.get();
-
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
                 oldExpense.setEuroCents(expense.getEuroCents());
+                oldExpense.setDescription(expense.getDescription());
                 oldExpense.setPayer(expense.getPayer());
                 eventRepo.save(event);
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
@@ -404,17 +405,17 @@ public class EventController {
                     double amount = expense.getEuroCents();
                     for (Participant b : beneficiaries){
 
-                        if (!payer.getDebts().containsKey(b.getName())){
-                            payer.getDebts().put(b.getName(), 0D);
+                        if (!payer.getDebts().containsKey(b.getId())){
+                            payer.getDebts().put(b.getId(), 0D);
                         }
 
-                        payer.getDebts().put(b.getName(), payer.getDebts().get(b.getName()) + -1 * (amount / bCount));
+                        payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + -1 * (amount / bCount));
 
-                        if (!b.getDebts().containsKey(payer.getName())){
-                            b.getDebts().put(payer.getName(), 0D);
+                        if (!b.getDebts().containsKey(payer.getId())){
+                            b.getDebts().put(payer.getId(), 0D);
                         }
 
-                        b.getDebts().put(payer.getName(), b.getDebts().get(payer.getName()) +  (amount / bCount));
+                        b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) +  (amount / bCount));
                     }
 
                     event.getExpenses().remove(expenseOptional.get());

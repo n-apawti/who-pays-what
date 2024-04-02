@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.net.URL;
@@ -51,6 +52,10 @@ public class OpenDebtsCtrl implements Initializable {
 
     @FXML
     private AnchorPane scrollAnchorPane;
+    @FXML
+    private Text pageTitle;
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
 
     @FXML
@@ -81,9 +86,9 @@ public class OpenDebtsCtrl implements Initializable {
         if (event != null && event.getParticipants() != null) {
             participants = event.getParticipants();
             for (Participant p : participants) {
-                p.getDebts().forEach((name, debt) -> {
+                p.getDebts().forEach((id, debt) -> {
                     if (debt > 0) {
-                        if (!name.equals(p.getName())) {
+                        if (!(id == p.getId())) {
                             FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
                             Parent customElementRoot;
                             try {
@@ -97,12 +102,12 @@ public class OpenDebtsCtrl implements Initializable {
                             controller
                                     .setParticipant2(
                                             event.getParticipants().stream()
-                                                    .filter(x -> x.getName().equals(name))
+                                                    .filter(x -> x.getId() == id)
                                                     .toList()
                                                     .getFirst());
                             controller.setServer(server);
                             controller.setMainCtrl(mainCtrl);
-                            controller.refresh();
+                            controller.refresh(bundle);
                             scrollVbox.getChildren().add(customElementRoot);
                         }
 
@@ -110,6 +115,12 @@ public class OpenDebtsCtrl implements Initializable {
                 });
             }
         }
+    }
+
+    public void updateLanguage(ResourceBundle rb){
+        bundle = rb;
+        backButton.setText(bundle.getString("backButton"));
+        pageTitle.setText(bundle.getString("openDebts"));
     }
 
 

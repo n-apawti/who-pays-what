@@ -7,22 +7,23 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.OpenDebtsCtrl">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.OpenDebtsCtrl">
 
     <children>
-      <HBox prefHeight="20.0" prefWidth="550.0">
-         <children>
-      
-            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackToEventPageDebts" text="Back" textOverrun="CLIP" />
-         </children>
-      </HBox>
+      <HBox prefHeight="20.0" prefWidth="550.0" />
 
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Open Debts">
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackToEventPageDebts" text="Back" textOverrun="CLIP">
+         <VBox.margin>
+            <Insets right="460.0" />
+         </VBox.margin>
+      </Button>
+
+      <Text fx:id="pageTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="openDebt">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>
       </Text>
-      <ScrollPane fx:id="debtScrollPane" maxWidth="500.0" prefHeight="349.0" prefWidth="500.0" VBox.vgrow="NEVER">
+      <ScrollPane fx:id="debtScrollPane" maxWidth="500.0" prefHeight="349.0" VBox.vgrow="NEVER">
         <content>
             <VBox fx:id="scrollVbox">
                 <children>

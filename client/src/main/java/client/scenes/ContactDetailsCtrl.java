@@ -5,13 +5,36 @@ import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 public class ContactDetailsCtrl implements EventSetter {
+
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+
+    public void updateLanguage(ResourceBundle rb) {
+        // Load resource bundle based on the selected language
+        bundle = rb;
+
+        // Set text for UI components using keys from the resource bundle
+        nameTextField.setText(bundle.getString("namePrompt"));
+        nameWarning.setText(bundle.getString("nameWarning"));
+        emailTextField.setText(bundle.getString("emailPrompt"));
+        emailWarning.setText(bundle.getString("emailWarning"));
+        ibanTextField.setText(bundle.getString("ibanPrompt"));
+        ibanWarning.setText(bundle.getString("ibanWarning"));
+        bicTextField.setText(bundle.getString("bicPrompt"));
+        bicWarning.setText(bundle.getString("bicWarning"));
+        okButton.setText(bundle.getString("okButton"));
+        abortButton.setText(bundle.getString("abortButton"));
+    }
+
     @Inject
     public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -36,6 +59,10 @@ public class ContactDetailsCtrl implements EventSetter {
     private Label ibanWarning;
     @FXML
     private Label bicWarning;
+    @FXML
+    private Button okButton;
+    @FXML
+    private Button abortButton;
     private String eventName;
     private String eventCode;
     private Event event;
@@ -44,6 +71,7 @@ public class ContactDetailsCtrl implements EventSetter {
 
     private boolean edit = false;
     private long participantId;
+    Participant participant;
     private String origin = "";
 
     @FXML
@@ -64,7 +92,6 @@ public class ContactDetailsCtrl implements EventSetter {
     public void setEventName(String userInput) {
         this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
-        System.out.println(eventName);
     }
     @Override
     public void setEventCode(String userInput) {
@@ -87,93 +114,92 @@ public class ContactDetailsCtrl implements EventSetter {
 
     @FXML
     private void handleOkButton() {
-        // Retrieve contact details
         String name = nameTextField.getText();
         String email = emailTextField.getText();
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
-        Map<String, Double> debts = new HashMap<>();
 
-        Event event1 = new Event();
-        // Check if any of the fields are empty
-        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
-            if(name.isEmpty()){
-                nameWarning.setVisible(true);
-            } else{
-                nameWarning.setVisible(false);
-            }
-            if(email.isEmpty()){
-                emailWarning.setVisible(true);
-            } else{
-                emailWarning.setVisible(false);
-            }
-            if(iban.isEmpty()){
-                ibanWarning.setVisible(true);
-            } else{
-                ibanWarning.setVisible(false);
-            }
-            if(bic.isEmpty()){
-                bicWarning.setVisible(true);
-            } else{
-                bicWarning.setVisible(false);
-            }
+        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
+            nameWarning.setVisible(name.isEmpty());
+            emailWarning.setVisible(email.isEmpty());
+            ibanWarning.setVisible(iban.isEmpty());
+            bicWarning.setVisible(bic.isEmpty());
+            return;
+        }
+
+
+        if (edit){
+            participant.setName(name);
+            participant.setEmail(email);
+            participant.setIban(iban);
+            participant.setBic(bic);
+            server.updateParticipant(mainCtrl.getEventCode(), participant.getId(), participant);
+            edit = false;
+        } else if (create){
+            Map<Long, Double> debts = new HashMap<>();
+            Participant newParticipant = new Participant(name, email, iban, bic, debts);
+            Event newEvent = server.addEvent(new Event(eventName));
+            server.addParticipant(newEvent.getInviteCode(), newParticipant);
+            mainCtrl.setEventCode(newEvent.getInviteCode());
+            create = false;
         } else {
-
-//            if(server.getEvent(eventCode) == null){
-//                server.addEvent(event);
+            Map<Long, Double> debts = new HashMap<>();
+            Participant newParticipant = new Participant(name, email, iban, bic, debts);
+            server.addParticipant(mainCtrl.getEventCode(),newParticipant);
+        }
+//        else {
+//            if (create){
+//                Event newEvent = server.addEvent(new Event(eventName));
+//                server.addParticipant(newEvent.getInviteCode(), participant);
+//                mainCtrl.setEventCode(newEvent.getInviteCode());
+//                create = false;
+//            } else if (edit){
+//                server.updateParticipant(mainCtrl.getEventCode(), participantId, participant);
+//                mainCtrl.setEventCode(mainCtrl.getEventCode());
+//                edit = false;
+//            } else {
+//                server.addParticipant(mainCtrl.getEventCode(), participant);
 //            }
-//            eventCode = event.getInviteCode();
-
-            Participant participant = new Participant(name, email, iban, bic, debts);
-
-//            ServerUtils.addParticipant(eventCode, participant);
-            if (create){
-                Event newEvent = server.addEvent(new Event(eventName));
-                server.addParticipant(newEvent.getInviteCode(), participant);
-                mainCtrl.setEventCode(newEvent.getInviteCode());
-                create = false;
-            } else if(edit){
-                server.updateParticipant(mainCtrl.getEventCode(), participantId, participant);
-                edit = false;
-            }else {
-                server.addParticipant(mainCtrl.getEventCode(), participant);
-            }
-            this.event = server.getEvent(mainCtrl.getEventCode());
 
             System.out.println(name);
             System.out.println(email);
             System.out.println(iban);
             System.out.println(bic);
 
-            nameTextField.setText(null);
-            emailTextField.setText(null);
-            ibanTextField.setText(null);
-            bicTextField.setText(null);
+            nameTextField.setText("");
+            emailTextField.setText("");
+            ibanTextField.setText("");
+            bicTextField.setText("");
 
             // All fields are filled, navigate to the Event page
-            navigateToEventPage(eventName);
+            navigateToEventPage();
         }
 
-        // Pass contact details to the Event page and add the person as a Participant
-        // You need to implement this part based on your application's logic
-
-    }
 
 
-    private void navigateToEventPage(String selectedEvent) {
+    private void navigateToEventPage() {
         mainCtrl.showEventScreen();
     }
 
     @FXML
     private void handleAbortButton() {
         // Close the current window and return to the StartPage
-        System.out.println("aaa");
         //ServerUtils.removeEvent(userInput);
+        nameTextField.setText("");
+        emailTextField.setText("");
+        ibanTextField.setText("");
+        bicTextField.setText("");
 
-        if(origin.equals("Event")){
-            navigateToEventPage(eventName);
-            origin = "";
-        }else navigateToStartPage();
+        if(edit){
+            edit = false;
+            navigateToEventPage();
+        } else if (create){
+            create = false;
+            navigateToStartPage();
+        } else {
+            // if adding a participant
+            navigateToEventPage();
+        }
     }
 
     private void navigateToStartPage() {

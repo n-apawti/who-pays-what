@@ -21,33 +21,46 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class MainCtrl {
     @FXML
     private ResourceBundle resources;
     private Stage primaryStage;
-
+    private String styleSheet = "AppStyleSheet.css";
     private StartScreenCtrl startScreenCtrl;
     EventCtrl eventCtrl;
-    AddExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl addExpenseCtrl;
+    ExpenseCtrl editExpenseCtrl;
     OpenDebtsCtrl openDebtsCtrl;
     UserSettingsCtrl userSettingsCtrl;
     AdminCtrl adminCtrl;
     AdminPasswordCtrl adminPasswordCtrl;
     ContactDetailsCtrl contactDetailsCtrl;
+    DebtElementCtrl debtElementCtrl;
     InviteCtrl inviteCtrl;
+    PieChartCtrl pieChartCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
     private Scene openDebtsScreen;
+    private Scene debtElementScreen;
     private Scene addExpenseScreen;
+    private Scene editExpenseScreen;
     private Scene userSettingsScreen;
     private Scene adminScreen;
     private Scene adminPasswordScreen;
     private Scene contactDetailsScreen;
     private Scene inviteScreen;
+    List<Scene> allScenes = new ArrayList<>();
 
+private Scene pieChartScreen;
     public String getEventCode() {
         return eventCode;
     }
@@ -66,6 +79,7 @@ public class MainCtrl {
     }
 
     public void showInviteScreen() {
+        inviteCtrl.refresh();
         primaryStage.setTitle("Invite");
         primaryStage.setScene(inviteScreen);
         primaryStage.show();
@@ -79,9 +93,9 @@ public class MainCtrl {
     }
 
     public void showContactDetailsScreen() {
+        contactDetailsCtrl.refresh();
         primaryStage.setTitle("Contact details");
         primaryStage.setScene(contactDetailsScreen);
-
         primaryStage.show();
     }
 
@@ -89,6 +103,12 @@ public class MainCtrl {
         primaryStage.setTitle("Add expense");
         primaryStage.setScene(addExpenseScreen);
         addExpenseCtrl.refresh();
+        primaryStage.show();
+    }
+
+    public void showEditExpenseScreen() {
+        primaryStage.setTitle("Edit expense");
+        primaryStage.setScene(editExpenseScreen);
         primaryStage.show();
     }
 
@@ -106,36 +126,59 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    public void showAdminPasswordScreen(){
+    public void showAdminPasswordScreen() {
         primaryStage.setTitle("Admin");
         primaryStage.setScene(adminPasswordScreen);
         adminPasswordCtrl.refresh();
         primaryStage.show();
     }
 
-    public void showSettingsScreen(){
+    public void showSettingsScreen() {
         primaryStage.setTitle("Settings");
         primaryStage.setScene(userSettingsScreen);
+        userSettingsCtrl.refresh();
+        primaryStage.show();
+    }
+
+
+    public void showPieChartScreen(){
+        primaryStage.setTitle("Statistics");
+        primaryStage.setScene(pieChartScreen);
+        pieChartCtrl.refresh();
         primaryStage.show();
     }
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
 
+
+    public ExpenseCtrl getAddExpenseCtrl() {
+        return addExpenseCtrl;
+    }
+    public ExpenseCtrl getEditExpenseCtrl() {
+        return editExpenseCtrl;
+    }
+
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
         this.contactDetailsCtrl = contactDetailsCtrl;
+    }
+
+    public List<Scene> getAllScenes() {
+        return allScenes;
     }
 
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,
-                           Pair<AddExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> addExpensePair,
+                           Pair<ExpenseCtrl, Parent> editExpensePair,
                            Pair<OpenDebtsCtrl, Parent> openDebtsPair,
                            Pair<ContactDetailsCtrl, Parent> contactPair,
                            Pair<AdminCtrl, Parent> adminPair,
                            Pair<AdminPasswordCtrl, Parent> adminPasswordPair,
                            Pair<InviteCtrl, Parent> invitePair,
-                           Pair<UserSettingsCtrl, Parent> userSettingsPair
+                           Pair<UserSettingsCtrl, Parent> userSettingsPair,
+                           Pair<PieChartCtrl, Parent> pieChartPair
 
     ) {
         this.primaryStage = primaryStage;
@@ -148,6 +191,9 @@ public class MainCtrl {
 
         addExpenseCtrl = addExpensePair.getKey();
         addExpenseScreen = new Scene(addExpensePair.getValue());
+
+        editExpenseCtrl = editExpensePair.getKey();
+        editExpenseScreen = new Scene(editExpensePair.getValue());
 
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
@@ -167,24 +213,54 @@ public class MainCtrl {
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());
 
-        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        eventScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        addExpenseScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        openDebtsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        contactDetailsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        adminScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        adminPasswordScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        inviteScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-        userSettingsScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        pieChartCtrl = pieChartPair.getKey();
+        pieChartScreen = new Scene(pieChartPair.getValue());
+
+        allScenes.add(startScreen);
+        allScenes.add(eventScreen);
+        allScenes.add(openDebtsScreen);
+        allScenes.add(addExpenseScreen);
+        allScenes.add(userSettingsScreen);
+        allScenes.add(adminScreen);
+        allScenes.add(adminPasswordScreen);
+        allScenes.add(contactDetailsScreen);
+        allScenes.add(inviteScreen);
+        allScenes.add(pieChartScreen);
+
+        styleSheet = readConfigValue("ColorScheme");
+        String url = StartScreenCtrl.class.getResource(styleSheet).toExternalForm();
+        allScenes.forEach(x -> x.getStylesheets().add(url));
+
+
         showOverview();
         primaryStage.show();
+    }
+
+    public void setAllScenes(List<Scene> allScenes) {
+        this.allScenes = allScenes;
+    }
+
+    public static String readConfigValue(String key) {
+        String value = null;
+        try (BufferedReader br = new BufferedReader(new FileReader("config.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith(key + "=")) {
+                    value = line.substring(key.length() + 1);
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Couldn't find the attribute. Check for typo");
+        }
+        return value;
     }
 
     /**
      * Method to show the overview
      */
     public void showOverview() {
-        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource(styleSheet).toExternalForm());
         primaryStage.setTitle("Start screen");
         primaryStage.setScene(startScreen);
 //      startScreenCtrl.refresh();
@@ -199,4 +275,67 @@ public class MainCtrl {
 //        primaryStage.setScene(add);
 //        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
 //    }
+
+    public void updateLanguage(ResourceBundle resourceBundle) {
+        resources = resourceBundle;
+        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+        contactDetailsCtrl.updateLanguage(resources);
+
+        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        expenseCtrl.updateLanguage(resources);
+
+        AdminCtrl adminCtrl = getAdminCtrl();
+        adminCtrl.updateLanguage(resources);
+
+        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+        startScreenCtrl.updateLanguage(resources);
+
+        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+        adminPasswordCtrl.updateLanguage(resources);
+
+        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+        openDebtsCtrl.updateLanguage(resources);
+
+        InviteCtrl inviteCtrl = getInviteCtrl();
+        inviteCtrl.updateLanguage(resources);
+
+        EventCtrl eventCtrl = getEventCtrl();
+        eventCtrl.updateLanguage(resources);
+
+        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+        userSettingsCtrl.updateLanguage(resources);
+    }
+
+    private UserSettingsCtrl getUserSettingsCtrl() {
+        return userSettingsCtrl;
+    }
+
+    private EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    private InviteCtrl getInviteCtrl() {
+        return inviteCtrl;
+    }
+
+    private OpenDebtsCtrl getOpenDebtsCtrl() {
+        return openDebtsCtrl;
+    }
+
+    private AdminPasswordCtrl getAdminPasswordCtrl() {
+        return adminPasswordCtrl;
+    }
+
+    private StartScreenCtrl getStartScreenCtrl() {
+        return startScreenCtrl;
+    }
+
+    private AdminCtrl getAdminCtrl() {
+        return adminCtrl;
+    }
+
+    public void changeStyleSheet(String styleSheet) {
+        allScenes.forEach(x -> x.getStylesheets().clear());
+        allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
+    }
 }

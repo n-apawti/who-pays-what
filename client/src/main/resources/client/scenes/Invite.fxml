@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -9,19 +8,19 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.InviteCtrl">
    <children>
-      <Text layoutX="176.0" layoutY="96.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Give people the following invite code:" wrappingWidth="246.80337524414062">
+      <Text fx:id="inviteCodeText" layoutX="176.0" layoutY="96.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%inviteCodeText" wrappingWidth="246.80337524414062">
          <font>
             <Font size="14.0" />
          </font>
       </Text>
-      <Text layoutX="183.0" layoutY="163.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Invite the following people by email (one address per line):" wrappingWidth="233.80337524414062">
+      <Text fx:id="invitePeopleText" layoutX="183.0" layoutY="163.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%invitePeopleText" wrappingWidth="233.80337524414062">
          <font>
             <Font size="14.0" />
          </font>
       </Text>
       <TextField layoutX="183.0" layoutY="200.0" prefHeight="82.0" prefWidth="234.0" />
-      <Button layoutX="341.0" layoutY="293.0" mnemonicParsing="false" text="Send invites" />
-      <Button fx:id="backButton" layoutX="34.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleBackToEventPage" text="Back to event page" />
+      <Button fx:id="sendInvitesButton" layoutX="341.0" layoutY="293.0" mnemonicParsing="false" text="%sendInvitesButton" />
+      <Button fx:id="backButton" layoutX="34.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleBackToEventPage" text="%backToEventPageButton" />
       <Label fx:id="inviteLabel" layoutX="259.0" layoutY="112.0" prefHeight="25.0" prefWidth="80.0" />
    </children>
 </AnchorPane>

@@ -24,6 +24,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
@@ -66,18 +67,22 @@ public class Main extends Application {
 
         var overview = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
         var eventPageRoot = FXML.load(EventCtrl.class, "client", "scenes", "Event.fxml");
-        var addExpense = FXML.load(AddExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+        var addExpense = FXML.load(ExpenseCtrl.class, "client", "scenes", "AddExpense.fxml");
+        var editExpense = FXML.load(ExpenseCtrl.class, "client", "scenes", "EditExpense.fxml");
         var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
         var contactDetails = FXML.load(ContactDetailsCtrl .class, "client", "scenes", "ContactDetails.fxml");
         var admin = FXML.load(AdminCtrl.class, "client", "scenes", "Admin.fxml");
         var adminPassword = FXML.load(AdminPasswordCtrl.class, "client", "scenes", "AdminPasswordPage.fxml");
         var invite = FXML.load(InviteCtrl.class, "client", "scenes", "Invite.fxml");
         var userSettings = FXML.load(UserSettingsCtrl.class, "client", "scenes", "UserSettings.fxml");
-
+        var statistics = FXML.load(PieChartCtrl.class, "client", "scenes", "Statistics.fxml");
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
+        ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.of(FXML.getLanguage()));
 
 
-        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings);
+
+        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings, statistics);
+        mainCtrl.updateLanguage(bundle);
         primaryStage.setOnCloseRequest(e -> {
                 openDebts.getKey().stop();
 

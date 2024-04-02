@@ -15,19 +15,28 @@
  */
 package server;
 
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
 @EntityScan(basePackages = { "commons", "server" })
+@RestController
 public class Main {
 
     /**
      * Main method for the server
      * @param args
      */
+    public static String passwordCode;
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
+         passwordCode =  RandomStringUtils.randomAlphanumeric(8);
+        System.out.println("the Admin password is: "+passwordCode);
     }
+
+
+
 }

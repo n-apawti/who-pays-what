@@ -12,8 +12,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -55,43 +60,49 @@ public class DebtElementCtrl {
 
     @FXML
     private Label mainText;
+
     @FXML
     public void initialize(){
-        System.out.println("bruh");
     }
-
+    ResourceBundle currentBundle;
     public void DebtElementCtrl(){
 
     }
-    public void refresh() {
-        event = server.getEvent(mainCtrl.getEventCode());
+    public void refresh(ResourceBundle bundle) {
+        if(settleButton!=null) settleButton.setText(bundle.getString("settleDebt"));
+        if(server != null && mainCtrl != null) {
+            event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
-        if (participant1 != null
-                && participant2 != null
-                && participant1.getDebts() != null
-                && participant2.getDebts() != null
-                && participant1.getName() != null
-                && participant2.getName() != null
-        ) {
-            mainText.setText(participant1.getName()
-                    + " gives "
-                    + participant1.getDebts().get(participant2.getName())
-                    + " to "
-                    + participant2.getName());
-            extraTextLabel.setText(" ");
+            if (participant1 != null
+                    && participant2 != null
+                    && participant1.getDebts() != null
+                    && participant2.getDebts() != null
+                    && participant1.getName() != null
+                    && participant2.getName() != null
+            ) {
+                mainText.setText(participant1.getName()
+                        +" "+ bundle.getString("gives")
+                        + participant1.getDebts().get(participant2.getId())
+                        +" "+ bundle.getString("to")
+                        + participant2.getName());
+                extraTextLabel.setText(" ");
 
-            if (participant2.getIban() != null) {
-                subText = "Bank information available:\nAccount holder: "
-                        + participant2.getName()
-                        + "\n"
-                        + "IBAN: " + participant2.getIban();
-                if (participant2.getBic() != null) {
-                    subText += "\n"
-                            + "Bic: " + participant2.getBic();
+                subText = "";
+                if (participant2.getIban() != null || participant2.getBic() != null) {
+                    subText += bundle.getString("bankInfo")
+                            + " "
+                            + participant2.getName()
+                            + "\n"
+                            + "IBAN: " + participant2.getIban();
+                    if (participant2.getBic() != null) {
+                        subText += "\n"
+                                + "Bic: " + participant2.getBic();
+                    }
                 }
+
                 if (participant1.getEmail() != null) {
                     subText += "\n"
-                            + "E-mail configured: " + participant1.getEmail();
+                            + "E-mail: " + participant2.getEmail();
                 }
 
                 extraTextLabel.setText(subText);
@@ -99,40 +110,55 @@ public class DebtElementCtrl {
             }
         }
 
-
     }
 
     @FXML
     void settleDebt(ActionEvent actionEvent) {
-        participant1.getDebts().put(participant2.getName(), 0.0);
-        participant2.getDebts().put(participant1.getName(), 0.0);
-        server.updateEvent(mainCtrl.getEventCode(), event);
+        Event currentEvent = server.getEvent(mainCtrl.getEventCode());
+        participant1.getDebts().put(participant2.getId(), 0D);
+        participant2.getDebts().put(participant2.getId(), 0D);
+        if (currentEvent != null) {
+            currentEvent.getParticipants().stream()
+                    .filter(participant -> participant.getId() == participant1.getId()).toList()
+                    .get(0)
+                    .getDebts()
+                    .put(participant2.getId(), 0D);
+            currentEvent.getParticipants().stream()
+                    .filter(participant -> participant.getId() == participant2.getId()).toList()
+                    .get(0)
+                    .getDebts()
+                    .put(participant1.getId(), 0D);
+
+            server.updateEvent(mainCtrl.getEventCode(), currentEvent);
+
+            remove();
+        }
     }
 
+    private void remove() {
 
+        var parent = root.getParent();
+        if (parent instanceof VBox vbox) {
+            vbox.getChildren().remove(root);
+        }
+    }
     @FXML
     void expandElement(ActionEvent event) {
-        // Toggle visibility of the expanded content
         expandedTextVBox.setVisible(!expandedTextVBox.isVisible());
 
-        // Set the extra text
         if (expandedTextVBox.isVisible()) {
             expandButton.setText(fromUnicode(0x25BE));
-            System.out.println(extraTextLabel.getText());
         } else {
             expandButton.setText(fromUnicode(0x25B8));
         }
 
-        // Get the parent container (HBox)
         HBox parentContainer = root;
 
-        // If the expanded content is visible, increase the preferred height of the parent container
         if (expandedTextVBox.isVisible()) {
             parentContainer.setPrefHeight(140);
             expandedTextVBox.setPrefHeight(130);
             extraTextLabel.setPrefHeight(170);
         } else {
-            // If the expanded content is not visible, decrease the preferred height of the parent container
             parentContainer.setPrefHeight(40);
         }
     }
