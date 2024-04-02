@@ -12,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
+import javafx.scene.input.KeyCode;
 import javafx.scene.text.Text;
 import javassist.NotFoundException;
 
@@ -139,6 +140,51 @@ public class ExpenseCtrl {
         amountInvalidWarning.setVisible(false);
         dateWarning.setVisible(false);
         beneficiaryWarning.setVisible(false);
+//
+        payerChoiceBox.setOnKeyPressed((event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                payerChoiceBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                payerChoiceBox.hide();
+            }}));
+
+        currencyChoiceBox.setOnKeyPressed((event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                currencyChoiceBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                currencyChoiceBox.hide();
+            }}));
+
+        datePicker.setOnKeyPressed((event ->{
+            if(event.getCode().equals(KeyCode.ENTER)){
+                datePicker.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                datePicker.hide();
+            }}));
+
+        beneficiaryRadioButton.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+                beneficiaryListView.setVisible(true);
+                beneficiaryRadioButton.setSelected(true);
+            }
+            else if(event.getCode().equals(KeyCode.Q)){
+                beneficiaryListView.setVisible(false);
+
+            }
+        });
+        everyoneRadioButton.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+                beneficiaryListView.setVisible(false);
+                everyoneRadioButton.setSelected(true);
+            }
+            else if(event.getCode().equals(KeyCode.Q)){
+                beneficiaryListView.setVisible(false);
+                everyoneRadioButton.setSelected(false);
+            }
+        });
     }
     public void refresh() {
         expenseDescriptionTextField.setText("");
@@ -235,6 +281,7 @@ public class ExpenseCtrl {
             try {
                 int num = Integer.parseInt(amountString);
                 if(num <= 0) throw new NumberFormatException();
+                else return true;
             } catch (Exception e) {
                 amountEmptyWarning.setVisible(false);
                 amountInvalidWarning.setVisible(true);
@@ -364,7 +411,7 @@ public class ExpenseCtrl {
     }
 
     @FXML
-    private void handleBackToEventPageExpense() {
+    public void handleBackToEventPageExpense() {
         mainCtrl.showEventScreen();
     }
 

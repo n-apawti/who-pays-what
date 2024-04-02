@@ -15,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
@@ -74,6 +76,31 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+
+        createTextField.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleCreateClick(null);
+            }
+        });
+
+        joinTextField.setOnKeyPressed(event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                handleJoinClick(null);
+            }
+        });
+
+
+
+        recentEventsListView.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+               try{
+                   // Navigate to the Event page, passing information about the selected event
+                   String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                   mainCtrl.setEventCode(invitecode);
+                   mainCtrl.showEventScreen();
+               } catch (Exception e){}
+            }
+        });
     }
 
     public void updateLanguage(ResourceBundle rb){
@@ -105,6 +132,21 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+
+        createTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.isControlDown() && event.getCode() == KeyCode.R) {
+                // Perform the copy operation here (e.g., textField.copy())
+                createTextField.requestFocus();
+                event.consume(); // Consume the event to prevent further handling
+            }
+        });
+        joinTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.isControlDown() && event.getCode() == KeyCode.J) {
+
+                joinTextField.requestFocus();
+                event.consume(); // Consume the event to prevent further handling
+            }
+        });
     }
 
     @FXML

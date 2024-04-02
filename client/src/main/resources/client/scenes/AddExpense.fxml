@@ -35,12 +35,14 @@
    <Label fx:id="beneficiaryWarning" layoutX="226.0" layoutY="283.0" prefHeight="26.0" style="-fx-text-fill: red;"
           text="%chooseBeneficiariesWarning"/>
    <ListView fx:id="beneficiaryListView" layoutX="400.0" layoutY="79.0" prefHeight="200.0" prefWidth="200.0" />
-   <Button fx:id="addExpenseButton" layoutX="458.0" layoutY="350.0" mnemonicParsing="false"
-           onAction="#handleAddExpenseButton" text="%addExpenseButton"/>
-   <Button fx:id="cancelButton" layoutX="69.0" layoutY="363.0" mnemonicParsing="false"
-           onAction="#handleBackToEventPageExpense" text="%cancelButton"/>
    <Button fx:id="expenseTypeButton" layoutX="235.0" layoutY="319.0" mnemonicParsing="false" onAction="#addExpenseType"
            text="%addExpenseTypeButton"/>
    <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0"
              visible="false"/>
+   <Button fx:id="addExpenseButton" layoutX="458.0" layoutY="350.0" mnemonicParsing="false"
+           onAction="#handleAddExpenseButton" text="%addExpenseButton"/>
+   <Button fx:id="cancelButton" layoutX="69.0" layoutY="363.0" mnemonicParsing="false"
+           onAction="#handleBackToEventPageExpense" text="%cancelButton"/>
+
+
 </AnchorPane>

@@ -18,6 +18,7 @@ package client.scenes;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
@@ -230,10 +231,82 @@ private Scene pieChartScreen;
         styleSheet = readConfigValue("ColorScheme");
         String url = StartScreenCtrl.class.getResource(styleSheet).toExternalForm();
         allScenes.forEach(x -> x.getStylesheets().add(url));
+        addShortcuts();
 
 
         showOverview();
         primaryStage.show();
+    }
+
+    public void addShortcuts(){
+        // overview Shortcuts, the texfield related are in the refresh methode since its private
+        startScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                this::showSettingsScreen
+        );
+        startScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+a"),
+                this::showAdminScreen
+        );
+
+// event Shortcuts
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                this::showOverview
+        );
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+d"),
+                this::showOpenDebtsScreen
+        );
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+i"),
+                this::showInviteScreen
+        );
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+s"),
+                this::showPieChartScreen
+        );
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+p"),
+                () -> eventCtrl.handleAddParticipant()
+        );
+
+        eventScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+e"),
+                () -> eventCtrl.handleAddExpense()
+        );
+        // expense shortcuts
+        addExpenseScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+o"),
+                () -> addExpenseCtrl.handleAddExpenseButton(null)
+        );
+
+        addExpenseScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> addExpenseCtrl.handleBackToEventPageExpense()
+        );
+        //contact details
+        contactDetailsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> contactDetailsCtrl.handleAbortButton()
+        );
+
+        contactDetailsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+o"),
+                () -> contactDetailsCtrl.handleOkButton()
+        );
+// opendebts shortcut
+        openDebtsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> openDebtsCtrl.handleBackToEventPageDebts()
+        );
+        // piechart shortcut
+        pieChartScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> pieChartCtrl.handleBackToEventPage()
+        );
+
+
     }
 
     public void setAllScenes(List<Scene> allScenes) {
