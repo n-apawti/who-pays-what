@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
@@ -9,15 +10,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.util.*;
 
 public class ContactDetailsCtrl implements EventSetter {
 
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
+    private ServerConfig config;
     public void updateLanguage(ResourceBundle rb) {
         // Load resource bundle based on the selected language
         bundle = rb;
@@ -36,9 +38,10 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     @Inject
-    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.config = config;
     }
 
     private final ServerUtils server;
@@ -139,6 +142,7 @@ public class ContactDetailsCtrl implements EventSetter {
             Map<Long, Double> debts = new HashMap<>();
             Participant newParticipant = new Participant(name, email, iban, bic, debts);
             Event newEvent = server.addEvent(new Event(eventName));
+            writeConfigEvents(newEvent);
             server.addParticipant(newEvent.getInviteCode(), newParticipant);
             mainCtrl.setEventCode(newEvent.getInviteCode());
             create = false;
@@ -175,7 +179,38 @@ public class ContactDetailsCtrl implements EventSetter {
             navigateToEventPage();
         }
 
+    public void writeConfigEvents(Event event){
+        String language = config.getLanguage();
+        String currency = config.getCurrency();
+        String colorScheme = config.getColorScheme();
+        String serverUrl = config.getServer();
+        String eventCode1 = config.getEventCodes().get(0);
+        String eventCode2 = config.getEventCodes().get(1);
+        String eventCode3 = config.getEventCodes().get(2);
+        String eventCode4 = config.getEventCodes().get(3);
+        String eventCode5 = config.getEventCodes().get(4);
+        String eventCode6 = config.getEventCodes().get(5);
 
+
+        Properties prop = new Properties();
+        try{
+            Writer writer = new OutputStreamWriter(new FileOutputStream("config.txt"), "UTF-8");
+            prop.setProperty("Language", language);
+            prop.setProperty("Currency", currency);
+            prop.setProperty("ColorScheme", colorScheme);
+            prop.setProperty("splitty.server.url", serverUrl);
+            prop.setProperty("EventCode2", eventCode1);
+            prop.setProperty("EventCode3", eventCode2);
+            prop.setProperty("EventCode4", eventCode3);
+            prop.setProperty("EventCode5", eventCode4);
+            prop.setProperty("EventCode6", eventCode5);
+            prop.setProperty("EventCode1", eventCode6);
+            prop.setProperty("EventCode1", event.getInviteCode());
+            prop.store(writer, null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     private void navigateToEventPage() {
         mainCtrl.showEventScreen();
