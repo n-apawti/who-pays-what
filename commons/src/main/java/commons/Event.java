@@ -86,6 +86,7 @@ public class Event {
 
     /**
      * getter for the date when an event is created
+     *
      * @return the date
      */
     public LocalDate getCreationDate() {
@@ -94,6 +95,7 @@ public class Event {
 
     /**
      * get the lastActivity/ last time an expense was added
+     *
      * @return the date when its added
      */
     public LocalDateTime getLastActivity() {
@@ -145,8 +147,8 @@ public class Event {
      * @return false iff another Participant with the same name exists
      */
     public boolean addParticipant(Participant newParticipant) {
-        if(participants.stream()
-                .anyMatch(x -> x.getName().equals(newParticipant.getName()))){
+        if (participants.stream()
+                .anyMatch(x -> x.getName().equals(newParticipant.getName()))) {
             return false;
         }
         participants.add(newParticipant);
@@ -218,17 +220,17 @@ public class Event {
      */
     public long calculateTotalExpense() {
         long totalExpense = 0;
-        if (!expenses.isEmpty()) {
-            for (Expense expense : expenses) {
-                totalExpense += expense.getEuroCents();
-            }
+        for (Expense expense : expenses) {
+            totalExpense += expense.getEuroCents();
         }
+
         return totalExpense;
     }
 
 
     /**
      * method to calculate the total expense of a specific participant
+     *
      * @return the money spent by each participant
      */
     public Map<Participant, Long> calculateIndividualExpenses() {
@@ -243,8 +245,10 @@ public class Event {
         }
         return individualExpenses;
     }
+
     /**
      * method to initialize the expenses with zero
+     *
      * @return a map with the participants and their expenses
      */
     private Map<Participant, Long> initializeExpensesWithZero() {
@@ -265,6 +269,7 @@ public class Event {
 
     /**
      * method to calculate the total expense of a specific participant
+     *
      * @param participant the participant that we want to calculate the expense for
      * @return the money spent by the participant
      */
@@ -284,11 +289,12 @@ public class Event {
 
     /**
      * Setter for invite code
+     *
      * @param inviteCode the invite code
      * @throws RuntimeException if the code is empty
      */
     public void setInviteCode(String inviteCode) throws RuntimeException {
-        if(inviteCode!="") {
+        if (inviteCode != "") {
             this.inviteCode = inviteCode;
         } else {
             throw new RuntimeException("You cannot set an empty invite code, please try again.");
@@ -297,6 +303,7 @@ public class Event {
 
     /**
      * method to calculate the balances of the participants
+     *
      * @return a map with the participants and their balances
      */
     public Map<Participant, Long> calculateBalances() {
@@ -312,8 +319,10 @@ public class Event {
         }
         return debts;
     }
+
     /**
      * method to calculate the total money owed by a participant
+     *
      * @param participant the participant that we want to calculate the money owed for
      * @return the money owed by the participant
      */
@@ -330,6 +339,7 @@ public class Event {
 
     /**
      * method to check equality
+     *
      * @param obj
      * @return true if equal
      */
@@ -349,23 +359,24 @@ public class Event {
     public List<Expense> getExpensesFromParticipant(String participantName) {
         List<Expense> temp = new ArrayList<>();
 
-        for(Expense expense : expenses){
-            if(expense.getPayer().getName().equals(participantName)){
+        for (Expense expense : expenses) {
+            if (expense.getPayer().getName().equals(participantName)) {
                 temp.add(expense);
             }
         }
         return temp;
     }
+
     public List<Expense> getExpensesIncludingParticipant(String participantName) {
         List<Expense> temp = new ArrayList<>();
         int participantSize = participants.size();
         List<Participant> beneficiaries;
 
-        for(Expense expense : expenses){
+        for (Expense expense : expenses) {
             beneficiaries = expense.getBeneficiaries();
-            if(beneficiaries.size() == participantSize
+            if (beneficiaries.size() == participantSize
                     || expense.getPayer().getName().equals(participantName)
-                    || beneficiaries.stream().anyMatch(x -> x.getName().equals(participantName))){
+                    || beneficiaries.stream().anyMatch(x -> x.getName().equals(participantName))) {
                 temp.add(expense);
             }
         }

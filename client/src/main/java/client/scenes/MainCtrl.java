@@ -316,13 +316,12 @@ private Scene pieChartScreen;
     public static String readConfigValue(String key) {
         String value = null;
         try (BufferedReader br = new BufferedReader(new FileReader("client/config.txt"))) {
-            String line = br.readLine();
-            while (line != null) {
+            String line;
+            while ((line = br.readLine()) != null) {
                 if (line.startsWith(key + "=")) {
                     value = line.substring(key.length() + 1);
                     break;
                 }
-                line = br.readLine();
             }
         } catch (IOException e) {
             System.out.println("Couldn't find the attribute. Check for typo");

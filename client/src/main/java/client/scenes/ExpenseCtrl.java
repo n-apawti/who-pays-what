@@ -279,7 +279,7 @@ public class ExpenseCtrl {
             amountInvalidWarning.setVisible(false);
         } else {
             try {
-                int num = Integer.parseInt(amountString);
+                double num = Double.parseDouble(amountString);
                 if(num <= 0) throw new NumberFormatException();
                 else return true;
             } catch (Exception e) {
