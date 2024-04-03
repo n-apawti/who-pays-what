@@ -221,6 +221,7 @@ private Scene pieChartScreen;
         allScenes.add(eventScreen);
         allScenes.add(openDebtsScreen);
         allScenes.add(addExpenseScreen);
+        allScenes.add(editExpenseScreen);
         allScenes.add(userSettingsScreen);
         allScenes.add(adminScreen);
         allScenes.add(adminPasswordScreen);
