@@ -9,13 +9,16 @@ import commons.finance.Expense;
 import jakarta.servlet.http.Part;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseButton;
 import javafx.scene.text.Text;
 import javassist.NotFoundException;
 
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -183,6 +186,11 @@ public class ExpenseCtrl {
             else if(event.getCode().equals(KeyCode.Q)){
                 beneficiaryListView.setVisible(false);
                 everyoneRadioButton.setSelected(false);
+            }
+        });
+        expenseTypeListView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                expenseTypeListView.setVisible(false);
             }
         });
     }
@@ -429,7 +437,6 @@ public class ExpenseCtrl {
     }
 
     public void setExpenseDetails(Expense expense) {
-        //Lacking of expenseType
         refresh();
         //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
@@ -447,7 +454,7 @@ public class ExpenseCtrl {
                 beneficiaryListView.getSelectionModel().select(participant.getName());
             }
         }
-        //type
+        expenseTypeListView.getSelectionModel().select(expense.getCategory());
     }
 
     @FXML
@@ -471,16 +478,21 @@ public class ExpenseCtrl {
         expense.setDate(datePicker.getValue());
 
         List<Participant> selectedBeneficiaries = new ArrayList<>();
-        for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
-            Participant beneficiary = participantsList.stream()
-                    .filter(participant -> participant.getName().equals(selectedBeneficiary))
-                    .findFirst()
-                    .orElse(null);
-            if (beneficiary != null) {
-                selectedBeneficiaries.add(beneficiary);
+        if(everyoneRadioButton.isSelected()) {
+            selectedBeneficiaries = event.getParticipants();
+        } else {
+            for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
+                Participant beneficiary = participantsList.stream()
+                        .filter(participant -> participant.getName().equals(selectedBeneficiary))
+                        .findFirst()
+                        .orElse(null);
+                if (beneficiary != null) {
+                    selectedBeneficiaries.add(beneficiary);
+                }
             }
         }
         expense.setBeneficiaries(selectedBeneficiaries);
+        expense.setCategory(expenseTypeListView.getSelectionModel().getSelectedItem());
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }
