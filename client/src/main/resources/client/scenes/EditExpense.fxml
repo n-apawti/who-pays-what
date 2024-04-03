@@ -38,6 +38,6 @@
    <Button fx:id="updateExpenseButton" layoutX="429.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleUpdateButton" text="%updateExpenseButton" />
    <Button fx:id="cancelButton" layoutX="113.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleBackToEventPageExpense" text="%cancelButton" />
    <Button fx:id="expenseTypeButton" layoutX="235.0" layoutY="319.0" mnemonicParsing="false" onAction="#addExpenseType" text="%addExpenseTypeButton" />
-   <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0" visible="false" />
    <Button fx:id="deleteExpenseButton" layoutX="239.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleRemoveButton" text="%deleteExpenseButton" />
+   <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0" visible="false" />
 </AnchorPane>
