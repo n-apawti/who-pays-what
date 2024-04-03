@@ -3,6 +3,7 @@ package client.scenes;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -56,5 +57,25 @@ public class InviteCtrl {
     @FXML
     private void handleBackToEventPage() {
         mainCtrl.showEventScreen();
+    }
+
+    @FXML
+    public void handleEmailInvite(ActionEvent actionEvent) {
+        Email email = EmailBuilder.startingBlank()
+                .from("Your Name", "your-email@example.com")
+                .to("Recipient Name", "recipient-email@example.com")
+                .withSubject("Test Email")
+                .withPlainText("This is a test email.")
+                .buildEmail();
+
+        Mailer mailer = MailerBuilder
+                .withSMTPServer("smtp.example.com", 587, "your-email@example.com", "your-password")
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
+
+        // Send the email
+        mailer.sendMail(email);
+
+        System.out.println("Email sent successfully!");
     }
 }
