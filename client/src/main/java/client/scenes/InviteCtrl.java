@@ -7,11 +7,21 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
+import org.simplejavamail.api.email.Email;
+import org.simplejavamail.api.mailer.Mailer;
+import org.simplejavamail.api.mailer.config.TransportStrategy;
+import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.mailer.MailerBuilder;
 
 import java.util.ResourceBundle;
 
 public class InviteCtrl {
+
+    @FXML
+    public TextField emailTo;
+
     @Inject
     public InviteCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -62,20 +72,24 @@ public class InviteCtrl {
     @FXML
     public void handleEmailInvite(ActionEvent actionEvent) {
         Email email = EmailBuilder.startingBlank()
-                .from("Your Name", "your-email@example.com")
-                .to("Recipient Name", "recipient-email@example.com")
-                .withSubject("Test Email")
-                .withPlainText("This is a test email.")
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to("", emailTo.getText())
+                .withSubject("Invitation to an Event")
+                .withPlainText("Hello you have been invited to join the following event. Use the invite code below to join\n" + eventCode)
                 .buildEmail();
 
         Mailer mailer = MailerBuilder
-                .withSMTPServer("smtp.example.com", 587, "your-email@example.com", "your-password")
+                .withSMTPServer("smtp.mailersend.net", 587, "MS_Ckr3TU@trial-pr9084z1o7egw63d.mlsender.net", "CRpfuj7dhrevHf1D")
                 .withTransportStrategy(TransportStrategy.SMTP_TLS)
                 .buildMailer();
 
         // Send the email
-        mailer.sendMail(email);
-
+        try {
+            mailer.sendMail(email);
+        } catch (Exception e){
+            System.out.println(e.getCause());
+            e.printStackTrace();
+        }
         System.out.println("Email sent successfully!");
     }
 }
