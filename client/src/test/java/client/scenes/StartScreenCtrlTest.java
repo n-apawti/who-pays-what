@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import client.scenes.MainCtrl;
 import client.scenes.StartScreenCtrl;
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import commons.Event;
 import javafx.fxml.JavaFXBuilderFactory;
@@ -22,12 +23,14 @@ public class StartScreenCtrlTest {
     private StartScreenCtrl startScreenCtrl;
     private ServerUtils mockServer;
     private MainCtrl mockMainCtrl;
+    private ServerConfig mockServerConfig;
 
     @BeforeEach
     void setUp() {
         mockServer = mock(ServerUtils.class);
         mockMainCtrl = mock(MainCtrl.class);
-        startScreenCtrl = new StartScreenCtrl(mockServer, mockMainCtrl);
+        mockServerConfig = mock(ServerConfig.class);
+        startScreenCtrl = new StartScreenCtrl(mockServer, mockMainCtrl, mockServerConfig);
     }
 
     @Test

@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.MyFXML;
 import client.MyModule;
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
@@ -20,20 +21,27 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import java.util.ResourceBundle;
 
 import static com.google.inject.Guice.createInjector;
 
 public class StartScreenCtrl {
     @Inject
-    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.config = config;
     }
 
     private final ServerUtils server;
+    private ServerConfig config;
     private final MainCtrl mainCtrl;
 
     @FXML
@@ -67,9 +75,9 @@ public class StartScreenCtrl {
         List<String> recentEvents = new ArrayList<>();
 
         // the recent events are not user specific, so we need to improve this
-        recentEventsList.addAll(server.getEvents());
+        recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
-            recentEvents.add(event.getEventName());
+            if(event != null) recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
 
@@ -103,6 +111,25 @@ public class StartScreenCtrl {
         });
     }
 
+    public List<Event> getRecentEvents() {
+        Properties prop = new Properties();
+        List<Event> events = new ArrayList<>();
+        try (FileInputStream in = new FileInputStream("config.txt")) {
+            prop.load(in);
+            for(int i=1;i<7;i++){
+                String eventCode = prop.getProperty("EventCode"+i);
+                if(eventCode == "null"){
+                    break;
+                }
+                Event event = server.getEvent(eventCode);
+                events.add(event);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return events;
+    }
+
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
         createButton.setText(bundle.getString("createButton"));
@@ -121,9 +148,9 @@ public class StartScreenCtrl {
         recentEventsList.clear();
         recentEventsListView.getItems().clear();
         List<String> recentEvents = new ArrayList<>();
-        recentEventsList.addAll(server.getEvents());
+        recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
-            recentEvents.add(event.getEventName());
+            if(event!=null) recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
         createTextField.setText("");
@@ -234,10 +261,14 @@ public class StartScreenCtrl {
     private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
+        if(!recentEventsListView.getItems().contains(userEvent.getEventName())){
+            writeConfigEvents(userEvent);
+        }
         if(userEvent == null){
             joinInvalidWarning.setVisible(true);
         } else{
             mainCtrl.setEventCode(input);
+            mainCtrl.showEventScreen();
         }
     }
 
@@ -279,6 +310,39 @@ public class StartScreenCtrl {
     }
 
     public void setEventName(String eventName) {
+    }
+
+    public void writeConfigEvents(Event event){
+        String language = config.getLanguage();
+        String currency = config.getCurrency();
+        String colorScheme = config.getColorScheme();
+        String serverUrl = config.getServer();
+        String eventCode1 = config.getEventCodes().get(0);
+        String eventCode2 = config.getEventCodes().get(1);
+        String eventCode3 = config.getEventCodes().get(2);
+        String eventCode4 = config.getEventCodes().get(3);
+        String eventCode5 = config.getEventCodes().get(4);
+        String eventCode6 = config.getEventCodes().get(5);
+
+
+        Properties prop = new Properties();
+        try{
+            Writer writer = new OutputStreamWriter(new FileOutputStream("config.txt"), "UTF-8");
+            prop.setProperty("Language", language);
+            prop.setProperty("Currency", currency);
+            prop.setProperty("ColorScheme", colorScheme);
+            prop.setProperty("splitty.server.url", serverUrl);
+            prop.setProperty("EventCode2", eventCode1);
+            prop.setProperty("EventCode3", eventCode2);
+            prop.setProperty("EventCode4", eventCode3);
+            prop.setProperty("EventCode5", eventCode4);
+            prop.setProperty("EventCode6", eventCode5);
+            prop.setProperty("EventCode1", eventCode6);
+            prop.setProperty("EventCode1", event.getInviteCode());
+            prop.store(writer, null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 }
