@@ -216,13 +216,14 @@ public class Event {
      *
      * @return the total money that is spent as a double
      */
-    public long calculateTotalExpense() {
-        long totalExpense = 0;
+    public double calculateTotalExpense() {
+        double totalExpense = 0;
         if (!expenses.isEmpty()) {
             for (Expense expense : expenses) {
                 totalExpense += expense.getEuroCents();
             }
         }
+        totalExpense = Math.round(totalExpense * 100.0) / 100.0;
         return totalExpense;
     }
 
