@@ -309,6 +309,7 @@ public class EventController {
         Event event = getEvent(inviteCode).getBody();
         if(event != null /*&& expense.isValidExpense()*/) {
 
+            event.getExpenses().add(expense);
             event = addExpenseDebts(event, expense);
 
             eventRepo.save(event); //May not be needed
@@ -342,7 +343,7 @@ public class EventController {
             if (expenseOptional.isPresent()) {
                 Expense oldExpense = expenseOptional.get();
 
-                event = removeExpenseDebts(event, expense);
+                event = removeExpenseDebts(event, oldExpense);
 
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
@@ -351,7 +352,7 @@ public class EventController {
                 oldExpense.setPayer(expense.getPayer());
                 oldExpense.setCategory(expense.getCategory());
 
-                event = addExpenseDebts(event, expense);
+                event = addExpenseDebts(event, oldExpense);
 
                 eventRepo.save(event);
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
@@ -414,7 +415,6 @@ public class EventController {
      *         Positive means this participant should receive
      */
     public Event addExpenseDebts(Event event, Expense expense) {
-        event.getExpenses().add(expense);
 
         List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
         int bCount = beneficiaries.size();
@@ -449,7 +449,6 @@ public class EventController {
      * @return Event with debts removed
      */
     public Event removeExpenseDebts(Event event, Expense expense) {
-        event.getExpenses().add(expense);
 
         List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
         int bCount = beneficiaries.size();
