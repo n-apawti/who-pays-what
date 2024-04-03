@@ -379,9 +379,7 @@ public class EventController {
                     Expense expense = expenseOptional.get();
 
                     event = removeExpenseDebts(event, expense);
-                    if (event == null){
-                        return ResponseEntity.noContent().build();
-                    }
+                    if (event == null) return null;
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
@@ -422,7 +420,7 @@ public class EventController {
         int bCount = beneficiaries.size();
         List<Participant> payers = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList();
         if (payers.size() != 1) {
-            return null;
+            return event;
         }
         Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
         double amount = expense.getEuroCents();
@@ -456,7 +454,7 @@ public class EventController {
         int bCount = beneficiaries.size();
         List<Participant> payers = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList();
         if (payers.size() != 1) {
-            return null;
+            return event;
         }
         Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
         double amount = expense.getEuroCents();
