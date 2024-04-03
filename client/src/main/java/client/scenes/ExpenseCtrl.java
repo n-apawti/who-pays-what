@@ -9,13 +9,16 @@ import commons.finance.Expense;
 import jakarta.servlet.http.Part;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseButton;
 import javafx.scene.text.Text;
 import javassist.NotFoundException;
 
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -199,6 +202,11 @@ public class ExpenseCtrl {
             else if(event.getCode().equals(KeyCode.Q)){
                 beneficiaryListView.setVisible(false);
                 everyoneRadioButton.setSelected(false);
+            }
+        });
+        expenseTypeListView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                expenseTypeListView.setVisible(false);
             }
         });
     }
