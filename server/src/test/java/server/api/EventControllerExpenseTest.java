@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
@@ -187,7 +188,7 @@ public class EventControllerExpenseTest {
         assertEquals(testExpense, okResponse1.getBody());
 
         ResponseEntity<Expense> okResponse2 = controller.deleteExpense(eventCode, testExpense.getId());
-        assertEquals(null, okResponse2.getBody());
+        assertNull(okResponse2.getBody());
 
         //Checks if the Expense is deleted succesfully
         ResponseEntity<Expense> badResponse3 = controller.getExpenseById(eventCode, testExpense.getId());

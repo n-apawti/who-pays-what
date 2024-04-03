@@ -377,9 +377,9 @@ public class EventController {
 
                 if (expenseOptional.isPresent()) {
                     Expense expense = expenseOptional.get();
-
+                    
                     event = removeExpenseDebts(event, expense);
-                    if (event == null) return null;
+
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
