@@ -429,7 +429,6 @@ public class ExpenseCtrl {
     }
 
     public void setExpenseDetails(Expense expense) {
-        //Lacking of expenseType
         refresh();
         //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
@@ -447,7 +446,7 @@ public class ExpenseCtrl {
                 beneficiaryListView.getSelectionModel().select(participant.getName());
             }
         }
-        //type
+        expenseTypeListView.getSelectionModel().select(expense.getCategory());
     }
 
     @FXML
@@ -471,16 +470,21 @@ public class ExpenseCtrl {
         expense.setDate(datePicker.getValue());
 
         List<Participant> selectedBeneficiaries = new ArrayList<>();
-        for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
-            Participant beneficiary = participantsList.stream()
-                    .filter(participant -> participant.getName().equals(selectedBeneficiary))
-                    .findFirst()
-                    .orElse(null);
-            if (beneficiary != null) {
-                selectedBeneficiaries.add(beneficiary);
+        if(everyoneRadioButton.isSelected()) {
+            selectedBeneficiaries = event.getParticipants();
+        } else {
+            for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
+                Participant beneficiary = participantsList.stream()
+                        .filter(participant -> participant.getName().equals(selectedBeneficiary))
+                        .findFirst()
+                        .orElse(null);
+                if (beneficiary != null) {
+                    selectedBeneficiaries.add(beneficiary);
+                }
             }
         }
         expense.setBeneficiaries(selectedBeneficiaries);
+        expense.setCategory(expenseTypeListView.getSelectionModel().getSelectedItem());
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }

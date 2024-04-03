@@ -376,6 +376,7 @@ public class EventController {
                 oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setDescription(expense.getDescription());
                 oldExpense.setPayer(expense.getPayer());
+                oldExpense.setCategory(expense.getCategory());
                 eventRepo.save(event);
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
