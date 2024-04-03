@@ -484,6 +484,7 @@ public class ExpenseCtrl {
             }
         }
         expense.setBeneficiaries(selectedBeneficiaries);
+        expense.setCategory(expenseTypeListView.getSelectionModel().getSelectedItem());
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }
