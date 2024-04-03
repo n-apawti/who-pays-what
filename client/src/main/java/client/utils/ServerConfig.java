@@ -3,6 +3,8 @@ package client.utils;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 public class ServerConfig {
@@ -42,6 +44,30 @@ public class ServerConfig {
             ex.printStackTrace();
         }
         return null;
+    }
+
+    public List<String> getEventCodes(){
+        List<String> eventCodes=new ArrayList<>();
+        eventCodes.add("null");
+        eventCodes.add("null");
+        eventCodes.add("null");
+        eventCodes.add("null");
+        eventCodes.add("null");
+        eventCodes.add("null");
+
+
+        Properties prop = new Properties();
+        try (InputStream input = new FileInputStream(CONFIG_FILE)) {
+            prop.load(input);
+            for(int i = 1; i <= 6; i++){
+                if(prop.getProperty("EventCode"+i) != null){
+                    eventCodes.set(i-1,prop.getProperty("EventCode"+i));
+                }
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        return eventCodes;
     }
 
     public String getCurrency(){

@@ -176,7 +176,7 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
-        sumExpenseLabel.setText(Long.toString(event.calculateTotalExpense())+" EUR");
+        sumExpenseLabel.setText(Double.toString(event.calculateTotalExpense())+" EUR");
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);

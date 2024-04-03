@@ -218,12 +218,13 @@ public class Event {
      *
      * @return the total money that is spent as a double
      */
-    public long calculateTotalExpense() {
-        long totalExpense = 0;
+    public double calculateTotalExpense() {
+        double totalExpense = 0;
         for (Expense expense : expenses) {
             totalExpense += expense.getEuroCents();
         }
 
+        totalExpense = Math.round(totalExpense * 100.0) / 100.0;
         return totalExpense;
     }
 
@@ -246,8 +247,10 @@ public class Event {
         return individualExpenses;
     }
 
+
     /**
      * method to initialize the expenses with zero
+     *
      *
      * @return a map with the participants and their expenses
      */
@@ -270,6 +273,7 @@ public class Event {
     /**
      * method to calculate the total expense of a specific participant
      *
+     *
      * @param participant the participant that we want to calculate the expense for
      * @return the money spent by the participant
      */
@@ -289,6 +293,7 @@ public class Event {
 
     /**
      * Setter for invite code
+     *
      *
      * @param inviteCode the invite code
      * @throws RuntimeException if the code is empty
@@ -319,6 +324,7 @@ public class Event {
         }
         return debts;
     }
+
 
     /**
      * method to calculate the total money owed by a participant
