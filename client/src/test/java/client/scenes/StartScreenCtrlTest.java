@@ -2,28 +2,73 @@ package client.scenes;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.powermock.api.mockito.PowerMockito.whenNew;
 
 import client.scenes.MainCtrl;
 import client.scenes.StartScreenCtrl;
 import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import commons.Event;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.EventHandler;
 import javafx.fxml.JavaFXBuilderFactory;
+import javafx.scene.control.Label;
+import javafx.scene.control.MultipleSelectionModel;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import javafx.scene.control.ListView;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.jupiter.api.extension.ExtendWith;
+import java.util.Properties;
 
-public class StartScreenCtrlTest {
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.testfx.framework.junit5.ApplicationTest;
+
+import javax.swing.text.LabelView;
+
+public class StartScreenCtrlTest extends ApplicationTest {
 
     private StartScreenCtrl startScreenCtrl;
     private ServerUtils mockServer;
     private MainCtrl mockMainCtrl;
     private ServerConfig mockServerConfig;
+    private ServerConfig config;
+
+    @Mock
+    private ListView<String> mockRecentEventsListView;
+
+    @Mock
+    private TextField mockCreateTextField;
+
+    @Mock
+    private TextField mockJoinTextField;
+
+    @Override
+    public void start(Stage stage) {
+        mockServer = mock(ServerUtils.class);
+        mockMainCtrl = mock(MainCtrl.class);
+        mockServerConfig = mock(ServerConfig.class);
+
+        // Initialize the StartScreenCtrl with mock dependencies
+        startScreenCtrl = new StartScreenCtrl(mockServer, mockMainCtrl, mockServerConfig);
+    }
 
     @BeforeEach
     void setUp() {
@@ -31,7 +76,9 @@ public class StartScreenCtrlTest {
         mockMainCtrl = mock(MainCtrl.class);
         mockServerConfig = mock(ServerConfig.class);
         startScreenCtrl = new StartScreenCtrl(mockServer, mockMainCtrl, mockServerConfig);
+        config = new ServerConfig();
     }
+
 
     @Test
     void testNavigateToEventPage() {
@@ -40,4 +87,198 @@ public class StartScreenCtrlTest {
         verify(mockMainCtrl, times(1)).setEventCode(selectedEvent);
         verify(mockMainCtrl, times(1)).showEventScreen();
     }
+    @Test
+    public void testGetRecentEvents() {
+        // Create a mock ServerUtils object
+
+
+        // Stub the behavior of serverUtils.getEvent() method
+        when(mockServer.getEvent(anyString())).thenReturn(new Event("TestEvent"));
+
+        // Test the method
+        assertEquals(6, startScreenCtrl.getRecentEvents().size());
+    }
+
+    @Test
+    public void testHandleCreateClickWithNonEmptyText() {
+        ContactDetailsCtrl mockContactDetailsCtrl = mock(ContactDetailsCtrl.class);
+
+        // Stub the getContactDetailsCtrl() method of mockMainCtrl to return the mockContactDetailsCtrl
+        when(mockMainCtrl.getContactDetailsCtrl()).thenReturn(mockContactDetailsCtrl);
+
+        // Given
+        TextField textField = new TextField("Non-empty text");
+        Label createWarning = new Label();
+
+        startScreenCtrl.setCreateTextField(textField);
+        startScreenCtrl.setCreateWarning(createWarning);
+
+        // When
+        startScreenCtrl.handleCreateClick(null);
+
+        // Then
+        assertTrue(createWarning.isVisible());
+    }
+
+    @Test
+    public void testHandleCreateClickWithEmptyText() {
+        // Given
+        TextField textField = new TextField("");
+        Label createWarning = new Label();
+
+        startScreenCtrl.setCreateTextField(textField);
+        startScreenCtrl.setCreateWarning(createWarning);
+
+        // When
+        startScreenCtrl.handleCreateClick(null);
+
+        // Then
+        assertTrue(createWarning.isVisible());
+    }
+
+    @Test
+    void testCheckEmptyStringWithEmptyString() {
+        assertTrue(startScreenCtrl.checkEmptyString(""));
+    }
+
+    @Test
+    void testCheckEmptyStringWithNonEmptyString() {
+        assertFalse(startScreenCtrl.checkEmptyString("Some text"));
+    }
+
+    @Test
+    void testWriteConfigEvents() {
+        // Mock the ServerConfig object
+
+
+        String actualLanguage = config.getLanguage();
+        String actualCurrency = config.getCurrency();
+        String actualColorScheme = config.getColorScheme();
+        String actualServer = config.getServer();
+        List<String> actualEventCodes = config.getEventCodes();
+
+        when(mockServerConfig.getLanguage()).thenReturn(actualLanguage);
+        when(mockServerConfig.getCurrency()).thenReturn(actualCurrency);
+        when(mockServerConfig.getColorScheme()).thenReturn(actualColorScheme);
+        when(mockServerConfig.getServer()).thenReturn(actualServer);
+        when(mockServerConfig.getEventCodes()).thenReturn(actualEventCodes);
+
+        // Create an event
+        Event event = new Event("testEvent");
+        event.setInviteCode(actualEventCodes.get(0));
+
+        // Call the method to be tested
+
+        startScreenCtrl.writeConfigEvents(event);
+
+        // Verify that the properties were set correctly
+        verify(mockServerConfig).getLanguage();
+        verify(mockServerConfig).getCurrency();
+        verify(mockServerConfig).getColorScheme();
+        verify(mockServerConfig).getServer();
+        verify(mockServerConfig, times(6)).getEventCodes();
+
+        // Verify that the properties were written to the config file
+        assertTrue(Files.exists(Paths.get("config.txt")));
+
+        // You can also read the file and check its contents if needed
+
+        Properties prop = new Properties();
+//        //Properties prop = new Properties();
+        try {
+            Writer writer2 = new OutputStreamWriter(new FileOutputStream("config.txt"), "UTF-8");
+            prop.setProperty("Language", actualLanguage);
+            prop.setProperty("Currency", actualCurrency);
+            prop.setProperty("ColorScheme", actualColorScheme);
+            prop.setProperty("splitty.server.url", actualServer);
+            prop.setProperty("EventCode1", actualEventCodes.get(0));
+            prop.setProperty("EventCode2", actualEventCodes.get(1));
+            prop.setProperty("EventCode3", actualEventCodes.get(2));
+            prop.setProperty("EventCode4", actualEventCodes.get(3));
+            prop.setProperty("EventCode5", actualEventCodes.get(4));
+            prop.setProperty("EventCode6", actualEventCodes.get(5));
+            prop.store(writer2, null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+//        startScreenCtrl.writeConfigEvents(event);
+
+
+    }
+
+
+    @Test
+    void testInitializeExtracted() {
+        // Mock dependencies
+        Label mockCreateWarning = mock(Label.class);
+        Label mockJoinEmptyWarning = mock(Label.class);
+        Label mockJoinInvalidWarning = mock(Label.class);
+        TextField mockCreateTextField = mock(TextField.class);
+        ListView<String> mockRecentEventsListView = mock(ListView.class);
+        TextField mockJoinTextField = mock(TextField.class);
+
+
+        //MainCtrl mockMainCtrl = mock(MainCtrl.class);
+
+
+        // Simulate recent events
+        List<Event> recentEventsList = new ArrayList<>();
+        Event event1 = new Event("Event 1");
+        event1.setInviteCode("InviteCode1");
+        Event event2 = new Event("Event 2");
+        event2.setInviteCode("InviteCode2");
+        recentEventsList.add(event1);
+        recentEventsList.add(event2);
+
+// Mock the ObservableList returned by getItems() method
+        // Mock the ObservableList returned by getItems() method
+        ObservableList<String> items = FXCollections.observableArrayList();
+        items.addAll("Event 1", "Event 2");
+        when(mockRecentEventsListView.getItems()).thenReturn(items);
+
+// Mock the behavior of other methods
+        when(mockRecentEventsListView.getSelectionModel()).thenReturn(mock(MultipleSelectionModel.class));
+        when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+
+
+     //   when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+
+        // Mock the OnKeyPressed event handler for createTextField
+        EventHandler mockCreateTextFieldHandler = mock(EventHandler.class);
+        when(mockCreateTextField.getOnKeyPressed()).thenReturn(mockCreateTextFieldHandler);
+
+// Mock the OnKeyPressed event handler for joinTextField
+        EventHandler mockJoinTextFieldHandler = mock(EventHandler.class);
+        when(mockJoinTextField.getOnKeyPressed()).thenReturn(mockJoinTextFieldHandler);
+
+// Mock the OnKeyPressed event handler for recentEventsListView
+        EventHandler mockRecentEventsListViewHandler = mock(EventHandler.class);
+        when(mockRecentEventsListView.getOnKeyPressed()).thenReturn(mockRecentEventsListViewHandler);
+        // Initialize StartScreenCtrl and call the method to be tested
+      //  StartScreenCtrl startScreenCtrl = new StartScreenCtrl(null, mockMainCtrl, null);
+
+        startScreenCtrl.intializeExtracted(mockCreateWarning, mockCreateTextField, mockJoinEmptyWarning, mockJoinInvalidWarning, mockRecentEventsListView, mockJoinTextField);
+
+        // Verify that recent events are added to the ListView
+      //  verify(mockRecentEventsListView).getItems().addAll("Event 1", "Event 2");
+
+        // Simulate pressing ENTER key on createTextField
+        verify(mockCreateTextField).setOnKeyPressed(any());
+        verify(mockCreateTextField).setOnKeyPressed(any());
+        verify(mockCreateTextField).setOnKeyPressed(any());
+        verify(mockCreateTextField).setOnKeyPressed(any());
+        verify(mockCreateTextField).setOnKeyPressed(any());
+
+        // Simulate pressing ENTER key on joinTextField
+        verify(mockJoinEmptyWarning).setVisible(false);
+        verify(mockJoinInvalidWarning).setVisible(false);
+
+        // Simulate pressing ENTER key on recentEventsListView
+        verify(mockRecentEventsListView).setOnKeyPressed(any());
+        verify(mockRecentEventsListView).setOnKeyPressed(any());
+        verify(mockRecentEventsListView).setOnKeyPressed(any());
+        verify(mockRecentEventsListView).setOnKeyPressed(any());
+    }
+
+
 }

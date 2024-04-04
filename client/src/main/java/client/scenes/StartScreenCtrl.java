@@ -49,11 +49,11 @@ public class StartScreenCtrl {
     @FXML
     private TextField joinTextField;
     @FXML
-    private Label createWarning;
+    Label createWarning;
     @FXML
-    private Label joinEmptyWarning;
+    Label joinEmptyWarning;
     @FXML
-    private Label joinInvalidWarning;
+    Label joinInvalidWarning;
     @FXML
     ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
@@ -68,13 +68,16 @@ public class StartScreenCtrl {
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
     @FXML
-    private void initialize() {
+    public void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
 
-        List<String> recentEvents = new ArrayList<>();
+        intializeExtracted(createWarning,createTextField,joinEmptyWarning,joinInvalidWarning,recentEventsListView, joinTextField);
+    }
 
+    void intializeExtracted(Label createWarning, TextField createTextField, Label joinEmptyWarning, Label joinInvalidWarning, ListView<String> recentEventsListView, TextField joinTextField) {
         // the recent events are not user specific, so we need to improve this
+        List<String> recentEvents = new ArrayList<>();
         recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
             if(event != null) recentEvents.add(event.getEventName());
@@ -96,7 +99,6 @@ public class StartScreenCtrl {
                 handleJoinClick(null);
             }
         });
-
 
 
         recentEventsListView.setOnKeyPressed(event -> {
@@ -198,10 +200,10 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    private void handleCreateClick(ActionEvent event) {
+    public void handleCreateClick(ActionEvent event) {
         // Navigate to the page of the event
 
-        if (createTextField.getText().isEmpty()) {
+        if (checkEmptyString(createTextField.getText())) {
             // If it's empty, show the prompt label
             createWarning.setVisible(true);
         } else {
@@ -210,7 +212,15 @@ public class StartScreenCtrl {
         }
     }
 
-    private void navigateCreateToContactDetailPage() {
+    public boolean checkEmptyString(String checkString){
+        if(checkString == null || checkString.isEmpty()){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public void navigateCreateToContactDetailPage() {
         String userInput = createTextField.getText();
 
 //        Event userEvent = new Event(userInput);
@@ -242,21 +252,8 @@ public class StartScreenCtrl {
         mainCtrl.showSettingsScreen();
     }
 
-    private void navigateToSettingsPage() {
-        Stage stage = (Stage) settings.getScene().getWindow();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            Parent settingsRoot = loader.load();
-            var settingsScene = new Scene(settingsRoot);
-            settingsScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(settingsScene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
-    }
+
 
     private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
@@ -287,21 +284,6 @@ public class StartScreenCtrl {
     /**
      * a method to navigate to the admin password page
      */
-    private void navigateToAdminPasswordPage() {
-        Stage stage = (Stage) admin.getScene().getWindow();
-        try {
-
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            Parent adminRoot = loader.load();
-            var adminScene = new Scene(adminRoot);
-            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(adminScene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     public void setEvent(Event eventName) {
     }
@@ -345,4 +327,11 @@ public class StartScreenCtrl {
         }
     }
 
+    public void setCreateWarning(Label createWarning) {
+        this.createWarning = createWarning;
+    }
+
+    public void setCreateTextField(TextField createTextField) {
+        this.createTextField = createTextField;
+    }
 }
