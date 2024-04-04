@@ -2,4 +2,8 @@
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 Language=English
+Host=smtp.gmail.com
+Port=587
+FromEmail=ooppteam60@gmail.com
+EmailPassword=tivb jjvl gobj kwhr
 splitty.server.url=localhost\:8080
