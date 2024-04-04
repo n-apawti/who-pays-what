@@ -59,10 +59,18 @@
    <Region prefHeight="44.0" prefWidth="38.0" HBox.hgrow="ALWAYS" />
 
     <!-- Button -->
-    <Button fx:id="settleButton" onAction="#settleDebt" text="Settle">
+    <Button fx:id="settleButton" onAction="#settleDebt" text="%Settle">
       <HBox.margin>
          <Insets top="7.5" />
       </HBox.margin></Button>
+    <Button fx:id="inviteToPay" onAction="#inviteToPay" text="%paymentInvitation">
+        <HBox.margin>
+            <Insets top="7.5" />
+        </HBox.margin></Button>
+    <Label fx:id="sentSuccessful" layoutX="233.0" layoutY="303.0" prefHeight="26.0" style="-fx-text-fill: green;"
+           text="%inviteToPaySent"/>
+    <Label fx:id="sentFailed" layoutX="233.0" layoutY="303.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%inviteToPayFail"/>
    <padding>
       <Insets left="5.0" right="5.0" />
    </padding>

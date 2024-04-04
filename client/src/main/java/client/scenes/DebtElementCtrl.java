@@ -15,14 +15,27 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.simplejavamail.api.email.Email;
+import org.simplejavamail.api.mailer.Mailer;
+import org.simplejavamail.api.mailer.config.TransportStrategy;
+import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.mailer.MailInvalidAddressException;
+import org.simplejavamail.mailer.MailerBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import static client.scenes.MainCtrl.readConfigValue;
 import static com.google.inject.Guice.createInjector;
 
 public class DebtElementCtrl {
+    @FXML
+    public Button inviteToPay;
+    @FXML
+    public Label sentSuccessful;
+    @FXML
+    public Label sentFailed;
 //    @Inject
 //    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
 //        this.server = server;
@@ -262,5 +275,54 @@ public class DebtElementCtrl {
 
     public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
+    }
+
+    public void inviteToPay(ActionEvent actionEvent) {
+        String serverUrl = readConfigValue("splitty.server.url");
+
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to(participant2.getName(), participant2.getEmail())
+                .withSubject("Invitation to an Event")
+                .withPlainText("Hello,\nYou have been invited to pay" + participant1.getDebts().get(participant2.getId()
+                                + " to " + participant1.getName() + " for the expenses in the " + event.getEventName()
+                                + " event.\nIBAN of " + participant1.getName() +": " + participant1.getIban())
+                        + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try{
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return;
+        }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
+
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
+
+        // Send the email
+        try {
+            mailer.sendMail(email);
+            sentSuccessful.setVisible(true);
+            sentFailed.setVisible(false);
+            Thread timerThread = new Thread(() -> {
+                try {
+                    Thread.sleep(3000); //Wait for 3 sec
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                sentSuccessful.setVisible(false);
+            });
+            timerThread.start();
+        } catch (MailInvalidAddressException e){
+            sentFailed.setVisible(true);
+        }
     }
 }

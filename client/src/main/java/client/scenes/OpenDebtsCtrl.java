@@ -33,7 +33,7 @@ public class OpenDebtsCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
 
-    private  List<Participant> participants; // Initialize the participants list
+    private List<Participant> participants; // Initialize the participants list
 
     @FXML
     private ResourceBundle resources;
@@ -70,7 +70,7 @@ public class OpenDebtsCtrl implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         server.registerForUpdate(str -> {
             Platform.runLater(() -> {
-                if(event!= null && str.equals(event.getInviteCode())){
+                if (event != null && str.equals(event.getInviteCode())) {
                     System.out.println("Participant added");
                     refresh(); // Update the UI after receiving an update
                 }
@@ -78,46 +78,44 @@ public class OpenDebtsCtrl implements Initializable {
             });
         }, mainCtrl.getEventCode());
     }
+
     @FXML
     public void refresh() {
         scrollVbox.getChildren().clear();
 //        ResourceBundle resourceBundle = ResourceBundle.getBundle();
         event = server.getEvent(mainCtrl.getEventCode());
-        if (event != null && event.getParticipants() != null) {
-            participants = event.getParticipants();
-            for (Participant p : participants) {
-                p.getDebts().forEach((id, debt) -> {
-                    if (debt > 0) {
-                        if (!(id == p.getId())) {
-                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-                            Parent customElementRoot;
-                            try {
-                                customElementRoot = loader.load();
-                            } catch (IOException e) {
-                                throw new RuntimeException(e);
-                            }
-
-                            DebtElementCtrl controller = loader.getController();
-                            controller.setParticipant1(p);
-                            controller
-                                    .setParticipant2(
-                                            event.getParticipants().stream()
-                                                    .filter(x -> x.getId() == id)
-                                                    .toList()
-                                                    .getFirst());
-                            controller.setServer(server);
-                            controller.setMainCtrl(mainCtrl);
-                            controller.refresh(bundle);
-                            scrollVbox.getChildren().add(customElementRoot);
-                        }
-
+        if (event == null || event.getParticipants() == null) return;
+        participants = event.getParticipants();
+        for (Participant p : participants) {
+            p.getDebts().forEach((id, debt) -> {
+                if (debt <= 0) return;
+                if (!(id == p.getId())) {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+                    Parent customElementRoot;
+                    try {
+                        customElementRoot = loader.load();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
                     }
-                });
-            }
+
+                    DebtElementCtrl controller = loader.getController();
+                    controller.setParticipant1(p);
+                    controller
+                            .setParticipant2(
+                                    event.getParticipants().stream()
+                                            .filter(x -> x.getId() == id)
+                                            .toList()
+                                            .getFirst());
+                    controller.setServer(server);
+                    controller.setMainCtrl(mainCtrl);
+                    controller.refresh(bundle);
+                    scrollVbox.getChildren().add(customElementRoot);
+                }
+            });
         }
     }
 
-    public void updateLanguage(ResourceBundle rb){
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         backButton.setText(bundle.getString("backButton"));
         pageTitle.setText(bundle.getString("openDebts"));
