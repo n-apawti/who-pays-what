@@ -85,36 +85,45 @@ public class DebtElementCtrl {
                 && participant1.getName() != null
                 && participant2.getName() != null
         ) {
-            mainText.setText(participant1.getName()
-                    + " " + bundle.getString("gives")
-                    + debt
-                    + " " + bundle.getString("to")
-                    + participant2.getName());
+            StringBuilder sb = new StringBuilder();
+            sb.append(participant1.getName());
+            sb.append(" ");
+            sb.append(bundle.getString("gives"));
+            sb.append(debt);
+            sb.append(" ");
+            sb.append(bundle.getString("to"));
+            sb.append(participant2.getName());
+
+            mainText.setText(sb.toString());
             extraTextLabel.setText(" ");
 
-            subText = "";
-            if (participant2.getIban() != null || participant2.getBic() != null) {
-                subText += bundle.getString("bankInfo")
-                        + " "
-                        + participant2.getName()
-                        + "\n"
-                        + "IBAN: " + participant2.getIban();
-                if (participant2.getBic() != null) {
-                    subText += "\n"
-                            + "Bic: " + participant2.getBic();
-                }
+            sb = new StringBuilder();
+
+            if (participant2.getIban() != null) {
+                sb.append(bundle.getString("bankInfo"));
+                sb.append(" ");
+                sb.append(participant2.getName());
+                sb.append("\n");
+                sb.append("IBAN: ");
+                sb.append(participant2.getIban());
             }
+
+            if (participant2.getBic() != null) {
+                sb.append("\n");
+                sb.append("Bic: ");
+                sb.append(participant2.getBic());
+            }
+
 
             if (participant1.getEmail() != null) {
-                subText += "\n"
-                        + "E-mail: " + participant2.getEmail();
+                sb.append("\n");
+                sb.append("E-mail: ");
+                sb.append(participant2.getEmail());
             }
 
-            extraTextLabel.setText(subText);
+            extraTextLabel.setText(sb.toString());
             expandButton.setText(fromUnicode(0x25B8));
         }
-
-
     }
 
     @FXML
