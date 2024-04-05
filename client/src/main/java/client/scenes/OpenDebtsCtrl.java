@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
+import commons.finance.Expense;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -31,6 +32,7 @@ public class OpenDebtsCtrl implements Initializable {
     private final MainCtrl mainCtrl;
 
     private  List<Participant> participants; // Initialize the participants list
+    private List<Expense> expenses;
 
     @FXML
     private ResourceBundle resources;
@@ -75,50 +77,111 @@ public class OpenDebtsCtrl implements Initializable {
             });
         }, mainCtrl.getEventCode());
     }
+
     @FXML
     public void refresh() {
         scrollVbox.getChildren().clear();
-//        ResourceBundle resourceBundle = ResourceBundle.getBundle();
+        Map<List<Long>, Double> debts = new HashMap<>();
         event = server.getEvent(mainCtrl.getEventCode());
-        if (event != null && event.getParticipants() != null) {
-            participants = event.getParticipants();
-            for (Participant p : participants) {
-                p.getDebts().forEach((id, debt) -> {
-                    if (debt > 0) {
-                        if (!(id == p.getId())) {
-                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
-                            Parent customElementRoot;
-                            try {
-                                customElementRoot = loader.load();
-                            } catch (IOException e) {
-                                throw new RuntimeException(e);
-                            }
+        if (event != null && event.getExpenses() != null) return;
 
-                            DebtElementCtrl controller = loader.getController();
-                            controller.setParticipant1(p);
-                            try {
-                                controller
-                                    .setParticipant2(
-                                            event.getParticipants().stream()
-                                                    .filter(x -> x.getId() == id)
-                                                    .toList()
-                                                    .getFirst());}
-                            catch (NoSuchElementException e) {
-                                controller.setParticipant2(null);
-                            }
-
-                            controller.setServer(server);
-                            controller.setMainCtrl(mainCtrl);
-                            controller.refresh(bundle);
-                            scrollVbox.getChildren().add(customElementRoot);
+        expenses = event.getExpenses();
+        for (Expense e : expenses) {
+            Participant payer = e.getPayer();
+            long pID = payer.getId();
+            double cost = e.getEuroCents();
+            int bCount = e.getBeneficiaries().size();
+            double splitCost = cost / (double) bCount;
+            for (Participant beneficiary : e.getBeneficiaries()) {
+                long bID = beneficiary.getId();
+                if (bID != pID) {
+                    List<Long> ids;
+                    if (bID < pID) {
+                        ids = Arrays.asList(bID, pID);
+                        if (!debts.containsKey(ids)) {
+                            debts.put(ids, 0D);
                         }
-
+                        debts.put(ids, debts.get(ids) - splitCost);
+                    } else {
+                        ids = Arrays.asList(pID, bID);
+                        if (!debts.containsKey(ids)) {
+                            debts.put(ids, 0D);
+                        }
+                        debts.put(ids, debts.get(ids) + splitCost);
                     }
-                });
-            }
-        }
-    }
 
+                }
+            }
+
+        }
+        debts.forEach((ids, debt) -> {
+            if (debt < 0) {
+                addDebtElement(ids.get(0), ids.get(1));
+            } else if (debt > 0) {
+                addDebtElement(ids.get(1), ids.get(0));
+            }
+        });
+
+
+//        if (event != null && event.getParticipants() != null) {
+//            participants = event.getParticipants();
+//            for (Participant p : participants) {
+//                p.getDebts().forEach((id, debt) -> {
+//                    if (debt > 0) {
+//                        if (!(id == p.getId())) {
+//                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+//                            Parent customElementRoot;
+//                            try {
+//                                customElementRoot = loader.load();
+//                            } catch (IOException e) {
+//                                throw new RuntimeException(e);
+//                            }
+//
+//                            DebtElementCtrl controller = loader.getController();
+//                            controller.setParticipant1(p);
+//                            try {
+//                                controller
+//                                    .setParticipant2(
+//                                            event.getParticipants().stream()
+//                                                    .filter(x -> x.getId() == id)
+//                                                    .toList()
+//                                                    .getFirst());}
+//                            catch (NoSuchElementException e) {
+//                                controller.setParticipant2(null);
+//                            }
+//
+//                            controller.setServer(server);
+//                            controller.setMainCtrl(mainCtrl);
+//                            controller.refresh(bundle);
+//                            scrollVbox.getChildren().add(customElementRoot);
+//                        }
+//
+//                    }
+//                });
+//            }
+//        }
+    }
+    public void addDebtElement(long id1, long id2){
+        Participant p1 = event.getParticipants().stream().filter(p -> p.getId() == id1).toList().getFirst();
+        Participant p2 = event.getParticipants().stream().filter(p -> p.getId() == id2).toList().getFirst();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+        Parent debtElementRoot;
+        try {
+            debtElementRoot = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        DebtElementCtrl controller = loader.getController();
+
+        controller.setParticipant1(p1);
+        controller.setParticipant2(p2);
+        controller.setServer(server);
+        controller.setMainCtrl(mainCtrl);
+        controller.refresh(bundle);
+        scrollVbox.getChildren().add(debtElementRoot);
+    }
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
         backButton.setText(bundle.getString("backButton"));

@@ -33,6 +33,7 @@ public class DebtElementCtrl {
     private MainCtrl mainCtrl;
     private Participant participant1;
     private Participant participant2;
+    private double debt;
     private Event event;
 
     private String subText;
@@ -262,5 +263,12 @@ public class DebtElementCtrl {
 
     public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
+    }
+    public double getDebt() {
+        return debt;
+    }
+
+    public void setDebt(double debt) {
+        this.debt = debt;
     }
 }
