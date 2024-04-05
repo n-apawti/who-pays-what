@@ -1,0 +1,265 @@
+package client.scenes;
+
+import client.MyFXML;
+import client.MyModule;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
+import com.google.inject.Injector;
+import commons.Event;
+import commons.Participant;
+import commons.finance.Expense;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.ResourceBundle;
+
+import static com.google.inject.Guice.createInjector;
+
+public class ExpenseElementCtrl {
+//    @Inject
+//    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
+//        this.server = server;
+//        this.mainCtrl = mainCtrl;
+//    }
+
+    private ServerUtils server;
+    private MainCtrl mainCtrl;
+    private Participant participant1;
+    private Participant participant2;
+    private Expense expense;
+    private Event event;
+
+    private double debt;
+
+    private String subText;
+
+    @FXML
+    private Button expandButton;
+
+    @FXML
+    private VBox expandedTextVBox;
+
+    @FXML
+    private Label extraTextLabel;
+
+    @FXML
+    private ImageView icon1;
+
+    @FXML
+    private ImageView icon2;
+
+    @FXML
+    private HBox root;
+
+    @FXML
+    private Button settleButton;
+
+    @FXML
+    private Label mainText;
+
+    @FXML
+    public void initialize(){
+    }
+    ResourceBundle currentBundle;
+    public void DebtElementCtrl(){
+
+    }
+
+    public void refresh(ResourceBundle bundle) {
+        if (settleButton != null) settleButton.setText(bundle.getString("settleDebt"));
+        if (server == null || mainCtrl == null) return;
+        event = server.getEvent(mainCtrl.getEventCode());
+//        server = new ServerUtils();
+        if (participant1 != null
+                && participant2 != null
+                && participant1.getDebts() != null
+                && participant2.getDebts() != null
+                && participant1.getName() != null
+                && participant2.getName() != null
+        ) {
+            mainText.setText(participant1.getName()
+                    + " " + bundle.getString("gives")
+                    + debt
+                    + " " + bundle.getString("to")
+                    + participant2.getName());
+            extraTextLabel.setText(" ");
+
+            subText = "";
+            if (participant2.getIban() != null || participant2.getBic() != null) {
+                subText += bundle.getString("bankInfo")
+                        + " "
+                        + participant2.getName()
+                        + "\n"
+                        + "IBAN: " + participant2.getIban();
+                if (participant2.getBic() != null) {
+                    subText += "\n"
+                            + "Bic: " + participant2.getBic();
+                }
+            }
+
+            if (participant1.getEmail() != null) {
+                subText += "\n"
+                        + "E-mail: " + participant2.getEmail();
+            }
+
+            extraTextLabel.setText(subText);
+            expandButton.setText(fromUnicode(0x25B8));
+        }
+
+
+    }
+
+    @FXML
+    void settleDebt(ActionEvent actionEvent) {
+        Event currentEvent = server.getEvent(mainCtrl.getEventCode());
+        Expense transfer = new Expense(debt, participant1, LocalDate.now(),Arrays.asList(participant2), true);
+        server.addExpense(mainCtrl.getEventCode(), transfer);
+        remove();
+    }
+
+    private void remove() {
+
+        var parent = root.getParent();
+        if (parent instanceof VBox vbox) {
+            vbox.getChildren().remove(root);
+        }
+    }
+    @FXML
+    void expandElement(ActionEvent event) {
+        expandedTextVBox.setVisible(!expandedTextVBox.isVisible());
+
+        if (expandedTextVBox.isVisible()) {
+            expandButton.setText(fromUnicode(0x25BE));
+        } else {
+            expandButton.setText(fromUnicode(0x25B8));
+        }
+
+        HBox parentContainer = root;
+
+        if (expandedTextVBox.isVisible()) {
+            parentContainer.setPrefHeight(140);
+            expandedTextVBox.setPrefHeight(130);
+            extraTextLabel.setPrefHeight(170);
+        } else {
+            parentContainer.setPrefHeight(40);
+        }
+    }
+
+    private String fromUnicode(int unicode) {
+        return new String(Character.toChars(unicode));
+    }
+
+
+    public Participant getParticipant1() {
+        return participant1;
+    }
+
+    public void setParticipant1(Participant participant1) {
+        this.participant1 = participant1;
+    }
+
+    public Participant getParticipant2() {
+        return participant2;
+    }
+
+    public void setParticipant2(Participant participant2) {
+        this.participant2 = participant2;
+    }
+
+    public Button getExpandButton() {
+        return expandButton;
+    }
+
+    public void setExpandButton(Button expandButton) {
+        this.expandButton = expandButton;
+    }
+
+    public VBox getexpandedTextVbox() {
+        return expandedTextVBox;
+    }
+
+    public void setExpandedTextVBox(VBox expandedTextVbox) {
+        this.expandedTextVBox = expandedTextVbox;
+    }
+
+    public Label getExtraTextLabel() {
+        return extraTextLabel;
+    }
+
+    public void setExtraTextLabel(Label extraTextLabel) {
+        this.extraTextLabel = extraTextLabel;
+    }
+
+    public ImageView getIcon1() {
+        return icon1;
+    }
+
+    public void setIcon1(ImageView icon1) {
+        this.icon1 = icon1;
+    }
+
+    public ImageView getIcon2() {
+        return icon2;
+    }
+
+    public void setIcon2(ImageView icon2) {
+        this.icon2 = icon2;
+    }
+
+    public HBox getRoot() {
+        return root;
+    }
+
+    public void setRoot(HBox root) {
+        this.root = root;
+    }
+
+    public Button getSettleButton() {
+        return settleButton;
+    }
+
+    public void setSettleButton(Button settleButton) {
+        this.settleButton = settleButton;
+    }
+
+    public Label getTextLabel() {
+        return mainText;
+    }
+
+    public void setTextLabel(String labelText) {
+        this.mainText = new Label(labelText);
+    }
+
+    public void setTextLabel(Label textLabel) {
+        this.mainText = textLabel;
+    }
+
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
+    public void setServer(ServerUtils server) {
+        this.server = server;
+    }
+
+    public void setMainCtrl(MainCtrl mainCtrl) {
+        this.mainCtrl = mainCtrl;
+    }
+    public double getDebt() {
+        return debt;
+    }
+
+    public void setDebt(double debt) {
+        this.debt = debt;
+    }
+}
