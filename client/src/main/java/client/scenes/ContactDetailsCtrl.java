@@ -66,6 +66,8 @@ public class ContactDetailsCtrl implements EventSetter {
     private Button okButton;
     @FXML
     private Button abortButton;
+    @FXML
+    private Button deleteButton;
     private String eventName;
     private String eventCode;
     private Event event;
@@ -79,6 +81,7 @@ public class ContactDetailsCtrl implements EventSetter {
 
     @FXML
     public void refresh(){
+        deleteButton.setVisible(edit);
         nameWarning.setVisible(false);
         emailWarning.setVisible(false);
         ibanWarning.setVisible(false);
@@ -177,6 +180,10 @@ public class ContactDetailsCtrl implements EventSetter {
 
             // All fields are filled, navigate to the Event page
             navigateToEventPage();
+        }
+
+        public void deleteParticipant() {
+//        server.updateParticipant();
         }
 
     public void writeConfigEvents(Event event){
