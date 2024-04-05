@@ -173,17 +173,19 @@ public class ContactDetailsCtrl implements EventSetter {
             System.out.println(iban);
             System.out.println(bic);
 
-            nameTextField.setText("");
-            emailTextField.setText("");
-            ibanTextField.setText("");
-            bicTextField.setText("");
+            clearTextFields();
 
             // All fields are filled, navigate to the Event page
             navigateToEventPage();
         }
 
         public void deleteParticipant() {
-//        server.updateParticipant();
+        server.removeParticipant(mainCtrl.getEventCode(), participant.getId());
+        clearTextFields();
+        edit = false;
+        create = false;
+        navigateToEventPage();
+
         }
 
     public void writeConfigEvents(Event event){
@@ -227,10 +229,7 @@ public class ContactDetailsCtrl implements EventSetter {
     public void handleAbortButton() {
         // Close the current window and return to the StartPage
         //ServerUtils.removeEvent(userInput);
-        nameTextField.setText("");
-        emailTextField.setText("");
-        ibanTextField.setText("");
-        bicTextField.setText("");
+        clearTextFields();
 
         if(edit){
             edit = false;
@@ -242,6 +241,13 @@ public class ContactDetailsCtrl implements EventSetter {
             // if adding a participant
             navigateToEventPage();
         }
+    }
+
+    private void clearTextFields(){
+        nameTextField.setText("");
+        emailTextField.setText("");
+        ibanTextField.setText("");
+        bicTextField.setText("");
     }
 
     private void navigateToStartPage() {

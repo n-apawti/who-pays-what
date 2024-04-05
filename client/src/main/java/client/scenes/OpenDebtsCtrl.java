@@ -17,10 +17,7 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public class OpenDebtsCtrl implements Initializable {
 
@@ -99,12 +96,17 @@ public class OpenDebtsCtrl implements Initializable {
 
                             DebtElementCtrl controller = loader.getController();
                             controller.setParticipant1(p);
-                            controller
+                            try {
+                                controller
                                     .setParticipant2(
                                             event.getParticipants().stream()
                                                     .filter(x -> x.getId() == id)
                                                     .toList()
-                                                    .getFirst());
+                                                    .getFirst());}
+                            catch (NoSuchElementException e) {
+                                controller.setParticipant2(null);
+                            }
+
                             controller.setServer(server);
                             controller.setMainCtrl(mainCtrl);
                             controller.refresh(bundle);
