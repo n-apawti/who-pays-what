@@ -189,6 +189,10 @@ public class StartScreenCtrl {
     @FXML
     void handleEventSelection(MouseEvent event) {
         // Check if an event was double-clicked
+        handleEventSelectionLogic(event, recentEventsListView, recentEventsList);
+    }
+
+    void handleEventSelectionLogic(MouseEvent event, ListView<String> recentEventsListView, List<Event> recentEventsList) {
         try {
             if (event.getClickCount() == 1) {
                 // Retrieve the selected event from the ListView
@@ -245,33 +249,39 @@ public class StartScreenCtrl {
     @FXML
     private void handleJoinClick(ActionEvent event) {
         // Navigate to the page of the event
+        handleJoinClickLogic(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
+    }
+
+    public void handleJoinClickLogic(TextField joinTextField, Label joinInvalidWarning, Label joinEmptyWarning, ListView<String> recentEventsListView) {
         if (joinTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
             joinInvalidWarning.setVisible(false);
             joinEmptyWarning.setVisible(true);
         } else {
             joinEmptyWarning.setVisible(false);
-            navigateJoinToContactDetailPage();
+            navigateJoinToContactDetailPage(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
         }
     }
 
     @FXML
-    private void handleSettings(ActionEvent event) {
+    public void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
 
 
 
 
-    private void navigateJoinToContactDetailPage() {
+    private void navigateJoinToContactDetailPage(TextField joinTextField, Label joinInvalidWarning, Label joinEmptyWarning, ListView<String> recentEventsListView) {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
-        if(!recentEventsListView.getItems().contains(userEvent.getEventName())){
-            writeConfigEvents(userEvent);
-        }
         if(userEvent == null){
             joinInvalidWarning.setVisible(true);
-        } else{
+            return;
+        }
+        if(!recentEventsListView.getItems().contains(userEvent.getEventName()) &&  userEvent != null){
+            writeConfigEvents(userEvent);
+        }
+         else{
             mainCtrl.setEventCode(input);
             mainCtrl.showEventScreen();
         }
@@ -283,7 +293,7 @@ public class StartScreenCtrl {
      * @param event the event that is connected to the button
      */
     @FXML
-    private void handleAdmin(ActionEvent event) {
+    public void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
         mainCtrl.showAdminPasswordScreen();
 //        navigateToAdminPasswordPage();

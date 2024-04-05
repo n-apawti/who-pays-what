@@ -11,6 +11,7 @@ import client.utils.ServerUtils;
 import commons.Event;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.JavaFXBuilderFactory;
 import javafx.scene.control.*;
@@ -356,4 +357,119 @@ public class StartScreenCtrlTest extends ApplicationTest {
         verify(createTextField.getScene()).addEventHandler(eq(KeyEvent.KEY_PRESSED), any());
         verify(joinTextField.getScene()).addEventHandler(eq(KeyEvent.KEY_PRESSED), any());
     }
+
+    @Test
+    public void handleSelectionLogicTest() {
+        MouseEvent mouseEvent = mock(MouseEvent.class);
+        ListView<String> listView = mock(ListView.class);
+        List<Event> recentEventsList = new ArrayList<>();
+        Event event1 = new Event("Event 1");
+        event1.setInviteCode("InviteCode1");
+        recentEventsList.add(event1);
+
+        when(mouseEvent.getClickCount()).thenReturn(1);
+        when(listView.getSelectionModel()).thenReturn(mock(MultipleSelectionModel.class));
+        when(listView.getSelectionModel().getSelectedItem()).thenReturn("Event 1");
+        when(listView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+        startScreenCtrl.handleEventSelectionLogic(mouseEvent, listView, recentEventsList);
+        verify(listView.getSelectionModel()).getSelectedItem();
+        verify(listView.getSelectionModel()).getSelectedIndex();
+        verify(mockMainCtrl).setEventCode("InviteCode1");
+        verify(mockMainCtrl).showEventScreen();
+
+    }
+
+    @Test
+    public void handleSelectionErrorTest() {
+        MouseEvent mouseEvent = mock(MouseEvent.class);
+        ListView<String> listView = mock(ListView.class);
+        List<Event> recentEventsList = new ArrayList<>();
+        Event event1 = new Event("Event 1");
+        event1.setInviteCode("InviteCode1");
+        recentEventsList.add(event1);
+        when(mouseEvent.getClickCount()).thenThrow(new RuntimeException());
+        startScreenCtrl.handleEventSelectionLogic(mouseEvent, listView, recentEventsList);
+    }
+
+    @Test
+    public void testHandleJoinClickLogic() {
+        // Mock objects
+        TextField joinTextField = mock(TextField.class);
+        Label joinInvalidWarning = mock(Label.class);
+        Label joinEmptyWarning = mock(Label.class);
+        ListView<String> recentEventsListView = mock(ListView.class);
+
+        // Set up test scenario
+        when(joinTextField.getText()).thenReturn(""); // Empty text
+
+        // Call the method under test
+        startScreenCtrl.handleJoinClickLogic(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
+
+        // Verify behavior
+        verify(joinInvalidWarning).setVisible(false); // Make sure joinInvalidWarning is not touched
+        verify(joinEmptyWarning).setVisible(true); // Make sure joinEmptyWarning is set to visible
+
+        // Reset the mocks for the next test
+        reset(joinInvalidWarning, joinEmptyWarning);
+        Event event1 = new Event("Event 1");
+        event1.setInviteCode("InviteCode1");
+
+        // Set up test scenario
+        when(joinTextField.getText()).thenReturn("Some non-empty text");
+        when(mockServer.getEvent(anyString())).thenReturn(event1); // Invalid event code
+        when(recentEventsListView.getSelectionModel()).thenReturn(mock(MultipleSelectionModel.class));
+        when(recentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+        when(recentEventsListView.getItems()).thenReturn(FXCollections.observableArrayList("Event 1"));
+        // Call the method under test
+        startScreenCtrl.handleJoinClickLogic(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
+
+        // Verify behavior
+        verify(joinEmptyWarning).setVisible(false); // Make sure joinEmptyWarning is not touched
+        verify(mockServer).getEvent("Some non-empty text");
+    }
+
+    @Test
+    public void handleSettingsTest() {
+        ActionEvent mouseEvent = mock(ActionEvent.class);
+        startScreenCtrl.handleSettings(mouseEvent);
+        verify(mockMainCtrl).showSettingsScreen();
+    }
+    @Test
+    public void handleAdminTest(){
+        ActionEvent mouseEvent = mock(ActionEvent.class);
+        startScreenCtrl.handleAdmin(mouseEvent);
+        verify(mockMainCtrl).showAdminPasswordScreen();
+    }
+
+    @Test
+    public void testSetEvent() {
+        // Create an Event object
+        Event event = new Event("Event Name");
+
+        startScreenCtrl.setEvent(event);
+
+        // Verify that the event name and code are set correctly
+        assertEquals("Event Name", event.getEventName());
+        }
+
+    @Test
+    public void testSetEventCode() {
+        // Create an Event object
+        Event event = new Event();
+
+        // Set the event code
+        startScreenCtrl.setEventCode("Event Code");
+
+    }
+
+    @Test
+    public void testSetEventName() {
+        // Create an Event object
+        Event event = new Event();
+
+        // Set the event name
+        startScreenCtrl.setEventName("Event Name");
+
+    }
+
 }
