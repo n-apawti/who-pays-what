@@ -9,7 +9,7 @@ import java.util.Properties;
 
 public class ServerConfig {
 
-    private static final String CONFIG_FILE = "config.txt";
+    private static final String CONFIG_FILE = "client/config.txt";
 
     public ServerConfig() {
     }

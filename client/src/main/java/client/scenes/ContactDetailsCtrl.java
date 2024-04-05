@@ -194,7 +194,7 @@ public class ContactDetailsCtrl implements EventSetter {
 
         Properties prop = new Properties();
         try{
-            Writer writer = new OutputStreamWriter(new FileOutputStream("config.txt"), "UTF-8");
+            Writer writer = new OutputStreamWriter(new FileOutputStream("client/config.txt"), "UTF-8");
             prop.setProperty("Language", language);
             prop.setProperty("Currency", currency);
             prop.setProperty("ColorScheme", colorScheme);

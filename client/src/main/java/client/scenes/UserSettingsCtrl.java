@@ -246,7 +246,7 @@ public class UserSettingsCtrl {
             String tempoLanguage = config.getLanguage();
             String tempoCurrency = config.getCurrency();
             String tempoColorScheme = config.getColorScheme();
-            File appConfig = new File("config.txt");
+            File appConfig = new File("client/config.txt");
 
             try (FileOutputStream outputStream = new FileOutputStream(appConfig);
                  Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {

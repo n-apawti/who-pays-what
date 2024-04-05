@@ -114,7 +114,7 @@ public class StartScreenCtrl {
     public List<Event> getRecentEvents() {
         Properties prop = new Properties();
         List<Event> events = new ArrayList<>();
-        try (FileInputStream in = new FileInputStream("config.txt")) {
+        try (FileInputStream in = new FileInputStream("client/config.txt")) {
             prop.load(in);
             for(int i=1;i<7;i++){
                 String eventCode = prop.getProperty("EventCode"+i);
@@ -327,7 +327,7 @@ public class StartScreenCtrl {
 
         Properties prop = new Properties();
         try{
-            Writer writer = new OutputStreamWriter(new FileOutputStream("config.txt"), "UTF-8");
+            Writer writer = new OutputStreamWriter(new FileOutputStream("client/config.txt"), "UTF-8");
             prop.setProperty("Language", language);
             prop.setProperty("Currency", currency);
             prop.setProperty("ColorScheme", colorScheme);
