@@ -17,6 +17,6 @@
         <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%bicWarning" />
         <Button fx:id="okButton" layoutX="163.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleOkButton" prefHeight="32.0" prefWidth="79.0" text="%okButton" />
         <Button fx:id="abortButton" layoutX="300.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleAbortButton" prefHeight="32.0" prefWidth="79.0" text="%abortButton" />
-      <Button fx:id="deleteButton" layoutX="216.0" layoutY="347.0" mnemonicParsing="false" onAction="#deleteParticipant" text="%deleteButton" visible="false" />
+      <Button fx:id="deleteButton" layoutX="253.0" layoutY="349.0" mnemonicParsing="false" onAction="#deleteParticipant" text="%deleteButton" />
     </children>
 </AnchorPane>
