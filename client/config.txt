@@ -1,11 +1,11 @@
-#Fri Apr 05 01:09:00 CEST 2024
+#Fri Apr 05 11:47:45 CEST 2024
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
-EventCode1=go7imC
-EventCode2=null
-EventCode3=null
+EventCode1=q0DvXg
+EventCode2=iWZ5Kr
+EventCode3=go7imC
 EventCode4=null
 EventCode5=null
 EventCode6=null
-Language=English
+Language=Engels
 splitty.server.url=localhost\:8080

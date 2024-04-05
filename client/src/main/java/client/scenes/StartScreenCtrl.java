@@ -45,9 +45,9 @@ public class StartScreenCtrl {
     private final MainCtrl mainCtrl;
 
     @FXML
-    private TextField createTextField;
+    TextField createTextField;
     @FXML
-    private TextField joinTextField;
+    TextField joinTextField;
     @FXML
     Label createWarning;
     @FXML
@@ -58,13 +58,13 @@ public class StartScreenCtrl {
     ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
     @FXML
-    private Button admin;
+    Button admin;
     @FXML
-    private Button settings;
+    Button settings;
     @FXML
-    private Button createButton;
+    Button createButton;
     @FXML
-    private Button joinButton;
+    Button joinButton;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
     @FXML
@@ -133,6 +133,11 @@ public class StartScreenCtrl {
     }
 
     public void updateLanguage(ResourceBundle rb){
+        updateLanguageLogic(createButton, joinButton, admin, settings, createTextField, joinTextField, createWarning, joinEmptyWarning, joinInvalidWarning, rb);
+        refresh();
+    }
+
+    public void updateLanguageLogic(Button createButton, Button joinButton, Button admin, Button settings, TextField createTextField, TextField joinTextField, Label createWarning, Label joinEmptyWarning, Label joinInvalidWarning, ResourceBundle rb) {
         bundle = rb;
         createButton.setText(bundle.getString("createButton"));
         joinButton.setText(bundle.getString("joinButton"));
@@ -143,14 +148,17 @@ public class StartScreenCtrl {
         createWarning.setText(bundle.getString("createWarning"));
         joinEmptyWarning.setText(bundle.getString("joinEmptyWarning"));
         joinInvalidWarning.setText(bundle.getString("joinInvalidWarning"));
-        refresh();
     }
 
     public void refresh() {
+        refreshLogic(recentEventsList, recentEventsListView, createTextField, joinTextField, createWarning, joinEmptyWarning, joinInvalidWarning, getRecentEvents());
+    }
+
+    void refreshLogic(List<Event> recentEventsList, ListView<String> recentEventsListView, TextField createTextField, TextField joinTextField, Label createWarning, Label joinEmptyWarning, Label joinInvalidWarning, List<Event> recentEventsNew) {
         recentEventsList.clear();
         recentEventsListView.getItems().clear();
         List<String> recentEvents = new ArrayList<>();
-        recentEventsList.addAll(getRecentEvents());
+        recentEventsList.addAll(recentEventsNew);
         for (Event event : recentEventsList) {
             if(event!=null) recentEvents.add(event.getEventName());
         }

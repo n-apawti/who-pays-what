@@ -13,9 +13,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.fxml.JavaFXBuilderFactory;
-import javafx.scene.control.Label;
-import javafx.scene.control.MultipleSelectionModel;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -23,8 +21,6 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import javafx.scene.control.ListView;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -36,9 +32,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
+import java.util.ResourceBundle;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.testfx.framework.junit5.ApplicationTest;
 
 import javax.swing.text.LabelView;
@@ -280,5 +278,82 @@ public class StartScreenCtrlTest extends ApplicationTest {
         verify(mockRecentEventsListView).setOnKeyPressed(any());
     }
 
+    @Test
+    public void testUpdateLanguage() {
+        // Create mock UI elements
+        Button mockCreateButton = mock(Button.class);
+        Button mockJoinButton = mock(Button.class);
+        Button mockAdminButton = mock(Button.class);
+        Button mockSettingsButton = mock(Button.class);
+        TextField mockCreateTextField = mock(TextField.class);
+        TextField mockJoinTextField = mock(TextField.class);
+        Label mockCreateWarning = mock(Label.class);
+        Label mockJoinEmptyWarning = mock(Label.class);
+        Label mockJoinInvalidWarning = mock(Label.class);
+        ResourceBundle mockResourceBundle = mock(ResourceBundle.class);
+        when(mockResourceBundle.getString("createButton")).thenReturn("createButton");
+        when(mockResourceBundle.getString("joinButton")).thenReturn("joinButton");
+        when(mockResourceBundle.getString("adminButton")).thenReturn("adminButton");
+        when(mockResourceBundle.getString("settingsButton")).thenReturn("settingsButton");
+        when(mockResourceBundle.getString("createTextField")).thenReturn("createText");
+        when(mockResourceBundle.getString("joinTextField")).thenReturn("TextField");
+        when(mockResourceBundle.getString("createWarning")).thenReturn("create Warning");
+        when(mockResourceBundle.getString("joinEmptyWarning")).thenReturn("joinEmptyWarning");
+        when(mockResourceBundle.getString("joinInvalidWarning")).thenReturn("joinInvalidWarning");
 
+        // Invoke updateLanguage with the mock ResourceBundle
+        startScreenCtrl.updateLanguageLogic(mockCreateButton, mockJoinButton, mockAdminButton, mockSettingsButton, mockCreateTextField, mockJoinTextField, mockCreateWarning, mockJoinEmptyWarning, mockJoinInvalidWarning, mockResourceBundle);
+
+        // Verify that each UI element has been updated with the correct translation
+        verify(mockCreateButton).setText("createButton");
+        verify(mockJoinButton).setText("joinButton");
+        verify(mockAdminButton).setText("adminButton");
+        verify(mockSettingsButton).setText("settingsButton");
+        verify(mockCreateTextField).setPromptText("createText");
+        verify(mockJoinTextField).setPromptText("TextField");
+        verify(mockCreateWarning).setText("create Warning");
+        verify(mockJoinEmptyWarning).setText("joinEmptyWarning");
+        verify(mockJoinInvalidWarning).setText("joinInvalidWarning");
+        // Repeat this for other UI elements
+    }
+
+    @Test
+    public void testRefreshLogic() {
+        // Mock objects
+        List<Event> recentEventsList = new ArrayList<>();
+        ListView<String> recentEventsListView = mock(ListView.class);
+        TextField createTextField = mock(TextField.class);
+        TextField joinTextField = mock(TextField.class);
+        Label createWarning = mock(Label.class);
+        Label joinEmptyWarning = mock(Label.class);
+        Label joinInvalidWarning = mock(Label.class);
+        List<Event> recentEventsNew = new ArrayList<>();
+
+        // Mock behavior of recentEventsListView
+       // ObservableList<String> items = FXCollections.observableArrayList();
+        when(recentEventsListView.getItems()).thenReturn(mock(ObservableList.class));
+        when(createTextField.getScene()).thenReturn(mock(javafx.scene.Scene.class));
+        when(joinTextField.getScene()).thenReturn(mock(javafx.scene.Scene.class));
+
+
+
+        // Call the method under test
+        startScreenCtrl.refreshLogic(
+                recentEventsList, recentEventsListView, createTextField, joinTextField,
+                createWarning, joinEmptyWarning, joinInvalidWarning, recentEventsNew
+        );
+
+        // Verify interactions
+        verify(recentEventsListView.getItems()).clear();
+        verify(recentEventsListView.getItems()).addAll(Mockito.anyList());
+        verify(createTextField).setText("");
+        verify(joinTextField).setText("");
+        verify(createWarning).setVisible(false);
+        verify(joinEmptyWarning).setVisible(false);
+        verify(joinInvalidWarning).setVisible(false);
+
+        // Verify event handler registration
+        verify(createTextField.getScene()).addEventHandler(eq(KeyEvent.KEY_PRESSED), any());
+        verify(joinTextField.getScene()).addEventHandler(eq(KeyEvent.KEY_PRESSED), any());
+    }
 }
