@@ -79,7 +79,7 @@ public class DebtElementCtrl {
         event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
         if (participant1 == null
-                || participant2 != null
+                || participant2 == null
                 || participant1.getDebts() == null
                 || participant2.getDebts() == null
                 || participant1.getName() == null
@@ -135,7 +135,7 @@ public class DebtElementCtrl {
     }
 
     private void remove() {
-
+        if (root ==  null) return;
         var parent = root.getParent();
         if (parent instanceof VBox vbox) {
             vbox.getChildren().remove(root);

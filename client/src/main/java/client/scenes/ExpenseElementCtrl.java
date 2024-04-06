@@ -76,40 +76,77 @@ public class ExpenseElementCtrl {
     public void handleEdit(){
         eventCtrl.openEditExpensePage(expense);
     }
+
     public void refresh(ResourceBundle bundle) {
         if (editButton != null) editButton.setText(bundle.getString("edit"));
         if (server == null || mainCtrl == null) return;
         event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
         if (expense == null || eventCtrl == null) return;
-            Participant payer = expense.getPayer();
-            double amount = expense.getEuroCents();
-            var category = expense.getCategory();
-            StringBuilder sb = new StringBuilder();
-            sb.append(payer.getName());
-            sb.append(" ");
-            sb.append(bundle.getString("paid"));
-            sb.append(amount);
-            sb.append(" ");
-            sb.append(bundle.getString("for"));
-            sb.append(category);
-
-            mainText.setText(sb.toString());
-            extraTextLabel.setText(" ");
-
-            sb = new StringBuilder();
-
-            if (expense.getDescription() != null) {
-                sb.append(expense.getDescription());
-                sb.append("\n");
-                sb.append(expense.getDate().toString());
-            }
-
-            extraTextLabel.setText(sb.toString());
-            expandButton.setText(fromUnicode(0x25B8));
+        if (expense.isTransfer()) {
+            setTransferText(bundle);
+        } else {
+            setExpenseText(bundle);
+        }
+        expandButton.setText(fromUnicode(0x25B8));
 
     }
 
+    public void setExpenseText(ResourceBundle bundle) {
+        Participant payer = expense.getPayer();
+        double amount = expense.getEuroCents();
+        var category = expense.getCategory();
+        StringBuilder sb = new StringBuilder();
+        sb.append(payer.getName());
+        sb.append(" ");
+        sb.append(bundle.getString("paid"));
+        sb.append(amount);
+        sb.append(" ");
+        sb.append(bundle.getString("for"));
+        sb.append(category);
+
+        mainText.setText(sb.toString());
+        extraTextLabel.setText(" ");
+
+        sb = new StringBuilder();
+
+        if (expense.getDescription() != null) {
+            sb.append(expense.getDescription());
+            sb.append("\n");
+            sb.append(expense.getDate().toString());
+        }
+
+        extraTextLabel.setText(sb.toString());
+    }
+
+    public void setTransferText(ResourceBundle bundle) {
+        Participant payer = expense.getPayer();
+        Participant beneficiary = expense.getBeneficiaries().get(0);
+        double amount = expense.getEuroCents();
+        var category = expense.getCategory();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(payer.getName());
+        sb.append(" ");
+        sb.append(bundle.getString("transferred"));
+        sb.append(amount);
+        sb.append(" ");
+        sb.append(bundle.getString("to"));
+        sb.append(beneficiary.getName());
+
+        mainText.setText(sb.toString());
+        extraTextLabel.setText(" ");
+
+        sb = new StringBuilder();
+
+        if (expense.getDescription() != null) {
+            sb.append(expense.getDescription());
+            sb.append("\n");
+            sb.append(expense.getDate().toString());
+        }
+
+        extraTextLabel.setText(sb.toString());
+    }
     @FXML
     void settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());

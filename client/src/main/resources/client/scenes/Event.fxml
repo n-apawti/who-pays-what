@@ -57,7 +57,7 @@
             </font>
         </Text>
         <Button fx:id="statisticsButton" layoutX="68.0" layoutY="351.0" mnemonicParsing="false" onAction="#handleOpenStatistics" text="%statisticsButton" />
-      <ScrollPane fx:id="expenseScrollPane" layoutX="229.0" layoutY="166.0" prefHeight="167.0" prefWidth="306.0">
+      <ScrollPane fx:id="expenseScrollPane" hbarPolicy="NEVER" layoutX="229.0" layoutY="166.0" prefHeight="167.0" prefWidth="306.0" vbarPolicy="ALWAYS">
          <content>
             <VBox fx:id="scrollVbox" />
          </content>
