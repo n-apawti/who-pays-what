@@ -34,11 +34,11 @@ public class ExpenseElementCtrl {
 
     private ServerUtils server;
     private MainCtrl mainCtrl;
+    private EventCtrl eventCtrl;
     private Participant participant1;
     private Participant participant2;
     private Expense expense;
     private Event event;
-
     private double debt;
 
     private String subText;
@@ -62,7 +62,7 @@ public class ExpenseElementCtrl {
     private HBox root;
 
     @FXML
-    private Button settleButton;
+    private Button editButton;
 
     @FXML
     private Label mainText;
@@ -72,60 +72,42 @@ public class ExpenseElementCtrl {
     }
     ResourceBundle currentBundle;
     public void DebtElementCtrl(){
-
     }
-
+    public void handleEdit(){
+        eventCtrl.openEditExpensePage(expense);
+    }
     public void refresh(ResourceBundle bundle) {
-        if (settleButton != null) settleButton.setText(bundle.getString("settleDebt"));
+        if (editButton != null) editButton.setText(bundle.getString("edit"));
         if (server == null || mainCtrl == null) return;
         event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
-        if (participant1 != null
-                && participant2 != null
-                && participant1.getDebts() != null
-                && participant2.getDebts() != null
-                && participant1.getName() != null
-                && participant2.getName() != null
-        ) {
+        if (expense == null || eventCtrl == null) return;
+            Participant payer = expense.getPayer();
+            double amount = expense.getEuroCents();
+            var category = expense.getCategory();
             StringBuilder sb = new StringBuilder();
-            sb.append(participant1.getName());
+            sb.append(payer.getName());
             sb.append(" ");
-            sb.append(bundle.getString("gives"));
-            sb.append(debt);
+            sb.append(bundle.getString("paid"));
+            sb.append(amount);
             sb.append(" ");
-            sb.append(bundle.getString("to"));
-            sb.append(participant2.getName());
+            sb.append(bundle.getString("for"));
+            sb.append(category);
 
             mainText.setText(sb.toString());
             extraTextLabel.setText(" ");
 
             sb = new StringBuilder();
 
-            if (participant2.getIban() != null) {
-                sb.append(bundle.getString("bankInfo"));
-                sb.append(" ");
-                sb.append(participant2.getName());
+            if (expense.getDescription() != null) {
+                sb.append(expense.getDescription());
                 sb.append("\n");
-                sb.append("IBAN: ");
-                sb.append(participant2.getIban());
-            }
-
-            if (participant2.getBic() != null) {
-                sb.append("\n");
-                sb.append("Bic: ");
-                sb.append(participant2.getBic());
-            }
-
-
-            if (participant1.getEmail() != null) {
-                sb.append("\n");
-                sb.append("E-mail: ");
-                sb.append(participant2.getEmail());
+                sb.append(expense.getDate().toString());
             }
 
             extraTextLabel.setText(sb.toString());
             expandButton.setText(fromUnicode(0x25B8));
-        }
+
     }
 
     @FXML
@@ -156,9 +138,9 @@ public class ExpenseElementCtrl {
         HBox parentContainer = root;
 
         if (expandedTextVBox.isVisible()) {
-            parentContainer.setPrefHeight(140);
-            expandedTextVBox.setPrefHeight(130);
-            extraTextLabel.setPrefHeight(170);
+            parentContainer.setPrefHeight(100);
+            expandedTextVBox.setPrefHeight(85);
+            extraTextLabel.setPrefHeight(100);
         } else {
             parentContainer.setPrefHeight(40);
         }
@@ -233,12 +215,12 @@ public class ExpenseElementCtrl {
         this.root = root;
     }
 
-    public Button getSettleButton() {
-        return settleButton;
+    public Button getEditButton() {
+        return editButton;
     }
 
-    public void setSettleButton(Button settleButton) {
-        this.settleButton = settleButton;
+    public void setEditButton(Button editButton) {
+        this.editButton = editButton;
     }
 
     public Label getTextLabel() {
@@ -251,6 +233,20 @@ public class ExpenseElementCtrl {
 
     public void setTextLabel(Label textLabel) {
         this.mainText = textLabel;
+    }
+    public EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    public void setEventCtrl(EventCtrl eventCtrl) {
+        this.eventCtrl = eventCtrl;
+    }
+    public Expense getExpense() {
+        return expense;
+    }
+
+    public void setExpense(Expense expense) {
+        this.expense = expense;
     }
 
     public void setEvent(Event event) {

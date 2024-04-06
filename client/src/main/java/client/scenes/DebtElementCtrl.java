@@ -78,13 +78,13 @@ public class DebtElementCtrl {
         if (server == null || mainCtrl == null) return;
         event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
-        if (participant1 != null
-                && participant2 != null
-                && participant1.getDebts() != null
-                && participant2.getDebts() != null
-                && participant1.getName() != null
-                && participant2.getName() != null
-        ) {
+        if (participant1 == null
+                || participant2 != null
+                || participant1.getDebts() == null
+                || participant2.getDebts() == null
+                || participant1.getName() == null
+                || participant2.getName() == null
+        ) return;
             StringBuilder sb = new StringBuilder();
             sb.append(participant1.getName());
             sb.append(" ");
@@ -123,7 +123,7 @@ public class DebtElementCtrl {
 
             extraTextLabel.setText(sb.toString());
             expandButton.setText(fromUnicode(0x25B8));
-        }
+
     }
 
     @FXML
