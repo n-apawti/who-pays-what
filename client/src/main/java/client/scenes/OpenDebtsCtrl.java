@@ -163,7 +163,7 @@ public class OpenDebtsCtrl implements Initializable {
         Participant p1 = event.getParticipants().stream().filter(p -> p.getId() == id1).toList().getFirst();
         Participant p2 = event.getParticipants().stream().filter(p -> p.getId() == id2).toList().getFirst();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/DebtElement.fxml"), bundle);
         Parent debtElementRoot;
         try {
             debtElementRoot = loader.load();

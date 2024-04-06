@@ -80,6 +80,8 @@ public class DebtElementCtrl {
 
     @FXML
     public void initialize(){
+        sentFailed.setVisible(false);
+        sentSuccessful.setVisible(false);
     }
     ResourceBundle currentBundle;
     public void DebtElementCtrl(){
@@ -289,11 +291,11 @@ public class DebtElementCtrl {
 
         Email email = EmailBuilder.startingBlank()
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
-                .to(participant2.getName(), participant2.getEmail())
-                .withSubject("Invitation to an Event")
-                .withPlainText("Hello,\nYou have been invited to pay" + participant1.getDebts().get(participant2.getId()
-                                + " to " + participant1.getName() + " for the expenses in the " + event.getEventName()
-                                + " event.\nIBAN of " + participant1.getName() +": " + participant1.getIban())
+                .to(participant1.getName(), participant1.getEmail())
+                .withSubject("Invitation to Pay")
+                .withPlainText("Hello,\nYou have been invited to pay " + debt + " to " + participant2.getName()
+                        + " for the expenses in the " + event.getEventName() + " event.\nIBAN of "
+                        + participant2.getName() +": " + participant2.getIban()
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
