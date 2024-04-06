@@ -9,6 +9,7 @@ import client.scenes.MainCtrl;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Participant;
+import commons.finance.Expense;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -71,11 +72,11 @@ public class DebtElementCtrlTest {
         // Set the participants in debtElementCtrl
         debtElementCtrl.setParticipant1(participant1);
         debtElementCtrl.setParticipant2(participant2);
-
+        debtElementCtrl.setDebt(10.0);
         // Call the method to be tested
-        debtElementCtrl.settleDebt(new ActionEvent());
+        Expense transfer = debtElementCtrl.settleDebt(new ActionEvent());
 
-        assertEquals(0.0, participant1.getDebts().get(participant2.getId()));
-        assertEquals(0.0, participant2.getDebts().get(participant1.getId()));
+        assertEquals(10.0, transfer.getEuroCents());
+        assertEquals(participant1, transfer.getPayer());
     }
 }

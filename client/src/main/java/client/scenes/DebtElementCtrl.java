@@ -127,11 +127,12 @@ public class DebtElementCtrl {
     }
 
     @FXML
-    void settleDebt(ActionEvent actionEvent) {
+    Expense settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
-        Expense transfer = new Expense(debt, participant1, LocalDate.now(),Arrays.asList(participant2), true);
+        Expense transfer = new Expense(debt, participant1, LocalDate.now(), Arrays.asList(participant2), true);
         server.addExpense(mainCtrl.getEventCode(), transfer);
         remove();
+        return transfer;
     }
 
     private void remove() {
