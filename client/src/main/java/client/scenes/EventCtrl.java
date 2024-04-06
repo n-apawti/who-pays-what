@@ -76,6 +76,8 @@ public class EventCtrl {
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
 
+    List<Expense> shownExpenses;
+
     @FXML
     private TextField eventNameTextField;
     @FXML
@@ -203,6 +205,7 @@ public class EventCtrl {
                 chosenParticipant = name;
                 if(expenseListFilter != 0) updateExpensesListParticipant();
                 updateExpensesChooseBox(name);
+
             }
         });
 
@@ -220,6 +223,7 @@ public class EventCtrl {
         toggleExpense2.setDisable(true);
         toggleExpense3.setDisable(true);
 
+        shownExpenses = event.getExpenses();
         updateExpensesScrollPane();
     }
 
@@ -259,7 +263,7 @@ public class EventCtrl {
         event = server.getEvent(mainCtrl.getEventCode());
         if (event == null || event.getExpenses() == null) return;
 
-        for (Expense e : event.getExpenses()) {
+        for (Expense e : shownExpenses) {
             addExpenseToScrollpane(e);
         }
     }
@@ -287,16 +291,16 @@ public class EventCtrl {
         List<Expense> participantExpenses;
 
         if(expenseListFilter == 1) {
-            participantExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
+            shownExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
         } else {
-            participantExpenses = event.getExpensesFromParticipant(chosenParticipant);
+            shownExpenses = event.getExpensesFromParticipant(chosenParticipant);
         }
-
+        updateExpensesScrollPane();
         int participantsSize = event.getParticipants().size();
         boolean all;
 
         // Assuming Expense class has a method to get expense details as a string
-        for (Expense expense : participantExpenses) {
+        for (Expense expense : shownExpenses) {
             if (participantsSize == expense.getBeneficiaries().size()) {
                 all = true;
             } else {
