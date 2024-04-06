@@ -36,6 +36,7 @@ public class Expense {
     protected LocalDate date;
     protected String description;
     private String category;
+    private boolean transfer;
 
     /**
      * Constructor for an expense object
@@ -70,7 +71,15 @@ public class Expense {
         this.description = description;
         this.category = category;
     }
-
+    public Expense(double euroCents, Participant payer, LocalDate date
+            , List<Participant> beneficiaries, boolean transfer) {
+        this.euroCents = euroCents;
+        this.payer = payer;
+        this.date = date;
+        this.beneficiaries = beneficiaries;
+        this.description = null;
+        this.transfer = transfer;
+    }
 
     public Expense() {
 
@@ -273,6 +282,14 @@ public class Expense {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+
+    public boolean isTransfer() {
+        return transfer;
+    }
+
+    public void setTransfer(boolean transfer) {
+        this.transfer = transfer;
     }
 
 }

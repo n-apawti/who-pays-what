@@ -7,6 +7,7 @@ import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.Expense;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -22,7 +23,9 @@ import org.simplejavamail.email.EmailBuilder;
 import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -46,6 +49,7 @@ public class DebtElementCtrl {
     private MainCtrl mainCtrl;
     private Participant participant1;
     private Participant participant2;
+    private double debt;
     private Event event;
 
     private String subText;
@@ -81,75 +85,71 @@ public class DebtElementCtrl {
     public void DebtElementCtrl(){
 
     }
+
     public void refresh(ResourceBundle bundle) {
-        if(settleButton!=null) settleButton.setText(bundle.getString("settleDebt"));
-        if(server != null && mainCtrl != null) {
-            event = server.getEvent(mainCtrl.getEventCode());
+        if (settleButton != null) settleButton.setText(bundle.getString("settleDebt"));
+        if (server == null || mainCtrl == null) return;
+        event = server.getEvent(mainCtrl.getEventCode());
 //        server = new ServerUtils();
-            if (participant1 != null
-                    && participant2 != null
-                    && participant1.getDebts() != null
-                    && participant2.getDebts() != null
-                    && participant1.getName() != null
-                    && participant2.getName() != null
-            ) {
-                mainText.setText(participant1.getName()
-                        +" "+ bundle.getString("gives")
-                        + participant1.getDebts().get(participant2.getId())
-                        +" "+ bundle.getString("to")
-                        + participant2.getName());
-                extraTextLabel.setText(" ");
+        if (participant1 == null
+                || participant2 == null
+                || participant1.getDebts() == null
+                || participant2.getDebts() == null
+                || participant1.getName() == null
+                || participant2.getName() == null
+        ) return;
+            StringBuilder sb = new StringBuilder();
+            sb.append(participant1.getName());
+            sb.append(" ");
+            sb.append(bundle.getString("gives"));
+            sb.append(debt);
+            sb.append(" ");
+            sb.append(bundle.getString("to"));
+            sb.append(participant2.getName());
 
-                subText = "";
-                if (participant2.getIban() != null || participant2.getBic() != null) {
-                    subText += bundle.getString("bankInfo")
-                            + " "
-                            + participant2.getName()
-                            + "\n"
-                            + "IBAN: " + participant2.getIban();
-                    if (participant2.getBic() != null) {
-                        subText += "\n"
-                                + "Bic: " + participant2.getBic();
-                    }
-                }
+            mainText.setText(sb.toString());
+            extraTextLabel.setText(" ");
 
-                if (participant1.getEmail() != null) {
-                    subText += "\n"
-                            + "E-mail: " + participant2.getEmail();
-                }
+            sb = new StringBuilder();
 
-                extraTextLabel.setText(subText);
-                expandButton.setText(fromUnicode(0x25B8));
+            if (participant2.getIban() != null) {
+                sb.append(bundle.getString("bankInfo"));
+                sb.append(" ");
+                sb.append(participant2.getName());
+                sb.append("\n");
+                sb.append("IBAN: ");
+                sb.append(participant2.getIban());
             }
-        }
+
+            if (participant2.getBic() != null) {
+                sb.append("\n");
+                sb.append("Bic: ");
+                sb.append(participant2.getBic());
+            }
+
+
+            if (participant1.getEmail() != null) {
+                sb.append("\n");
+                sb.append("E-mail: ");
+                sb.append(participant2.getEmail());
+            }
+
+            extraTextLabel.setText(sb.toString());
+            expandButton.setText(fromUnicode(0x25B8));
 
     }
 
     @FXML
-    void settleDebt(ActionEvent actionEvent) {
+    Expense settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
-        participant1.getDebts().put(participant2.getId(), 0D);
-        participant2.getDebts().put(participant2.getId(), 0D);
-        if (currentEvent != null) {
-            currentEvent.getParticipants().stream()
-                    .filter(participant -> participant.getId() == participant1.getId()).toList()
-                    .get(0)
-                    .getDebts()
-                    .put(participant2.getId(), 0D);
-            currentEvent.getParticipants().stream()
-                    .filter(participant -> participant.getId() == participant2.getId()).toList()
-                    .get(0)
-                    .getDebts()
-                    .put(participant1.getId(), 0D);
-
-            server.updateEvent(mainCtrl.getEventCode(), currentEvent);
-
-            remove();
-        }
+        Expense transfer = new Expense(debt, participant1, LocalDate.now(), Arrays.asList(participant2), true);
+        server.addExpense(mainCtrl.getEventCode(), transfer);
+        remove();
+        return transfer;
     }
 
     private void remove() {
-
+        if (root ==  null) return;
         var parent = root.getParent();
         if (parent instanceof VBox vbox) {
             vbox.getChildren().remove(root);
@@ -275,6 +275,13 @@ public class DebtElementCtrl {
 
     public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
+    }
+    public double getDebt() {
+        return debt;
+    }
+
+    public void setDebt(double debt) {
+        this.debt = debt;
     }
 
     public void inviteToPay(ActionEvent actionEvent) {
