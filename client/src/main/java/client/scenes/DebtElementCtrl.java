@@ -16,6 +16,12 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.simplejavamail.api.email.Email;
+import org.simplejavamail.api.mailer.Mailer;
+import org.simplejavamail.api.mailer.config.TransportStrategy;
+import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.mailer.MailInvalidAddressException;
+import org.simplejavamail.mailer.MailerBuilder;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,9 +29,18 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import static client.scenes.MainCtrl.readConfigValue;
 import static com.google.inject.Guice.createInjector;
 
 public class DebtElementCtrl {
+    @FXML
+    public Button inviteToPay;
+    @FXML
+    public Label sentSuccessful;
+    @FXML
+    public Label sentFailed;
+    @FXML
+    public Label invalidEmailWarning;
 //    @Inject
 //    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
 //        this.server = server;
@@ -67,6 +82,9 @@ public class DebtElementCtrl {
 
     @FXML
     public void initialize(){
+        sentFailed.setVisible(false);
+        sentSuccessful.setVisible(false);
+        invalidEmailWarning.setVisible(false);
     }
     ResourceBundle currentBundle;
     public void DebtElementCtrl(){
@@ -124,6 +142,14 @@ public class DebtElementCtrl {
             extraTextLabel.setText(sb.toString());
             expandButton.setText(fromUnicode(0x25B8));
 
+
+            if(!Participant.isValidEmail(participant1.getEmail())){
+                inviteToPay.setDisable(true);
+                inviteToPay.setStyle("-fx-opacity: 0.5;");
+                invalidEmailWarning.setVisible(true);
+            } else{
+                invalidEmailWarning.setVisible(false);
+            }
     }
 
     @FXML
@@ -269,5 +295,54 @@ public class DebtElementCtrl {
 
     public void setDebt(double debt) {
         this.debt = debt;
+    }
+
+    public void inviteToPay(ActionEvent actionEvent) {
+        String serverUrl = readConfigValue("splitty.server.url");
+
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to(participant1.getName(), participant1.getEmail())
+                .withSubject("Invitation to Pay")
+                .withPlainText("Hello,\nYou have been invited to pay " + debt + " to " + participant2.getName()
+                        + " for the expenses in the " + event.getEventName() + " event.\nIBAN of "
+                        + participant2.getName() +": " + participant2.getIban()
+                        + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try{
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return;
+        }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
+
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
+
+        // Send the email
+        try {
+            mailer.sendMail(email);
+            sentSuccessful.setVisible(true);
+            sentFailed.setVisible(false);
+            Thread timerThread = new Thread(() -> {
+                try {
+                    Thread.sleep(3000); //Wait for 3 sec
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                sentSuccessful.setVisible(false);
+            });
+            timerThread.start();
+        } catch (MailInvalidAddressException e){
+            sentFailed.setVisible(true);
+        }
     }
 }

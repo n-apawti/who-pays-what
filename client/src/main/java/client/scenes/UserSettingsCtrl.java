@@ -16,6 +16,8 @@ import java.util.Locale;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
+import static client.scenes.MainCtrl.writeToConfig;
+
 public class UserSettingsCtrl {
     @FXML
     public RadioButton bnwRadioButton;
@@ -31,11 +33,7 @@ public class UserSettingsCtrl {
 
     private final ServerConfig config;
     private MainCtrl mainCtrl;
-
-    private final ToggleGroup languageGroup = new ToggleGroup();
     private final ToggleGroup currencyGroup = new ToggleGroup();
-    private final ToggleGroup colorSchemeGroup = new ToggleGroup();
-
     @FXML
     private AnchorPane root;
 
@@ -107,16 +105,9 @@ public class UserSettingsCtrl {
      */
     @FXML
     public void initialize() {
-        englishRadioButton.setToggleGroup(languageGroup);
-        dutchRadioButton.setToggleGroup(languageGroup);
-
         eurRadioButton.setToggleGroup(currencyGroup);
         usdRadioButton.setToggleGroup(currencyGroup);
         chfRadioButton.setToggleGroup(currencyGroup);
-
-        defaultRadioButton.setToggleGroup(colorSchemeGroup);
-        colorblindRadioButton.setToggleGroup(colorSchemeGroup);
-        bnwRadioButton.setToggleGroup(colorSchemeGroup);
 
         englishRadioButton.setSelected(true);
         eurRadioButton.setSelected(true);
@@ -163,18 +154,22 @@ public class UserSettingsCtrl {
     @FXML
     public void saveSettings() {
         try {
-            language = ((RadioButton) languageGroup.getSelectedToggle()).getText();
+            if(englishRadioButton.isSelected()) language = "English";
+            if(dutchRadioButton.isSelected()) language = "Dutch";
             currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
-            String selectedSchema = ((RadioButton) colorSchemeGroup.getSelectedToggle()).getText();
+            String selectedSchema = "";
+            if(defaultRadioButton.isSelected()) selectedSchema = "Default";
+            if(colorblindRadioButton.isSelected()) selectedSchema = "Colorblind";
+            if(bnwRadioButton.isSelected()) selectedSchema = "BlackAndWhite";
 
             saveStyleSheet(selectedSchema);
-            writeConfig();
+            writeToConfig("Language", language);
+            writeToConfig("Currency", currency);
+            writeToConfig("ColorScheme", colorScheme);
 
             Locale locale = Locale.ENGLISH;
             if (language.equals("Dutch")) {
                 locale = Locale.forLanguageTag("nl-NL");
-            } else if (language.equals("English")) {
-                locale = Locale.ENGLISH;
             }
             ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
             mainCtrl.updateLanguage(resourceBundle);
@@ -188,13 +183,13 @@ public class UserSettingsCtrl {
         }
     }
 
-    public void saveStyleSheet(String selectedSchema) {
+    public void saveStyleSheet(String selectedScheme) {
         String temp = colorScheme;
-        if (selectedSchema.equals("Default")) {
+        if (selectedScheme.equals("Default")) {
             colorScheme = "/client/scenes/AppStyleSheet.css";
-        } else if (selectedSchema.equals("Colorblind")){
+        } else if (selectedScheme.equals("Colorblind")){
             colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
-        } else if (selectedSchema.equals("BlackAndWhite")){
+        } else if (selectedScheme.equals("BlackAndWhite")){
             colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
         }
         if(temp ==null || !temp.equals(colorScheme)){
@@ -204,39 +199,6 @@ public class UserSettingsCtrl {
 
     private void handleBackToStartPage() {
        mainCtrl.showStartScreen();
-    }
-
-    /**
-     * Writer for a config file
-     */
-    public void writeConfig() {
-        String tempoUrl = config.getServer();
-        String eventCode1 = config.getEventCodes().get(0);
-        String eventCode2 = config.getEventCodes().get(1);
-        String eventCode3 = config.getEventCodes().get(2);
-        String eventCode4 = config.getEventCodes().get(3);
-        String eventCode5 = config.getEventCodes().get(4);
-        String eventCode6 = config.getEventCodes().get(5);
-        File appConfig = new File("config.txt");
-
-        try (FileOutputStream outputStream = new FileOutputStream(appConfig);
-             Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {
-            Properties prop = new Properties();
-            prop.setProperty("Language", getLanguage());
-            prop.setProperty("Currency", getCurrency());
-            prop.setProperty("ColorScheme", getColorScheme());
-            prop.setProperty("splitty.server.url",tempoUrl);
-            prop.setProperty("EventCode1", eventCode1);
-            prop.setProperty("EventCode2", eventCode2);
-            prop.setProperty("EventCode3", eventCode3);
-            prop.setProperty("EventCode4", eventCode4);
-            prop.setProperty("EventCode5", eventCode5);
-            prop.setProperty("EventCode6", eventCode6);
-
-            prop.store(writer, null);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
     }
 
     public void connectUrl(){
