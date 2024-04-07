@@ -62,6 +62,8 @@ public class EventCtrl {
     @FXML
     private Button settleDebtsButton;
     @FXML
+    private Button statisticsButton;
+    @FXML
     private Text expenses;
     @FXML
     private Text totalExpenses;
@@ -163,6 +165,7 @@ public class EventCtrl {
         editText.setText(bundle.getString("edit"));
         settleDebtsButton.setText(bundle.getString("settleDebtsButton"));
         addParticipantButton.setText(bundle.getString("addParticipantButton"));
+        statisticsButton.setText(bundle.getString("statisticsText"));
 
         // Update the toggle buttons text directly
         toggleExpense1.setText(bundle.getString("allToggleButton"));
