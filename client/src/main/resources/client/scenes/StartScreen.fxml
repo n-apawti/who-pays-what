@@ -23,7 +23,7 @@
        <ImageView fitHeight="58.0" fitWidth="63.0" layoutX="30.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
            <Image url="@/icons/logo.png" />
        </ImageView>
-       <Button layoutX="407.0" layoutY="291.0" mnemonicParsing="false" onAction="#handleETestCredentials" prefHeight="26.0" prefWidth="155.0" text="%testCredentials" />
+       <Button fx:id="testCredentials" layoutX="407.0" layoutY="291.0" mnemonicParsing="false" onAction="#handleETestCredentials" prefHeight="26.0" prefWidth="155.0" text="%testCredentials" />
        <Label fx:id="validCredentials" layoutX="407.0" layoutY="317.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: green" text="%validCredentials" />
        <Label fx:id="invalidCredentials" layoutX="407.0" layoutY="317.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: red" text="%invalidCredentials" />
    </children>
