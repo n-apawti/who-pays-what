@@ -11,33 +11,50 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseCtrl">
-   <Text fx:id="expenseTitle" layoutX="277.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%editExpenseTitle" />
-   <ChoiceBox fx:id="payerChoiceBox" layoutX="227.0" layoutY="91.0" onDragDone="#getPayer" prefWidth="150.0" />
-   <Label fx:id="whoPaidLabel" layoutX="161.0" layoutY="95.0" text="%whoPaidLabel" />
-   <Label fx:id="payerWarning" layoutX="226.0" layoutY="113.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%choosePayerWarning" />
-   <TextField fx:id="expenseDescriptionTextField" layoutX="226.0" layoutY="135.0" />
-   <Label fx:id="descriptionLabel" layoutX="161.0" layoutY="130.0" text="%descriptionLabel" />
-   <TextField fx:id="amountTextField" layoutX="226.0" layoutY="175.0" prefHeight="25.0" prefWidth="115.0" />
-   <ChoiceBox fx:id="currencyChoiceBox" layoutX="349.0" layoutY="175.0" prefHeight="25.0" prefWidth="32.0" />
-   <Label fx:id="howMuchLabel" layoutX="161.0" layoutY="179.0" text="%howMuchLabel" />
-   <Label fx:id="amountEmptyWarning" layoutX="226.0" layoutY="195.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%enterAmountWarning" />
-   <Label fx:id="amountInvalidWarning" layoutX="226.0" layoutY="195.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%enterIntegerWarning" />
-   <DatePicker fx:id="datePicker" editable="false" layoutX="226.0" layoutY="211.0" prefHeight="25.0" prefWidth="160.0" />
-   <Label fx:id="dateLabel" layoutX="160.0" layoutY="215.0" text="%dateLabel" />
-   <Label fx:id="dateWarning" layoutX="226.0" layoutY="231.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%chooseDateWarning" />
-   <RadioButton fx:id="everyoneRadioButton" layoutX="240.0" layoutY="248.0" mnemonicParsing="false" onAction="#handleEveryoneSplit" text="%splitEvenlyRadioButton">
-      <toggleGroup>
-         <ToggleGroup fx:id="expenseSplit" />
-      </toggleGroup>
-   </RadioButton>
-   <RadioButton fx:id="beneficiaryRadioButton" layoutX="240.0" layoutY="273.0" mnemonicParsing="false" onAction="#handleSomeSplit" text="%splitFewRadioButton" toggleGroup="$expenseSplit" />
-   <Label fx:id="howToSplitLabel" layoutX="159.0" layoutY="256.0" text="%howToSplitLabel" />
-   <Label fx:id="beneficiaryWarning" layoutX="226.0" layoutY="283.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%chooseBeneficiariesWarning" />
-   <ListView fx:id="beneficiaryListView" layoutX="400.0" layoutY="79.0" prefHeight="200.0" prefWidth="200.0" />
-   <Button fx:id="updateExpenseButton" layoutX="429.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleUpdateButton" text="%updateExpenseButton" />
-   <Button fx:id="cancelButton" layoutX="113.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleBackToEventPageExpense" text="%cancelButton" />
-   <Button fx:id="expenseTypeButton" layoutX="235.0" layoutY="319.0" mnemonicParsing="false" onAction="#addExpenseType" text="%addExpenseTypeButton" />
-   <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0" visible="false" />
-   <Button fx:id="deleteExpenseButton" layoutX="239.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleRemoveButton" text="%deleteExpenseButton" />
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.scenes.ExpenseCtrl">
+    <Text fx:id="expenseTitle" layoutX="277.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0"
+          text="%editExpenseTitle"/>
+    <ChoiceBox fx:id="payerChoiceBox" layoutX="227.0" layoutY="91.0" onDragDone="#getPayer" prefWidth="150.0"/>
+    <Label fx:id="whoPaidLabel" layoutX="161.0" layoutY="95.0" text="%whoPaidLabel"/>
+    <Label fx:id="payerWarning" layoutX="226.0" layoutY="113.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%choosePayerWarning"/>
+    <TextField fx:id="expenseDescriptionTextField" layoutX="226.0" layoutY="135.0"/>
+    <Label fx:id="descriptionLabel" layoutX="161.0" layoutY="130.0" text="%descriptionLabel"/>
+    <TextField fx:id="amountTextField" layoutX="226.0" layoutY="175.0" prefHeight="25.0" prefWidth="115.0"/>
+    <ChoiceBox fx:id="currencyChoiceBox" layoutX="349.0" layoutY="175.0" prefHeight="25.0" prefWidth="32.0"/>
+    <Label fx:id="howMuchLabel" layoutX="161.0" layoutY="179.0" text="%howMuchLabel"/>
+    <Label fx:id="amountEmptyWarning" layoutX="226.0" layoutY="195.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%enterAmountWarning"/>
+    <Label fx:id="amountInvalidWarning" layoutX="226.0" layoutY="195.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%enterIntegerWarning"/>
+    <DatePicker fx:id="datePicker" editable="false" layoutX="226.0" layoutY="211.0" prefHeight="25.0"
+                prefWidth="160.0"/>
+    <Label fx:id="dateLabel" layoutX="160.0" layoutY="215.0" text="%dateLabel"/>
+    <Label fx:id="dateWarning" layoutX="226.0" layoutY="231.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%chooseDateWarning"/>
+    <RadioButton fx:id="everyoneRadioButton" layoutX="240.0" layoutY="248.0" mnemonicParsing="false"
+                 onAction="#handleEveryoneSplit" text="%splitEvenlyRadioButton">
+        <toggleGroup>
+            <ToggleGroup fx:id="expenseSplit"/>
+        </toggleGroup>
+    </RadioButton>
+    <RadioButton fx:id="beneficiaryRadioButton" layoutX="240.0" layoutY="273.0" mnemonicParsing="false"
+                 onAction="#handleSomeSplit" text="%splitFewRadioButton" toggleGroup="$expenseSplit"/>
+    <Label fx:id="howToSplitLabel" layoutX="159.0" layoutY="256.0" text="%howToSplitLabel"/>
+    <Label fx:id="beneficiaryWarning" layoutX="226.0" layoutY="283.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%chooseBeneficiariesWarning"/>
+    <ListView fx:id="beneficiaryListView" layoutX="400.0" layoutY="79.0" prefHeight="200.0" prefWidth="200.0"/>
+    <Button fx:id="updateExpenseButton" layoutX="429.0" layoutY="350.0" mnemonicParsing="false"
+            onAction="#handleUpdateButton" text="%updateExpenseButton"/>
+    <Button fx:id="cancelButton" layoutX="113.0" layoutY="350.0" mnemonicParsing="false"
+            onAction="#handleBackToEventPageExpense" text="%cancelButton"/>
+    <Button fx:id="expenseTypeButton" layoutX="235.0" layoutY="319.0" mnemonicParsing="false" onAction="#addExpenseType"
+            text="%addExpenseTypeButton"/>
+    <Button fx:id="deleteExpenseButton" layoutX="239.0" layoutY="350.0" mnemonicParsing="false"
+            onAction="#handleRemoveButton" text="%deleteExpenseButton"/>
+    <ListView fx:id="expenseTypeListView" layoutX="233.0" layoutY="296.0" prefHeight="92.0" prefWidth="200.0"
+              visible="false"/>
+    <Label fx:id="typeWarning" layoutX="233.0" layoutY="303.0" prefHeight="26.0" style="-fx-text-fill: red;"
+           text="%typeWarning"/>
 </AnchorPane>

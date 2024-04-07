@@ -10,18 +10,20 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
 import java.io.File;
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.io.IOException;
+import java.util.*;
 
 public class EventCtrl {
     @Inject
@@ -48,7 +50,9 @@ public class EventCtrl {
     @FXML
     private ComboBox<String> participantComboBox2;
     @FXML
-    private ListView<String> expenseListView;
+    private ScrollPane expenseScrollPane;
+    @FXML
+    public VBox scrollVbox;
     @FXML
     private Button sendInviteButton;
     @FXML
@@ -71,6 +75,8 @@ public class EventCtrl {
     private ToggleGroup toggleExpenseFilter;
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
+
+    List<Expense> shownExpenses;
 
     @FXML
     private TextField eventNameTextField;
@@ -112,30 +118,30 @@ public class EventCtrl {
                 participantComboBox2.hide();
             }});
 
-        expenseListView.setOnKeyPressed(event -> {
-            if(event.getCode().equals(KeyCode.ENTER)){
-
-            }
-        });
-
-        //double click in the listview will open the edit page
-        expenseListView.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) {
-                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
-                if (selectedExpenseString != null) {
-                    openEditExpensePage();
-                }
-            }
-        });
-
-        expenseListView.setOnKeyPressed(event ->{
-            if(event.getCode().equals(KeyCode.ENTER)){
-                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
-                if (selectedExpenseString != null) {
-                    openEditExpensePage();
-                }
-            }
-        });
+//        expenseListView.setOnKeyPressed(event -> {
+//            if(event.getCode().equals(KeyCode.ENTER)){
+//
+//            }
+//        });
+//
+//        //double click in the listview will open the edit page
+//        expenseListView.setOnMouseClicked(event -> {
+//            if (event.getClickCount() == 2) {
+//                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+//                if (selectedExpenseString != null) {
+//                    openEditExpensePage();
+//                }
+//            }
+//        });
+//
+//        expenseListView.setOnKeyPressed(event ->{
+//            if(event.getCode().equals(KeyCode.ENTER)){
+//                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+//                if (selectedExpenseString != null) {
+//                    openEditExpensePage();
+//                }
+//            }
+//        });
 
     }
 
@@ -199,6 +205,7 @@ public class EventCtrl {
                 chosenParticipant = name;
                 if(expenseListFilter != 0) updateExpensesListParticipant();
                 updateExpensesChooseBox(name);
+
             }
         });
 
@@ -215,6 +222,9 @@ public class EventCtrl {
 
         toggleExpense2.setDisable(true);
         toggleExpense3.setDisable(true);
+
+        shownExpenses = event.getExpenses();
+        updateExpensesScrollPane();
     }
 
 //    @FXML
@@ -248,21 +258,49 @@ public class EventCtrl {
         toggleExpense3.setDisable(false);
     }
 
+    public void updateExpensesScrollPane() {
+        scrollVbox.getChildren().clear();
+        event = server.getEvent(mainCtrl.getEventCode());
+        if (event == null || event.getExpenses() == null) return;
+
+        for (Expense e : shownExpenses) {
+            addExpenseToScrollpane(e);
+        }
+    }
+
+    public void addExpenseToScrollpane(Expense expense) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/ExpenseElement.fxml"), bundle);
+        Parent debtElementRoot;
+
+        try {
+            debtElementRoot = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        ExpenseElementCtrl controller = loader.getController();
+        controller.setExpense(expense);
+        controller.setEventCtrl(this);
+        controller.setServer(server);
+        controller.setMainCtrl(mainCtrl);
+        controller.refresh(bundle);
+        scrollVbox.getChildren().add(debtElementRoot);
+    }
     private void updateExpensesListParticipant() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         List<Expense> participantExpenses;
 
         if(expenseListFilter == 1) {
-            participantExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
+            shownExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
         } else {
-            participantExpenses = event.getExpensesFromParticipant(chosenParticipant);
+            shownExpenses = event.getExpensesFromParticipant(chosenParticipant);
         }
-
+        updateExpensesScrollPane();
         int participantsSize = event.getParticipants().size();
         boolean all;
 
         // Assuming Expense class has a method to get expense details as a string
-        for (Expense expense : participantExpenses) {
+        for (Expense expense : shownExpenses) {
             if (participantsSize == expense.getBeneficiaries().size()) {
                 all = true;
             } else {
@@ -287,7 +325,7 @@ public class EventCtrl {
             expenses.add(expense.listExpense(all, bundle));
         }
 
-        expenseListView.setItems(expenses);
+//        expenseListView.setItems(expenses);
     }
 
     private void updateExpensesListAll() {
@@ -296,7 +334,7 @@ public class EventCtrl {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
             expenses.add(expense.listExpense(isAll, bundle));
         }
-        expenseListView.setItems(expenses);
+//        expenseListView.setItems(expenses);
     }
 
 
@@ -390,11 +428,7 @@ public class EventCtrl {
         editName.setVisible(true);
     }
 
-    private void openEditExpensePage() {
-        int selectedIndex = expenseListView.getSelectionModel().getSelectedIndex();
-        if (selectedIndex >= 0 && selectedIndex < event.getExpenses().size()) {
-            Expense selectedExpense = event.getExpenses().get(selectedIndex);
-
+    public void openEditExpensePage(Expense selectedExpense) {
             ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
 
             expenseCtrl.setEvent(event);
@@ -402,7 +436,7 @@ public class EventCtrl {
             expenseCtrl.setOrigin("Event");
             expenseCtrl.expense = selectedExpense;
             mainCtrl.showEditExpenseScreen();
-        }
+
     }
 
     public void handleOpenStatistics(){

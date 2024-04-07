@@ -61,6 +61,7 @@ public class PieChartCtrl {
         for (Expense expense : expenses) {
             String category = expense.getCategory() == null ? bundle.getString("other") : expense.getCategory();
             double amount = expense.getEuroCents();
+            if (expense.isTransfer()) continue;
             categoryTotalMap.put(category, categoryTotalMap.getOrDefault(category, 0.0) + amount);
         }
         return categoryTotalMap;

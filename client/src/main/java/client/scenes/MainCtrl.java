@@ -221,6 +221,7 @@ private Scene pieChartScreen;
         allScenes.add(eventScreen);
         allScenes.add(openDebtsScreen);
         allScenes.add(addExpenseScreen);
+        allScenes.add(editExpenseScreen);
         allScenes.add(userSettingsScreen);
         allScenes.add(adminScreen);
         allScenes.add(adminPasswordScreen);
@@ -315,7 +316,7 @@ private Scene pieChartScreen;
 
     public static String readConfigValue(String key) {
         String value = null;
-        try (BufferedReader br = new BufferedReader(new FileReader("config.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("client/config.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.startsWith(key + "=")) {

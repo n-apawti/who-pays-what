@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="client.scenes.ContactDetailsCtrl" prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ContactDetailsCtrl">
     <children>
         <TextField fx:id="nameTextField" layoutX="163.0" layoutY="50.0" prefHeight="26.0" prefWidth="200.0" promptText="%namePrompt" />
-        <Label fx:id="nameWarning" layoutX="163.0" layoutY="70.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%nameWarning" />
+        <Label fx:id="nameWarning" layoutX="163.0" layoutY="70.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%nameWarning" />
         <TextField fx:id="emailTextField" layoutX="163.0" layoutY="100.0" prefHeight="26.0" prefWidth="200.0" promptText="%emailPrompt" />
-        <Label fx:id="emailWarning" layoutX="163.0" layoutY="120.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%emailWarning" />
+        <Label fx:id="emailWarning" layoutX="163.0" layoutY="120.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%emailWarning" />
         <TextField fx:id="ibanTextField" layoutX="163.0" layoutY="150.0" prefHeight="26.0" prefWidth="200.0" promptText="%ibanPrompt" />
-        <Label fx:id="ibanWarning" layoutX="163.0" layoutY="170.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%ibanWarning" />
+        <Label fx:id="ibanWarning" layoutX="163.0" layoutY="170.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%ibanWarning" />
         <TextField fx:id="bicTextField" layoutX="163.0" layoutY="200.0" prefHeight="26.0" prefWidth="200.0" promptText="%bicPrompt" />
-        <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0"  style="-fx-text-fill: red;" text="%bicWarning" />
+        <Label fx:id="bicWarning" layoutX="163.0" layoutY="220.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%bicWarning" />
         <Button fx:id="okButton" layoutX="163.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleOkButton" prefHeight="32.0" prefWidth="79.0" text="%okButton" />
         <Button fx:id="abortButton" layoutX="300.0" layoutY="250.0" mnemonicParsing="false" onAction="#handleAbortButton" prefHeight="32.0" prefWidth="79.0" text="%abortButton" />
+      <Button fx:id="deleteButton" layoutX="253.0" layoutY="349.0" mnemonicParsing="false" onAction="#deleteParticipant" text="%deleteButton" />
     </children>
 </AnchorPane>

@@ -1,105 +1,160 @@
-//package commons.finance;
-//
-//import commons.Participant;
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.Test;
-//
-//import java.time.LocalDate;
-//import java.util.ArrayList;
-//import java.util.List;
-//
-//import static org.junit.jupiter.api.Assertions.*;
-//
-//class ExpenseTest {
-//
-//    Participant participant1;
-//    Money money1;
-//    Expense expense1;
-//    List<Participant> beneficiaries = new ArrayList<>();
-//    @BeforeEach
-//    void setUp() {
-//        participant1 = new Participant("Luca", "tompea@gmail.com", "RO123456789", "INGB123456789");
-//        money1 = new Money(100, CurrencyEnum.EUR);
-//        beneficiaries.add(participant1);
-//        expense1 = new Expense(money1, participant1, LocalDate.now(), beneficiaries);
-//    }
-//    @Test
-//    void getMoney() {
-//        assertEquals(money1, expense1.getMoney());
-//    }
-//
-//    @Test
-//    void setMoney() {
-//        Money money2 = new Money(200, CurrencyEnum.EUR);
-//        expense1.setMoney(money2);
-//        assertEquals(money2, expense1.getMoney());
-//    }
-//
-//    @Test
-//    void getPayer() {
-//        assertEquals(participant1, expense1.getPayer());
-//    }
-//
-//    @Test
-//    void setPayer() {
-//        Participant participant2 = new Participant("Andrei", "andrei@gmail.com", "RO987654321", "INGB987654321");
-//        expense1.setPayer(participant2);
-//        assertEquals(participant2, expense1.getPayer());
-//    }
-//
-//    @Test
-//    void getDate() {
-//        assertEquals(LocalDate.now(), expense1.getDate());
-//    }
-//
-//    @Test
-//    void setDate() {
-//        LocalDate date = LocalDate.of(2021, 12, 12);
-//        expense1.setDate(date);
-//        assertEquals(date, expense1.getDate());
-//    }
-//
-//    @Test
-//    void getBeneficiaries() {
-//        assertEquals(participant1, expense1.getBeneficiaries().getFirst());
-//    }
-//
-//    @Test
-//    void setBeneficiaries() {
-//        List<Participant> beneficiaries = new ArrayList<>();
-//        Participant participant2 = new Participant("Andrei", "andrei@gmail.com", "RO987654321", "INGB987654321");
-//        beneficiaries.add(participant2);
-//        expense1.setBeneficiaries(beneficiaries);
-//        assertEquals(participant2, expense1.getBeneficiaries().getFirst());
-//    }
-//
-//    @Test
-//    void testEquals() {
-//        Expense expense2 = new Expense(money1, participant1, LocalDate.now(), expense1.getBeneficiaries());
-//        assertEquals(expense1, expense2);
-//    }
-//
-//    @Test
-//    void testNotEquals() {
-//        Participant participant2 = new Participant("viggo", "viggo@gmail.com", "NL99BANK0123456789", "ABNANL2A");
-//        Expense expense2 = new Expense(new Money(200, CurrencyEnum.DOLLAR),
-//                participant2, LocalDate.now().plusDays(3), expense1.getBeneficiaries());
-//        assertNotEquals(expense1, expense2);
-//    }
-//
-//    @Test
-//    void testHashCode() {
-//        Expense expense2 = new Expense(money1, participant1, LocalDate.now(), expense1.getBeneficiaries());
-//        assertEquals(expense2.hashCode(), expense1.hashCode());
-//    }
-//
-//    @Test
-//    void testToString() {
-//        Expense expense = new Expense(money1, participant1,
-//                LocalDate.of(2021, 12, 12), beneficiaries);
-//        assertEquals("Expenses{beneficiaries=[Participant{name='Luca', email='tompea@gmail.com'," +
-//                " iban='RO123456789', bic='INGB123456789'}], money=€100.0, " +
-//                "payer=Participant{name='Luca', email='tompea@gmail.com', iban='RO123456789', " +
-//                "bic='INGB123456789'}, date=2021-12-12}", expense.toString());
-//    }
-//}
+package commons.finance;
+
+import commons.Participant;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ExpenseTest {
+    // valid participants
+    Participant p1 = new Participant("John Doe","johndoe@example.com","NL91ABNA0417164300","ABNANL2A",new HashMap<Long, Double>());
+    Participant p2 = new Participant("Alice","alice@gmail.com",null,null,new HashMap<Long, Double>());
+    Participant p3 = new Participant("Bob", "bob@example.com", "DE89370400440532013000", null, new HashMap<Long, Double>());
+    //invalid participant
+    Participant p4 = new Participant("","bob@example.com","DE89370400440532013000",null,new HashMap<Long, Double>());
+    //list of beneficiaries (valid, invalid)
+    List<Participant> b1 = List.of(p2,p3);
+    List<Participant> b2 = List.of(p2,p4);
+
+    //valid expenses at start
+    Expense e1 = new Expense(2000, p1, LocalDate.of(2020, 12, 12), b1, "Party", "Drinks");
+    Expense e2 = new Expense(1550, p2, LocalDate.of(2020, 1, 12), b2, "Holiday", "Travel");
+
+    @Test
+    void isValidExpense() {
+        assertTrue(e1.isValidExpense());
+        e1.setEuroCents(-2);
+        assertFalse(e1.isValidExpense());
+    }
+
+    @Test
+    void isValidMoney() {
+        assertTrue(e1.isValidMoney(e1.getEuroCents()));
+        e1.setEuroCents(-2000);
+        assertFalse(e1.isValidMoney(e1.getEuroCents()));
+    }
+
+    @Test
+    void isValidPayer() {
+        assertTrue(p1.isValidParticipant());
+        assertTrue(p2.isValidParticipant());
+        assertTrue(p3.isValidParticipant());
+        assertFalse(p4.isValidParticipant());
+    }
+
+    @Test
+    void isValidDate() {
+        assertTrue(e1.isValidDate());
+        e1.setDate(null);
+        assertFalse(e1.isValidDate());
+    }
+
+    @Test
+    void isValidBeneficiaries() {
+        assertTrue(e1.isValidBeneficiaries());
+        e1.setBeneficiaries(b2);
+        assertFalse(e1.isValidBeneficiaries());
+    }
+
+    @Test
+    void getEuroCents() {
+        assertEquals(e1.getEuroCents(), 2000);
+        assertNotEquals(e2.getEuroCents(), 0);
+    }
+
+    @Test
+    void setEuroCents() {
+        e1.setEuroCents(0);
+        assertEquals(e1.getEuroCents(),0);
+    }
+
+    @Test
+    void getPayer() {
+        assertNotEquals(e1.getPayer(), e2.getPayer());
+        assertEquals(e1.getPayer(), p1);
+    }
+
+    @Test
+    void setPayer() {
+        e1.setPayer(p2);
+        e1.setPayer(p4);
+        assertEquals(e1.getPayer(), p4);
+    }
+
+    @Test
+    void getDate() {
+        assertEquals(e1.getDate(), LocalDate.of(2020,12,12));
+    }
+
+    @Test
+    void setDate() {
+        e1.setDate(LocalDate.of(2000,2,23));
+        assertEquals(e1.getDate(), LocalDate.of(2000,2,23));
+    }
+
+    @Test
+    void getBeneficiaries() {
+        assertNotEquals(e1.getBeneficiaries(), e2.getBeneficiaries());
+        assertEquals(e1.getBeneficiaries(), List.of(p2,p3));
+    }
+
+    @Test
+    void setBeneficiaries() {
+        e1.setBeneficiaries(null);
+        assertEquals(e1.getBeneficiaries(), null);
+        e1.setBeneficiaries(List.of(p4));
+        assertEquals(e1.getBeneficiaries(),List.of(p4));
+    }
+
+    @Test
+    void getDescription() {
+        assertNotEquals(e1.getDescription(), e2.getDescription());
+        assertEquals(e1.getDescription(), "Party");
+        assertEquals(e2.getDescription(), "Holiday");
+    }
+
+    @Test
+    void setDescription() {
+        e1.setDescription(null);
+        assertEquals(e1.getDescription(), null);
+        e2.setDescription("-");
+        assertEquals(e2.getDescription(), "-");
+    }
+
+    @Test
+    void testEquals() {
+        assertFalse(e1==e2);
+        e1=e2;
+        assertEquals(e1,e2);
+    }
+
+    @Test
+    void testHashCode() {
+        assertNotEquals(e1.hashCode(), e2.hashCode());
+        //assign exact same values
+        Expense e3 = new Expense(2000, p1, LocalDate.of(2020, 12, 12), b1, "Party");
+        assertEquals(e1.hashCode(), e3.hashCode());
+    }
+
+    @Test
+    void testToString() {
+        assertNotEquals(e1.toString(), null);
+    }
+
+    @Test
+    void getCategory() {
+        assertEquals(e1.getCategory(), "Drinks");
+        assertNotEquals(e2.getCategory(), e1.getCategory());
+    }
+
+    @Test
+    void setCategory() {
+        e1.setCategory("Travel");
+        assertEquals(e1.getCategory(), e2.getCategory());
+    }
+}
