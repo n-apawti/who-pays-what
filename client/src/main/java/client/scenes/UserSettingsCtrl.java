@@ -217,7 +217,7 @@ public class UserSettingsCtrl {
         String eventCode4 = config.getEventCodes().get(3);
         String eventCode5 = config.getEventCodes().get(4);
         String eventCode6 = config.getEventCodes().get(5);
-        File appConfig = new File("config.txt");
+        File appConfig = new File("client/config.txt");
 
         try (FileOutputStream outputStream = new FileOutputStream(appConfig);
              Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {
