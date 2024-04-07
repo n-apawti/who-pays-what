@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
+import static client.scenes.MainCtrl.writeToConfig;
+
 public class StartScreenCtrl {
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
@@ -80,10 +82,6 @@ public class StartScreenCtrl {
             if(event != null) recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
-
-        createWarning.setVisible(false);
-        joinEmptyWarning.setVisible(false);
-        joinInvalidWarning.setVisible(false);
 
         createTextField.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -161,6 +159,9 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+        validCredentials.setVisible(false);
+        invalidCredentials.setVisible(false);
+
 
         createTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
             if (event.isControlDown() && event.getCode() == KeyCode.R) {
@@ -315,35 +316,11 @@ public class StartScreenCtrl {
     }
 
     public void writeConfigEvents(Event event){
-        String language = config.getLanguage();
-        String currency = config.getCurrency();
-        String colorScheme = config.getColorScheme();
-        String serverUrl = config.getServer();
-        String eventCode1 = config.getEventCodes().get(0);
-        String eventCode2 = config.getEventCodes().get(1);
-        String eventCode3 = config.getEventCodes().get(2);
-        String eventCode4 = config.getEventCodes().get(3);
-        String eventCode5 = config.getEventCodes().get(4);
-        String eventCode6 = config.getEventCodes().get(5);
-
-
-        Properties prop = new Properties();
-        try{
-            Writer writer = new OutputStreamWriter(new FileOutputStream("client/config.txt"), "UTF-8");
-            prop.setProperty("Language", language);
-            prop.setProperty("Currency", currency);
-            prop.setProperty("ColorScheme", colorScheme);
-            prop.setProperty("splitty.server.url", serverUrl);
-            prop.setProperty("EventCode2", eventCode1);
-            prop.setProperty("EventCode3", eventCode2);
-            prop.setProperty("EventCode4", eventCode3);
-            prop.setProperty("EventCode5", eventCode4);
-            prop.setProperty("EventCode6", eventCode5);
-            prop.setProperty("EventCode1", eventCode6);
-            prop.setProperty("EventCode1", event.getInviteCode());
-            prop.store(writer, null);
-        } catch (Exception e) {
-            e.printStackTrace();
+        String eventCode;
+        for(int i = 0; i<6; i++) {
+            eventCode = config.getEventCodes().get(i);
+            writeToConfig("EventCode" + (i+1), eventCode);
+            if(eventCode == null)break;
         }
     }
 

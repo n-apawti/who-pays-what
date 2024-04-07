@@ -29,12 +29,10 @@ import org.simplejavamail.email.EmailBuilder;
 import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class MainCtrl {
@@ -69,6 +67,7 @@ public class MainCtrl {
     List<Scene> allScenes = new ArrayList<>();
     protected boolean isValidEmailCredentials;
     private Scene pieChartScreen;
+
     public String getEventCode() {
         return eventCode;
     }
@@ -149,12 +148,13 @@ public class MainCtrl {
     }
 
 
-    public void showPieChartScreen(){
+    public void showPieChartScreen() {
         primaryStage.setTitle("Statistics");
         primaryStage.setScene(pieChartScreen);
         pieChartCtrl.refresh();
         primaryStage.show();
     }
+
     public ContactDetailsCtrl getContactDetailsCtrl() {
         return contactDetailsCtrl;
     }
@@ -163,6 +163,7 @@ public class MainCtrl {
     public ExpenseCtrl getAddExpenseCtrl() {
         return addExpenseCtrl;
     }
+
     public ExpenseCtrl getEditExpenseCtrl() {
         return editExpenseCtrl;
     }
@@ -247,7 +248,7 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    public void addShortcuts(){
+    public void addShortcuts() {
         // overview Shortcuts, the texfield related are in the refresh methode since its private
         startScreen.getAccelerators().put(
                 KeyCombination.keyCombination("esc"),
@@ -348,6 +349,34 @@ public class MainCtrl {
 //      startScreenCtrl.refresh();
     }
 
+    public static void writeToConfig(String attribute, String newValue) {
+        try {
+            File file = new File("client/config.txt");
+            BufferedReader reader = new BufferedReader(new FileReader(file));
+            String line;
+            StringBuilder content = new StringBuilder();
+            while ((line = reader.readLine()) != null) {
+                // Check if the line corresponds to any attribute that needs to be updated
+                boolean updated = false;
+                if (line.startsWith(attribute + "=")) {
+                    // Change the value of the attribute
+                    line = attribute + "=" + newValue;
+                }
+                content.append(line).append("\n");
+            }
+            reader.close();
+
+            // Write the modified contents back to the file
+            BufferedWriter writer = new BufferedWriter(new FileWriter(file));
+            writer.write(content.toString());
+            writer.close();
+
+            System.out.println("Config file updated successfully.");
+        } catch (IOException e) {
+            System.err.println("Error occurred while updating config file: " + e.getMessage());
+        }
+    }
+
 
 //    /**
 //     * Method to show the add
@@ -358,100 +387,100 @@ public class MainCtrl {
 //        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
 //    }
 
-    public void updateLanguage(ResourceBundle resourceBundle) {
-        resources = resourceBundle;
-        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
-        contactDetailsCtrl.updateLanguage(resources);
+        public void updateLanguage (ResourceBundle resourceBundle){
+            resources = resourceBundle;
+            ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+            contactDetailsCtrl.updateLanguage(resources);
 
-        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
-        expenseCtrl.updateLanguage(resources);
+            ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+            expenseCtrl.updateLanguage(resources);
 
-        AdminCtrl adminCtrl = getAdminCtrl();
-        adminCtrl.updateLanguage(resources);
+            AdminCtrl adminCtrl = getAdminCtrl();
+            adminCtrl.updateLanguage(resources);
 
-        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
-        startScreenCtrl.updateLanguage(resources);
+            StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+            startScreenCtrl.updateLanguage(resources);
 
-        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
-        adminPasswordCtrl.updateLanguage(resources);
+            AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+            adminPasswordCtrl.updateLanguage(resources);
 
-        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
-        openDebtsCtrl.updateLanguage(resources);
+            OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+            openDebtsCtrl.updateLanguage(resources);
 
-        InviteCtrl inviteCtrl = getInviteCtrl();
-        inviteCtrl.updateLanguage(resources);
+            InviteCtrl inviteCtrl = getInviteCtrl();
+            inviteCtrl.updateLanguage(resources);
 
-        EventCtrl eventCtrl = getEventCtrl();
-        eventCtrl.updateLanguage(resources);
+            EventCtrl eventCtrl = getEventCtrl();
+            eventCtrl.updateLanguage(resources);
 
-        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
-        userSettingsCtrl.updateLanguage(resources);
-    }
-
-    private static boolean testEmailCredentials() {
-        Email email = EmailBuilder.startingBlank()
-                .from("OOPP-Team-60", "ooppteam60@gmail.com")
-                .to("", "exemplary@gmail.com")
-                .withSubject("")
-                .withPlainText("")
-                .buildEmail();
-
-        String host = readConfigValue("Host");
-        String portString = readConfigValue("Port");
-        int port;
-        try{
-            port = Integer.parseInt(portString);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid port number. Please enter a valid port.");
-            return false;
+            UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+            userSettingsCtrl.updateLanguage(resources);
         }
-        String username = readConfigValue("FromEmail");
-        String password = readConfigValue("EmailPassword");
 
-        Mailer mailer = MailerBuilder
-                .withSMTPServer(host, port, username, password)
-                .withTransportStrategy(TransportStrategy.SMTP_TLS)
-                .buildMailer();
+        private static boolean testEmailCredentials () {
+            Email email = EmailBuilder.startingBlank()
+                    .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                    .to("", "exemplary@gmail.com")
+                    .withSubject("")
+                    .withPlainText("")
+                    .buildEmail();
 
-        // Send the email
-        try {
-            mailer.sendMail(email);
-            return true;
-        } catch (MailInvalidAddressException e){
-            return false;
+            String host = readConfigValue("Host");
+            String portString = readConfigValue("Port");
+            int port;
+            try {
+                port = Integer.parseInt(portString);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid port number. Please enter a valid port.");
+                return false;
+            }
+            String username = readConfigValue("FromEmail");
+            String password = readConfigValue("EmailPassword");
+
+            Mailer mailer = MailerBuilder
+                    .withSMTPServer(host, port, username, password)
+                    .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                    .buildMailer();
+
+            // Send the email
+            try {
+                mailer.sendMail(email);
+                return true;
+            } catch (MailInvalidAddressException e) {
+                return false;
+            }
+        }
+
+        private UserSettingsCtrl getUserSettingsCtrl () {
+            return userSettingsCtrl;
+        }
+
+        private EventCtrl getEventCtrl () {
+            return eventCtrl;
+        }
+
+        private InviteCtrl getInviteCtrl () {
+            return inviteCtrl;
+        }
+
+        private OpenDebtsCtrl getOpenDebtsCtrl () {
+            return openDebtsCtrl;
+        }
+
+        private AdminPasswordCtrl getAdminPasswordCtrl () {
+            return adminPasswordCtrl;
+        }
+
+        private StartScreenCtrl getStartScreenCtrl () {
+            return startScreenCtrl;
+        }
+
+        private AdminCtrl getAdminCtrl () {
+            return adminCtrl;
+        }
+
+        public void changeStyleSheet (String styleSheet){
+            allScenes.forEach(x -> x.getStylesheets().clear());
+            allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
         }
     }
-
-    private UserSettingsCtrl getUserSettingsCtrl() {
-        return userSettingsCtrl;
-    }
-
-    private EventCtrl getEventCtrl() {
-        return eventCtrl;
-    }
-
-    private InviteCtrl getInviteCtrl() {
-        return inviteCtrl;
-    }
-
-    private OpenDebtsCtrl getOpenDebtsCtrl() {
-        return openDebtsCtrl;
-    }
-
-    private AdminPasswordCtrl getAdminPasswordCtrl() {
-        return adminPasswordCtrl;
-    }
-
-    private StartScreenCtrl getStartScreenCtrl() {
-        return startScreenCtrl;
-    }
-
-    private AdminCtrl getAdminCtrl() {
-        return adminCtrl;
-    }
-
-    public void changeStyleSheet(String styleSheet) {
-        allScenes.forEach(x -> x.getStylesheets().clear());
-        allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
-    }
-}
