@@ -30,10 +30,6 @@ public class InviteCtrl {
     public Label sentSuccessful;
     @FXML
     public Label emailWarning;
-    @FXML
-    public Label validCredentials;
-    @FXML
-    public Label invalidCredentials;
 
     @Inject
     public InviteCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -73,11 +69,13 @@ public class InviteCtrl {
 
     public void refresh() {
         emailTo.setText("");
-        validCredentials.setVisible(false);
-        invalidCredentials.setVisible(false);
         sentSuccessful.setVisible(false);
         emailWarning.setVisible(false);
         inviteLabel.setText(mainCtrl.getEventCode());
+        if(!mainCtrl.isValidEmailCredentials){
+            sendInvitesButton.setDisable(true);
+            sendInvitesButton.setStyle("-fx-opacity: 0.5;");
+        }
     }
 
 
@@ -135,41 +133,5 @@ public class InviteCtrl {
             emailWarning.setVisible(true);
         }
 
-    }
-
-    public void handleETestCredentials(ActionEvent actionEvent) {
-        Email email = EmailBuilder.startingBlank()
-                .from("OOPP-Team-60", "ooppteam60@gmail.com")
-                .to("", "exemplary@gmail.com")
-                .withSubject("")
-                .withPlainText("")
-                .buildEmail();
-
-        String host = readConfigValue("Host");
-        String portString = readConfigValue("Port");
-        int port;
-        try{
-            port = Integer.parseInt(portString);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid port number. Please enter a valid port.");
-            return;
-        }
-        String username = readConfigValue("FromEmail");
-        String password = readConfigValue("EmailPassword");
-
-        Mailer mailer = MailerBuilder
-                .withSMTPServer(host, port, username, password)
-                .withTransportStrategy(TransportStrategy.SMTP_TLS)
-                .buildMailer();
-
-        // Send the email
-        try {
-            mailer.sendMail(email);
-            validCredentials.setVisible(true);
-            invalidCredentials.setVisible(false);
-        } catch (MailInvalidAddressException e){
-            validCredentials.setVisible(false);
-            invalidCredentials.setVisible(true);
-        }
     }
 }

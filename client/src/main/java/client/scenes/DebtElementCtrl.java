@@ -39,6 +39,8 @@ public class DebtElementCtrl {
     public Label sentSuccessful;
     @FXML
     public Label sentFailed;
+    @FXML
+    public Label invalidEmailWarning;
 //    @Inject
 //    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
 //        this.server = server;
@@ -82,6 +84,7 @@ public class DebtElementCtrl {
     public void initialize(){
         sentFailed.setVisible(false);
         sentSuccessful.setVisible(false);
+        invalidEmailWarning.setVisible(false);
     }
     ResourceBundle currentBundle;
     public void DebtElementCtrl(){
@@ -139,6 +142,14 @@ public class DebtElementCtrl {
             extraTextLabel.setText(sb.toString());
             expandButton.setText(fromUnicode(0x25B8));
 
+
+            if(!Participant.isValidEmail(participant1.getEmail())){
+                inviteToPay.setDisable(true);
+                inviteToPay.setStyle("-fx-opacity: 0.5;");
+                invalidEmailWarning.setVisible(true);
+            } else{
+                invalidEmailWarning.setVisible(false);
+            }
     }
 
     @FXML

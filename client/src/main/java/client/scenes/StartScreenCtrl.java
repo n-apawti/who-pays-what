@@ -30,8 +30,6 @@ import java.util.List;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
-import static com.google.inject.Guice.createInjector;
-
 public class StartScreenCtrl {
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
@@ -39,7 +37,10 @@ public class StartScreenCtrl {
         this.mainCtrl = mainCtrl;
         this.config = config;
     }
-
+    @FXML
+    public Label validCredentials;
+    @FXML
+    public Label invalidCredentials;
     private final ServerUtils server;
     private ServerConfig config;
     private final MainCtrl mainCtrl;
@@ -71,7 +72,6 @@ public class StartScreenCtrl {
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
-
         List<String> recentEvents = new ArrayList<>();
 
         // the recent events are not user specific, so we need to improve this
@@ -97,6 +97,8 @@ public class StartScreenCtrl {
             }
         });
 
+        invalidCredentials.setVisible(false);
+        validCredentials.setVisible(false);
 
 
         recentEventsListView.setOnKeyPressed(event -> {
@@ -345,4 +347,13 @@ public class StartScreenCtrl {
         }
     }
 
+    public void handleETestCredentials(ActionEvent actionEvent) {
+        if(mainCtrl.isValidEmailCredentials){
+            validCredentials.setVisible(true);
+            invalidCredentials.setVisible(false);
+        } else{
+            validCredentials.setVisible(false);
+            invalidCredentials.setVisible(true);
+        }
+    }
 }

@@ -15,12 +15,19 @@
  */
 package client.scenes;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import org.simplejavamail.api.email.Email;
+import org.simplejavamail.api.mailer.Mailer;
+import org.simplejavamail.api.mailer.config.TransportStrategy;
+import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.mailer.MailInvalidAddressException;
+import org.simplejavamail.mailer.MailerBuilder;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -60,8 +67,8 @@ public class MainCtrl {
     private Scene contactDetailsScreen;
     private Scene inviteScreen;
     List<Scene> allScenes = new ArrayList<>();
-
-private Scene pieChartScreen;
+    protected boolean isValidEmailCredentials;
+    private Scene pieChartScreen;
     public String getEventCode() {
         return eventCode;
     }
@@ -234,6 +241,7 @@ private Scene pieChartScreen;
         allScenes.forEach(x -> x.getStylesheets().add(url));
         addShortcuts();
 
+        isValidEmailCredentials = testEmailCredentials();
 
         showOverview();
         primaryStage.show();
@@ -378,6 +386,40 @@ private Scene pieChartScreen;
 
         UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
         userSettingsCtrl.updateLanguage(resources);
+    }
+
+    private static boolean testEmailCredentials() {
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to("", "exemplary@gmail.com")
+                .withSubject("")
+                .withPlainText("")
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try{
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return false;
+        }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
+
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
+
+        // Send the email
+        try {
+            mailer.sendMail(email);
+            return true;
+        } catch (MailInvalidAddressException e){
+            return false;
+        }
     }
 
     private UserSettingsCtrl getUserSettingsCtrl() {
