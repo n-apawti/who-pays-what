@@ -15,6 +15,7 @@
  */
 package client.scenes;
 
+import commons.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -348,6 +349,16 @@ public class MainCtrl {
         primaryStage.setScene(startScreen);
 //      startScreenCtrl.refresh();
     }
+    public static void writeConfigEvents(Event event){
+        String eventCode;
+        String temp = event.getInviteCode();
+        for(int i = 2; i<7; i++) {
+            eventCode = readConfigValue("EventCode" + i);
+            if(temp == null)break;
+            writeToConfig("EventCode" + i, temp);
+            temp = eventCode;
+        }
+    }
 
     public static void writeToConfig(String attribute, String newValue) {
         try {
@@ -376,7 +387,6 @@ public class MainCtrl {
             System.err.println("Error occurred while updating config file: " + e.getMessage());
         }
     }
-
 
 //    /**
 //     * Method to show the add

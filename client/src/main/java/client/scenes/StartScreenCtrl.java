@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
+import static client.scenes.MainCtrl.writeConfigEvents;
 import static client.scenes.MainCtrl.writeToConfig;
 
 public class StartScreenCtrl {
@@ -313,15 +314,6 @@ public class StartScreenCtrl {
     }
 
     public void setEventName(String eventName) {
-    }
-
-    public void writeConfigEvents(Event event){
-        String eventCode;
-        for(int i = 0; i<6; i++) {
-            eventCode = config.getEventCodes().get(i);
-            writeToConfig("EventCode" + (i+1), eventCode);
-            if(eventCode == null)break;
-        }
     }
 
     public void handleETestCredentials(ActionEvent actionEvent) {

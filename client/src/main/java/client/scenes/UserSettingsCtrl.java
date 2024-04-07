@@ -201,39 +201,6 @@ public class UserSettingsCtrl {
        mainCtrl.showStartScreen();
     }
 
-    /**
-     * Writer for a config file
-     */
-    public void writeConfig() {
-        String tempoUrl = config.getServer();
-        String eventCode1 = config.getEventCodes().get(0);
-        String eventCode2 = config.getEventCodes().get(1);
-        String eventCode3 = config.getEventCodes().get(2);
-        String eventCode4 = config.getEventCodes().get(3);
-        String eventCode5 = config.getEventCodes().get(4);
-        String eventCode6 = config.getEventCodes().get(5);
-        File appConfig = new File("config.txt");
-
-        try (FileOutputStream outputStream = new FileOutputStream(appConfig);
-             Writer writer = new OutputStreamWriter(outputStream, "UTF-8")) {
-            Properties prop = new Properties();
-            prop.setProperty("Language", language);
-            prop.setProperty("Currency", currency);
-            prop.setProperty("ColorScheme", colorScheme);
-            prop.setProperty("splitty.server.url",tempoUrl);
-            prop.setProperty("EventCode1", eventCode1);
-            prop.setProperty("EventCode2", eventCode2);
-            prop.setProperty("EventCode3", eventCode3);
-            prop.setProperty("EventCode4", eventCode4);
-            prop.setProperty("EventCode5", eventCode5);
-            prop.setProperty("EventCode6", eventCode6);
-
-            prop.store(writer, null);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-    }
-
     public void connectUrl(){
         if(config.serverExist(serverUrlText.getText())){
             noConnectionText.setVisible(false);

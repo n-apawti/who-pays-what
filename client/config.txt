@@ -1,7 +1,13 @@
-#Mon Apr 01 10:02:14 CEST 2024
+#Sun Apr 07 09:28:55 CEST 2024
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 Language=English
+EventCode1=null
+EventCode2=null
+EventCode3=null
+EventCode4=null
+EventCode5=null
+EventCode6=null
 Host=smtp.gmail.com
 Port=587
 FromEmail=ooppteam60@gmail.com
