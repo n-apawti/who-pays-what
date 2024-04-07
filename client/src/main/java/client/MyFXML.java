@@ -67,7 +67,7 @@ public class MyFXML {
     public String getLanguage() {
         String language = "en";
         Properties properties = new Properties();
-        try (FileInputStream inputStream = new FileInputStream("config.txt")) {
+        try (FileInputStream inputStream = new FileInputStream("client/config.txt")) {
             properties.load(inputStream);
             language = properties.getProperty("Language");
         } catch (IOException e) {

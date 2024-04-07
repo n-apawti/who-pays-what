@@ -29,6 +29,8 @@ import static java.util.List.*;
 
 public class ExpenseCtrl {
 
+    @FXML
+    public Label typeWarning;
 
     @Inject
     public ExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -143,7 +145,21 @@ public class ExpenseCtrl {
         amountInvalidWarning.setVisible(false);
         dateWarning.setVisible(false);
         beneficiaryWarning.setVisible(false);
-//
+        typeWarning.setVisible(false);
+
+        datePicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+
+                // Disable future dates
+                if (date.isAfter(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #ffc0cb;"); // Optionally, change the style of disabled dates
+                }
+            }
+        });
+
         payerChoiceBox.setOnKeyPressed((event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 payerChoiceBox.show();
@@ -287,7 +303,7 @@ public class ExpenseCtrl {
             amountInvalidWarning.setVisible(false);
         } else {
             try {
-                int num = Integer.parseInt(amountString);
+                double num = Double.parseDouble(amountString);
                 if(num <= 0) throw new NumberFormatException();
                 else return true;
             } catch (Exception e) {
@@ -351,7 +367,8 @@ public class ExpenseCtrl {
                 & isValidAmount(amountString)
                 & isValidDate(expenseDate)
                 & isValidSplitType()
-                & isValidBeneficiarySplit()) {
+                & isValidBeneficiarySplit()
+                & isValidType(expenseType)) {
 
             List<Participant> selectedBeneficiariesList = new ArrayList<>();
 
@@ -416,6 +433,15 @@ public class ExpenseCtrl {
         }
 //        Expense expense = new Expense(money, payerParticipant, expenseDate, participantsList);
 //        System.out.println(expense.toString());
+    }
+
+    private boolean isValidType(String type) {
+        if(type == null) {
+            typeWarning.setVisible(true);
+            return false;
+        }
+        typeWarning.setVisible(false);
+        return true;
     }
 
     @FXML

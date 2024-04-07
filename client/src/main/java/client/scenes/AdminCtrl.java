@@ -85,6 +85,10 @@ public class AdminCtrl implements Initializable {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         deleteWarning.setVisible(false);
         deleteSuccessful.setVisible(false);
+        String lang = mainCtrl.readConfigValue("Language");
+        if(!lang.equals("English")){
+            table.setPlaceholder(new Label(""));
+        }
     }
     public void updateLanguage(ResourceBundle rb) {
         bundle = rb;

@@ -20,7 +20,7 @@
       </font></Button>
     
     <!-- Vertical layout for the text and expanded content -->
-    <VBox fx:id="mainTextVBox" fillWidth="false" minHeight="20.0">
+    <VBox fx:id="mainTextVBox" fillWidth="false" minHeight="20.0" prefHeight="38.0" prefWidth="178.0">
         <!-- Text -->
         <Label fx:id="mainText" minHeight="-Infinity" prefHeight="28.0" prefWidth="309.0" text="John gives $123 to David" wrapText="true">
          <VBox.margin>
@@ -51,15 +51,22 @@
          <Insets right="5.0" top="9.0" />
       </HBox.margin>
    </ImageView>
+    <Label fx:id="sentSuccessful" prefHeight="46.0" style="-fx-text-fill: green;" text="%inviteToPaySent" />
+    <Label fx:id="invalidEmailWarning" layoutX="233.0" layoutY="303.0" prefHeight="43.0" style="-fx-text-fill: red;" text="%invalidEmailWarning" />
+    <Label fx:id="sentFailed" layoutX="233.0" layoutY="303.0" prefHeight="43.0" style="-fx-text-fill: red;" text="%inviteToPayFail" />
        <ImageView fx:id="icon2" fitHeight="20" fitWidth="20">
       <HBox.margin>
          <Insets right="5.0" top="9.0" />
       </HBox.margin>
    </ImageView>
    <Region prefHeight="44.0" prefWidth="38.0" HBox.hgrow="ALWAYS" />
+    <Button fx:id="inviteToPay" onAction="#inviteToPay" text="%paymentInvitation">
+        <HBox.margin>
+            <Insets top="7.5" />
+        </HBox.margin></Button>
 
     <!-- Button -->
-    <Button fx:id="settleButton" onAction="#settleDebt" text="Settle">
+    <Button fx:id="settleButton" onAction="#settleDebt" prefHeight="26.0" prefWidth="83.0" text="%Settle">
       <HBox.margin>
          <Insets top="7.5" />
       </HBox.margin></Button>
