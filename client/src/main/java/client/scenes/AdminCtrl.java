@@ -86,7 +86,7 @@ public class AdminCtrl implements Initializable {
         deleteWarning.setVisible(false);
         deleteSuccessful.setVisible(false);
         String lang = mainCtrl.readConfigValue("Language");
-        if(!lang.equals("English")){
+        if(!Objects.equals(lang, "English")){
             table.setPlaceholder(new Label(""));
         }
     }

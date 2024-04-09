@@ -3,11 +3,11 @@
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 EventCode1=q0DvXg
-EventCode2=iWZ5Kr
-EventCode3=go7imC
-EventCode4=null
-EventCode5=null
-EventCode6=null
+EventCode2=lLh9PF
+EventCode3=39YADi
+EventCode4=Zty9wC
+EventCode5=5hVk3N
+EventCode6=G6oJD4
 Language=Engels
 =======
 #Sun Apr 07 09:28:55 CEST 2024
@@ -15,11 +15,11 @@ ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 Language=English
 EventCode1=null
-EventCode2=null
-EventCode3=null
-EventCode4=null
-EventCode5=null
-EventCode6=null
+EventCode2=lLh9PF
+EventCode3=39YADi
+EventCode4=Zty9wC
+EventCode5=5hVk3N
+EventCode6=G6oJD4
 Host=smtp.gmail.com
 Port=587
 FromEmail=ooppteam60@gmail.com

@@ -326,7 +326,7 @@ public class MainCtrl {
 
     public static String readConfigValue(String key) {
         String value = null;
-        try (BufferedReader br = new BufferedReader(new FileReader("client/config.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\napaw\\OOPP2\\oopp-team-60\\client\\config.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.startsWith(key + "=")) {
@@ -362,7 +362,7 @@ public class MainCtrl {
 
     public static void writeToConfig(String attribute, String newValue) {
         try {
-            File file = new File("client/config.txt");
+            File file = new File("C:\\Users\\napaw\\OOPP2\\oopp-team-60\\client\\config.txt");
             BufferedReader reader = new BufferedReader(new FileReader(file));
             String line;
             StringBuilder content = new StringBuilder();
