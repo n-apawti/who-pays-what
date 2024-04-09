@@ -54,7 +54,7 @@ class StartScreenCtrlTest extends ApplicationTest {
             System.setProperty("prism.text", "t2k");
             System.setProperty("java.awt.headless", "true");
         }
-        registerPrimaryStage();
+        //registerPrimaryStage();
         // PlatformImpl.startup(() -> {}); // Start up JavaFX platform
     }
 
