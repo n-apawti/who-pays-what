@@ -24,7 +24,6 @@ public class Event {
     @OneToMany(targetEntity = Expense.class, cascade = CascadeType.ALL)
     @JoinColumn(name = "event_id")
     private List<Expense> expenses;
-
     private LocalDate creationDate;
     private LocalDateTime lastActivity;
 

@@ -10,10 +10,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Writer;
 import java.util.*;
+
+import static client.scenes.MainCtrl.writeConfigEvents;
 
 public class ContactDetailsCtrl implements EventSetter {
 
@@ -188,39 +187,6 @@ public class ContactDetailsCtrl implements EventSetter {
         navigateToEventPage();
 
         }
-
-    public void writeConfigEvents(Event event){
-        String language = config.getLanguage();
-        String currency = config.getCurrency();
-        String colorScheme = config.getColorScheme();
-        String serverUrl = config.getServer();
-        String eventCode1 = config.getEventCodes().get(0);
-        String eventCode2 = config.getEventCodes().get(1);
-        String eventCode3 = config.getEventCodes().get(2);
-        String eventCode4 = config.getEventCodes().get(3);
-        String eventCode5 = config.getEventCodes().get(4);
-        String eventCode6 = config.getEventCodes().get(5);
-
-
-        Properties prop = new Properties();
-        try{
-            Writer writer = new OutputStreamWriter(new FileOutputStream("client/config.txt"), "UTF-8");
-            prop.setProperty("Language", language);
-            prop.setProperty("Currency", currency);
-            prop.setProperty("ColorScheme", colorScheme);
-            prop.setProperty("splitty.server.url", serverUrl);
-            prop.setProperty("EventCode2", eventCode1);
-            prop.setProperty("EventCode3", eventCode2);
-            prop.setProperty("EventCode4", eventCode3);
-            prop.setProperty("EventCode5", eventCode4);
-            prop.setProperty("EventCode6", eventCode5);
-            prop.setProperty("EventCode1", eventCode6);
-            prop.setProperty("EventCode1", event.getInviteCode());
-            prop.store(writer, null);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     private void navigateToEventPage() {
         mainCtrl.showEventScreen();

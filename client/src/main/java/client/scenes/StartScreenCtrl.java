@@ -30,9 +30,12 @@ import java.util.List;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
-import static com.google.inject.Guice.createInjector;
+import static client.scenes.MainCtrl.*;
 
 public class StartScreenCtrl {
+    @FXML
+    public Button testCredentials;
+
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
@@ -40,6 +43,10 @@ public class StartScreenCtrl {
         this.config = config;
     }
 
+    @FXML
+    public Label validCredentials;
+    @FXML
+    public Label invalidCredentials;
     private final ServerUtils server;
     private ServerConfig config;
     private final MainCtrl mainCtrl;
@@ -71,19 +78,14 @@ public class StartScreenCtrl {
     private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
-
         List<String> recentEvents = new ArrayList<>();
 
         // the recent events are not user specific, so we need to improve this
         recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
-            if(event != null) recentEvents.add(event.getEventName());
+            if (event != null) recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
-
-        createWarning.setVisible(false);
-        joinEmptyWarning.setVisible(false);
-        joinInvalidWarning.setVisible(false);
 
         createTextField.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -97,40 +99,37 @@ public class StartScreenCtrl {
             }
         });
 
+        invalidCredentials.setVisible(false);
+        validCredentials.setVisible(false);
 
 
         recentEventsListView.setOnKeyPressed(event -> {
-            if(event.getCode().equals(KeyCode.ENTER)){
-               try{
-                   // Navigate to the Event page, passing information about the selected event
-                   String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
-                   mainCtrl.setEventCode(invitecode);
-                   mainCtrl.showEventScreen();
-               } catch (Exception e){}
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                try {
+                    // Navigate to the Event page, passing information about the selected event
+                    String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                    mainCtrl.setEventCode(invitecode);
+                    mainCtrl.showEventScreen();
+                } catch (Exception e) {
+                }
             }
         });
     }
 
     public List<Event> getRecentEvents() {
-        Properties prop = new Properties();
         List<Event> events = new ArrayList<>();
-        try (FileInputStream in = new FileInputStream("client/config.txt")) {
-            prop.load(in);
-            for(int i=1;i<7;i++){
-                String eventCode = prop.getProperty("EventCode"+i);
-                if(eventCode == "null"){
-                    break;
-                }
-                Event event = server.getEvent(eventCode);
-                events.add(event);
+        for (int i = 1; i < 7; i++) {
+            String eventCode = readConfigValue("EventCode" + i);
+            if (eventCode == "null") {
+                break;
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+            Event event = server.getEvent(eventCode);
+            events.add(event);
         }
         return events;
     }
 
-    public void updateLanguage(ResourceBundle rb){
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         createButton.setText(bundle.getString("createButton"));
         joinButton.setText(bundle.getString("joinButton"));
@@ -141,6 +140,9 @@ public class StartScreenCtrl {
         createWarning.setText(bundle.getString("createWarning"));
         joinEmptyWarning.setText(bundle.getString("joinEmptyWarning"));
         joinInvalidWarning.setText(bundle.getString("joinInvalidWarning"));
+        invalidCredentials.setText(bundle.getString("invalidCredentials"));
+        validCredentials.setText(bundle.getString("validCredentials"));
+        testCredentials.setText(bundle.getString("testCredentials"));
         refresh();
     }
 
@@ -150,7 +152,7 @@ public class StartScreenCtrl {
         List<String> recentEvents = new ArrayList<>();
         recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
-            if(event!=null) recentEvents.add(event.getEventName());
+            if (event != null) recentEvents.add(event.getEventName());
         }
         recentEventsListView.getItems().addAll(recentEvents);
         createTextField.setText("");
@@ -159,6 +161,9 @@ public class StartScreenCtrl {
         createWarning.setVisible(false);
         joinEmptyWarning.setVisible(false);
         joinInvalidWarning.setVisible(false);
+        validCredentials.setVisible(false);
+        invalidCredentials.setVisible(false);
+
 
         createTextField.getScene().addEventHandler(KeyEvent.KEY_PRESSED, event -> {
             if (event.isControlDown() && event.getCode() == KeyCode.R) {
@@ -185,11 +190,12 @@ public class StartScreenCtrl {
                 String selectedEvent = recentEventsListView.getSelectionModel().getSelectedItem();
 
                 // Navigate to the Event page, passing information about the selected event
-                String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
-                mainCtrl.setEventCode(invitecode);
+                String inviteCode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                mainCtrl.setEventCode(inviteCode);
                 mainCtrl.showEventScreen();
             }
-        } catch(Exception e){}
+        } catch (Exception e) {
+        }
     }
 
     void navigateToEventPage(String selectedEvent) {
@@ -261,12 +267,12 @@ public class StartScreenCtrl {
     private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
-        if(!recentEventsListView.getItems().contains(userEvent.getEventName())){
+        if (!recentEventsListView.getItems().contains(userEvent.getEventName())) {
             writeConfigEvents(userEvent);
         }
-        if(userEvent == null){
+        if (userEvent == null) {
             joinInvalidWarning.setVisible(true);
-        } else{
+        } else {
             mainCtrl.setEventCode(input);
             mainCtrl.showEventScreen();
         }
@@ -312,37 +318,13 @@ public class StartScreenCtrl {
     public void setEventName(String eventName) {
     }
 
-    public void writeConfigEvents(Event event){
-        String language = config.getLanguage();
-        String currency = config.getCurrency();
-        String colorScheme = config.getColorScheme();
-        String serverUrl = config.getServer();
-        String eventCode1 = config.getEventCodes().get(0);
-        String eventCode2 = config.getEventCodes().get(1);
-        String eventCode3 = config.getEventCodes().get(2);
-        String eventCode4 = config.getEventCodes().get(3);
-        String eventCode5 = config.getEventCodes().get(4);
-        String eventCode6 = config.getEventCodes().get(5);
-
-
-        Properties prop = new Properties();
-        try{
-            Writer writer = new OutputStreamWriter(new FileOutputStream("client/config.txt"), "UTF-8");
-            prop.setProperty("Language", language);
-            prop.setProperty("Currency", currency);
-            prop.setProperty("ColorScheme", colorScheme);
-            prop.setProperty("splitty.server.url", serverUrl);
-            prop.setProperty("EventCode2", eventCode1);
-            prop.setProperty("EventCode3", eventCode2);
-            prop.setProperty("EventCode4", eventCode3);
-            prop.setProperty("EventCode5", eventCode4);
-            prop.setProperty("EventCode6", eventCode5);
-            prop.setProperty("EventCode1", eventCode6);
-            prop.setProperty("EventCode1", event.getInviteCode());
-            prop.store(writer, null);
-        } catch (Exception e) {
-            e.printStackTrace();
+    public void handleETestCredentials(ActionEvent actionEvent) {
+        if (mainCtrl.isValidEmailCredentials) {
+            validCredentials.setVisible(true);
+            invalidCredentials.setVisible(false);
+        } else {
+            validCredentials.setVisible(false);
+            invalidCredentials.setVisible(true);
         }
     }
-
 }
