@@ -24,12 +24,14 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.TimeoutException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.testfx.api.FxToolkit.registerPrimaryStage;
 
 public class AdminCtrlTest extends ApplicationTest {
 
@@ -51,12 +53,15 @@ public class AdminCtrlTest extends ApplicationTest {
     private TableView.TableViewSelectionModel<Event> selectionModel;
 
     @BeforeAll
-    public static void setupHeadlessMode() {
-        System.setProperty("testfx.robot", "glass");
-        System.setProperty("testfx.headless", "true");
-        System.setProperty("prism.order", "sw");
-        System.setProperty("prism.text", "t2k");
-        System.setProperty("java.awt.headless", "true");
+    public static void setupHeadlessMode() throws TimeoutException {
+        if (Boolean.getBoolean("headless")) {
+            System.setProperty("testfx.robot", "glass");
+            System.setProperty("testfx.headless", "true");
+            System.setProperty("prism.order", "sw");
+            System.setProperty("prism.text", "t2k");
+            System.setProperty("java.awt.headless", "true");
+        }
+        registerPrimaryStage();
        // PlatformImpl.startup(() -> {}); // Start up JavaFX platform
     }
 

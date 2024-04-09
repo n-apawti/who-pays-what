@@ -3,6 +3,7 @@ package client.scenes;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.powermock.api.mockito.PowerMockito.whenNew;
+import static org.testfx.api.FxToolkit.registerPrimaryStage;
 
 import client.utils.ServerConfig;
 import client.utils.ServerUtils;
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeoutException;
 
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -44,13 +46,16 @@ class StartScreenCtrlTest extends ApplicationTest {
     private TextField mockJoinTextField;
 
     @BeforeAll
-    public static void setupHeadlessMode() {
-        System.setProperty("testfx.robot", "glass");
-        System.setProperty("testfx.headless", "true");
-        System.setProperty("prism.order", "sw");
-        System.setProperty("prism.text", "t2k");
-        System.setProperty("java.awt.headless", "true");
-       // PlatformImpl.startup(() -> {}); // Start up JavaFX platform
+    public static void setupHeadlessMode() throws TimeoutException {
+        if (Boolean.getBoolean("headless")) {
+            System.setProperty("testfx.robot", "glass");
+            System.setProperty("testfx.headless", "true");
+            System.setProperty("prism.order", "sw");
+            System.setProperty("prism.text", "t2k");
+            System.setProperty("java.awt.headless", "true");
+        }
+        registerPrimaryStage();
+        // PlatformImpl.startup(() -> {}); // Start up JavaFX platform
     }
 
 
