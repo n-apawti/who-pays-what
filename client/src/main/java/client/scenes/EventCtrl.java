@@ -31,8 +31,6 @@ public class EventCtrl {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
-    @FXML
-    public ImageView editImage;
 
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
@@ -99,9 +97,6 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
-        File file = new File("/icons/pencil.png");
-        Image image = new Image(file.toURI().toString());
-        editImage.setImage(image);
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
         participantComboBox.setOnKeyPressed(event -> {
@@ -178,8 +173,6 @@ public class EventCtrl {
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
 
-        editImage.toFront();
-        editImage.setVisible(true);
         // Retrieve participant names from the database
 
         this.participants = event.getParticipants();
