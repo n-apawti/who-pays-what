@@ -1,15 +1,3 @@
-<<<<<<< HEAD
-#Fri Apr 05 22:14:18 CEST 2024
-ColorScheme=/client/scenes/AppStyleSheet.css
-Currency=EUR
-EventCode1=q0DvXg
-EventCode2=lLh9PF
-EventCode3=39YADi
-EventCode4=Zty9wC
-EventCode5=5hVk3N
-EventCode6=G6oJD4
-Language=Engels
-=======
 #Sun Apr 07 09:28:55 CEST 2024
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
@@ -24,5 +12,4 @@ Host=smtp.gmail.com
 Port=587
 FromEmail=ooppteam60@gmail.com
 EmailPassword=tivb jjvl gobj kwhr
->>>>>>> main
 splitty.server.url=localhost\:8080

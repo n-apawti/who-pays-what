@@ -75,6 +75,10 @@ public class AdminCtrl implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initializeLogic(list, name, date, activity, table, deleteWarning, deleteSuccessful);
+    }
+
+    public void initializeLogic(ObservableList<Event> list, TableColumn<Event, String> name, TableColumn<Event, LocalDate> date, TableColumn<Event, LocalDateTime> activity, TableView<Event> table, Label deleteWarning, Label deleteSuccessful) {
         list.clear();
         list.addAll(server.getEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
@@ -90,7 +94,12 @@ public class AdminCtrl implements Initializable {
             table.setPlaceholder(new Label(""));
         }
     }
+
     public void updateLanguage(ResourceBundle rb) {
+        updateLanguageLogic(rb,name,date,activity,backButton,export,importEvent,delete);
+    }
+
+    public void updateLanguageLogic(ResourceBundle rb, TableColumn<Event, String> name, TableColumn<Event, LocalDate> date, TableColumn<Event, LocalDateTime> activity, Button backButton, Button export, Button importEvent, Button delete) {
         bundle = rb;
         name.setText(bundle.getString("eventNameLabel"));
         date.setText(bundle.getString("creationDateLabel"));
@@ -102,6 +111,10 @@ public class AdminCtrl implements Initializable {
     }
 
     public void refresh(){
+        refreshLogic(list,name,date,activity,table);
+    }
+
+    public void refreshLogic(ObservableList<Event> list, TableColumn<Event, String> name, TableColumn<Event, LocalDate> date, TableColumn<Event, LocalDateTime> activity, TableView<Event> table) {
         list.clear();
         list.addAll(server.getEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
@@ -117,6 +130,11 @@ public class AdminCtrl implements Initializable {
      */
     @FXML
     public void ExportEvent(){
+        exportEventLogic(bundle, table, fileChooser, objectMapper, list);
+
+    }
+
+    void exportEventLogic(ResourceBundle bundle, TableView<Event> table, FileChooser fileChooser, ObjectMapper objectMapper, ObservableList<Event> list) {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
         if(row.getSelectedItem() == null){
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -140,7 +158,6 @@ public class AdminCtrl implements Initializable {
                 System.out.println(bundle.getString("corruptedJSONWarning"));
             }
         }
-
     }
 
     /**
@@ -148,6 +165,10 @@ public class AdminCtrl implements Initializable {
      */
     @FXML
     public void importEvent(){
+        importEventLogic(bundle, fileChooser, list, objectMapper);
+    }
+
+    void importEventLogic(ResourceBundle bundle, FileChooser fileChooser, ObservableList<Event> list, ObjectMapper objectMapper) {
         File file = fileChooser.showOpenDialog(new Stage());
 
         try{
@@ -166,12 +187,17 @@ public class AdminCtrl implements Initializable {
             System.out.println(bundle.getString("corruptedJSONWarning"));
         }
     }
+
     private Thread timerThread;
     /**
      * a method that is connected to the button, when you press the button it will delete the selected events
      */
     @FXML
     public  void  deleteEvents()  {
+        deleteEventsLogic(table, list, deleteWarning, deleteSuccessful);
+    }
+
+    void deleteEventsLogic(TableView<Event> table, ObservableList<Event> list, Label deleteWarning, Label deleteSuccessful) {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
         if(row.getSelectedItems().isEmpty()){
             if(timerThread != null) {
