@@ -4,25 +4,11 @@ variables:
   # Disable the Gradle daemon to ensure isolated runs of the CI pipeline.
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
-before_script:
-  # Install necessary dependencies for Xvfb
-  - apk add --update xvfb
-
-# Define a stage for running tests with Xvfb
-stages:
-  - test
-
-# Define the job for running tests
-test:
-  stage: test
+build:
   script:
-    # Start Xvfb on display :99
-    - Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
-    # Export the DISPLAY environment variable
-    - export DISPLAY=:99
-    # Build the project and run tests
-    - ./gradlew clean test AggregateJacocoReport
-    # Preserve coverage information in an easy-to-reach folder
+    - ./gradlew build
+    - ./gradlew AggregateJacocoReport
+    # preserve coverage information in an easy-to-reach folder
     - mv build/reports/jacoco/aggregate/html ./coverage
     - mv build/reports/jacoco/aggregate/jacocoTestReport.xml ./coverage/report.xml
     - echo `cat coverage/index.html | grep -o -E "Total[^%]+?%" | sed -E "s/<.*>//" | sed -E "s/Total/TestCoverage:/"`
