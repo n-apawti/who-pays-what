@@ -52,43 +52,35 @@ public class StartScreenCtrl {
     private final MainCtrl mainCtrl;
 
     @FXML
-    TextField createTextField;
+    private TextField createTextField;
     @FXML
-    TextField joinTextField;
+    private TextField joinTextField;
     @FXML
-    Label createWarning;
+    private Label createWarning;
     @FXML
-    Label joinEmptyWarning;
+    private Label joinEmptyWarning;
     @FXML
-    Label joinInvalidWarning;
+    private Label joinInvalidWarning;
     @FXML
     ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
     @FXML
-    Button admin;
+    private Button admin;
     @FXML
-    Button settings;
+    private Button settings;
     @FXML
-    Button createButton;
+    private Button createButton;
     @FXML
-    Button joinButton;
+    private Button joinButton;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
     @FXML
-    public void initialize() {
+    private void initialize() {
         // Retrieve list of recent events from the database
 //        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
-
-
-        intializeExtracted(createWarning,createTextField,joinEmptyWarning,joinInvalidWarning,recentEventsListView, joinTextField, validCredentials, invalidCredentials);
-    }
-
         List<String> recentEvents = new ArrayList<>();
 
-
-    void intializeExtracted(Label createWarning, TextField createTextField, Label joinEmptyWarning, Label joinInvalidWarning, ListView<String> recentEventsListView, TextField joinTextField, Label validCredentials, Label invalidCredentials) {
         // the recent events are not user specific, so we need to improve this
-        List<String> recentEvents = new ArrayList<>();
         recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
             if (event != null) recentEvents.add(event.getEventName());
@@ -109,6 +101,7 @@ public class StartScreenCtrl {
 
         invalidCredentials.setVisible(false);
         validCredentials.setVisible(false);
+
 
         recentEventsListView.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -136,13 +129,7 @@ public class StartScreenCtrl {
         return events;
     }
 
-
-    public void updateLanguage(ResourceBundle rb){
-        updateLanguageLogic(createButton, joinButton, admin, settings, createTextField, joinTextField, createWarning, joinEmptyWarning, joinInvalidWarning, rb, validCredentials, invalidCredentials, testCredentials);
-        refresh();
-    }
-
-    public void updateLanguageLogic(Button createButton, Button joinButton, Button admin, Button settings, TextField createTextField, TextField joinTextField, Label createWarning, Label joinEmptyWarning, Label joinInvalidWarning, ResourceBundle rb, Label validCredentials, Label invalidCredentials, Button testCredentials) {
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         createButton.setText(bundle.getString("createButton"));
         joinButton.setText(bundle.getString("joinButton"));
@@ -160,14 +147,10 @@ public class StartScreenCtrl {
     }
 
     public void refresh() {
-        refreshLogic(recentEventsList, recentEventsListView, createTextField, joinTextField, createWarning, joinEmptyWarning, joinInvalidWarning, getRecentEvents(), validCredentials, invalidCredentials);
-    }
-
-    void refreshLogic(List<Event> recentEventsList, ListView<String> recentEventsListView, TextField createTextField, TextField joinTextField, Label createWarning, Label joinEmptyWarning, Label joinInvalidWarning, List<Event> recentEventsNew, Label validCredentials, Label invalidCredentials) {
         recentEventsList.clear();
         recentEventsListView.getItems().clear();
         List<String> recentEvents = new ArrayList<>();
-        recentEventsList.addAll(recentEventsNew);
+        recentEventsList.addAll(getRecentEvents());
         for (Event event : recentEventsList) {
             if (event != null) recentEvents.add(event.getEventName());
         }
@@ -201,10 +184,6 @@ public class StartScreenCtrl {
     @FXML
     void handleEventSelection(MouseEvent event) {
         // Check if an event was double-clicked
-        handleEventSelectionLogic(event, recentEventsListView, recentEventsList);
-    }
-
-    void handleEventSelectionLogic(MouseEvent event, ListView<String> recentEventsListView, List<Event> recentEventsList) {
         try {
             if (event.getClickCount() == 1) {
                 // Retrieve the selected event from the ListView
@@ -225,10 +204,10 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    public void handleCreateClick(ActionEvent event) {
+    private void handleCreateClick(ActionEvent event) {
         // Navigate to the page of the event
 
-        if (checkEmptyString(createTextField.getText())) {
+        if (createTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
             createWarning.setVisible(true);
         } else {
@@ -237,15 +216,7 @@ public class StartScreenCtrl {
         }
     }
 
-    public boolean checkEmptyString(String checkString){
-        if(checkString == null || checkString.isEmpty()){
-            return true;
-        } else{
-            return false;
-        }
-    }
-
-    public void navigateCreateToContactDetailPage() {
+    private void navigateCreateToContactDetailPage() {
         String userInput = createTextField.getText();
 
 //        Event userEvent = new Event(userInput);
@@ -262,40 +233,32 @@ public class StartScreenCtrl {
     @FXML
     private void handleJoinClick(ActionEvent event) {
         // Navigate to the page of the event
-        handleJoinClickLogic(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
-    }
-
-    public void handleJoinClickLogic(TextField joinTextField, Label joinInvalidWarning, Label joinEmptyWarning, ListView<String> recentEventsListView) {
         if (joinTextField.getText().isEmpty()) {
             // If it's empty, show the prompt label
             joinInvalidWarning.setVisible(false);
             joinEmptyWarning.setVisible(true);
         } else {
             joinEmptyWarning.setVisible(false);
-            navigateJoinToContactDetailPage(joinTextField, joinInvalidWarning, joinEmptyWarning, recentEventsListView);
+            navigateJoinToContactDetailPage();
         }
     }
 
     @FXML
-    public void handleSettings(ActionEvent event) {
+    void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
 
 
 
-
-    private void navigateJoinToContactDetailPage(TextField joinTextField, Label joinInvalidWarning, Label joinEmptyWarning, ListView<String> recentEventsListView) {
+    private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
-
-        if(userEvent == null){
-            joinInvalidWarning.setVisible(true);
-            return;
-        }
         if (userEvent != null && !recentEventsListView.getItems().contains(userEvent.getEventName())) {
             writeConfigEvents(userEvent);
         }
-         else{
+        if (userEvent == null) {
+            joinInvalidWarning.setVisible(true);
+        } else {
             mainCtrl.setEventCode(input);
             mainCtrl.showEventScreen();
         }
@@ -307,7 +270,7 @@ public class StartScreenCtrl {
      * @param event the event that is connected to the button
      */
     @FXML
-    public void handleAdmin(ActionEvent event) {
+    void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
         mainCtrl.showAdminPasswordScreen();
 //        navigateToAdminPasswordPage();
@@ -316,6 +279,7 @@ public class StartScreenCtrl {
     /**
      * a method to navigate to the admin password page
      */
+
 
     public void setEvent(Event eventName) {
     }
@@ -335,13 +299,4 @@ public class StartScreenCtrl {
             invalidCredentials.setVisible(true);
         }
     }
-
-    public void setCreateWarning(Label createWarning) {
-        this.createWarning = createWarning;
-    }
-
-    public void setCreateTextField(TextField createTextField) {
-        this.createTextField = createTextField;
-    }
-
 }

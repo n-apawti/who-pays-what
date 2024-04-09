@@ -105,15 +105,8 @@ class StartScreenCtrlTest  {
 //        assertTrue(createWarning.isVisible());
 //    }
 
-    @Test
-    void testCheckEmptyStringWithEmptyString() {
-        assertTrue(startScreenCtrl.checkEmptyString(""));
-    }
 
-    @Test
-    void testCheckEmptyStringWithNonEmptyString() {
-        assertFalse(startScreenCtrl.checkEmptyString("Some text"));
-    }
+
 
 
 
