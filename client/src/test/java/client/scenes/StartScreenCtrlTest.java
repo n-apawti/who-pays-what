@@ -4,8 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.powermock.api.mockito.PowerMockito.whenNew;
 
-import client.scenes.MainCtrl;
-import client.scenes.StartScreenCtrl;
 import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.sun.javafx.application.PlatformImpl;
@@ -14,37 +12,21 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.fxml.JavaFXBuilderFactory;
 import javafx.scene.control.*;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Writer;
-import java.lang.reflect.Field;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Properties;
-import java.util.ResourceBundle;
 
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.testfx.framework.junit5.ApplicationTest;
 
-import javax.swing.text.LabelView;
-
-public class StartScreenCtrlTest extends ApplicationTest {
+class StartScreenCtrlTest extends ApplicationTest {
 
     private StartScreenCtrl startScreenCtrl;
     private ServerUtils mockServer;
@@ -67,6 +49,7 @@ public class StartScreenCtrlTest extends ApplicationTest {
         System.setProperty("testfx.headless", "true");
         System.setProperty("prism.order", "sw");
         System.setProperty("prism.text", "t2k");
+        System.setProperty("java.awt.headless", "true");
         PlatformImpl.startup(() -> {}); // Start up JavaFX platform
     }
 
