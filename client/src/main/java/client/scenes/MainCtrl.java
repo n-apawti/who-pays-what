@@ -352,7 +352,7 @@ public class MainCtrl {
     public static void writeConfigEvents(Event event){
         String eventCode;
         String temp = event.getInviteCode();
-        for(int i = 2; i<7; i++) {
+        for(int i = 1; i<7; i++) {
             eventCode = readConfigValue("EventCode" + i);
             if(temp == null)break;
             writeToConfig("EventCode" + i, temp);

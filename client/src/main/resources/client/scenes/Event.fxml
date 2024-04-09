@@ -6,8 +6,6 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -47,9 +45,6 @@
         <Button fx:id="editName" layoutX="423.0" layoutY="24.0" onAction="#handleEditEventName" prefHeight="25.0" prefWidth="58.0" styleClass="image-button" text="%confirmButtonText" />
         <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="308.0" layoutY="22.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="%label" />
         <Button fx:id="editText" layoutX="387.0" layoutY="24.0" mnemonicParsing="false" onAction="#handeEditText" text="%edit" />
-        <ImageView fx:id="editImage" fitHeight="17.0" fitWidth="18.0" layoutX="392.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
-            <Image url="@/icons/pencil.png" />
-        </ImageView>
         <Label fx:id="sumExpenseLabel" alignment="CENTER" layoutX="565.0" layoutY="225.0" prefHeight="30.0" prefWidth="86.0" style="-fx-font-size: 16px;" text="%label" />
         <Text fx:id="totalExpenses" layoutX="543.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%totalExpenseText" wrappingWidth="131.0">
             <font>

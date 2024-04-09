@@ -110,11 +110,31 @@ public class ExpenseElementCtrl {
 
         sb = new StringBuilder();
 
-        if (expense.getDescription() != null) {
-            sb.append(expense.getDescription());
-            sb.append("\n");
-            sb.append(expense.getDate().toString());
+        boolean all = false;
+        int participantsSize = event.getParticipants().size();
+        if (participantsSize == expense.getBeneficiaries().size()) {
+            all = true;
+        } else {
+            all = false;
         }
+        sb.append(bundle.getString("beneficiaries"));
+        if(all){
+            sb.append(bundle.getString("all"));
+        }else{
+            for (Participant participant : expense.getBeneficiaries()) {
+                sb.append(participant.getName());
+                sb.append("; ");
+            }
+        }
+        if(expense.getDescription() != null && !expense.getDescription().equals(""))
+        {
+            sb.append("\n");
+            sb.append(bundle.getString("description"));
+            sb.append(expense.getDescription());
+        }
+        sb.append("\n");
+        sb.append(bundle.getString("date"));
+        sb.append(expense.getDate().toString());
 
         extraTextLabel.setText(sb.toString());
     }
@@ -139,7 +159,24 @@ public class ExpenseElementCtrl {
 
         sb = new StringBuilder();
 
+        boolean all = false;
+        int participantsSize = event.getParticipants().size();
+        if (participantsSize == expense.getBeneficiaries().size()) {
+            all = true;
+        } else {
+            all = false;
+        }
+
         if (expense.getDescription() != null) {
+            if(all){
+                sb.append(bundle.getString("all"));
+            }else{
+                for (Participant participant : expense.getBeneficiaries()) {
+                    sb.append(participant.getName());
+                    sb.append(", ");
+                }
+            }
+            sb.append("\n");
             sb.append(expense.getDescription());
             sb.append("\n");
             sb.append(expense.getDate().toString());
