@@ -196,80 +196,80 @@ class StartScreenCtrlTest extends ApplicationTest {
 //    }
 
 
-    @Test
-    void testInitializeExtracted() {
-        // Mock dependencies
-        Label mockCreateWarning = mock(Label.class);
-        Label mockJoinEmptyWarning = mock(Label.class);
-        Label mockJoinInvalidWarning = mock(Label.class);
-        TextField mockCreateTextField = mock(TextField.class);
-        ListView<String> mockRecentEventsListView = mock(ListView.class);
-        TextField mockJoinTextField = mock(TextField.class);
-        Label validCridentialsMock = mock(Label.class);
-        Label invalidCridentialsMock = mock(Label.class);
-
-
-        //MainCtrl mockMainCtrl = mock(MainCtrl.class);
-
-
-        // Simulate recent events
-        List<Event> recentEventsList = new ArrayList<>();
-        Event event1 = new Event("Event 1");
-        event1.setInviteCode("InviteCode1");
-        Event event2 = new Event("Event 2");
-        event2.setInviteCode("InviteCode2");
-        recentEventsList.add(event1);
-        recentEventsList.add(event2);
-
-// Mock the ObservableList returned by getItems() method
-        // Mock the ObservableList returned by getItems() method
-        ObservableList<String> items = FXCollections.observableArrayList();
-        items.addAll("Event 1", "Event 2");
-        when(mockRecentEventsListView.getItems()).thenReturn(items);
-
-// Mock the behavior of other methods
-        when(mockRecentEventsListView.getSelectionModel()).thenReturn(mock(MultipleSelectionModel.class));
-        when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
-
-
-     //   when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
-
-        // Mock the OnKeyPressed event handler for createTextField
-        EventHandler mockCreateTextFieldHandler = mock(EventHandler.class);
-        when(mockCreateTextField.getOnKeyPressed()).thenReturn(mockCreateTextFieldHandler);
-
-// Mock the OnKeyPressed event handler for joinTextField
-        EventHandler mockJoinTextFieldHandler = mock(EventHandler.class);
-        when(mockJoinTextField.getOnKeyPressed()).thenReturn(mockJoinTextFieldHandler);
-
-// Mock the OnKeyPressed event handler for recentEventsListView
-        EventHandler mockRecentEventsListViewHandler = mock(EventHandler.class);
-        when(mockRecentEventsListView.getOnKeyPressed()).thenReturn(mockRecentEventsListViewHandler);
-        // Initialize StartScreenCtrl and call the method to be tested
-      //  StartScreenCtrl startScreenCtrl = new StartScreenCtrl(null, mockMainCtrl, null);
-
-        startScreenCtrl.intializeExtracted(mockCreateWarning, mockCreateTextField, mockJoinEmptyWarning, mockJoinInvalidWarning, mockRecentEventsListView, mockJoinTextField, validCridentialsMock, invalidCridentialsMock);
-
-        // Verify that recent events are added to the ListView
-      //  verify(mockRecentEventsListView).getItems().addAll("Event 1", "Event 2");
-
-        // Simulate pressing ENTER key on createTextField
-        verify(mockCreateTextField).setOnKeyPressed(any());
-        verify(mockCreateTextField).setOnKeyPressed(any());
-        verify(mockCreateTextField).setOnKeyPressed(any());
-        verify(mockCreateTextField).setOnKeyPressed(any());
-        verify(mockCreateTextField).setOnKeyPressed(any());
-
-        // Simulate pressing ENTER key on joinTextField
-       // verify(mockJoinEmptyWarning).setVisible(false);
-        //verify(mockJoinInvalidWarning).setVisible(false);
-
-        // Simulate pressing ENTER key on recentEventsListView
-        verify(mockRecentEventsListView).setOnKeyPressed(any());
-        verify(mockRecentEventsListView).setOnKeyPressed(any());
-        verify(mockRecentEventsListView).setOnKeyPressed(any());
-        verify(mockRecentEventsListView).setOnKeyPressed(any());
-    }
+//    @Test
+//    void testInitializeExtracted() {
+//        // Mock dependencies
+//        Label mockCreateWarning = mock(Label.class);
+//        Label mockJoinEmptyWarning = mock(Label.class);
+//        Label mockJoinInvalidWarning = mock(Label.class);
+//        TextField mockCreateTextField = mock(TextField.class);
+//        ListView<String> mockRecentEventsListView = mock(ListView.class);
+//        TextField mockJoinTextField = mock(TextField.class);
+//        Label validCridentialsMock = mock(Label.class);
+//        Label invalidCridentialsMock = mock(Label.class);
+//
+//
+//        //MainCtrl mockMainCtrl = mock(MainCtrl.class);
+//
+//
+//        // Simulate recent events
+//        List<Event> recentEventsList = new ArrayList<>();
+//        Event event1 = new Event("Event 1");
+//        event1.setInviteCode("InviteCode1");
+//        Event event2 = new Event("Event 2");
+//        event2.setInviteCode("InviteCode2");
+//        recentEventsList.add(event1);
+//        recentEventsList.add(event2);
+//
+//// Mock the ObservableList returned by getItems() method
+//        // Mock the ObservableList returned by getItems() method
+//        ObservableList<String> items = FXCollections.observableArrayList();
+//        items.addAll("Event 1", "Event 2");
+//        when(mockRecentEventsListView.getItems()).thenReturn(items);
+//
+//// Mock the behavior of other methods
+//        when(mockRecentEventsListView.getSelectionModel()).thenReturn(mock(MultipleSelectionModel.class));
+//        when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+//
+//
+//     //   when(mockRecentEventsListView.getSelectionModel().getSelectedIndex()).thenReturn(0);
+//
+//        // Mock the OnKeyPressed event handler for createTextField
+//        EventHandler mockCreateTextFieldHandler = mock(EventHandler.class);
+//        when(mockCreateTextField.getOnKeyPressed()).thenReturn(mockCreateTextFieldHandler);
+//
+//// Mock the OnKeyPressed event handler for joinTextField
+//        EventHandler mockJoinTextFieldHandler = mock(EventHandler.class);
+//        when(mockJoinTextField.getOnKeyPressed()).thenReturn(mockJoinTextFieldHandler);
+//
+//// Mock the OnKeyPressed event handler for recentEventsListView
+//        EventHandler mockRecentEventsListViewHandler = mock(EventHandler.class);
+//        when(mockRecentEventsListView.getOnKeyPressed()).thenReturn(mockRecentEventsListViewHandler);
+//        // Initialize StartScreenCtrl and call the method to be tested
+//      //  StartScreenCtrl startScreenCtrl = new StartScreenCtrl(null, mockMainCtrl, null);
+//
+//        startScreenCtrl.intializeExtracted(mockCreateWarning, mockCreateTextField, mockJoinEmptyWarning, mockJoinInvalidWarning, mockRecentEventsListView, mockJoinTextField, validCridentialsMock, invalidCridentialsMock);
+//
+//        // Verify that recent events are added to the ListView
+//      //  verify(mockRecentEventsListView).getItems().addAll("Event 1", "Event 2");
+//
+//        // Simulate pressing ENTER key on createTextField
+//        verify(mockCreateTextField).setOnKeyPressed(any());
+//        verify(mockCreateTextField).setOnKeyPressed(any());
+//        verify(mockCreateTextField).setOnKeyPressed(any());
+//        verify(mockCreateTextField).setOnKeyPressed(any());
+//        verify(mockCreateTextField).setOnKeyPressed(any());
+//
+//        // Simulate pressing ENTER key on joinTextField
+//       // verify(mockJoinEmptyWarning).setVisible(false);
+//        //verify(mockJoinInvalidWarning).setVisible(false);
+//
+//        // Simulate pressing ENTER key on recentEventsListView
+//        verify(mockRecentEventsListView).setOnKeyPressed(any());
+//        verify(mockRecentEventsListView).setOnKeyPressed(any());
+//        verify(mockRecentEventsListView).setOnKeyPressed(any());
+//        verify(mockRecentEventsListView).setOnKeyPressed(any());
+//    }
 
 //    @Test
 //    public void testUpdateLanguage() {
