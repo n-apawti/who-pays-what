@@ -35,6 +35,7 @@ public class ContactDetailsCtrl implements EventSetter {
         bicWarning.setText(bundle.getString("bicWarning"));
         okButton.setText(bundle.getString("okButton"));
         abortButton.setText(bundle.getString("abortButton"));
+        clearTextFields();
     }
 
     @Inject
