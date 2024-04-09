@@ -287,11 +287,12 @@ public class StartScreenCtrl {
     private void navigateJoinToContactDetailPage(TextField joinTextField, Label joinInvalidWarning, Label joinEmptyWarning, ListView<String> recentEventsListView) {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
+
         if(userEvent == null){
             joinInvalidWarning.setVisible(true);
             return;
         }
-        if(!recentEventsListView.getItems().contains(userEvent.getEventName()) &&  userEvent != null){
+        if (userEvent != null && !recentEventsListView.getItems().contains(userEvent.getEventName())) {
             writeConfigEvents(userEvent);
         }
          else{
