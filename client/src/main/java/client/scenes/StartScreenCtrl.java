@@ -267,7 +267,7 @@ public class StartScreenCtrl {
     private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
         Event userEvent = server.getEvent(input);
-        if (!recentEventsListView.getItems().contains(userEvent.getEventName())) {
+        if (userEvent != null && !recentEventsListView.getItems().contains(userEvent.getEventName())) {
             writeConfigEvents(userEvent);
         }
         if (userEvent == null) {
