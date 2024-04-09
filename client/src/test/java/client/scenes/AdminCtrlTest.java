@@ -69,7 +69,7 @@ public class AdminCtrlTest extends ApplicationTest {
 
         StackPane root = new StackPane(tableView);
         stage.setScene(new Scene(root, 400, 400));
-        stage.show();
+        //stage.show();
     }
 
     @Test
