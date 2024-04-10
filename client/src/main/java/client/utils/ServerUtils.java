@@ -18,7 +18,6 @@ package client.utils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
-import commons.Quote;
 import commons.finance.Expense;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
@@ -71,34 +70,11 @@ public class ServerUtils {
 		this.config = config;
 	}
 
-	/**
-	 * Method to get quotes
-	 * @return list of quotes
-	 */
-	public List<Quote> getQuotes() {
-		return ClientBuilder.newClient(new ClientConfig()) //
-				.target("http://"+config.getServer()).path("api/quotes") //
-				.request(APPLICATION_JSON) //
-				.accept(APPLICATION_JSON) //
-				.get(new GenericType<List<Quote>>() {});
-	}
-	/**
-	 * Method to add a quote
-	 * @param quote
-	 * @return quote object
-	 */
-	public Quote addQuote(Quote quote) {
-		return ClientBuilder.newClient(new ClientConfig()) //
-				.target("http://"+config.getServer()).path("api/quotes") //
-				.request(APPLICATION_JSON) //
-				.accept(APPLICATION_JSON) //
-				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
-	}
 
 	/**
 	 *
-	 * Method to get quotes
-	 * @return list of quotes
+	 * Method to get event
+	 * @return list of events
 	 */
 	public List<Event> getEvents() {
 		return client //
