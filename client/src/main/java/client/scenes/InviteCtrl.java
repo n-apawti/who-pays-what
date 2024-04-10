@@ -132,6 +132,5 @@ public class InviteCtrl {
         } catch (MailInvalidAddressException e){
             emailWarning.setVisible(true);
         }
-
     }
 }

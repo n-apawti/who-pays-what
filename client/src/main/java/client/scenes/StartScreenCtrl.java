@@ -107,8 +107,8 @@ public class StartScreenCtrl {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 try {
                     // Navigate to the Event page, passing information about the selected event
-                    String invitecode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
-                    mainCtrl.setEventCode(invitecode);
+                    String inviteCode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                    mainCtrl.setEventCode(inviteCode);
                     mainCtrl.showEventScreen();
                 } catch (Exception e) {
                 }
@@ -233,13 +233,15 @@ public class StartScreenCtrl {
     @FXML
     private void handleJoinClick(ActionEvent event) {
         // Navigate to the page of the event
-        if (joinTextField.getText().isEmpty()) {
-            // If it's empty, show the prompt label
+        String eventCode = joinTextField.getText();
+        if (eventCode.isEmpty()) {
             joinInvalidWarning.setVisible(false);
             joinEmptyWarning.setVisible(true);
-        } else {
+        } else if(server.getEvent(eventCode) == null) {
+            joinInvalidWarning.setVisible(true);
             joinEmptyWarning.setVisible(false);
-            navigateJoinToContactDetailPage();
+        }else{
+            navigateJoinToContactDetailPage(eventCode);
         }
     }
 
@@ -248,34 +250,15 @@ public class StartScreenCtrl {
         mainCtrl.showSettingsScreen();
     }
 
-    private void navigateToSettingsPage() {
-        Stage stage = (Stage) settings.getScene().getWindow();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            Parent settingsRoot = loader.load();
-            var settingsScene = new Scene(settingsRoot);
-            settingsScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(settingsScene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void navigateJoinToContactDetailPage(String eventCode) {
+        ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
 
-    }
+        contactDetailsCtrl.setJoin(true);
+        contactDetailsCtrl.setEventCode(eventCode);
+        contactDetailsCtrl.setEvent(server.getEvent(eventCode));
 
-    private void navigateJoinToContactDetailPage() {
-        String input = joinTextField.getText();
-        Event userEvent = server.getEvent(input);
-        if (userEvent != null && !recentEventsListView.getItems().contains(userEvent.getEventName())) {
-            writeConfigEvents(userEvent);
-        }
-        if (userEvent == null) {
-            joinInvalidWarning.setVisible(true);
-        } else {
-            mainCtrl.setEventCode(input);
-            mainCtrl.showEventScreen();
-        }
+        contactDetailsCtrl.refresh();
+        mainCtrl.showContactDetailsScreen();
     }
 
     /**
