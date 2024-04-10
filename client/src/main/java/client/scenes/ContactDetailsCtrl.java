@@ -9,16 +9,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import org.simplejavamail.api.email.Email;
+import org.simplejavamail.api.mailer.Mailer;
+import org.simplejavamail.api.mailer.config.TransportStrategy;
+import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.mailer.MailerBuilder;
 
 import java.util.*;
 
-import static client.scenes.MainCtrl.writeConfigEvents;
+import static client.scenes.MainCtrl.*;
 
 public class ContactDetailsCtrl implements EventSetter {
 
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     private ServerConfig config;
+
     public void updateLanguage(ResourceBundle rb) {
         // Load resource bundle based on the selected language
         bundle = rb;
@@ -73,6 +79,8 @@ public class ContactDetailsCtrl implements EventSetter {
     private Event event;
     //this represents if the user is editing a participant
     private boolean create = false;
+    private boolean join = false;
+
 
     private boolean edit = false;
     private long participantId;
@@ -80,13 +88,14 @@ public class ContactDetailsCtrl implements EventSetter {
     private String origin = "";
 
     @FXML
-    public void refresh(){
+    public void refresh() {
         deleteButton.setVisible(edit);
         nameWarning.setVisible(false);
         emailWarning.setVisible(false);
         ibanWarning.setVisible(false);
         bicWarning.setVisible(false);
     }
+
     // Setter method for user input
     @Override
     public void setEvent(Event event) {
@@ -94,17 +103,20 @@ public class ContactDetailsCtrl implements EventSetter {
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(event);
     }
+
     @Override
     public void setEventName(String userInput) {
         this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
     }
+
     @Override
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
     }
+
     public void setOrigin(String origin) {
         this.origin = origin;
     }
@@ -125,7 +137,7 @@ public class ContactDetailsCtrl implements EventSetter {
         String iban = ibanTextField.getText();
         String bic = bicTextField.getText();
 
-        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()){
+        if (name.isEmpty() || email.isEmpty() || iban.isEmpty() || bic.isEmpty()) {
             nameWarning.setVisible(name.isEmpty());
             emailWarning.setVisible(email.isEmpty());
             ibanWarning.setVisible(iban.isEmpty());
@@ -134,14 +146,14 @@ public class ContactDetailsCtrl implements EventSetter {
         }
 
 
-        if (edit){
+        if (edit) {
             participant.setName(name);
             participant.setEmail(email);
             participant.setIban(iban);
             participant.setBic(bic);
             server.updateParticipant(mainCtrl.getEventCode(), participant.getId(), participant);
             edit = false;
-        } else if (create){
+        } else if (create) {
             Map<Long, Double> debts = new HashMap<>();
             Participant newParticipant = new Participant(name, email, iban, bic, debts);
             Event newEvent = server.addEvent(new Event(eventName));
@@ -149,44 +161,89 @@ public class ContactDetailsCtrl implements EventSetter {
             server.addParticipant(newEvent.getInviteCode(), newParticipant);
             mainCtrl.setEventCode(newEvent.getInviteCode());
             create = false;
+
         } else {
-            Map<Long, Double> debts = new HashMap<>();
-            Participant newParticipant = new Participant(name, email, iban, bic, debts);
-            server.addParticipant(mainCtrl.getEventCode(),newParticipant);
+            Optional<Participant> sameEmailParticipant = event.getParticipants().stream()
+                    .filter(x -> x.getEmail().equals(email))
+                    .findFirst();
+            mainCtrl.setEventCode(eventCode);
+            if (sameEmailParticipant.isPresent() && Participant.isValidEmail(email)) {
+                participant = sameEmailParticipant.get();
+                participant.setName(name);
+                participant.setIban(iban);
+                participant.setBic(bic);
+                server.updateParticipant(eventCode, participant.getId(), participant);
+            } else {
+                Map<Long, Double> debts = new HashMap<>();
+                Participant newParticipant = new Participant(name, email, iban, bic, debts);
+                server.addParticipant(eventCode, newParticipant);
+                if (!join && mainCtrl.isValidEmailCredentials) {
+                    if (Participant.isValidEmail(email)
+                            && sendInviteEmail(name, email)) {
+                        mainCtrl.getEventCtrl().emailSentSuccesful();
+                    } else {
+                        mainCtrl.getEventCtrl().emailSentFailed();
+                    }
+                }
+            }
+
+            join = false;
         }
-//        else {
-//            if (create){
-//                Event newEvent = server.addEvent(new Event(eventName));
-//                server.addParticipant(newEvent.getInviteCode(), participant);
-//                mainCtrl.setEventCode(newEvent.getInviteCode());
-//                create = false;
-//            } else if (edit){
-//                server.updateParticipant(mainCtrl.getEventCode(), participantId, participant);
-//                mainCtrl.setEventCode(mainCtrl.getEventCode());
-//                edit = false;
-//            } else {
-//                server.addParticipant(mainCtrl.getEventCode(), participant);
-//            }
+        System.out.println(name);
+        System.out.println(email);
+        System.out.println(iban);
+        System.out.println(bic);
 
-            System.out.println(name);
-            System.out.println(email);
-            System.out.println(iban);
-            System.out.println(bic);
+        clearTextFields();
 
-            clearTextFields();
+        // All fields are filled, navigate to the Event page
+        navigateToEventPage();
+    }
 
-            // All fields are filled, navigate to the Event page
-            navigateToEventPage();
+    private boolean sendInviteEmail(String name, String emailTo) {
+        String serverUrl = readConfigValue("splitty.server.url");
+
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to("", emailTo)
+                .withSubject("Invitation to an Event")
+                .withPlainText("Hello " + name + ",\nYou have been invited to join the following event. Use the invite code below to join\n"
+                        + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try {
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return false;
         }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
 
-        public void deleteParticipant() {
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
+
+        try {
+            mailer.sendMail(email);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void deleteParticipant() {
         server.removeParticipant(mainCtrl.getEventCode(), participant.getId());
         clearTextFields();
         edit = false;
         create = false;
         navigateToEventPage();
 
-        }
+    }
 
     private void navigateToEventPage() {
         mainCtrl.showEventScreen();
@@ -198,11 +255,12 @@ public class ContactDetailsCtrl implements EventSetter {
         //ServerUtils.removeEvent(userInput);
         clearTextFields();
 
-        if(edit){
+        if (edit) {
             edit = false;
             navigateToEventPage();
-        } else if (create){
+        } else if (create || join) {
             create = false;
+            join = false;
             navigateToStartPage();
         } else {
             // if adding a participant
@@ -210,7 +268,7 @@ public class ContactDetailsCtrl implements EventSetter {
         }
     }
 
-    private void clearTextFields(){
+    private void clearTextFields() {
         nameTextField.setText("");
         emailTextField.setText("");
         ibanTextField.setText("");
@@ -220,6 +278,7 @@ public class ContactDetailsCtrl implements EventSetter {
     private void navigateToStartPage() {
         mainCtrl.showStartScreen();
     }
+
     public boolean isCreate() {
         return create;
     }
@@ -227,6 +286,11 @@ public class ContactDetailsCtrl implements EventSetter {
     public void setCreate(boolean create) {
         this.create = create;
     }
+
+    public void setJoin(boolean join) {
+        this.join = join;
+    }
+
     public boolean isEdit() {
         return edit;
     }

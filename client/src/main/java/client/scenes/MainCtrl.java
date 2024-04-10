@@ -156,19 +156,6 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    public ContactDetailsCtrl getContactDetailsCtrl() {
-        return contactDetailsCtrl;
-    }
-
-
-    public ExpenseCtrl getAddExpenseCtrl() {
-        return addExpenseCtrl;
-    }
-
-    public ExpenseCtrl getEditExpenseCtrl() {
-        return editExpenseCtrl;
-    }
-
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
         this.contactDetailsCtrl = contactDetailsCtrl;
     }
@@ -349,13 +336,16 @@ public class MainCtrl {
         primaryStage.setScene(startScreen);
 //      startScreenCtrl.refresh();
     }
-    public static void writeConfigEvents(Event event){
+
+    public static void writeConfigEvents(Event event) {
+        String newEventCode = event.getInviteCode();
         String eventCode;
-        String temp = event.getInviteCode();
-        for(int i = 1; i<7; i++) {
+        String temp = newEventCode;
+        for (int i = 1; i < 7; i++) {
             eventCode = readConfigValue("EventCode" + i);
-            if(temp == null)break;
+            if (temp == null) break;
             writeToConfig("EventCode" + i, temp);
+            if (newEventCode.equals(eventCode)) break;
             temp = eventCode;
         }
     }
@@ -397,100 +387,113 @@ public class MainCtrl {
 //        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
 //    }
 
-        public void updateLanguage (ResourceBundle resourceBundle){
-            resources = resourceBundle;
-            ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
-            contactDetailsCtrl.updateLanguage(resources);
+    public void updateLanguage(ResourceBundle resourceBundle) {
+        resources = resourceBundle;
+        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+        contactDetailsCtrl.updateLanguage(resources);
 
-            ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
-            expenseCtrl.updateLanguage(resources);
+        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        expenseCtrl.updateLanguage(resources);
 
-            AdminCtrl adminCtrl = getAdminCtrl();
-            adminCtrl.updateLanguage(resources);
+        AdminCtrl adminCtrl = getAdminCtrl();
+        adminCtrl.updateLanguage(resources);
 
-            StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
-            startScreenCtrl.updateLanguage(resources);
+        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+        startScreenCtrl.updateLanguage(resources);
 
-            AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
-            adminPasswordCtrl.updateLanguage(resources);
+        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+        adminPasswordCtrl.updateLanguage(resources);
 
-            OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
-            openDebtsCtrl.updateLanguage(resources);
+        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+        openDebtsCtrl.updateLanguage(resources);
 
-            InviteCtrl inviteCtrl = getInviteCtrl();
-            inviteCtrl.updateLanguage(resources);
+        InviteCtrl inviteCtrl = getInviteCtrl();
+        inviteCtrl.updateLanguage(resources);
 
-            EventCtrl eventCtrl = getEventCtrl();
-            eventCtrl.updateLanguage(resources);
+        EventCtrl eventCtrl = getEventCtrl();
+        eventCtrl.updateLanguage(resources);
 
-            UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
-            userSettingsCtrl.updateLanguage(resources);
+        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+        userSettingsCtrl.updateLanguage(resources);
+    }
+
+    private static boolean testEmailCredentials() {
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to("", "exemplaryRandomNon_Existent771@gmail.com")
+                .withSubject("")
+                .withPlainText("")
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try {
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return false;
         }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
 
-        private static boolean testEmailCredentials () {
-            Email email = EmailBuilder.startingBlank()
-                    .from("OOPP-Team-60", "ooppteam60@gmail.com")
-                    .to("", "exemplary@gmail.com")
-                    .withSubject("")
-                    .withPlainText("")
-                    .buildEmail();
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
 
-            String host = readConfigValue("Host");
-            String portString = readConfigValue("Port");
-            int port;
-            try {
-                port = Integer.parseInt(portString);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid port number. Please enter a valid port.");
-                return false;
-            }
-            String username = readConfigValue("FromEmail");
-            String password = readConfigValue("EmailPassword");
-
-            Mailer mailer = MailerBuilder
-                    .withSMTPServer(host, port, username, password)
-                    .withTransportStrategy(TransportStrategy.SMTP_TLS)
-                    .buildMailer();
-
-            // Send the email
-            try {
-                mailer.sendMail(email);
-                return true;
-            } catch (MailInvalidAddressException e) {
-                return false;
-            }
-        }
-
-        private UserSettingsCtrl getUserSettingsCtrl () {
-            return userSettingsCtrl;
-        }
-
-        private EventCtrl getEventCtrl () {
-            return eventCtrl;
-        }
-
-        private InviteCtrl getInviteCtrl () {
-            return inviteCtrl;
-        }
-
-        private OpenDebtsCtrl getOpenDebtsCtrl () {
-            return openDebtsCtrl;
-        }
-
-        private AdminPasswordCtrl getAdminPasswordCtrl () {
-            return adminPasswordCtrl;
-        }
-
-        private StartScreenCtrl getStartScreenCtrl () {
-            return startScreenCtrl;
-        }
-
-        private AdminCtrl getAdminCtrl () {
-            return adminCtrl;
-        }
-
-        public void changeStyleSheet (String styleSheet){
-            allScenes.forEach(x -> x.getStylesheets().clear());
-            allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
+        // Send the email
+        try {
+            mailer.sendMail(email);
+            return true;
+        } catch (MailInvalidAddressException e) {
+            return false;
         }
     }
+
+    public ContactDetailsCtrl getContactDetailsCtrl() {
+        return contactDetailsCtrl;
+    }
+
+
+    public ExpenseCtrl getAddExpenseCtrl() {
+        return addExpenseCtrl;
+    }
+
+    public ExpenseCtrl getEditExpenseCtrl() {
+        return editExpenseCtrl;
+    }
+
+    private UserSettingsCtrl getUserSettingsCtrl() {
+        return userSettingsCtrl;
+    }
+
+    public EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    private InviteCtrl getInviteCtrl() {
+        return inviteCtrl;
+    }
+
+    private OpenDebtsCtrl getOpenDebtsCtrl() {
+        return openDebtsCtrl;
+    }
+
+    private AdminPasswordCtrl getAdminPasswordCtrl() {
+        return adminPasswordCtrl;
+    }
+
+    private StartScreenCtrl getStartScreenCtrl() {
+        return startScreenCtrl;
+    }
+
+    private AdminCtrl getAdminCtrl() {
+        return adminCtrl;
+    }
+
+    public void changeStyleSheet(String styleSheet) {
+        allScenes.forEach(x -> x.getStylesheets().clear());
+        allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
+    }
+}

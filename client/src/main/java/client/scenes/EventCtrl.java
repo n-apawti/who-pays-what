@@ -26,6 +26,11 @@ import java.io.IOException;
 import java.util.*;
 
 public class EventCtrl {
+    @FXML
+    public Label inviteEmailSent;
+    @FXML
+    public Label inviteEmailFailed;
+
     @Inject
     public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -99,6 +104,9 @@ public class EventCtrl {
     public void initialize(){
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
+        inviteEmailFailed.setVisible(false);
+        inviteEmailSent.setVisible(false);
+
         participantComboBox.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 participantComboBox.show();
@@ -142,6 +150,31 @@ public class EventCtrl {
 
     }
 
+    public void emailSentSuccesful(){
+        inviteEmailSent.setVisible(true);
+        Thread timerThread = new Thread(() -> {
+            try {
+                Thread.sleep(2500); //Wait for 2.5 sec
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            inviteEmailSent.setVisible(false);
+        });
+        timerThread.start();
+    }
+
+    public void emailSentFailed(){
+        inviteEmailFailed.setVisible(true);
+        Thread timerThread = new Thread(() -> {
+            try {
+                Thread.sleep(2500); //Wait for 2.5 sec
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            inviteEmailFailed.setVisible(false);
+        });
+        timerThread.start();
+    }
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
         backButton.setText(bundle.getString("backToStartScreenButton"));
@@ -204,10 +237,6 @@ public class EventCtrl {
 
             }
         });
-
-
-
-
 
         toggleExpenseFilter = new ToggleGroup();
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
@@ -282,6 +311,7 @@ public class EventCtrl {
         controller.refresh(bundle);
         scrollVbox.getChildren().add(debtElementRoot);
     }
+
     private void updateExpensesListParticipant() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         List<Expense> participantExpenses;
@@ -347,7 +377,10 @@ public class EventCtrl {
 
     @FXML
     public void handleAddParticipant() {
-        mainCtrl.getContactDetailsCtrl().refresh();
+        ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
+        contactDetailsCtrl.refresh();
+        contactDetailsCtrl.setEvent(event);
+        contactDetailsCtrl.setEventCode(event.getInviteCode());
         mainCtrl.showContactDetailsScreen();
     }
 
