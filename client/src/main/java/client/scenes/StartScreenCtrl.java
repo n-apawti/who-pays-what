@@ -246,7 +246,7 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    private void handleSettings(ActionEvent event) {
+    void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
 
@@ -267,7 +267,7 @@ public class StartScreenCtrl {
      * @param event the event that is connected to the button
      */
     @FXML
-    private void handleAdmin(ActionEvent event) {
+    void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
         mainCtrl.showAdminPasswordScreen();
 //        navigateToAdminPasswordPage();

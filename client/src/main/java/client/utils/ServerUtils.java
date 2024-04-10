@@ -101,6 +101,10 @@ public class ServerUtils {
 				.delete();
 	}
 
+	public ServerConfig getConfig() {
+		return config;
+	}
+
 	public Event getEvent(String eventCode) {
 		var res =  client
 				.target("http://"+config.getServer())

@@ -1,9 +1,11 @@
 package client.scenes;
 
+import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -211,7 +213,20 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
-        sumExpenseLabel.setText(Double.toString(event.calculateTotalExpense())+" EUR");
+
+
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        double rate = 1;
+        if(cur.equals(CurrencyEnum.USD)) {
+            rate = 1/server.USDToEUR();
+        }else if(cur.equals(CurrencyEnum.CHF)){
+            rate = 1/server.CHFToEUR();
+        }
+        double totalExpense = event.calculateTotalExpense()*rate;
+        totalExpense = Math.round(totalExpense * 100.0) / 100.0;
+        sumExpenseLabel.setText(Double.toString(totalExpense)+ " " +cur.toString());
+
+
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
@@ -333,22 +348,15 @@ public class EventCtrl {
                 all = false;
             }
 
-            //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
-            //is not good in this method, should be moved
-//            CurrencyEnum cur = CurrencyEnum.USD;
-//            LocalDate expenseDate = expense.getDate();
-//            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-//            double money = expense.getEuroCents();
-//            double c = server.USDtoEURbyDate(date);
-//            if(cur.equals(CurrencyEnum.USD)){
-//                money = money/server.USDtoEURbyDate(date);
-//            }else if(cur.equals(CurrencyEnum.CHF)){
-//                money = money/server.CHFtoEURbyDate(date);
-//            }
-//            money = Math.round(money * 100.0) / 100.0;
-//            expense.setEuroCents(money);
 
-            expenses.add(expense.listExpense(all, bundle));
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.USDtoEURbyDate(expense.getDate().toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.CHFtoEURbyDate(expense.getDate().toString());
+            }
+            expenses.add(expense.listExpense(all, bundle, rate));
         }
 
 //        expenseListView.setItems(expenses);
@@ -358,7 +366,15 @@ public class EventCtrl {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         for (Expense expense : event.getExpenses()) {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
-            expenses.add(expense.listExpense(isAll, bundle));
+
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.USDtoEURbyDate(expense.getDate().toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.CHFtoEURbyDate(expense.getDate().toString());
+            }
+            expenses.add(expense.listExpense(isAll, bundle, rate));
         }
 //        expenseListView.setItems(expenses);
     }
