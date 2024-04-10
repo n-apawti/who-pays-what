@@ -177,9 +177,8 @@ public class ContactDetailsCtrl implements EventSetter {
                 Map<Long, Double> debts = new HashMap<>();
                 Participant newParticipant = new Participant(name, email, iban, bic, debts);
                 server.addParticipant(eventCode, newParticipant);
-                if (!join) {
-                    if (mainCtrl.isValidEmailCredentials
-                            && Participant.isValidEmail(email)
+                if (!join && mainCtrl.isValidEmailCredentials) {
+                    if (Participant.isValidEmail(email)
                             && sendInviteEmail(name, email)) {
                         mainCtrl.getEventCtrl().emailSentSuccesful();
                     } else {
