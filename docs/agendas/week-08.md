@@ -37,3 +37,46 @@ Agenda Items:
 - Question round: Does anyone have anything to add before the meeting closes? (1 min)
 - Closure (1 min)
 
+Agenda Notes
+Announcement by TA
+- You can code until Sunday!
+- Give feedback for the course (optional)
+- Reference the collaboration lecture in your Self-Reflection. This Friday!!
+- Don't copy your buddycheck
+
+Product Pitch
+- Presentation of the product not a video
+- Thursday 9.30 Product Pitch
+
+Fixes and things to change for next week
+- Delete Participant Confirmation and
+- Settle Debts didn't work ??
+- Try to change the properties to use a server on another device
+- Dutch words doesn't fit
+- Tabs doesn't fit on fullscreen(Doesn't put everything on an AnchorPane)
+- Currency doesn't change
+- Test when opening multiple clients
+- Checkstyle fix
+
+Task Distribution
+- Luca: Currency change
+- Mert: Email - Websockets
+- Nathaniel: Websockets
+- Zev and Lars: UI (maximizing tabs and Button length etc.)
+- Zev: Delete Confirmation
+- Lars: Test server on another device - Test how multiple clients work
+- Checkstyle: Everybody
+  - Client: 
+    - First 5 class: Zev
+    - Second 5: Nathaniel
+    - Lats 6: Lars
+  - Commons
+    - Luca
+  - Server
+    - Mert
+
+Project Pitch
+- Meeting at next Wednesday (17th) after IDM
+
+Feedback:
+- 
