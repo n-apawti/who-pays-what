@@ -244,25 +244,11 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    private void handleSettings(ActionEvent event) {
+    void handleSettings(ActionEvent event) {
         mainCtrl.showSettingsScreen();
     }
 
-    private void navigateToSettingsPage() {
-        Stage stage = (Stage) settings.getScene().getWindow();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/UserSettings.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            Parent settingsRoot = loader.load();
-            var settingsScene = new Scene(settingsRoot);
-            settingsScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(settingsScene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
-    }
 
     private void navigateJoinToContactDetailPage() {
         String input = joinTextField.getText();
@@ -284,7 +270,7 @@ public class StartScreenCtrl {
      * @param event the event that is connected to the button
      */
     @FXML
-    private void handleAdmin(ActionEvent event) {
+    void handleAdmin(ActionEvent event) {
         // Navigate to the page of the event
         mainCtrl.showAdminPasswordScreen();
 //        navigateToAdminPasswordPage();
@@ -293,21 +279,7 @@ public class StartScreenCtrl {
     /**
      * a method to navigate to the admin password page
      */
-    private void navigateToAdminPasswordPage() {
-        Stage stage = (Stage) admin.getScene().getWindow();
-        try {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
-            Parent adminRoot = loader.load();
-            var adminScene = new Scene(adminRoot);
-            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-            stage.setScene(adminScene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     public void setEvent(Event eventName) {
     }

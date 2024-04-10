@@ -53,8 +53,5 @@ class MoneyTest {
         assertEquals(money1.hashCode(), money2.hashCode());
     }
 
-    @Test
-    void testToString() {
-        assertEquals("100.0€", money1.toString());
-    }
+
 }

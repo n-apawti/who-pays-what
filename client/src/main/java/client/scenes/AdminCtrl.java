@@ -184,36 +184,36 @@ public class AdminCtrl implements Initializable {
             deleteWarning.setVisible(true);
         }else{
             deleteWarning.setVisible(false);
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Confirmation Dialog");
-                alert.setHeaderText("Are you sure you want to continue?");
-                alert.setContentText("Click OK to continue, or Cancel to stop.");
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmation Dialog");
+            alert.setHeaderText("Are you sure you want to continue?");
+            alert.setContentText("Click OK to continue, or Cancel to stop.");
 
-                // Show the confirmation alert and wait for user input
-                alert.showAndWait().ifPresent(response -> {
-                    if (response == ButtonType.OK) {
-                        System.out.println("Deleting Events");
-                        List<Event> events = new ArrayList<>(row.getSelectedItems());
-                        list.removeAll(events); // Remove all selected events from the observable list
-                        for (Event event : events) {
-                            server.removeEvent(event.getInviteCode());
-                        }
-                        deleteSuccessful.setVisible(true);
-
-                        timerThread = new Thread(() -> {
-                            try {
-                                Thread.sleep(3000); //Wait for 3 sec
-                            } catch (InterruptedException e) {
-                                e.printStackTrace();
-                            }
-                            System.out.println("Timer ended.");
-                            deleteSuccessful.setVisible(false);
-                        });
-                        timerThread.start();
-                    } else {
-                        System.out.println("Cancelled event deletion");
+            // Show the confirmation alert and wait for user input
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
+                    System.out.println("Deleting Events");
+                    List<Event> events = new ArrayList<>(row.getSelectedItems());
+                    list.removeAll(events); // Remove all selected events from the observable list
+                    for (Event event : events) {
+                        server.removeEvent(event.getInviteCode());
                     }
-                });
+                    deleteSuccessful.setVisible(true);
+
+                    timerThread = new Thread(() -> {
+                        try {
+                            Thread.sleep(3000); //Wait for 3 sec
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        System.out.println("Timer ended.");
+                        deleteSuccessful.setVisible(false);
+                    });
+                    timerThread.start();
+                } else {
+                    System.out.println("Cancelled event deletion");
+                }
+            });
         }
     }
 
