@@ -97,6 +97,11 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
+        server.registerWebSocketUpdate("/topic/expenses" + eventCode, Expense.class, x ->{
+            if(expenseListFilter == 0) updateExpensesListAll();
+            else{ updateExpensesListParticipant(); }
+        });
+
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
         participantComboBox.setOnKeyPressed(event -> {

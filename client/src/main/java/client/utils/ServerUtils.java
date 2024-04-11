@@ -15,6 +15,9 @@
  */
 package client.utils;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
@@ -27,14 +30,23 @@ import jakarta.ws.rs.core.GenericType;
 import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.converter.MappingJackson2MessageConverter;
+import org.springframework.messaging.simp.stomp.StompFrameHandler;
+import org.springframework.messaging.simp.stomp.StompHeaders;
+import org.springframework.messaging.simp.stomp.StompSession;
+import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
 import org.springframework.stereotype.Component;
+import org.springframework.web.socket.client.standard.StandardWebSocketClient;
+import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.Type;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -278,6 +290,49 @@ public class ServerUtils {
 
 	public void stopUpdates() {
 		EXEC.shutdownNow();
+	}
+
+
+
+
+	private StompSession session = connect("ws://localhost:8080/websocket");
+
+	private StompSession connect(String url){
+		var client = new StandardWebSocketClient();
+		var stomp = new WebSocketStompClient(client);
+		MappingJackson2MessageConverter converter = new MappingJackson2MessageConverter();
+		ObjectMapper mapper = JsonMapper.builder()
+				.addModule(new JavaTimeModule())
+				.build();
+		converter.setObjectMapper(mapper);
+		stomp.setMessageConverter(converter);
+
+		try{
+			return stomp.connect(url, new StompSessionHandlerAdapter() {}).get();
+		} catch (InterruptedException e){
+			Thread.currentThread().interrupt();
+		} catch (ExecutionException e){
+			throw new RuntimeException(e);
+		}
+		throw new IllegalStateException();
+	}
+
+	public <T> void registerWebSocketUpdate(String destination, Class<T> type, Consumer<T> consumer){
+		session.subscribe(destination, new StompFrameHandler() {
+			@Override
+			public Type getPayloadType(StompHeaders headers) {
+				return type;
+			}
+
+			@Override
+			public void handleFrame(StompHeaders headers, Object payload) {
+				consumer.accept((T) payload);
+			}
+		});
+	}
+
+	public void send(String url, Object o){
+		session.send(url, o);
 	}
 
 }

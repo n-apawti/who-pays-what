@@ -6,6 +6,8 @@ import commons.finance.Expense;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.async.DeferredResult;
 import server.Main;
@@ -475,5 +477,12 @@ public class EventController {
             }
         }
         return event;
+    }
+
+    @MessageMapping("/expenses")
+    @SendTo("/topic/expenses")
+    public Expense addMessage(String inviteCode, Expense expense){
+        addExpense(inviteCode, expense);
+        return expense;
     }
 }
