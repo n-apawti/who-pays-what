@@ -7,6 +7,7 @@ import com.google.inject.Inject;
 import com.google.inject.Injector;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -101,6 +102,8 @@ public class ExpenseElementCtrl {
         sb.append(" ");
         sb.append(bundle.getString("paid"));
         sb.append(amount);
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        sb.append(cur.toString());
         sb.append(" ");
         sb.append(bundle.getString("for"));
         sb.append(category);
@@ -150,6 +153,8 @@ public class ExpenseElementCtrl {
         sb.append(" ");
         sb.append(bundle.getString("transferred"));
         sb.append(amount);
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        sb.append(cur.toString());
         sb.append(" ");
         sb.append(bundle.getString("to"));
         sb.append(beneficiary.getName());

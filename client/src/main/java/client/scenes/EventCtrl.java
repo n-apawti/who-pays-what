@@ -25,6 +25,7 @@ import javafx.scene.image.ImageView;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.*;
 
 public class EventCtrl {
@@ -222,7 +223,7 @@ public class EventCtrl {
         }else if(cur.equals(CurrencyEnum.CHF)){
             rate = 1/server.CHFToEUR();
         }
-        double totalExpense = event.calculateTotalExpense()*rate;
+        double totalExpense = calculateTotalExpense();
         totalExpense = Math.round(totalExpense * 100.0) / 100.0;
         sumExpenseLabel.setText(Double.toString(totalExpense)+ " " +cur.toString());
 
@@ -265,6 +266,22 @@ public class EventCtrl {
 
         shownExpenses = event.getExpenses();
         updateExpensesScrollPane();
+    }
+
+    public double calculateTotalExpense() {
+        double totalExpense = 0;
+        for (Expense expense : event.getExpenses()) {
+            LocalDate date = expense.getDate();
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.USDtoEURbyDate(date.toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.CHFtoEURbyDate(date.toString());
+            }
+            totalExpense += expense.getEuroCents()*rate;
+        }
+        return totalExpense;
     }
 
 //    @FXML
@@ -356,7 +373,13 @@ public class EventCtrl {
             }else if(cur.equals(CurrencyEnum.CHF)){
                 rate = 1/server.CHFtoEURbyDate(expense.getDate().toString());
             }
-            expenses.add(expense.listExpense(all, bundle, rate));
+            String curSymbol = "€";
+            if(cur.equals(CurrencyEnum.USD)){
+                curSymbol = "$";
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                curSymbol = "ƒ";
+            }
+            expenses.add(expense.listExpense(all, bundle, rate, curSymbol));
         }
 
 //        expenseListView.setItems(expenses);
@@ -374,7 +397,13 @@ public class EventCtrl {
             }else if(cur.equals(CurrencyEnum.CHF)){
                 rate = 1/server.CHFtoEURbyDate(expense.getDate().toString());
             }
-            expenses.add(expense.listExpense(isAll, bundle, rate));
+            String curSymbol = "€";
+            if(cur.equals(CurrencyEnum.USD)){
+                curSymbol = "$";
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                curSymbol = "₣";
+            }
+            expenses.add(expense.listExpense(isAll, bundle, rate, curSymbol));
         }
 //        expenseListView.setItems(expenses);
     }

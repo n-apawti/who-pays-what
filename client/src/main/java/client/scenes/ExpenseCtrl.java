@@ -468,7 +468,8 @@ public class ExpenseCtrl {
         payerChoiceBox.setValue(expense.getPayer().getName());
         expenseDescriptionTextField.setText(expense.getDescription());
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
-        currencyChoiceBox.setValue("EUR");
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        currencyChoiceBox.setValue(cur.toString());
         datePicker.setValue(expense.getDate());
         if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
             everyoneRadioButton.setSelected(true);
@@ -493,10 +494,20 @@ public class ExpenseCtrl {
 
         expense.setPayer(payer);
         expense.setDescription(expenseDescriptionTextField.getText());
+        CurrencyEnum cur = CurrencyEnum.valueOf(currencyChoiceBox.getValue());
+        double rate = 1.0;
+        if (!cur.equals(CurrencyEnum.EUR)) {
+            String date = datePicker.getValue().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            if (cur.equals(CurrencyEnum.USD)) {
+                rate = server.USDtoEURbyDate(date);
+            } else if (cur.equals(CurrencyEnum.CHF)) {
+                rate = server.CHFtoEURbyDate(date);
+            }
+        }
 
         try {
             double amount = Double.parseDouble(amountTextField.getText());
-            expense.setEuroCents(amount);
+            expense.setEuroCents(amount*rate);
         } catch (NumberFormatException e) {
             // Handle parsing error (e.g., show error message to the user)
         }

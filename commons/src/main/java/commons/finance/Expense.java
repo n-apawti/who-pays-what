@@ -247,7 +247,7 @@ public class Expense {
                 ", date=" + date +
                 '}';
     }
-    public String listExpense(boolean isAll, ResourceBundle bundle, double rate){
+    public String listExpense(boolean isAll, ResourceBundle bundle, double rate, String curSymbol){
         euroCents = euroCents*rate;
         euroCents = Math.round(euroCents * 100.0) / 100.0;
         String included = "(" + bundle.getString("all");
@@ -258,7 +258,7 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
-                getPayer().getName() + " " + bundle.getString("paid") + euroCents +" "+ bundle.getString("for") + category
+                getPayer().getName() + " " + bundle.getString("paid") + euroCents+" "+ curSymbol +" "+ bundle.getString("for") + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
     public String listExpense(int participantSize){
