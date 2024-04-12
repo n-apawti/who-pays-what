@@ -54,6 +54,7 @@ public class MainCtrl {
 
     /**
      * Getter for the event code
+     *
      * @return the event code
      */
     public String getEventCode() {
@@ -62,6 +63,7 @@ public class MainCtrl {
 
     /**
      * Setter for the event code
+     *
      * @param eventCode
      */
     public void setEventCode(String eventCode) {
@@ -181,6 +183,7 @@ public class MainCtrl {
 
     /**
      * Setter for the contact details controller class
+     *
      * @param contactDetailsCtrl
      */
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
@@ -189,6 +192,7 @@ public class MainCtrl {
 
     /**
      * Getter to obtain all the scenes
+     *
      * @return allScenes list
      */
     public List<Scene> getAllScenes() {
@@ -197,7 +201,8 @@ public class MainCtrl {
 
     /**
      * Initialize method: initializes all the scenes with stylesheet
-     * @param primaryStage the stage
+     *
+     * @param primaryStage      the stage
      * @param startPair
      * @param eventPair
      * @param addExpensePair
@@ -345,6 +350,7 @@ public class MainCtrl {
 
     /**
      * Prepares all Scenes
+     *
      * @param allScenes list of all scenes
      */
     public void setAllScenes(List<Scene> allScenes) {
@@ -353,6 +359,7 @@ public class MainCtrl {
 
     /**
      * Filereader for config file
+     *
      * @param key the parameter
      * @return the value
      */
@@ -385,6 +392,7 @@ public class MainCtrl {
 
     /**
      * Writer for config file preset event slots
+     *
      * @param event an event in which you participate
      */
     public static void writeConfigEvents(Event event) {
@@ -402,8 +410,9 @@ public class MainCtrl {
 
     /**
      * Writes key-value pairs to config
+     *
      * @param attribute the parameter (key)
-     * @param newValue the value
+     * @param newValue  the value
      */
     public static void writeToConfig(String attribute, String newValue) {
         try {
@@ -435,6 +444,7 @@ public class MainCtrl {
 
     /**
      * Update function, after you change the language
+     *
      * @param resourceBundle
      */
     public void updateLanguage(ResourceBundle resourceBundle) {
@@ -503,6 +513,7 @@ public class MainCtrl {
 
     /**
      * Getter the controller class for contact details
+     *
      * @return controller class
      */
     public ContactDetailsCtrl getContactDetailsCtrl() {
@@ -511,6 +522,7 @@ public class MainCtrl {
 
     /**
      * Get the controller class for addexpense
+     *
      * @return controller class
      */
     public ExpenseCtrl getAddExpenseCtrl() {
@@ -519,6 +531,7 @@ public class MainCtrl {
 
     /**
      * Get the edit expense controller class
+     *
      * @return edit expense controller class
      */
     public ExpenseCtrl getEditExpenseCtrl() {
@@ -531,6 +544,7 @@ public class MainCtrl {
 
     /**
      * Getter for the controller of event page
+     *
      * @return the controller
      */
     public EventCtrl getEventCtrl() {
@@ -559,6 +573,7 @@ public class MainCtrl {
 
     /**
      * Change function for style sheet choice
+     *
      * @param styleSheet A shortcut to stylesheet
      */
     public void changeStyleSheet(String styleSheet) {

@@ -30,6 +30,7 @@ public class StartScreenCtrl {
 
     /**
      * Injected constructor for StartScreenCtrl
+     *
      * @param server
      * @param mainCtrl
      * @param config
@@ -134,6 +135,7 @@ public class StartScreenCtrl {
 
     /**
      * Get recent events for start screen
+     *
      * @return list containing recent events
      */
     public List<Event> getRecentEvents() {
@@ -151,6 +153,7 @@ public class StartScreenCtrl {
 
     /**
      * Update language function for start screen
+     *
      * @param rb
      */
     public void updateLanguage(ResourceBundle rb) {
@@ -265,10 +268,10 @@ public class StartScreenCtrl {
         if (eventCode.isEmpty()) {
             joinInvalidWarning.setVisible(false);
             joinEmptyWarning.setVisible(true);
-        } else if(server.getEvent(eventCode) == null) {
+        } else if (server.getEvent(eventCode) == null) {
             joinInvalidWarning.setVisible(true);
             joinEmptyWarning.setVisible(false);
-        }else{
+        } else {
             navigateJoinToContactDetailPage(eventCode);
         }
     }
@@ -323,6 +326,7 @@ public class StartScreenCtrl {
 
     /**
      * Event setter
+     *
      * @param eventName
      */
     public void setEvent(Event eventName) {
@@ -330,6 +334,7 @@ public class StartScreenCtrl {
 
     /**
      * Event getter
+     *
      * @param eventCode
      */
     public void setEventCode(String eventCode) {
@@ -337,6 +342,7 @@ public class StartScreenCtrl {
 
     /**
      * Event name setter
+     *
      * @param eventName
      */
     public void setEventName(String eventName) {
@@ -344,6 +350,7 @@ public class StartScreenCtrl {
 
     /**
      * Test if the email you have is valid
+     *
      * @param actionEvent
      */
     public void handleETestCredentials(ActionEvent actionEvent) {

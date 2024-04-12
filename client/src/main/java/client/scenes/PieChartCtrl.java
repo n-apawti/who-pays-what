@@ -16,6 +16,7 @@ public class PieChartCtrl {
 
     /**
      * Injected constructor for PieChartCtrl
+     *
      * @param server
      * @param mainCtrl
      */
@@ -66,6 +67,7 @@ public class PieChartCtrl {
 
     /**
      * Maps the sum of all expenses to a tag
+     *
      * @param expenses list of expenses
      * @return the map tag ->value
      */

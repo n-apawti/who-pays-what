@@ -24,6 +24,7 @@ public class UserSettingsCtrl {
 
     /**
      * Injected contructor for userSettingsCtrl
+     *
      * @param server
      * @param mainCtrl
      * @param config
@@ -103,7 +104,7 @@ public class UserSettingsCtrl {
     /**
      * Only added for testing purposes
      */
-    public UserSettingsCtrl(){
+    public UserSettingsCtrl() {
         config = null;
         server = null;
     }
@@ -125,7 +126,7 @@ public class UserSettingsCtrl {
     /**
      * Refresh the user Settings
      */
-    public void refresh(){
+    public void refresh() {
         connectionText.setVisible(false);
         noConnectionText.setVisible(false);
         changedConnectionText.setVisible(false);
@@ -134,6 +135,7 @@ public class UserSettingsCtrl {
 
     /**
      * Handle the updating of language on this page
+     *
      * @param bundle
      */
     public void updateLanguage(ResourceBundle bundle) {
@@ -157,9 +159,10 @@ public class UserSettingsCtrl {
 
     /**
      * Sets the main control
+     *
      * @param mainCtrl
      */
-    public void setMainCtrl(MainCtrl mainCtrl){
+    public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
     }
 
@@ -180,6 +183,7 @@ public class UserSettingsCtrl {
             selectedScheme = "BlackAndWhite";
         }
     }
+
     /**
      * Save the settings after clicking button
      */
@@ -228,18 +232,19 @@ public class UserSettingsCtrl {
 
     /**
      * Save the style sheet
+     *
      * @param selectedScheme
      */
     public void saveStyleSheet(String selectedScheme) {
         String temp = colorScheme;
         if (selectedScheme.equals("Default")) {
             colorScheme = "/client/scenes/AppStyleSheet.css";
-        } else if (selectedScheme.equals("Colorblind")){
+        } else if (selectedScheme.equals("Colorblind")) {
             colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
-        } else if (selectedScheme.equals("BlackAndWhite")){
+        } else if (selectedScheme.equals("BlackAndWhite")) {
             colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
         }
-        if(temp ==null || !temp.equals(colorScheme)){
+        if (temp == null || !temp.equals(colorScheme)) {
             mainCtrl.changeStyleSheet(colorScheme);
         }
     }
@@ -248,14 +253,14 @@ public class UserSettingsCtrl {
      * Handling back to the start page of application
      */
     private void handleBackToStartPage() {
-       mainCtrl.showStartScreen();
+        mainCtrl.showStartScreen();
     }
 
     /**
      * Connection to a custom server (localhost)
      */
-    public void connectUrl(){
-        if(config.serverExist(serverUrlText.getText())){
+    public void connectUrl() {
+        if (config.serverExist(serverUrlText.getText())) {
             noConnectionText.setVisible(false);
             connectionText.setVisible(true);
             String tempoLanguage = config.getLanguage();
@@ -269,14 +274,13 @@ public class UserSettingsCtrl {
                 prop.setProperty("Language", tempoLanguage);
                 prop.setProperty("Currency", tempoCurrency);
                 prop.setProperty("ColorScheme", tempoColorScheme);
-                prop.setProperty("splitty.server.url",serverUrlText.getText());
+                prop.setProperty("splitty.server.url", serverUrlText.getText());
 
                 prop.store(writer, null);
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
-        }
-        else{
+        } else {
             connectionText.setVisible(false);
             noConnectionText.setVisible(true);
         }

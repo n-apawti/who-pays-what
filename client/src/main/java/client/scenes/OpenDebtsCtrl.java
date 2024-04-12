@@ -24,7 +24,8 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Injected constructor for OpenDebsControl
-     * @param server server
+     *
+     * @param server   server
      * @param mainCtrl main control
      */
     @Inject
@@ -36,7 +37,7 @@ public class OpenDebtsCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
 
-    private  List<Participant> participants; // Initialize the participants list
+    private List<Participant> participants; // Initialize the participants list
     private List<Expense> expenses;
 
     @FXML
@@ -71,6 +72,7 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Initializer for adding a new participant
+     *
      * @param location
      * @param resources
      */
@@ -194,11 +196,12 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Method to add a debt element
-     * @param id1 person 1 involved
-     * @param id2 person 2 involved
+     *
+     * @param id1  person 1 involved
+     * @param id2  person 2 involved
      * @param debt amount owed
      */
-    public void addDebtElement(long id1, long id2, double debt){
+    public void addDebtElement(long id1, long id2, double debt) {
         Participant p1 = event.getParticipants().stream().filter(p -> p.getId() == id1)
                 .toList().getFirst();
         Participant p2 = event.getParticipants().stream().filter(p -> p.getId() == id2)
@@ -226,9 +229,10 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Updates the language on openDebts page
+     *
      * @param rb
      */
-    public void updateLanguage(ResourceBundle rb){
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         backButton.setText(bundle.getString("backButton"));
         pageTitle.setText(bundle.getString("openDebts"));
@@ -236,6 +240,7 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Getter for event
+     *
      * @return event
      */
     public Event getEvent() {
@@ -244,6 +249,7 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Getter for event code
+     *
      * @return eventcode
      */
     public String getEventCode() {
@@ -252,6 +258,7 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Get the back button
+     *
      * @return back button
      */
     public Button getBackButton() {
@@ -260,6 +267,7 @@ public class OpenDebtsCtrl implements Initializable {
 
     /**
      * Set the back button
+     *
      * @param backButton
      */
     public void setBackButton(Button backButton) {
