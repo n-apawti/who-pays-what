@@ -2,7 +2,6 @@ package commons;
 
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import commons.finance.Money;
 import org.junit.jupiter.api.Test;
 
 import java.rmi.NoSuchObjectException;
