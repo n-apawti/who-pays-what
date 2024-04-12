@@ -1,11 +1,8 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
 import client.utils.ServerConfig;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import com.google.inject.Injector;
 import commons.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,21 +18,23 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Properties;
 import java.util.ResourceBundle;
 
 import static client.scenes.MainCtrl.*;
 
 public class StartScreenCtrl {
     @FXML
-    public Button testCredentials;
+    private Button testCredentials;
 
+    /**
+     * Injected constructor for StartScreenCtrl
+     *
+     * @param server
+     * @param mainCtrl
+     * @param config
+     */
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
@@ -44,9 +43,9 @@ public class StartScreenCtrl {
     }
 
     @FXML
-    public Label validCredentials;
+    private Label validCredentials;
     @FXML
-    public Label invalidCredentials;
+    private Label invalidCredentials;
     private final ServerUtils server;
     private ServerConfig config;
     private final MainCtrl mainCtrl;
@@ -62,7 +61,7 @@ public class StartScreenCtrl {
     @FXML
     private Label joinInvalidWarning;
     @FXML
-    ListView<String> recentEventsListView;
+    private ListView<String> recentEventsListView;
     private List<Event> recentEventsList = new ArrayList<>();
     @FXML
     private Button admin;
@@ -76,46 +75,69 @@ public class StartScreenCtrl {
 
     @FXML
     private void initialize() {
-        // Retrieve list of recent events from the database
-//        List<Event> recentEvents = retrieveRecentEventsFromDatabase();
-        List<String> recentEvents = new ArrayList<>();
+        initializeRecentEventsListView();
+        initializeCreateTextField();
+        initializeJoinTextField();
+        initializeVisibility();
+        initializeRecentEventsListSelection();
+    }
 
-        // the recent events are not user specific, so we need to improve this
-        recentEventsList.addAll(getRecentEvents());
-        for (Event event : recentEventsList) {
-            if (event != null) recentEvents.add(event.getEventName());
+    private void initializeRecentEventsListView() {
+        List<String> recentEventNames = new ArrayList<>();
+        for (Event event : getRecentEvents()) {
+            if (event != null) {
+                recentEventNames.add(event.getEventName());
+            }
         }
-        recentEventsListView.getItems().addAll(recentEvents);
+        recentEventsListView.getItems().addAll(recentEventNames);
+    }
 
+    private void initializeCreateTextField() {
         createTextField.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleCreateClick(null);
             }
         });
+    }
 
+    private void initializeJoinTextField() {
         joinTextField.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleJoinClick(null);
             }
         });
+    }
 
+    private void initializeVisibility() {
         invalidCredentials.setVisible(false);
         validCredentials.setVisible(false);
+    }
 
-
+    private void initializeRecentEventsListSelection() {
         recentEventsListView.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
-                try {
-                    // Navigate to the Event page, passing information about the selected event
-                    String inviteCode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
-                    mainCtrl.setEventCode(inviteCode);
-                    mainCtrl.showEventScreen();
-                } catch (Exception e) {
-                }
+                handleRecentEventSelection();
             }
         });
     }
 
+    private void handleRecentEventSelection() {
+        try {
+            int selectedIndex = recentEventsListView.getSelectionModel().getSelectedIndex();
+            if (selectedIndex >= 0 && selectedIndex < recentEventsList.size()) {
+                String inviteCode = recentEventsList.get(selectedIndex).getInviteCode();
+                mainCtrl.setEventCode(inviteCode);
+                mainCtrl.showEventScreen();
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Get recent events for start screen
+     *
+     * @return list containing recent events
+     */
     public List<Event> getRecentEvents() {
         List<Event> events = new ArrayList<>();
         for (int i = 1; i < 7; i++) {
@@ -129,6 +151,11 @@ public class StartScreenCtrl {
         return events;
     }
 
+    /**
+     * Update language function for start screen
+     *
+     * @param rb
+     */
     public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         createButton.setText(bundle.getString("createButton"));
@@ -146,6 +173,9 @@ public class StartScreenCtrl {
         refresh();
     }
 
+    /**
+     * Refresh for start screen
+     */
     public void refresh() {
         recentEventsList.clear();
         recentEventsListView.getItems().clear();
@@ -190,7 +220,8 @@ public class StartScreenCtrl {
                 String selectedEvent = recentEventsListView.getSelectionModel().getSelectedItem();
 
                 // Navigate to the Event page, passing information about the selected event
-                String inviteCode = recentEventsList.get(recentEventsListView.getSelectionModel().getSelectedIndex()).getInviteCode();
+                String inviteCode = recentEventsList.get(recentEventsListView
+                        .getSelectionModel().getSelectedIndex()).getInviteCode();
                 mainCtrl.setEventCode(inviteCode);
                 mainCtrl.showEventScreen();
             }
@@ -237,10 +268,10 @@ public class StartScreenCtrl {
         if (eventCode.isEmpty()) {
             joinInvalidWarning.setVisible(false);
             joinEmptyWarning.setVisible(true);
-        } else if(server.getEvent(eventCode) == null) {
+        } else if (server.getEvent(eventCode) == null) {
             joinInvalidWarning.setVisible(true);
             joinEmptyWarning.setVisible(false);
-        }else{
+        } else {
             navigateJoinToContactDetailPage(eventCode);
         }
     }
@@ -280,11 +311,12 @@ public class StartScreenCtrl {
         Stage stage = (Stage) admin.getScene().getWindow();
         try {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/AdminPasswordPage.fxml"));
-            //loader.setControllerFactory(param -> new AdminCtrl(ServerUtils server)); // Provide arguments to the constructor
+            FXMLLoader loader = new FXMLLoader(getClass()
+                    .getResource("/client/scenes/AdminPasswordPage.fxml"));
             Parent adminRoot = loader.load();
             var adminScene = new Scene(adminRoot);
-            adminScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
+            adminScene.getStylesheets()
+                    .add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
             stage.setScene(adminScene);
             stage.show();
         } catch (Exception e) {
@@ -292,15 +324,35 @@ public class StartScreenCtrl {
         }
     }
 
+    /**
+     * Event setter
+     *
+     * @param eventName
+     */
     public void setEvent(Event eventName) {
     }
 
+    /**
+     * Event getter
+     *
+     * @param eventCode
+     */
     public void setEventCode(String eventCode) {
     }
 
+    /**
+     * Event name setter
+     *
+     * @param eventName
+     */
     public void setEventName(String eventName) {
     }
 
+    /**
+     * Test if the email you have is valid
+     *
+     * @param actionEvent
+     */
     public void handleETestCredentials(ActionEvent actionEvent) {
         if (mainCtrl.isValidEmailCredentials) {
             validCredentials.setVisible(true);

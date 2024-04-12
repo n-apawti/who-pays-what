@@ -72,7 +72,7 @@ public class InviteCtrl {
         sentSuccessful.setVisible(false);
         emailWarning.setVisible(false);
         inviteLabel.setText(mainCtrl.getEventCode());
-        if(!mainCtrl.isValidEmailCredentials){
+        if (!mainCtrl.isValidEmailCredentials) {
             sendInvitesButton.setDisable(true);
             sendInvitesButton.setStyle("-fx-opacity: 0.5;");
         }
@@ -101,7 +101,7 @@ public class InviteCtrl {
         String host = readConfigValue("Host");
         String portString = readConfigValue("Port");
         int port;
-        try{
+        try {
             port = Integer.parseInt(portString);
         } catch (NumberFormatException e) {
             System.out.println("Invalid port number. Please enter a valid port.");
@@ -129,7 +129,7 @@ public class InviteCtrl {
                 sentSuccessful.setVisible(false);
             });
             timerThread.start();
-        } catch (MailInvalidAddressException e){
+        } catch (MailInvalidAddressException e) {
             emailWarning.setVisible(true);
         }
     }
