@@ -7,14 +7,18 @@ import commons.finance.Expense;
 import javafx.fxml.FXML;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 
 public class PieChartCtrl {
+
+    /**
+     * Injected constructor for PieChartCtrl
+     * @param server
+     * @param mainCtrl
+     */
     @Inject
     public PieChartCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -31,9 +35,13 @@ public class PieChartCtrl {
     private Label noExpenses;
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
-    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+    private ResourceBundle bundle = ResourceBundle
+            .getBundle("bundles.language", Locale.getDefault());
 
 
+    /**
+     * Refresher for the pie chart page
+     */
     public void refresh() {
         noExpenses.setVisible(false);
         piechart.setVisible(true);
@@ -56,10 +64,16 @@ public class PieChartCtrl {
         }
     }
 
+    /**
+     * Maps the sum of all expenses to a tag
+     * @param expenses list of expenses
+     * @return the map tag ->value
+     */
     public Map<String, Double> categoryMap(List<Expense> expenses) {
         Map<String, Double> categoryTotalMap = new HashMap<>();
         for (Expense expense : expenses) {
-            String category = expense.getCategory() == null ? bundle.getString("other") : expense.getCategory();
+            String category = expense.getCategory() == null ? bundle.getString("other")
+                    : expense.getCategory();
             double amount = expense.getEuroCents();
             if (expense.isTransfer()) continue;
             categoryTotalMap.put(category, categoryTotalMap.getOrDefault(category, 0.0) + amount);
@@ -67,6 +81,9 @@ public class PieChartCtrl {
         return categoryTotalMap;
     }
 
+    /**
+     * Handling the return to the event page
+     */
     public void handleBackToEventPage() {
         piechart.getData().clear();
         mainCtrl.showEventScreen();
