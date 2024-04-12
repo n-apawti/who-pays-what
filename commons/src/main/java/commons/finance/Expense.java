@@ -16,7 +16,7 @@ public class Expense {
     //People who are paying afterward
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    Long id;
+    private Long id;
 
     @ManyToMany
     @JoinTable(
@@ -54,6 +54,15 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = null;
     }
+
+    /**
+     * Constructor for an expense object
+     * @param euroCents money involved in an expense
+     * @param payer payer involved in an expense
+     * @param date date of an expense
+     * @param beneficiaries people who are paying afterward in an expense
+     * @param description description of the expense
+     */
     public Expense(double euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries, String description) {
         this.euroCents = euroCents;
@@ -62,6 +71,16 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = description;
     }
+
+    /**
+     * Constructor for an expense object
+     * @param euroCents money involved in an expense
+     * @param payer payer involved in an expense
+     * @param date date of an expense
+     * @param beneficiaries people who are paying afterward in an expense
+     * @param description description of the expense
+     * @param category category of the expense
+     */
     public Expense(double euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries, String description, String category) {
         this.euroCents = euroCents;
@@ -71,6 +90,14 @@ public class Expense {
         this.description = description;
         this.category = category;
     }
+    /**
+     * Constructor for an expense object
+     * @param euroCents money involved in an expense
+     * @param payer payer involved in an expense
+     * @param date date of an expense
+     * @param beneficiaries people who are paying afterward in an expense
+     * @param transfer boolean if the expense is a transfer
+     */
     public Expense(double euroCents, Participant payer, LocalDate date
             , List<Participant> beneficiaries, boolean transfer) {
         this.euroCents = euroCents;
@@ -81,8 +108,15 @@ public class Expense {
         this.transfer = transfer;
     }
 
+    /**
+     * Constructor for an expense object
+     */
     public Expense() {}
 
+    /**
+     * Method to check if an expense is valid
+     * @return boolean if the expense is valid
+     */
     @JsonIgnore
     public boolean isValidExpense(){
         if(isValidMoney(euroCents) && isValidPayer() && isValidDate() && isValidBeneficiaries()){
@@ -90,17 +124,34 @@ public class Expense {
         }
         return false;
     }
+    /**
+     * Method to check if the money in an expense is valid
+     * @param money money to check
+     * @return boolean if the money is valid
+     */
     public boolean isValidMoney(double money){
         return money >= 0;
     }
+    /**
+     * Method to check if the payer in an expense is valid
+     * @return boolean if the payer is valid
+     */
     @JsonIgnore
     public boolean isValidPayer(){
         return payer.isValidParticipant();
     }
+    /**
+     * Method to check if the date in an expense is valid
+     * @return boolean if the date is valid
+     */
     @JsonIgnore
     public boolean isValidDate(){
         return date != null;
     }
+    /**
+     * Method to check if the beneficiaries in an expense are valid
+     * @return boolean if the beneficiaries are valid
+     */
     @JsonIgnore
     public boolean isValidBeneficiaries(){
         for(Participant p : beneficiaries){
@@ -201,10 +252,19 @@ public class Expense {
         this.beneficiaries = beneficiaries;
     }
 
+    /**
+     * Getter for the description of the expense
+     *
+     * @return the description of the expense
+     */
     public String getDescription() {
         return description;
     }
-
+    /**
+     * Setter for the description of the expense
+     *
+     * @param description the description of the expense
+     */
     public void setDescription(String description) {
         this.description = description;
     }
@@ -247,6 +307,14 @@ public class Expense {
                 ", date=" + date +
                 '}';
     }
+    /**
+     * Method to list an expense
+     * @param isAll boolean if all participants are included
+     * @param bundle ResourceBundle for the language
+     * @param rate rate of the currency on the date of the expense
+     * @param curSymbol symbol of the currency
+     * @return a string of the expense
+     */
     public String listExpense(boolean isAll, ResourceBundle bundle, double rate, String curSymbol){
         euroCents = euroCents*rate;
         euroCents = Math.round(euroCents * 100.0) / 100.0;
@@ -258,9 +326,15 @@ public class Expense {
             }
         }
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
-                getPayer().getName() + " " + bundle.getString("paid") + euroCents+" "+ curSymbol +" "+ bundle.getString("for") + category
+                getPayer().getName() + " " + bundle.getString("paid") +
+                euroCents+" "+ curSymbol +" "+ bundle.getString("for") + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
+    /**
+     * Method to list an expense
+     * @param participantSize nr of the participants
+     * @return a string of the expense
+     */
     public String listExpense(int participantSize){
         euroCents = Math.round(euroCents * 100.0) / 100.0;
         String included = "(all)";
@@ -276,18 +350,33 @@ public class Expense {
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
 
+    /**
+     * Getter for the category of the expense
+     * @return the category of the expense
+     */
     public String getCategory() {
         return category;
     }
 
+    /**
+     * Setter for the category of the expense
+     * @param category the category of the expense
+     */
     public void setCategory(String category) {
         this.category = category;
     }
-
+    /**
+     * Check if the expense is a transfer
+     * @return the true if the expense is a transfer
+     */
     public boolean isTransfer() {
         return transfer;
     }
 
+    /**
+     * Set the boolean if the expense is a transfer
+     * @param transfer the boolean if the expense is a transfer
+     */
     public void setTransfer(boolean transfer) {
         this.transfer = transfer;
     }

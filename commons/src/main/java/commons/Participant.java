@@ -106,7 +106,9 @@ public class Participant {
         return debts.get(debtorName);
     }
 
-
+    /**
+     * @return if the participant is valid
+     */
     public boolean isValidParticipant(){
         return isValidName(name) && isValidEmail(email)
                 && isValidIban(iban) && isValidBic(bic);
@@ -147,7 +149,9 @@ public class Participant {
             return true;
         }
         String ibanRegex =
-                "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
+                "^([A-Z]{2}[ '+'\\'+'-]?[0-9]{2})(?=(?:[ '+'\\'+'-]?" +
+                        "[A-Z0-9]){9,30}$)((?:[ '+'\\'+'-]?" +
+                        "[A-Z0-9]{3,5}){2,7})([ '+'\\'+'-]?[A-Z0-9]{1,3})?$";
 
         Pattern pattern = Pattern.compile(ibanRegex);
 
