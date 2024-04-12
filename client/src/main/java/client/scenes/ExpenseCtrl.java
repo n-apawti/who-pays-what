@@ -411,7 +411,7 @@ public class ExpenseCtrl {
                 money = (double) (amountDouble * server.CHFtoEURbyDate(date));
             }
             expense.setEuroCents(money);
-            server.addExpense(mainCtrl.getEventCode(), expense);
+            server.send("/app/expenses", expense);
             this.event = server.getEvent(mainCtrl.getEventCode());
 
             System.out.println("Hello");

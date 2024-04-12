@@ -62,6 +62,7 @@ public class ServerUtils {
 
 	private Client client;
 	private  ServerConfig config;
+	//private StompSession session;
 
 	/**
 	 * Method to get quotes the hard way
@@ -334,5 +335,4 @@ public class ServerUtils {
 	public void send(String url, Object o){
 		session.send(url, o);
 	}
-
 }
