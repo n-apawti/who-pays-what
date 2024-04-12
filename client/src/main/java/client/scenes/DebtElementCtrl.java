@@ -101,8 +101,10 @@ public class DebtElementCtrl {
                 || participant1.getDebts() == null
                 || participant2.getDebts() == null
                 || participant1.getName() == null
-                || participant2.getName() == null
-        ) return;
+                || participant2.getName() == null) {
+            return;
+        }
+
             StringBuilder sb = new StringBuilder();
             sb.append(participant1.getName());
             sb.append(" ");
@@ -143,12 +145,14 @@ public class DebtElementCtrl {
             expandButton.setText(fromUnicode(0x25B8));
 
 
-            if(!Participant.isValidEmail(participant1.getEmail())){
+            if(mainCtrl.isValidEmailCredentials &&
+                    Participant.isValidEmail(participant1.getEmail())){
+
+                invalidEmailWarning.setVisible(false);
+            } else{
                 inviteToPay.setDisable(true);
                 inviteToPay.setStyle("-fx-opacity: 0.5;");
                 invalidEmailWarning.setVisible(true);
-            } else{
-                invalidEmailWarning.setVisible(false);
             }
     }
 

@@ -81,9 +81,7 @@ public class Expense {
         this.transfer = transfer;
     }
 
-    public Expense() {
-
-    }
+    public Expense() {}
 
     @JsonIgnore
     public boolean isValidExpense(){
@@ -249,7 +247,8 @@ public class Expense {
                 ", date=" + date +
                 '}';
     }
-    public String listExpense(boolean isAll, ResourceBundle bundle){
+    public String listExpense(boolean isAll, ResourceBundle bundle, double rate){
+        euroCents = euroCents*rate;
         euroCents = Math.round(euroCents * 100.0) / 100.0;
         String included = "(" + bundle.getString("all");
         if(!isAll){
@@ -276,6 +275,7 @@ public class Expense {
                 getPayer().getName() + " paid " + euroCents + " for " + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
+
     public String getCategory() {
         return category;
     }

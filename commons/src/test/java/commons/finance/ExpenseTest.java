@@ -4,9 +4,7 @@ import commons.Participant;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -156,5 +154,13 @@ class ExpenseTest {
     void setCategory() {
         e1.setCategory("Travel");
         assertEquals(e1.getCategory(), e2.getCategory());
+    }
+
+    @Test
+    void setTransfer() {
+        e1.setTransfer(true);
+        assertTrue(e1.isTransfer());
+        e1.setTransfer(false);
+        assertFalse(e1.isTransfer());
     }
 }
