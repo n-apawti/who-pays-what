@@ -5,6 +5,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.simplejavamail.api.email.Email;
@@ -19,6 +20,10 @@ import static client.scenes.MainCtrl.*;
 
 public class ContactDetailsCtrl implements EventSetter {
 
+    @FXML
+    public Button existingParticipantButton;
+    @FXML
+    public Label existingParticipantText;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     private ServerConfig config;
@@ -88,6 +93,8 @@ public class ContactDetailsCtrl implements EventSetter {
     @FXML
     public void refresh() {
         deleteButton.setVisible(edit);
+        existingParticipantText.setVisible(join);
+        existingParticipantButton.setVisible(join);
         deleteButton.setText(bundle.getString("deleteButton"));
         nameWarning.setVisible(false);
         emailWarning.setVisible(false);
@@ -163,12 +170,13 @@ public class ContactDetailsCtrl implements EventSetter {
 
         } else {
             Optional<Participant> sameEmailParticipant = event.getParticipants().stream()
-                    .filter(x -> x.getEmail().equals(email))
+                    .filter(x -> x.getEmail().equalsIgnoreCase(email))
                     .findFirst();
             mainCtrl.setEventCode(eventCode);
-            if (sameEmailParticipant.isPresent() && Participant.isValidEmail(email)) {
+            if (sameEmailParticipant.isPresent()) {
                 participant = sameEmailParticipant.get();
                 participant.setName(name);
+                participant.setEmail(email);
                 participant.setIban(iban);
                 participant.setBic(bic);
                 server.updateParticipant(eventCode, participant.getId(), participant);
@@ -196,6 +204,12 @@ public class ContactDetailsCtrl implements EventSetter {
         clearTextFields();
 
         // All fields are filled, navigate to the Event page
+        navigateToEventPage();
+    }
+
+    public void joinExistingEvent(ActionEvent actionEvent) {
+        mainCtrl.setEventCode(eventCode);
+        join = false;
         navigateToEventPage();
     }
 
