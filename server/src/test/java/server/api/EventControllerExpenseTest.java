@@ -12,6 +12,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import server.database.EventRepository;
 
 import java.time.LocalDate;
@@ -43,7 +46,12 @@ public class EventControllerExpenseTest {
     @BeforeEach
     void setup() {
         testEvent = new Event("event1");
-        controller = new EventController(mockEventRepository);
+        controller = new EventController(mockEventRepository, new SimpMessagingTemplate(new MessageChannel() {
+            @Override
+            public boolean send(Message<?> message, long timeout) {
+                return false;
+            }
+        }));
 
         eventCode = testEvent.getInviteCode();
         controller.addEvent(testEvent);

@@ -11,6 +11,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import server.database.EventRepository;
 
 import java.util.ArrayList;
@@ -37,7 +40,12 @@ public class EventControllerParticipantTest {
     @BeforeEach
     void setup() {
         testEvent = new Event("event1");
-        controller = new EventController(mockEventRepository);
+        controller = new EventController(mockEventRepository, new SimpMessagingTemplate(new MessageChannel() {
+            @Override
+            public boolean send(Message<?> message, long timeout) {
+                return false;
+            }
+        }));
 
         eventCode = testEvent.getInviteCode();
         controller.addEvent(testEvent);
