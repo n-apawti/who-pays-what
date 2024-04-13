@@ -4,7 +4,6 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import commons.finance.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

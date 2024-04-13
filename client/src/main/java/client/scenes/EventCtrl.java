@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
+import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -14,19 +15,22 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
-import javafx.scene.image.ImageView;
 
-import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.*;
 
 public class EventCtrl {
+    @FXML
+    public Label inviteEmailSent;
+    @FXML
+    public Label inviteEmailFailed;
+
     @Inject
     public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -119,6 +123,9 @@ public class EventCtrl {
         System.out.println("EventCtrl initialized");
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
+        inviteEmailFailed.setVisible(false);
+        inviteEmailSent.setVisible(false);
+
         participantComboBox.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 participantComboBox.show();
@@ -162,6 +169,31 @@ public class EventCtrl {
 
     }
 
+    public void emailSentSuccesful(){
+        inviteEmailSent.setVisible(true);
+        Thread timerThread = new Thread(() -> {
+            try {
+                Thread.sleep(2500); //Wait for 2.5 sec
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            inviteEmailSent.setVisible(false);
+        });
+        timerThread.start();
+    }
+
+    public void emailSentFailed(){
+        inviteEmailFailed.setVisible(true);
+        Thread timerThread = new Thread(() -> {
+            try {
+                Thread.sleep(2500); //Wait for 2.5 sec
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            inviteEmailFailed.setVisible(false);
+        });
+        timerThread.start();
+    }
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
         backButton.setText(bundle.getString("backToStartScreenButton"));
@@ -198,7 +230,20 @@ public class EventCtrl {
         this.participants = event.getParticipants();
 
         eventNameLabel.setText(event.getEventName());
-        sumExpenseLabel.setText(Double.toString(event.calculateTotalExpense())+" EUR");
+
+
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        double rate = 1;
+        if(cur.equals(CurrencyEnum.USD)) {
+            rate = 1/server.uSDToEUR();
+        }else if(cur.equals(CurrencyEnum.CHF)){
+            rate = 1/server.cHFToEUR();
+        }
+        double totalExpense = calculateTotalExpense();
+        totalExpense = Math.round(totalExpense * 100.0) / 100.0;
+        sumExpenseLabel.setText(Double.toString(totalExpense)+ " " +cur.toString());
+
+
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
@@ -237,6 +282,22 @@ public class EventCtrl {
 
         shownExpenses = event.getExpenses();
         updateExpensesScrollPane();
+    }
+
+    public double calculateTotalExpense() {
+        double totalExpense = 0;
+        for (Expense expense : event.getExpenses()) {
+            Date date = expense.getDate();
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(date.toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(date.toString());
+            }
+            totalExpense += expense.getEuroCents()*rate;
+        }
+        return totalExpense;
     }
 
 //    @FXML
@@ -298,6 +359,7 @@ public class EventCtrl {
         controller.refresh(bundle);
         scrollVbox.getChildren().add(debtElementRoot);
     }
+
     private void updateExpensesListParticipant() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         List<Expense> participantExpenses;
@@ -319,22 +381,21 @@ public class EventCtrl {
                 all = false;
             }
 
-            //For converting the amount in DB to the currency the user chose(for the expenses displayed in the list)
-            //is not good in this method, should be moved
-//            CurrencyEnum cur = CurrencyEnum.USD;
-//            LocalDate expenseDate = expense.getDate();
-//            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-//            double money = expense.getEuroCents();
-//            double c = server.USDtoEURbyDate(date);
-//            if(cur.equals(CurrencyEnum.USD)){
-//                money = money/server.USDtoEURbyDate(date);
-//            }else if(cur.equals(CurrencyEnum.CHF)){
-//                money = money/server.CHFtoEURbyDate(date);
-//            }
-//            money = Math.round(money * 100.0) / 100.0;
-//            expense.setEuroCents(money);
 
-            expenses.add(expense.listExpense(all, bundle));
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+            }
+            String curSymbol = "€";
+            if(cur.equals(CurrencyEnum.USD)){
+                curSymbol = "$";
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                curSymbol = "ƒ";
+            }
+            expenses.add(expense.listExpense(all, bundle, rate, curSymbol));
         }
 
 //        expenseListView.setItems(expenses);
@@ -344,7 +405,21 @@ public class EventCtrl {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         for (Expense expense : event.getExpenses()) {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
-            expenses.add(expense.listExpense(isAll, bundle));
+
+            CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+            double rate = 1;
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+            }
+            String curSymbol = "€";
+            if(cur.equals(CurrencyEnum.USD)){
+                curSymbol = "$";
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                curSymbol = "₣";
+            }
+            expenses.add(expense.listExpense(isAll, bundle, rate, curSymbol));
         }
 //        expenseListView.setItems(expenses);
     }
@@ -363,7 +438,10 @@ public class EventCtrl {
 
     @FXML
     public void handleAddParticipant() {
-        mainCtrl.getContactDetailsCtrl().refresh();
+        ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
+        contactDetailsCtrl.refresh();
+        contactDetailsCtrl.setEvent(event);
+        contactDetailsCtrl.setEventCode(event.getInviteCode());
         mainCtrl.showContactDetailsScreen();
     }
 
@@ -446,7 +524,7 @@ public class EventCtrl {
             expenseCtrl.setEvent(event);
             expenseCtrl.setExpenseDetails(selectedExpense);
             expenseCtrl.setOrigin("Event");
-            expenseCtrl.expense = selectedExpense;
+            expenseCtrl.setExpense(selectedExpense);
             mainCtrl.showEditExpenseScreen();
 
     }

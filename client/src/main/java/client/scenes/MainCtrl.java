@@ -1,18 +1,3 @@
-/*
- * Copyright 2021 Delft University of Technology
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package client.scenes;
 
 import commons.Event;
@@ -30,6 +15,10 @@ import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
 import java.io.*;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -41,17 +30,17 @@ public class MainCtrl {
     private Stage primaryStage;
     private String styleSheet = "AppStyleSheet.css";
     private StartScreenCtrl startScreenCtrl;
-    EventCtrl eventCtrl;
-    ExpenseCtrl addExpenseCtrl;
-    ExpenseCtrl editExpenseCtrl;
-    OpenDebtsCtrl openDebtsCtrl;
-    UserSettingsCtrl userSettingsCtrl;
-    AdminCtrl adminCtrl;
-    AdminPasswordCtrl adminPasswordCtrl;
-    ContactDetailsCtrl contactDetailsCtrl;
-    DebtElementCtrl debtElementCtrl;
-    InviteCtrl inviteCtrl;
-    PieChartCtrl pieChartCtrl;
+    private EventCtrl eventCtrl;
+    private ExpenseCtrl addExpenseCtrl;
+    private ExpenseCtrl editExpenseCtrl;
+    private OpenDebtsCtrl openDebtsCtrl;
+    private UserSettingsCtrl userSettingsCtrl;
+    private AdminCtrl adminCtrl;
+    private AdminPasswordCtrl adminPasswordCtrl;
+    private ContactDetailsCtrl contactDetailsCtrl;
+    private DebtElementCtrl debtElementCtrl;
+    private InviteCtrl inviteCtrl;
+    private PieChartCtrl pieChartCtrl;
 
     private Scene startScreen;
     private Scene eventScreen;
@@ -64,20 +53,35 @@ public class MainCtrl {
     private Scene adminPasswordScreen;
     private Scene contactDetailsScreen;
     private Scene inviteScreen;
-    List<Scene> allScenes = new ArrayList<>();
+    private List<Scene> allScenes = new ArrayList<>();
     protected boolean isValidEmailCredentials;
     private Scene pieChartScreen;
+    protected static final SimpleDateFormat DATEFORMAT = new SimpleDateFormat("dd/MM/yyyy");
 
+
+    /**
+     * Getter for the event code
+     *
+     * @return the event code
+     */
     public String getEventCode() {
         return eventCode;
     }
 
+    /**
+     * Setter for the event code
+     *
+     * @param eventCode
+     */
     public void setEventCode(String eventCode) {
         this.eventCode = eventCode;
     }
 
     private String eventCode;
 
+    /**
+     * Method to show the start screen
+     */
     public void showStartScreen() {
         primaryStage.setTitle("StartScreen");
         primaryStage.setScene(startScreen);
@@ -85,6 +89,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the invite screen
+     */
     public void showInviteScreen() {
         inviteCtrl.refresh();
         primaryStage.setTitle("Invite");
@@ -92,6 +99,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the event screen
+     */
     public void showEventScreen() {
         primaryStage.setTitle("Events");
         primaryStage.setScene(eventScreen);
@@ -99,6 +109,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the contact details screen
+     */
     public void showContactDetailsScreen() {
         contactDetailsCtrl.refresh();
         primaryStage.setTitle("Contact details");
@@ -106,6 +119,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the add expense screen
+     */
     public void showAddExpenseScreen() {
         primaryStage.setTitle("Add expense");
         primaryStage.setScene(addExpenseScreen);
@@ -113,12 +129,18 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the edit expense screen
+     */
     public void showEditExpenseScreen() {
         primaryStage.setTitle("Edit expense");
         primaryStage.setScene(editExpenseScreen);
         primaryStage.show();
     }
 
+    /**
+     * Method the show the opendebts screen
+     */
     public void showOpenDebtsScreen() {
         primaryStage.setTitle("Open debts");
         primaryStage.setScene(openDebtsScreen);
@@ -126,6 +148,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the admin screen
+     */
     public void showAdminScreen() {
         primaryStage.setTitle("Admin");
         primaryStage.setScene(adminScreen);
@@ -133,6 +158,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to log in to the admin page
+     */
     public void showAdminPasswordScreen() {
         primaryStage.setTitle("Admin");
         primaryStage.setScene(adminPasswordScreen);
@@ -140,6 +168,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method to show the settings menu screen
+     */
     public void showSettingsScreen() {
         primaryStage.setTitle("Settings");
         primaryStage.setScene(userSettingsScreen);
@@ -147,7 +178,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-
+    /**
+     * Method to show the screen with pie chart
+     */
     public void showPieChartScreen() {
         primaryStage.setTitle("Statistics");
         primaryStage.setScene(pieChartScreen);
@@ -155,27 +188,40 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    public ContactDetailsCtrl getContactDetailsCtrl() {
-        return contactDetailsCtrl;
-    }
-
-
-    public ExpenseCtrl getAddExpenseCtrl() {
-        return addExpenseCtrl;
-    }
-
-    public ExpenseCtrl getEditExpenseCtrl() {
-        return editExpenseCtrl;
-    }
-
+    /**
+     * Setter for the contact details controller class
+     *
+     * @param contactDetailsCtrl
+     */
     public void setContactDetailsCtrl(ContactDetailsCtrl contactDetailsCtrl) {
         this.contactDetailsCtrl = contactDetailsCtrl;
     }
 
+    /**
+     * Getter to obtain all the scenes
+     *
+     * @return allScenes list
+     */
     public List<Scene> getAllScenes() {
         return allScenes;
     }
 
+    /**
+     * Initialize method: initializes all the scenes with stylesheet
+     *
+     * @param primaryStage      the stage
+     * @param startPair
+     * @param eventPair
+     * @param addExpensePair
+     * @param editExpensePair
+     * @param openDebtsPair
+     * @param contactPair
+     * @param adminPair
+     * @param adminPasswordPair
+     * @param invitePair
+     * @param userSettingsPair
+     * @param pieChartPair
+     */
     public void initialize(Stage primaryStage,
                            Pair<StartScreenCtrl, Parent> startPair,
                            Pair<EventCtrl, Parent> eventPair,
@@ -191,37 +237,26 @@ public class MainCtrl {
 
     ) {
         this.primaryStage = primaryStage;
-
         startScreenCtrl = startPair.getKey();
         startScreen = new Scene(startPair.getValue());
-
         eventCtrl = eventPair.getKey();
         eventScreen = new Scene(eventPair.getValue());
-
         addExpenseCtrl = addExpensePair.getKey();
         addExpenseScreen = new Scene(addExpensePair.getValue());
-
         editExpenseCtrl = editExpensePair.getKey();
         editExpenseScreen = new Scene(editExpensePair.getValue());
-
         openDebtsCtrl = openDebtsPair.getKey();
         openDebtsScreen = new Scene(openDebtsPair.getValue());
-
         contactDetailsCtrl = contactPair.getKey();
         contactDetailsScreen = new Scene(contactPair.getValue());
-
         adminCtrl = adminPair.getKey();
         adminScreen = new Scene(adminPair.getValue());
-
         adminPasswordCtrl = adminPasswordPair.getKey();
         adminPasswordScreen = new Scene(adminPasswordPair.getValue());
-
         inviteCtrl = invitePair.getKey();
         inviteScreen = new Scene(invitePair.getValue());
-
         userSettingsCtrl = userSettingsPair.getKey();
         userSettingsScreen = new Scene(userSettingsPair.getValue());
-
         pieChartCtrl = pieChartPair.getKey();
         pieChartScreen = new Scene(pieChartPair.getValue());
 
@@ -248,6 +283,9 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    /**
+     * Method that adds shortcuts to different screens to increase usability
+     */
     public void addShortcuts() {
         // overview Shortcuts, the texfield related are in the refresh methode since its private
         startScreen.getAccelerators().put(
@@ -258,8 +296,39 @@ public class MainCtrl {
                 KeyCombination.keyCombination("ctrl+a"),
                 this::showAdminScreen
         );
-
 // event Shortcuts
+        eventShortcuts();
+        // expense shortcuts
+        addExpenseScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+o"),
+                () -> addExpenseCtrl.handleAddExpenseButton(null)
+        );
+        addExpenseScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> addExpenseCtrl.handleBackToEventPageExpense()
+        );
+        //contact details
+        contactDetailsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> contactDetailsCtrl.handleAbortButton()
+        );
+        contactDetailsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("ctrl+o"),
+                () -> contactDetailsCtrl.handleOkButton()
+        );
+// opendebts shortcut
+        openDebtsScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> openDebtsCtrl.handleBackToEventPageDebts()
+        );
+        // piechart shortcut
+        pieChartScreen.getAccelerators().put(
+                KeyCombination.keyCombination("esc"),
+                () -> pieChartCtrl.handleBackToEventPage()
+        );
+    }
+
+    private void eventShortcuts() {
         eventScreen.getAccelerators().put(
                 KeyCombination.keyCombination("esc"),
                 this::showOverview
@@ -280,49 +349,27 @@ public class MainCtrl {
                 KeyCombination.keyCombination("ctrl+p"),
                 () -> eventCtrl.handleAddParticipant()
         );
-
         eventScreen.getAccelerators().put(
                 KeyCombination.keyCombination("ctrl+e"),
                 () -> eventCtrl.handleAddExpense()
         );
-        // expense shortcuts
-        addExpenseScreen.getAccelerators().put(
-                KeyCombination.keyCombination("ctrl+o"),
-                () -> addExpenseCtrl.handleAddExpenseButton(null)
-        );
-
-        addExpenseScreen.getAccelerators().put(
-                KeyCombination.keyCombination("esc"),
-                () -> addExpenseCtrl.handleBackToEventPageExpense()
-        );
-        //contact details
-        contactDetailsScreen.getAccelerators().put(
-                KeyCombination.keyCombination("esc"),
-                () -> contactDetailsCtrl.handleAbortButton()
-        );
-
-        contactDetailsScreen.getAccelerators().put(
-                KeyCombination.keyCombination("ctrl+o"),
-                () -> contactDetailsCtrl.handleOkButton()
-        );
-// opendebts shortcut
-        openDebtsScreen.getAccelerators().put(
-                KeyCombination.keyCombination("esc"),
-                () -> openDebtsCtrl.handleBackToEventPageDebts()
-        );
-        // piechart shortcut
-        pieChartScreen.getAccelerators().put(
-                KeyCombination.keyCombination("esc"),
-                () -> pieChartCtrl.handleBackToEventPage()
-        );
-
-
     }
 
+    /**
+     * Prepares all Scenes
+     *
+     * @param allScenes list of all scenes
+     */
     public void setAllScenes(List<Scene> allScenes) {
         this.allScenes = allScenes;
     }
 
+    /**
+     * Filereader for config file
+     *
+     * @param key the parameter
+     * @return the value
+     */
     public static String readConfigValue(String key) {
         String value = null;
         try (BufferedReader br = new BufferedReader(new FileReader("client/config.txt"))) {
@@ -343,21 +390,30 @@ public class MainCtrl {
      * Method to show the overview
      */
     public void showOverview() {
-        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource(styleSheet).toExternalForm());
+        startScreen.getStylesheets().add(StartScreenCtrl.class.getResource(styleSheet)
+                .toExternalForm());
         primaryStage.setTitle("Start screen");
         primaryStage.setScene(startScreen);
 //      startScreenCtrl.refresh();
     }
-    public static void writeConfigEvents(Event event){
+
+    /**
+     * Writer for config file preset event slots
+     *
+     * @param event an event in which you participate
+     */
+    public static void writeConfigEvents(Event event) {
+        String newEventCode = event.getInviteCode();
         String eventCode;
-        String temp = event.getInviteCode();
-        for(int i = 1; i<7; i++) {
+        String temp = newEventCode;
+        for (int i = 1; i < 7; i++) {
             eventCode = readConfigValue("EventCode" + i);
             if(eventCode == null || temp.equals(eventCode)){
                 writeToConfig("EventCode" + i, temp);
                 break;
             }
             writeToConfig("EventCode" + i, temp);
+            if (newEventCode.equals(eventCode)) break;
             temp = eventCode;
         }
 
@@ -373,6 +429,12 @@ public class MainCtrl {
         return instant.atZone(ZoneId.systemDefault()).toLocalDate();
     }
 
+    /**
+     * Writes key-value pairs to config
+     *
+     * @param attribute the parameter (key)
+     * @param newValue  the value
+     */
     public static void writeToConfig(String attribute, String newValue) {
         try {
             File file = new File("client/config.txt");
@@ -401,109 +463,142 @@ public class MainCtrl {
         }
     }
 
-//    /**
-//     * Method to show the add
-//     */
-//    public void showAdd() {
-//        primaryStage.setTitle("Quotes: Adding Quote");
-//        primaryStage.setScene(add);
-//        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
-//    }
+    /**
+     * Update function, after you change the language
+     *
+     * @param resourceBundle
+     */
+    public void updateLanguage(ResourceBundle resourceBundle) {
+        resources = resourceBundle;
+        ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
+        contactDetailsCtrl.updateLanguage(resources);
 
-        public void updateLanguage (ResourceBundle resourceBundle){
-            resources = resourceBundle;
-            ContactDetailsCtrl contactDetailsCtrl = getContactDetailsCtrl();
-            contactDetailsCtrl.updateLanguage(resources);
+        ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
+        expenseCtrl.updateLanguage(resources);
 
-            ExpenseCtrl expenseCtrl = getAddExpenseCtrl();
-            expenseCtrl.updateLanguage(resources);
+        AdminCtrl adminCtrl = getAdminCtrl();
+        adminCtrl.updateLanguage(resources);
 
-            AdminCtrl adminCtrl = getAdminCtrl();
-            adminCtrl.updateLanguage(resources);
+        StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
+        startScreenCtrl.updateLanguage(resources);
 
-            StartScreenCtrl startScreenCtrl = getStartScreenCtrl();
-            startScreenCtrl.updateLanguage(resources);
+        AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
+        adminPasswordCtrl.updateLanguage(resources);
 
-            AdminPasswordCtrl adminPasswordCtrl = getAdminPasswordCtrl();
-            adminPasswordCtrl.updateLanguage(resources);
+        OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
+        openDebtsCtrl.updateLanguage(resources);
 
-            OpenDebtsCtrl openDebtsCtrl = getOpenDebtsCtrl();
-            openDebtsCtrl.updateLanguage(resources);
+        InviteCtrl inviteCtrl = getInviteCtrl();
+        inviteCtrl.updateLanguage(resources);
 
-            InviteCtrl inviteCtrl = getInviteCtrl();
-            inviteCtrl.updateLanguage(resources);
+        EventCtrl eventCtrl = getEventCtrl();
+        eventCtrl.updateLanguage(resources);
 
-            EventCtrl eventCtrl = getEventCtrl();
-            eventCtrl.updateLanguage(resources);
+        UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
+        userSettingsCtrl.updateLanguage(resources);
+    }
 
-            UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
-            userSettingsCtrl.updateLanguage(resources);
+    private static boolean testEmailCredentials() {
+        Email email = EmailBuilder.startingBlank()
+                .from("OOPP-Team-60", "ooppteam60@gmail.com")
+                .to("", "exemplaryRandomNon_Existent771@gmail.com")
+                .withSubject("")
+                .withPlainText("")
+                .buildEmail();
+
+        String host = readConfigValue("Host");
+        String portString = readConfigValue("Port");
+        int port;
+        try {
+            port = Integer.parseInt(portString);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid port number. Please enter a valid port.");
+            return false;
         }
+        String username = readConfigValue("FromEmail");
+        String password = readConfigValue("EmailPassword");
 
-        private static boolean testEmailCredentials () {
-            Email email = EmailBuilder.startingBlank()
-                    .from("OOPP-Team-60", "ooppteam60@gmail.com")
-                    .to("", "exemplary@gmail.com")
-                    .withSubject("")
-                    .withPlainText("")
-                    .buildEmail();
+        Mailer mailer = MailerBuilder
+                .withSMTPServer(host, port, username, password)
+                .withTransportStrategy(TransportStrategy.SMTP_TLS)
+                .buildMailer();
 
-            String host = readConfigValue("Host");
-            String portString = readConfigValue("Port");
-            int port;
-            try {
-                port = Integer.parseInt(portString);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid port number. Please enter a valid port.");
-                return false;
-            }
-            String username = readConfigValue("FromEmail");
-            String password = readConfigValue("EmailPassword");
-
-            Mailer mailer = MailerBuilder
-                    .withSMTPServer(host, port, username, password)
-                    .withTransportStrategy(TransportStrategy.SMTP_TLS)
-                    .buildMailer();
-
-            // Send the email
-            try {
-                mailer.sendMail(email);
-                return true;
-            } catch (MailInvalidAddressException e) {
-                return false;
-            }
-        }
-
-        private UserSettingsCtrl getUserSettingsCtrl () {
-            return userSettingsCtrl;
-        }
-
-        private EventCtrl getEventCtrl () {
-            return eventCtrl;
-        }
-
-        private InviteCtrl getInviteCtrl () {
-            return inviteCtrl;
-        }
-
-        private OpenDebtsCtrl getOpenDebtsCtrl () {
-            return openDebtsCtrl;
-        }
-
-        private AdminPasswordCtrl getAdminPasswordCtrl () {
-            return adminPasswordCtrl;
-        }
-
-        private StartScreenCtrl getStartScreenCtrl () {
-            return startScreenCtrl;
-        }
-
-        private AdminCtrl getAdminCtrl () {
-            return adminCtrl;
-        }
-
-        public void changeStyleSheet (String styleSheet){
-            allScenes.forEach(x -> x.getStylesheets().clear());
-            allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
+        // Send the email
+        try {
+            mailer.sendMail(email);
+            return true;
+        } catch (MailInvalidAddressException e) {
+            return false;
         }
     }
+
+    /**
+     * Getter the controller class for contact details
+     *
+     * @return controller class
+     */
+    public ContactDetailsCtrl getContactDetailsCtrl() {
+        return contactDetailsCtrl;
+    }
+
+    /**
+     * Get the controller class for addexpense
+     *
+     * @return controller class
+     */
+    public ExpenseCtrl getAddExpenseCtrl() {
+        return addExpenseCtrl;
+    }
+
+    /**
+     * Get the edit expense controller class
+     *
+     * @return edit expense controller class
+     */
+    public ExpenseCtrl getEditExpenseCtrl() {
+        return editExpenseCtrl;
+    }
+
+    private UserSettingsCtrl getUserSettingsCtrl() {
+        return userSettingsCtrl;
+    }
+
+    /**
+     * Getter for the controller of event page
+     *
+     * @return the controller
+     */
+    public EventCtrl getEventCtrl() {
+        return eventCtrl;
+    }
+
+    private InviteCtrl getInviteCtrl() {
+        return inviteCtrl;
+    }
+
+    private OpenDebtsCtrl getOpenDebtsCtrl() {
+        return openDebtsCtrl;
+    }
+
+    private AdminPasswordCtrl getAdminPasswordCtrl() {
+        return adminPasswordCtrl;
+    }
+
+    private StartScreenCtrl getStartScreenCtrl() {
+        return startScreenCtrl;
+    }
+
+    private AdminCtrl getAdminCtrl() {
+        return adminCtrl;
+    }
+
+    /**
+     * Change function for style sheet choice
+     *
+     * @param styleSheet A shortcut to stylesheet
+     */
+    public void changeStyleSheet(String styleSheet) {
+        allScenes.forEach(x -> x.getStylesheets().clear());
+        allScenes.forEach(x -> x.getStylesheets().add(styleSheet));
+    }
+}

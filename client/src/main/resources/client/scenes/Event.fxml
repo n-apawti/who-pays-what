@@ -35,6 +35,8 @@
         <Button fx:id="addExpenseButton" layoutX="517.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="%addExpenseButtonEvent" />
         <Button fx:id="settleDebtsButton" layoutX="312.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="%settleDebtsButton" />
         <Button fx:id="addParticipantButton" layoutX="132.0" layoutY="139.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="30.0" prefWidth="66.0" text="%addParticipantButton" />
+        <Label fx:id="inviteEmailSent" layoutX="94.0" layoutY="116.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%inviteEmailSent" />
+        <Label fx:id="inviteEmailFailed" layoutX="94.0" layoutY="116.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%invalidEmailWarning" />
         <ComboBox fx:id="participantComboBox" layoutX="28.0" layoutY="266.0" prefHeight="25.0" prefWidth="131.0" />
         <TextField fx:id="eventNameTextField" alignment="CENTER" layoutX="269.0" layoutY="24.0" text="%initialEventNameTextField" />
 
