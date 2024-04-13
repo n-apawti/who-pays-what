@@ -62,6 +62,7 @@ public class ServerUtils {
 
 	private Client client;
 	private  ServerConfig config;
+	private StompSession session;
 	//private StompSession session;
 
 	/**
@@ -293,7 +294,7 @@ public class ServerUtils {
 		EXEC.shutdownNow();
 	}
 
-	private StompSession session = connect("ws://localhost:8080/websocket");
+
 
 	private StompSession connect(String url){
 		var client = new StandardWebSocketClient();
@@ -311,6 +312,9 @@ public class ServerUtils {
 	}
 
 	public <T> void registerWebSocketUpdate(String destination, Class<T> type, Consumer<T> consumer){
+		if(session == null){
+			session = connect("ws://"+config.getServer()+"/websocket");
+		}
 		session.subscribe(destination, new StompFrameHandler() {
 			@Override
 			public Type getPayloadType(StompHeaders headers) {

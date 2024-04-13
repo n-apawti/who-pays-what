@@ -2,8 +2,8 @@
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 Language=English
-EventCode1=null
-EventCode2=null
+EventCode1=RdvLCQ
+EventCode2=x1ulq9
 EventCode3=null
 EventCode4=null
 EventCode5=null

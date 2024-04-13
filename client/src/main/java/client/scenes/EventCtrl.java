@@ -102,7 +102,7 @@ public class EventCtrl {
             if(expenseListFilter == 0) updateExpensesListAll();
             else{ updateExpensesListParticipant(); }
         });
-
+        System.out.println("EventCtrl initialized");
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
         participantComboBox.setOnKeyPressed(event -> {
