@@ -253,7 +253,7 @@ public class ServerUtilsTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .get(Double.class))
                 .thenReturn(expected);
-        double actual = serverUtils.USDToEUR();
+        double actual = serverUtils.uSDToEUR();
         Assertions.assertEquals(expected, actual);
     }
 
@@ -269,7 +269,7 @@ public class ServerUtilsTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .get(Double.class))
                 .thenReturn(expected);
-        double actual = serverUtils.CHFToEUR();
+        double actual = serverUtils.cHFToEUR();
         Assertions.assertEquals(expected, actual);
     }
 
@@ -285,7 +285,7 @@ public class ServerUtilsTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .get(Double.class))
                 .thenReturn(expected);
-        double actual = serverUtils.USDtoEURbyDate("2021-12-12");
+        double actual = serverUtils.uSDtoEURbyDate("2021-12-12");
         Assertions.assertEquals(expected, actual);
     }
 
@@ -301,7 +301,7 @@ public class ServerUtilsTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .get(Double.class))
                 .thenReturn(expected);
-        double actual = serverUtils.CHFtoEURbyDate("2021-12-12");
+        double actual = serverUtils.cHFtoEURbyDate("2021-12-12");
         Assertions.assertEquals(expected, actual);
     }
 
