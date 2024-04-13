@@ -11,9 +11,15 @@ public class ServerConfig {
 
     private static final String CONFIG_FILE = "client/config.txt";
 
+    /**
+     * Constructor for the ServerConfig
+     */
     public ServerConfig() {
     }
-
+    /**
+     * Method to get the server URL
+     * @return the server URL
+     */
     public String getServer() {
         Properties prop = new Properties();
         try (InputStream input = new FileInputStream(CONFIG_FILE)) {
@@ -29,7 +35,10 @@ public class ServerConfig {
         }
         return null;
     }
-
+    /**
+     * Method to get the server Language
+     * @return the server Language
+     */
     public String getLanguage(){
         Properties prop = new Properties();
         try (InputStream input = new FileInputStream(CONFIG_FILE)) {
@@ -46,6 +55,10 @@ public class ServerConfig {
         return null;
     }
 
+    /**
+     * Method to get the server EventCodes
+     * @return the server EventCodes
+     */
     public List<String> getEventCodes(){
         List<String> eventCodes=new ArrayList<>();
         eventCodes.add("null");
@@ -70,6 +83,10 @@ public class ServerConfig {
         return eventCodes;
     }
 
+    /**
+     * Method to get the server Currency
+     * @return the server Currency
+     */
     public String getCurrency(){
         Properties prop = new Properties();
         try (InputStream input = new FileInputStream(CONFIG_FILE)) {
@@ -85,7 +102,10 @@ public class ServerConfig {
         }
         return null;
     }
-
+    /**
+     * Method to get the server ColorScheme
+     * @return the server ColorScheme
+     */
     public String getColorScheme(){
         Properties prop = new Properties();
         try (InputStream input = new FileInputStream(CONFIG_FILE)) {
@@ -102,7 +122,11 @@ public class ServerConfig {
         return null;
     }
 
-
+    /**
+     * Method to see if the server exists
+     * @param urlString the server url
+     * @return the server url
+     */
     public boolean serverExist(String urlString){
         try{
             URL url = new URL("http://"+urlString);
