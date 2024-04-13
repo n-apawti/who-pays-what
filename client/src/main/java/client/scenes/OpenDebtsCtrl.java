@@ -95,10 +95,16 @@ public class OpenDebtsCtrl implements Initializable {
     @FXML
     public void refresh() {
         scrollVbox.getChildren().clear();
-        Map<List<Long>, Double> debts = new HashMap<>();
         event = server.getEvent(mainCtrl.getEventCode());
         if (event == null || event.getExpenses() == null) return;
         expenses = event.getExpenses();
+        Map<List<Long>, Double> debts = calculateDebts();
+        addDebtElements(debts);
+    }
+
+    private Map<List<Long>, Double> calculateDebts() {
+        Map<List<Long>, Double> debts = new HashMap<>();
+
         for (Expense e : expenses) {
             Participant payer = e.getPayer();
             long pID = payer.getId();
@@ -124,8 +130,9 @@ public class OpenDebtsCtrl implements Initializable {
                 }
             }
         }
-        addDebtElements(debts);
+        return debts;
     }
+
     private void addDebtElements(Map<List<Long>, Double> debtsToAdd) {
         debtsToAdd.forEach((ids, debt) -> {
             if (debt < 0) {
