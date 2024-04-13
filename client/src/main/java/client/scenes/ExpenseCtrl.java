@@ -6,32 +6,29 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import jakarta.servlet.http.Part;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.MouseButton;
 import javafx.scene.text.Text;
-import javassist.NotFoundException;
+import org.jetbrains.annotations.NotNull;
 
-import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.stream.Collectors;
-
-import static com.google.inject.Guice.createInjector;
-import static java.util.List.*;
 
 public class ExpenseCtrl {
 
     @FXML
-    public Label typeWarning;
+    private Label typeWarning;
 
+    /**
+     * Constructor for the ExpenseCtrl
+     * @param server ServerUtils
+     * @param mainCtrl MainCtrl
+     */
     @Inject
     public ExpenseCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -41,17 +38,17 @@ public class ExpenseCtrl {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     @FXML
-    public Label payerWarning;
+    private Label payerWarning;
     @FXML
-    public Label amountEmptyWarning;
+    private Label amountEmptyWarning;
     @FXML
-    public Label amountInvalidWarning;
+    private Label amountInvalidWarning;
     @FXML
-    public Label dateWarning;
+    private Label dateWarning;
     @FXML
-    public Label beneficiaryWarning;
+    private Label beneficiaryWarning;
     @FXML
-    public Text expenseTitle;
+    private Text expenseTitle;
     @FXML
     private ChoiceBox<String> payerChoiceBox;
 
@@ -102,17 +99,34 @@ public class ExpenseCtrl {
     private String eventName;
     private List<Participant> participantsList;
     private List<Participant> beneficiaries;
-    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+    private ResourceBundle bundle=ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     //idk what these do
     private String origin = "";
-    Expense expense;
+    private Expense expense;
 
+    /**
+     * Setter for the expense
+     * @param expense Expense
+     */
+    public void setExpense(Expense expense) {
+        this.expense = expense;
+    }
+
+    /**
+     * Setter for the event code
+     * @param userInput String
+     */
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
         System.out.println(eventCode);
     }
+
+    /**
+     * update the language of the ExpenseCtrl
+     * @param rb ResourceBundle
+     */
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
 
@@ -139,6 +153,9 @@ public class ExpenseCtrl {
 
     }
 
+    /**
+     * Initialize the ExpenseCtrl
+     */
     public void initialize(){
         payerWarning.setVisible(false);
         amountEmptyWarning.setVisible(false);
@@ -155,27 +172,42 @@ public class ExpenseCtrl {
                 // Disable future dates
                 if (date.isAfter(LocalDate.now())) {
                     setDisable(true);
-                    setStyle("-fx-background-color: #ffc0cb;"); // Optionally, change the style of disabled dates
+                    setStyle("-fx-background-color: #ffc0cb;");
                 }
             }
         });
 
-        payerChoiceBox.setOnKeyPressed((event -> {
-            if (event.getCode().equals(KeyCode.ENTER)) {
-                payerChoiceBox.show();
-            } else if (event.getCode().equals(KeyCode.Q)) {
+        noMouseLogic1();
 
-                payerChoiceBox.hide();
-            }}));
+        noMouseLogic2();
+        noMouselogic3();
+    }
 
-        currencyChoiceBox.setOnKeyPressed((event -> {
-            if (event.getCode().equals(KeyCode.ENTER)) {
-                currencyChoiceBox.show();
-            } else if (event.getCode().equals(KeyCode.Q)) {
+    /**
+     * Logic for no mouse needed for the ExpenseCtrl
+     */
+    private void noMouselogic3() {
+        everyoneRadioButton.setOnKeyPressed(event -> {
+            if(event.getCode().equals(KeyCode.ENTER)){
+                beneficiaryListView.setVisible(false);
+                everyoneRadioButton.setSelected(true);
+            }
+            else if(event.getCode().equals(KeyCode.Q)){
+                beneficiaryListView.setVisible(false);
+                everyoneRadioButton.setSelected(false);
+            }
+        });
+        expenseTypeListView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                expenseTypeListView.setVisible(false);
+            }
+        });
+    }
 
-                currencyChoiceBox.hide();
-            }}));
-
+    /**
+     * Logic for no mouse needed for the ExpenseCtrl
+     */
+    private void noMouseLogic2() {
         datePicker.setOnKeyPressed((event ->{
             if(event.getCode().equals(KeyCode.ENTER)){
                 datePicker.show();
@@ -194,22 +226,32 @@ public class ExpenseCtrl {
 
             }
         });
-        everyoneRadioButton.setOnKeyPressed(event -> {
-            if(event.getCode().equals(KeyCode.ENTER)){
-                beneficiaryListView.setVisible(false);
-                everyoneRadioButton.setSelected(true);
-            }
-            else if(event.getCode().equals(KeyCode.Q)){
-                beneficiaryListView.setVisible(false);
-                everyoneRadioButton.setSelected(false);
-            }
-        });
-        expenseTypeListView.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) {
-                expenseTypeListView.setVisible(false);
-            }
-        });
     }
+
+    /**
+     * Logic for no mouse needed for the ExpenseCtrl
+     */
+    private void noMouseLogic1() {
+        payerChoiceBox.setOnKeyPressed((event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                payerChoiceBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                payerChoiceBox.hide();
+            }}));
+
+        currencyChoiceBox.setOnKeyPressed((event -> {
+            if (event.getCode().equals(KeyCode.ENTER)) {
+                currencyChoiceBox.show();
+            } else if (event.getCode().equals(KeyCode.Q)) {
+
+                currencyChoiceBox.hide();
+            }}));
+    }
+
+    /**
+     * Refresh the ExpenseCtrl
+     */
     public void refresh() {
         expenseDescriptionTextField.setText("");
         amountTextField.setText("");
@@ -240,6 +282,11 @@ public class ExpenseCtrl {
         expenseTypeListView.getItems().clear();
         expenseTypeListView.requestLayout();
 
+        refreshPar2Logic();
+
+    }
+
+    private void refreshPar2Logic() {
         System.out.println("ADDING EXPENSE");
         event = server.getEvent(mainCtrl.getEventCode());
         this.participantsList = event.getParticipants();
@@ -280,14 +327,22 @@ public class ExpenseCtrl {
         expenseTypeListView.getItems().addAll(expenseTypeList);
         expenseTypeListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         expenseTypeListView.setVisible(false);
-
     }
 
+    /**
+     * Getter for the payer
+     * @param e DragEvent
+     */
     public void getPayer(DragEvent e) {
         String payer = payerChoiceBox.getValue();
         System.out.println(payer);
     }
 
+    /**
+     * check if valid payer
+     * @param payer  name of payer
+     * @return boolean true/false
+     */
     public boolean isValidPayer(String payer) {
         if (payer == null || payer.isEmpty()) {
             payerWarning.setVisible(true);
@@ -297,6 +352,11 @@ public class ExpenseCtrl {
         return true;
     }
 
+    /**
+     * check if valid amount
+     * @param amountString amount
+     * @return boolean true/false
+     */
     public boolean isValidAmount(String amountString) {
         if (amountString.isEmpty()) {
             amountEmptyWarning.setVisible(true);
@@ -313,7 +373,11 @@ public class ExpenseCtrl {
         }
         return false;
     }
-
+    /**
+     * check if valid date
+     * @param date date
+     * @return boolean true/false
+     */
     public boolean isValidDate(LocalDate date) {
         if (date == null) {
             dateWarning.setVisible(true);
@@ -322,7 +386,10 @@ public class ExpenseCtrl {
         dateWarning.setVisible(false);
         return true;
     }
-
+    /**
+     * check if valid split type
+     * @return boolean true/false
+     */
     public boolean isValidSplitType() {
         if (!everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected()) {
             beneficiaryWarning.setVisible(true);
@@ -331,9 +398,12 @@ public class ExpenseCtrl {
         beneficiaryWarning.setVisible(false);
         return true;
     }
-
+    /**
+     * check if valid beneficiary split
+     * @return boolean true/false
+     */
     public boolean isValidBeneficiarySplit() {
-        //Checks if no buttons are selected OR split is selected and no participants have been selected
+        //Check if no buttons are selected OR split is selected & no participants have been selected
         if ((!everyoneRadioButton.isSelected() && !beneficiaryRadioButton.isSelected())
                 || (beneficiaryRadioButton.isSelected()
                 && beneficiaryListView.getSelectionModel().getSelectedItems().isEmpty())) {
@@ -343,18 +413,29 @@ public class ExpenseCtrl {
         beneficiaryWarning.setVisible(false);
         return true;
     }
-
+    /**
+     * check if valid split for everyone
+     * @return boolean true/false
+     */
     public boolean splitEveryone() {
         //Checks if everyone is selected OR split is selected and all participants have been chosen
         return (everyoneRadioButton.isSelected() ||
                 (beneficiaryRadioButton.isSelected()
-                        && beneficiaryListView.getSelectionModel().getSelectedItems().size() == participantsList.size()));
+                        && beneficiaryListView.getSelectionModel().getSelectedItems().size()
+                        == participantsList.size()));
     }
-
+    /**
+     * add expense type
+     * @param e ActionEvent
+     */
     public void addExpenseType(ActionEvent e) {
         expenseTypeListView.setVisible(true);
     }
 
+    /**
+     * add expense logic
+     * @param e ActionEvent
+     */
     @FXML
     public void handleAddExpenseButton(ActionEvent e) {
         String payer = payerChoiceBox.getValue();
@@ -372,69 +453,85 @@ public class ExpenseCtrl {
 
             List<Participant> selectedBeneficiariesList = new ArrayList<>();
 
-            if (splitEveryone()) {
-                selectedBeneficiariesList.addAll(participantsList);
-            } else {
-                ObservableList<Integer> selectedBeneficiariesObservable = beneficiaryListView.getSelectionModel().getSelectedIndices();
+            checkForSplit(selectedBeneficiariesList);
 
-                for (Integer index : selectedBeneficiariesObservable) {
-                    selectedBeneficiariesList.add(participantsList.get(index));
-                }
-            }
+            ObservableList<Integer> selectedTypes =
+                    expenseTypeListView.getSelectionModel().getSelectedIndices();
 
-            ObservableList<Integer> selectedTypes = expenseTypeListView.getSelectionModel().getSelectedIndices();
-
-            Participant payerParticipant = participantsList.get(payerChoiceBox.getSelectionModel().getSelectedIndex());
+            Participant payerParticipant = participantsList.
+                    get(payerChoiceBox.getSelectionModel().getSelectedIndex());
             double amountDouble = Double.parseDouble(amountString);
             CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
             double money = (double) amountDouble;
 
             String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-
-//            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), LocalDate.now(), participantsList);
-            Expense expense;
-            if (expenseDescription != null) {
-                expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList, expenseDescription);
-            } else {
-                expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList);
-            }
-            if (expenseType != null){
-                expense.setCategory(expenseType);
-            }
+            
+            Expense expense = makeExpense(expenseDescription,
+                    money, payerParticipant, expenseDate, selectedBeneficiariesList, expenseType);
 
 //            ServerUtils.addExpense(eventCode, expense);
             //everytime we add expense to DB first convert to EUR the amount
             String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             if (currency.equals(CurrencyEnum.USD)) {
-                money = (double) (amountDouble * server.USDtoEURbyDate(date));
+                money = (double) (amountDouble * server.uSDtoEURbyDate(date));
             } else if (currency.equals(CurrencyEnum.CHF)) {
-                money = (double) (amountDouble * server.CHFtoEURbyDate(date));
+                money = (double) (amountDouble * server.cHFtoEURbyDate(date));
             }
             expense.setEuroCents(money);
             server.addExpense(mainCtrl.getEventCode(), expense);
             this.event = server.getEvent(mainCtrl.getEventCode());
-
-            System.out.println("Hello");
-            System.out.println("beneficiaries:");
-            for (Object o : selectedBeneficiariesList) {
-                System.out.println(o);
-            }
-            System.out.println("types:");
-            for (Object o : selectedTypes) {
-                System.out.println(o);
-            }
-            System.out.println(payer);
-            System.out.println(expenseDescription);
-            System.out.print(amountDouble);
-            System.out.println(currency);
-            System.out.println(formattedDate);
-
             handleBackToEventPageExpense();
         }
-//        Expense expense = new Expense(money, payerParticipant, expenseDate, participantsList);
-//        System.out.println(expense.toString());
     }
 
+    /**
+     * make expense
+     * @param expenseDescription description
+     * @param money amount
+     * @param payerParticipant payer
+     * @param expenseDate date
+     * @param selectedBeneficiariesList list of beneficiaries
+     * @param expenseType type
+     * @return Expense
+     */
+    private static @NotNull Expense makeExpense(String expenseDescription
+            , double money, Participant payerParticipant, LocalDate expenseDate,
+                                                List<Participant> selectedBeneficiariesList,
+                                                String expenseType) {
+        Expense expense;
+        if (expenseDescription != null) {
+            expense = new Expense(money, payerParticipant, expenseDate,
+                    selectedBeneficiariesList, expenseDescription);
+        } else {
+            expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList);
+        }
+        if (expenseType != null){
+            expense.setCategory(expenseType);
+        }
+        return expense;
+    }
+
+    /**
+     * check for split
+     * @param selectedBeneficiariesList list of beneficiaries
+     */
+    private void checkForSplit(List<Participant> selectedBeneficiariesList) {
+        if (splitEveryone()) {
+            selectedBeneficiariesList.addAll(participantsList);
+        } else {
+            ObservableList<Integer> selectedBeneficiariesObservable
+                    = beneficiaryListView.getSelectionModel().getSelectedIndices();
+
+            for (Integer index : selectedBeneficiariesObservable) {
+                selectedBeneficiariesList.add(participantsList.get(index));
+            }
+        }
+    }
+
+    /**
+     * check if valid type
+     * @param type type
+     */
     private boolean isValidType(String type) {
         if(type == null) {
             typeWarning.setVisible(true);
@@ -444,31 +541,48 @@ public class ExpenseCtrl {
         return true;
     }
 
+    /**
+     * cancel expense/go back to event page
+     */
     @FXML
     public void handleBackToEventPageExpense() {
         mainCtrl.showEventScreen();
     }
 
+    /**
+     * split everyone so set split list to invisible
+     */
     @FXML
     public void handleEveryoneSplit() {
         beneficiaryListView.setVisible(false);
     }
-
+    /**
+     * split beneficiary so set split list to visible
+     */
     public void handleSomeSplit() {
         beneficiaryListView.setVisible(true);
     }
 
+    /**
+     * Setter for the event
+     * @param event Event
+     */
     public void setEvent(Event event) {
         this.event = event;
     }
 
+    /**
+     * Set the expense details
+     * @param expense Expense
+     */
     public void setExpenseDetails(Expense expense) {
         refresh();
         //payerchoicebox
         payerChoiceBox.setValue(expense.getPayer().getName());
         expenseDescriptionTextField.setText(expense.getDescription());
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
-        currencyChoiceBox.setValue("EUR");
+        CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
+        currencyChoiceBox.setValue(cur.toString());
         datePicker.setValue(expense.getDate());
         if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
             everyoneRadioButton.setSelected(true);
@@ -483,6 +597,9 @@ public class ExpenseCtrl {
         expenseTypeListView.getSelectionModel().select(expense.getCategory());
     }
 
+    /**
+     *  hnadle update button to update the expens
+     */
     @FXML
     private void handleUpdateButton() {
         String payerName = payerChoiceBox.getValue();
@@ -493,10 +610,20 @@ public class ExpenseCtrl {
 
         expense.setPayer(payer);
         expense.setDescription(expenseDescriptionTextField.getText());
+        CurrencyEnum cur = CurrencyEnum.valueOf(currencyChoiceBox.getValue());
+        double rate = 1.0;
+        if (!cur.equals(CurrencyEnum.EUR)) {
+            String date = datePicker.getValue().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            if (cur.equals(CurrencyEnum.USD)) {
+                rate = server.uSDtoEURbyDate(date);
+            } else if (cur.equals(CurrencyEnum.CHF)) {
+                rate = server.cHFtoEURbyDate(date);
+            }
+        }
 
         try {
             double amount = Double.parseDouble(amountTextField.getText());
-            expense.setEuroCents(amount);
+            expense.setEuroCents(amount*rate);
         } catch (NumberFormatException e) {
             // Handle parsing error (e.g., show error message to the user)
         }
@@ -504,10 +631,23 @@ public class ExpenseCtrl {
         expense.setDate(datePicker.getValue());
 
         List<Participant> selectedBeneficiaries = new ArrayList<>();
+        selectedBeneficiaries = handleBeneficiars(selectedBeneficiaries);
+        expense.setBeneficiaries(selectedBeneficiaries);
+        expense.setCategory(expenseTypeListView.getSelectionModel().getSelectedItem());
+        Expense updatedExpense =server.editExpense(mainCtrl.getEventCode(),expense.getId(),expense);
+        handleBackToEventPageExpense();
+    }
+    /**
+     * handle beneficiaries
+     * @param selectedBeneficiaries list of beneficiaries
+     * @return list of beneficiaries
+     */
+    private List<Participant> handleBeneficiars(List<Participant> selectedBeneficiaries) {
         if(everyoneRadioButton.isSelected()) {
             selectedBeneficiaries = event.getParticipants();
         } else {
-            for (String selectedBeneficiary : beneficiaryListView.getSelectionModel().getSelectedItems()) {
+            for (String selectedBeneficiary :
+                    beneficiaryListView.getSelectionModel().getSelectedItems()) {
                 Participant beneficiary = participantsList.stream()
                         .filter(participant -> participant.getName().equals(selectedBeneficiary))
                         .findFirst()
@@ -517,29 +657,53 @@ public class ExpenseCtrl {
                 }
             }
         }
-        expense.setBeneficiaries(selectedBeneficiaries);
-        expense.setCategory(expenseTypeListView.getSelectionModel().getSelectedItem());
-        Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
-        handleBackToEventPageExpense();
-    }
-    @FXML
-    private void handleRemoveButton() {
-        server.deleteExpense(mainCtrl.getEventCode(), expense.getId());
-        handleBackToEventPageExpense();
+        return selectedBeneficiaries;
     }
 
+    public void handleRemoveButton() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(bundle.getString("confirmDeletion"));
+        alert.setHeaderText(bundle.getString("deleteExpense?"));
+        alert.setContentText(bundle.getString("okOrCancelExpense"));
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                server.deleteExpense(mainCtrl.getEventCode(), expense.getId());
+                alert.close();
+                handleBackToEventPageExpense();
+            } else {
+                alert.close();
+                System.out.println("Cancelled event deletion");
+            }
+        });
+
+    }
+
+    /**
+     * Getter for the ServerUtils
+     * @return the serverUtils
+     */
     public ServerUtils getServer() {
         return server;
     }
 
+    /**
+     * Getter for the MainCtrl
+     * @return the mainCtrl
+     */
     public MainCtrl getMainCtrl() {
         return mainCtrl;
     }
-
+    /**
+     * Getter for the event
+     * @return the event
+     */
     public Event getEvent() {
         return event;
     }
-
+    /**
+     * setter for the Origin
+     * @param origin the origin as a string
+     */
     public void setOrigin(String origin) {
         this.origin = origin;
     }

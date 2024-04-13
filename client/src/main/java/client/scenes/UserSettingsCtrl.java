@@ -20,8 +20,15 @@ import static client.scenes.MainCtrl.writeToConfig;
 
 public class UserSettingsCtrl {
     @FXML
-    public RadioButton bnwRadioButton;
+    private RadioButton bnwRadioButton;
 
+    /**
+     * Injected contructor for userSettingsCtrl
+     *
+     * @param server
+     * @param mainCtrl
+     * @param config
+     */
     @Inject
     public UserSettingsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
@@ -39,6 +46,7 @@ public class UserSettingsCtrl {
 
     private String language;
     private String colorScheme;
+    private String selectedScheme;
     private String currency;
 
     @FXML
@@ -90,12 +98,13 @@ public class UserSettingsCtrl {
     private Text changedConnectionText;
     @FXML
     private Button saveButton;
-    ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+    private ResourceBundle bundle =
+            ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     /**
      * Only added for testing purposes
      */
-    public UserSettingsCtrl(){
+    public UserSettingsCtrl() {
         config = null;
         server = null;
     }
@@ -114,13 +123,21 @@ public class UserSettingsCtrl {
         defaultRadioButton.setSelected(true);
     }
 
-    public void refresh(){
+    /**
+     * Refresh the user Settings
+     */
+    public void refresh() {
         connectionText.setVisible(false);
         noConnectionText.setVisible(false);
         changedConnectionText.setVisible(false);
         serverUrlText.setText("");
     }
 
+    /**
+     * Handle the updating of language on this page
+     *
+     * @param bundle
+     */
     public void updateLanguage(ResourceBundle bundle) {
         userPreferencesText.setText(bundle.getString("userPreferencesText"));
         languageText.setText(bundle.getString("languageText"));
@@ -140,12 +157,31 @@ public class UserSettingsCtrl {
 
     }
 
-    public void setMainCtrl(MainCtrl mainCtrl){
+    /**
+     * Sets the main control
+     *
+     * @param mainCtrl
+     */
+    public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
     }
 
+    /**
+     * Handling save user preferences
+     */
     public void handleSave() {
         saveSettings();
+    }
+
+    //
+    private void updateSelectedSchema() {
+        if (defaultRadioButton.isSelected()) {
+            selectedScheme = "Default";
+        } else if (colorblindRadioButton.isSelected()) {
+            selectedScheme = "Colorblind";
+        } else if (bnwRadioButton.isSelected()) {
+            selectedScheme = "BlackAndWhite";
+        }
     }
 
     /**
@@ -154,55 +190,77 @@ public class UserSettingsCtrl {
     @FXML
     public void saveSettings() {
         try {
-            if(englishRadioButton.isSelected()) language = "English";
-            if(dutchRadioButton.isSelected()) language = "Dutch";
-            currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
-            String selectedSchema = "";
-            if(defaultRadioButton.isSelected()) selectedSchema = "Default";
-            if(colorblindRadioButton.isSelected()) selectedSchema = "Colorblind";
-            if(bnwRadioButton.isSelected()) selectedSchema = "BlackAndWhite";
-
-            saveStyleSheet(selectedSchema);
+            updateSelectedSchema();
+            updateLanguageAndColorScheme();
+            saveStyleSheet(selectedScheme);
             writeToConfig("Language", language);
             writeToConfig("Currency", currency);
             writeToConfig("ColorScheme", colorScheme);
-
-            Locale locale = Locale.ENGLISH;
-            if (language.equals("Dutch")) {
-                locale = Locale.forLanguageTag("nl-NL");
-            }
-            ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
-            mainCtrl.updateLanguage(resourceBundle);
-
+            handleLocaleUpdate();
             handleBackToStartPage();
-            System.out.println("Language: " + language);
-            System.out.println("Currency: " + currency);
-            System.out.println("Color Scheme: " + colorScheme);
-        }catch (Exception e){
-            changedConnectionText.setVisible(true);
+            logSettings();
+        } catch (Exception e) {
+            handleException();
         }
     }
 
+    private void updateLanguageAndColorScheme() {
+        if (englishRadioButton.isSelected()) {
+            language = "English";
+        } else if (dutchRadioButton.isSelected()) {
+            language = "Dutch";
+        }
+        currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
+        updateSelectedSchema();
+    }
+
+    private void handleLocaleUpdate() {
+        Locale locale = language.equals("Dutch") ? Locale.forLanguageTag("nl-NL") : Locale.ENGLISH;
+        ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
+        mainCtrl.updateLanguage(resourceBundle);
+    }
+
+    private void logSettings() {
+        System.out.println("Language: " + language);
+        System.out.println("Currency: " + currency);
+        System.out.println("Color Scheme: " + colorScheme);
+    }
+
+    private void handleException() {
+        changedConnectionText.setVisible(true);
+    }
+
+    /**
+     * Save the style sheet
+     *
+     * @param selectedScheme
+     */
     public void saveStyleSheet(String selectedScheme) {
         String temp = colorScheme;
         if (selectedScheme.equals("Default")) {
             colorScheme = "/client/scenes/AppStyleSheet.css";
-        } else if (selectedScheme.equals("Colorblind")){
+        } else if (selectedScheme.equals("Colorblind")) {
             colorScheme = "/client/scenes/ColorBlindStyleSheet.css";
-        } else if (selectedScheme.equals("BlackAndWhite")){
+        } else if (selectedScheme.equals("BlackAndWhite")) {
             colorScheme = "/client/scenes/BlackAndWhiteStyleSheet.css";
         }
-        if(temp ==null || !temp.equals(colorScheme)){
+        if (temp == null || !temp.equals(colorScheme)) {
             mainCtrl.changeStyleSheet(colorScheme);
         }
     }
 
+    /**
+     * Handling back to the start page of application
+     */
     private void handleBackToStartPage() {
-       mainCtrl.showStartScreen();
+        mainCtrl.showStartScreen();
     }
 
-    public void connectUrl(){
-        if(config.serverExist(serverUrlText.getText())){
+    /**
+     * Connection to a custom server (localhost)
+     */
+    public void connectUrl() {
+        if (config.serverExist(serverUrlText.getText())) {
             noConnectionText.setVisible(false);
             connectionText.setVisible(true);
             String tempoLanguage = config.getLanguage();
@@ -216,14 +274,13 @@ public class UserSettingsCtrl {
                 prop.setProperty("Language", tempoLanguage);
                 prop.setProperty("Currency", tempoCurrency);
                 prop.setProperty("ColorScheme", tempoColorScheme);
-                prop.setProperty("splitty.server.url",serverUrlText.getText());
+                prop.setProperty("splitty.server.url", serverUrlText.getText());
 
                 prop.store(writer, null);
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
-        }
-        else{
+        } else {
             connectionText.setVisible(false);
             noConnectionText.setVisible(true);
         }
