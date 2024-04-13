@@ -98,6 +98,7 @@ public class EventCtrl {
     // Method to initialize the controller
     public void initialize(){
         server.registerWebSocketUpdate("/topic/expenses" + eventCode, Expense.class, x ->{
+            System.out.println("TEST");
             if(expenseListFilter == 0) updateExpensesListAll();
             else{ updateExpensesListParticipant(); }
         });

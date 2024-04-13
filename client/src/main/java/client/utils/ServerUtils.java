@@ -301,12 +301,7 @@ public class ServerUtils {
 	private StompSession connect(String url){
 		var client = new StandardWebSocketClient();
 		var stomp = new WebSocketStompClient(client);
-		MappingJackson2MessageConverter converter = new MappingJackson2MessageConverter();
-		ObjectMapper mapper = JsonMapper.builder()
-				.addModule(new JavaTimeModule())
-				.build();
-		converter.setObjectMapper(mapper);
-		stomp.setMessageConverter(converter);
+		stomp.setMessageConverter(new MappingJackson2MessageConverter());
 
 		try{
 			return stomp.connect(url, new StompSessionHandlerAdapter() {}).get();
