@@ -222,7 +222,6 @@ public class EventController {
                     existingParticipant.setEmail(participant.getEmail());
                     existingParticipant.setIban(participant.getIban());
                     existingParticipant.setBic(participant.getBic());
-                    existingParticipant.setDebts(participant.getDebts());
 
                     eventRepo.save(event);
                     return ResponseEntity.ok(existingParticipant);
@@ -310,7 +309,6 @@ public class EventController {
         if(event != null /*&& expense.isValidExpense()*/) {
 
             event.getExpenses().add(expense);
-            event = addExpenseDebts(event, expense);
 
             eventRepo.save(event); //May not be needed
 
@@ -343,16 +341,12 @@ public class EventController {
             if (expenseOptional.isPresent()) {
                 Expense oldExpense = expenseOptional.get();
 
-                event = removeExpenseDebts(event, oldExpense);
-
                 oldExpense.setBeneficiaries(expense.getBeneficiaries());
                 oldExpense.setDate(expense.getDate());
                 oldExpense.setEuroCents(expense.getEuroCents());
                 oldExpense.setDescription(expense.getDescription());
                 oldExpense.setPayer(expense.getPayer());
                 oldExpense.setCategory(expense.getCategory());
-
-                event = addExpenseDebts(event, oldExpense);
 
                 eventRepo.save(event);
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
@@ -378,8 +372,6 @@ public class EventController {
                 if (expenseOptional.isPresent()) {
                     Expense expense = expenseOptional.get();
                     
-                    event = removeExpenseDebts(event, expense);
-
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
@@ -405,75 +397,5 @@ public class EventController {
         return res;
     }
 
-    /**
-     * @param event Event to add debts of the expense to
-     * @param expense Expense from which to calculate new debts
-     * @return Event with participants' debts changed
-     *         This updates the debts of the participants
-     *         For now this is only splitting it equally between everyone
-     *         Negative means this participant should give
-     *         Positive means this participant should receive
-     */
-    public Event addExpenseDebts(Event event, Expense expense) {
 
-        List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
-        int bCount = beneficiaries.size();
-        List<Participant> payers = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList();
-        if (payers.size() != 1) {
-            return event;
-        }
-        Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
-        double amount = expense.getEuroCents();
-        for (Participant b : beneficiaries) {
-
-            if (!(payer.getId() == b.getId())) {
-                if (!payer.getDebts().containsKey(b.getId())) {
-                    payer.getDebts().put(b.getId(), 0D);
-                }
-
-                payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) - (amount / bCount));
-
-                if (!b.getDebts().containsKey(payer.getId())) {
-                    b.getDebts().put(payer.getId(), 0D);
-                }
-
-                b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) + (amount / bCount));
-            }
-        }
-        return event;
-    }
-
-    /**
-     * @param event Event to change debts of
-     * @param expense Expense to remove debts of
-     * @return Event with debts removed
-     */
-    public Event removeExpenseDebts(Event event, Expense expense) {
-
-        List<Participant> beneficiaries = event.getParticipants().stream().filter(participant -> expense.getBeneficiaries().contains(participant)).toList();
-        int bCount = beneficiaries.size();
-        List<Participant> payers = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList();
-        if (payers.size() != 1) {
-            return event;
-        }
-        Participant payer = event.getParticipants().stream().filter(participant -> participant.equals(expense.getPayer())).toList().get(0);
-        double amount = expense.getEuroCents();
-        for (Participant b : beneficiaries) {
-
-            if (!(payer.getId() == b.getId())) {
-                if (!payer.getDebts().containsKey(b.getId())) {
-                    payer.getDebts().put(b.getId(), 0D);
-                }
-
-                payer.getDebts().put(b.getId(), payer.getDebts().get(b.getId()) + (amount / bCount));
-
-                if (!b.getDebts().containsKey(payer.getId())) {
-                    b.getDebts().put(payer.getId(), 0D);
-                }
-
-                b.getDebts().put(payer.getId(), b.getDebts().get(payer.getId()) - (amount / bCount));
-            }
-        }
-        return event;
-    }
 }

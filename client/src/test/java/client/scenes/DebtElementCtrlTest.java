@@ -1,7 +1,6 @@
 package client.scenes;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import client.scenes.DebtElementCtrl;
@@ -55,28 +54,37 @@ public class DebtElementCtrlTest {
 
         // Call the method to be tested
         ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
+        debtElementCtrl.setMainText(new Label());
         debtElementCtrl.refresh(bundle);
     }
 
     @Test
     void testSettleDebt() {
-        // Set up necessary objects
         Participant participant1 = new Participant();
         Participant participant2 = new Participant();
-        participant1.setDebts(new HashMap<>());
-        participant2.setDebts(new HashMap<>());
         participant2.setName("Participant 2");
 
-        participant1.getDebts().put(participant2.getId(), 10.0);
 
-        // Set the participants in debtElementCtrl
         debtElementCtrl.setParticipant1(participant1);
         debtElementCtrl.setParticipant2(participant2);
         debtElementCtrl.setDebt(10.0);
-        // Call the method to be tested
         Expense transfer = debtElementCtrl.settleDebt(new ActionEvent());
 
         assertEquals(10.0, transfer.getEuroCents());
         assertEquals(participant1, transfer.getPayer());
+    }
+
+    @Test
+    void testTransferCreation() {
+        Participant participant1 = new Participant();
+        Participant participant2 = new Participant();
+
+        debtElementCtrl.setParticipant1(participant1);
+        debtElementCtrl.setParticipant2(participant2);
+        debtElementCtrl.setDebt(0);
+        Expense transfer = debtElementCtrl.settleDebt(new ActionEvent());
+
+        assertEquals(0, transfer.getEuroCents());
+        assertTrue(transfer.isTransfer());
     }
 }

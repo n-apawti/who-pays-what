@@ -60,6 +60,8 @@ public class DebtElementCtrl {
     @FXML
     private Button settleButton;
 
+
+
     @FXML
     private Label mainText;
 
@@ -86,8 +88,6 @@ public class DebtElementCtrl {
 //        server = new ServerUtils();
         if (participant1 == null
                 || participant2 == null
-                || participant1.getDebts() == null
-                || participant2.getDebts() == null
                 || participant1.getName() == null
                 || participant2.getName() == null) {
             return;
@@ -275,5 +275,13 @@ public class DebtElementCtrl {
         } catch (MailInvalidAddressException e) {
             sentFailed.setVisible(true);
         }
+    }
+
+    public Label getMainText() {
+        return mainText;
+    }
+
+    public void setMainText(Label mainText) {
+        this.mainText = mainText;
     }
 }
