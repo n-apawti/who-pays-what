@@ -6,9 +6,7 @@ import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import org.simplejavamail.api.email.Email;
 import org.simplejavamail.api.mailer.Mailer;
 import org.simplejavamail.api.mailer.config.TransportStrategy;
@@ -90,6 +88,7 @@ public class ContactDetailsCtrl implements EventSetter {
     @FXML
     public void refresh() {
         deleteButton.setVisible(edit);
+        deleteButton.setText(bundle.getString("deleteButton"));
         nameWarning.setVisible(false);
         emailWarning.setVisible(false);
         ibanWarning.setVisible(false);
@@ -237,12 +236,23 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     public void deleteParticipant() {
-        server.removeParticipant(mainCtrl.getEventCode(), participant.getId());
-        clearTextFields();
-        edit = false;
-        create = false;
-        navigateToEventPage();
-
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(bundle.getString("confirmDeletion"));
+        alert.setHeaderText(bundle.getString("deleteParticipant?"));
+        alert.setContentText(bundle.getString("okOrCancelParticipant"));
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                server.removeParticipant(mainCtrl.getEventCode(), participant.getId());
+                clearTextFields();
+                edit = false;
+                create = false;
+                alert.close();
+                navigateToEventPage();
+            } else {
+                alert.close();
+                System.out.println("Cancelled event deletion");
+            }
+        });
     }
 
     private void navigateToEventPage() {
