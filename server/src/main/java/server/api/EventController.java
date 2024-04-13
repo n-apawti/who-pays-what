@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.async.DeferredResult;
 import server.Main;
@@ -30,14 +31,16 @@ public class EventController {
     protected final EventRepository eventRepo;
 
     private Map<Object, Consumer<String>> listeners = new HashMap<>();
+    private SimpMessagingTemplate messages;
 
     /**
      * Constructor for the EventController
      *
      * @param eventRepo the repository for the events
      */
-    public EventController(EventRepository eventRepo) {
+    public EventController(EventRepository eventRepo, SimpMessagingTemplate messages) {
         this.eventRepo = eventRepo;
+        this.messages = messages;
     }
 
     /**
@@ -316,6 +319,7 @@ public class EventController {
 
             eventRepo.save(event); //May not be needed
 
+            messages.convertAndSend("/topic/expenses", expense);
             listeners.values().forEach(listener -> listener.accept(inviteCode)); // this makes sure that the frontend gets updated th
 
             return ResponseEntity.ok(expense);
@@ -477,12 +481,5 @@ public class EventController {
             }
         }
         return event;
-    }
-
-    @MessageMapping("/expenses")
-    @SendTo("/topic/expenses")
-    public Expense addMessage(String inviteCode, Expense expense){
-        addExpense(inviteCode, expense);
-        return expense;
     }
 }
