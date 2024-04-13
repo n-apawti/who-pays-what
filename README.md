@@ -22,6 +22,11 @@ If you want to edit/delete an expense, double click on the expense in the table.
 9. By pressing the Statistics button in bottom left, user is redirected to a page that shows a pie chart, representing the split between types of expenses. Press the back button to go back to event page
 10. Click the add expense button to add a new expense. After click, user is redirected to expense page. Here info as name, amount, currency, date and type are required. A description can also be written. By holding CTRL and clicking on participants, user can select multiple beneficiaries for the expense. Press ok to save the expense in the event. Press abort if you want to give up your changes and go back to the event page.
 
+Admin page sorting options:
+to sort by last-activity click on the last activity column header
+to sort by event-name click on the name column header
+to sort by creation date click on the creation date column header
+
 How to use the application solely from the keyboard:
 Press TAB to navigate through buttons/text fields. Press ENTER to press a button.  
 

@@ -151,6 +151,8 @@ public class AdminCtrl implements Initializable {
                 System.out.println(bundle.getString("validJSONWarning"));
             } catch (IOException e) {
                 System.out.println(bundle.getString("corruptedJSONWarning"));
+            } catch (NullPointerException e) {
+                System.out.println("no file selected");
             }
         }
 
