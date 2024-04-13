@@ -27,10 +27,14 @@ import java.util.*;
 
 public class AdminCtrl implements Initializable {
     @FXML
-    public Label deleteWarning;
+    private Label deleteWarning;
     @FXML
-    public Label deleteSuccessful;
+    private Label deleteSuccessful;
 
+    /**
+     * @param server   Server that will be injected by guice
+     * @param mainCtrl Main controller that will be injected by guice
+     */
     @Inject
     public AdminCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -39,7 +43,7 @@ public class AdminCtrl implements Initializable {
 
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
-    FileChooser fileChooser = new FileChooser();
+    private FileChooser fileChooser = new FileChooser();
 
 
     private ObjectMapper objectMapper = JsonMapper.builder()
@@ -56,7 +60,7 @@ public class AdminCtrl implements Initializable {
     private Button delete;
 
     @FXML
-    TableView<Event> table;
+    private TableView<Event> table;
 
     @FXML
     private TableColumn<Event, String> name;
@@ -70,7 +74,8 @@ public class AdminCtrl implements Initializable {
 
     /**
      * Method to initialize the controller
-     * @param location the location
+     *
+     * @param location  the location
      * @param resources the resources
      */
     @Override
@@ -86,10 +91,14 @@ public class AdminCtrl implements Initializable {
         deleteWarning.setVisible(false);
         deleteSuccessful.setVisible(false);
         String lang = mainCtrl.readConfigValue("Language");
-        if(!lang.equals("English")){
+        if (!lang.equals("English")) {
             table.setPlaceholder(new Label(""));
         }
     }
+
+    /**
+     * @param rb The resourcebundle from which to take strings
+     */
     public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         name.setText(bundle.getString("eventNameLabel"));
@@ -101,7 +110,11 @@ public class AdminCtrl implements Initializable {
         delete.setText(bundle.getString("deleteButton"));
     }
 
-    public void refresh(){
+    /**
+     * This method is to be called when navigating to this page, so that
+     * all fields can be updated or initialized.
+     */
+    public void refresh() {
         list.clear();
         list.addAll(server.getEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
@@ -116,23 +129,23 @@ public class AdminCtrl implements Initializable {
      * method to export the selected event
      */
     @FXML
-    public void ExportEvent(){
+    public void exportEvent() {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
-        if(row.getSelectedItem() == null){
+        if (row.getSelectedItem() == null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText(bundle.getString("noSelectionWarning"));
             alert.setContentText(bundle.getString("noSelectionMessage"));
             alert.showAndWait();
-        }else{
+        } else {
             File file = fileChooser.showOpenDialog(new Stage());
-            try{
+            try {
                 Event event = row.getSelectedItem();
                 String jsonText = objectMapper.writeValueAsString(event); // get json string of the event
-                PrintWriter writer = new PrintWriter( file, "UTF-8");
+                PrintWriter writer = new PrintWriter(file, "UTF-8");
                 writer.print(jsonText);
                 writer.close();
-            } catch (FileNotFoundException e){
+            } catch (FileNotFoundException e) {
                 e.printStackTrace();
             } catch (JsonProcessingException e) {
                 System.out.println(bundle.getString("validJSONWarning"));
@@ -147,18 +160,18 @@ public class AdminCtrl implements Initializable {
      * a method that is connected to the button, when you press the button it will import an event
      */
     @FXML
-    public void importEvent(){
+    public void importEvent() {
         File file = fileChooser.showOpenDialog(new Stage());
 
-        try{
-            if(file == null) {
+        try {
+            if (file == null) {
                 System.out.println(bundle.getString("noFileWarning"));
                 return;
             }
             Event event = objectMapper.readValue(file, Event.class);
             server.addEvent(event);
             list.add(event);
-        } catch (FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (JsonProcessingException e) {
             System.out.println(bundle.getString("validJSONWarning"));
@@ -166,15 +179,18 @@ public class AdminCtrl implements Initializable {
             System.out.println(bundle.getString("corruptedJSONWarning"));
         }
     }
+
     private Thread timerThread;
+
     /**
-     * a method that is connected to the button, when you press the button it will delete the selected events
+     * a method that is connected to the button,
+     * when you press the button it will delete the selected events
      */
     @FXML
-    public  void  deleteEvents()  {
+    public void deleteEvents() {
         TableSelectionModel<Event> row = table.getSelectionModel(); // the selected event to export
-        if(row.getSelectedItems().isEmpty()){
-            if(timerThread != null) {
+        if (row.getSelectedItems().isEmpty()) {
+            if (timerThread != null) {
                 try {
                     timerThread.join();
                 } catch (InterruptedException e) {
@@ -182,7 +198,7 @@ public class AdminCtrl implements Initializable {
                 }
             }
             deleteWarning.setVisible(true);
-        }else{
+        } else {
             deleteWarning.setVisible(false);
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation Dialog");

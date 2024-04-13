@@ -9,16 +9,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 
-import javafx.stage.Stage;
-import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.ResourceBundle;
 
-import static com.google.inject.Guice.createInjector;
 
 
 public class AdminPasswordCtrl {
 
+    /**
+     * @param server Server that will be injected by guice
+     * @param mainCtrl Main controller that will be injected by guice
+     */
     @Inject
     public AdminPasswordCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -40,8 +41,11 @@ public class AdminPasswordCtrl {
     private Label passwordWrongWarning;
 
     private String passwordCode;
-    ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
+    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
+    /**
+     * @param rb the resource bundle from which to take strings
+     */
     public void updateLanguage(ResourceBundle rb){
         bundle = rb;
         password.setPromptText(bundle.getString("password"));

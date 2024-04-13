@@ -8,7 +8,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AdminCtrl">
     <children>
-        <Button fx:id="export" layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#ExportEvent" text="%exportButton" />
+        <Button fx:id="export" layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#exportEvent" text="%exportButton" />
         <Button fx:id="backButton" layoutX="78.0" layoutY="321.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="%backButton" />
         <TableView fx:id="table" layoutX="73.0" layoutY="55.0" prefHeight="236.0" prefWidth="452.0">
             <columns>

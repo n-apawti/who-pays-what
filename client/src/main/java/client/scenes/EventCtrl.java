@@ -298,7 +298,7 @@ public class EventCtrl {
             contactDetailsCtrl.setParticipantDetails(selectedParticipant);
             contactDetailsCtrl.setOrigin("Event");
             contactDetailsCtrl.setEdit(true);
-            contactDetailsCtrl.participant = selectedParticipant;
+            contactDetailsCtrl.setParticipant(selectedParticipant);
 //            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
