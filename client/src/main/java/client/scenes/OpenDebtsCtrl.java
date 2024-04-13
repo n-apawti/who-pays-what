@@ -98,14 +98,14 @@ public class OpenDebtsCtrl implements Initializable {
         event = server.getEvent(mainCtrl.getEventCode());
         if (event == null || event.getExpenses() == null) return;
         expenses = event.getExpenses();
-        Map<List<Long>, Double> debts = calculateDebts();
+        Map<List<Long>, Double> debts = calculateDebts(expenses);
         addDebtElements(debts);
     }
 
-    private Map<List<Long>, Double> calculateDebts() {
+    public Map<List<Long>, Double> calculateDebts(List<Expense> debtExpenses) {
         Map<List<Long>, Double> debts = new HashMap<>();
 
-        for (Expense e : expenses) {
+        for (Expense e : debtExpenses) {
             Participant payer = e.getPayer();
             long pID = payer.getId();
             double cost = e.getEuroCents();
