@@ -4,11 +4,14 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.finance.Expense;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Side;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
 import java.util.*;
 import java.util.List;
@@ -28,7 +31,7 @@ public class PieChartCtrl {
     }
 
     @FXML
-    private PieChart piechart;
+    private VBox parent;
 
     @FXML
     private Button backButton;
@@ -46,24 +49,30 @@ public class PieChartCtrl {
      */
     public void refresh() {
         noExpenses.setVisible(false);
-        piechart.setVisible(true);
-        piechart.getData().clear();
+
         backButton.setText(bundle.getString("backButton"));
         Event event = server.getEvent(mainCtrl.getEventCode());
         Map<String, Double> categoryTotalMap = categoryMap(event.getExpenses());
-
+        ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
 
         for (Map.Entry<String, Double> entry : categoryTotalMap.entrySet()) {
             String category = entry.getKey();
             double totalAmount = entry.getValue();
             PieChart.Data slice = new PieChart.Data(category, totalAmount);
-
-            piechart.getData().add(slice);
+            pieChartData.add(slice);
         }
-        if (piechart.getData().isEmpty()) {
+        if (pieChartData.isEmpty()) {
             noExpenses.setVisible(true);
-            piechart.setVisible(false);
+        } else {
+            PieChart pieChart = new PieChart(pieChartData);
+            pieChart.setMaxHeight(300);
+            pieChart.setMaxWidth(500);
+            pieChart.setLegendSide(Side.LEFT);
+            pieChart.setLabelsVisible(false);
+            parent.getChildren().add(pieChart);
         }
+
+
     }
 
     /**
@@ -88,7 +97,11 @@ public class PieChartCtrl {
      * Handling the return to the event page
      */
     public void handleBackToEventPage() {
-        piechart.getData().clear();
+        try {
+            PieChart pieChart = (PieChart) parent.getChildren().getLast();
+            parent.getChildren().removeLast();
+        } catch (Exception ignored) {
+        }
         mainCtrl.showEventScreen();
     }
 
