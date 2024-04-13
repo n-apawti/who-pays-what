@@ -13,11 +13,10 @@ import javafx.scene.input.KeyCode;
 import java.util.ResourceBundle;
 
 
-
 public class AdminPasswordCtrl {
 
     /**
-     * @param server Server that will be injected by guice
+     * @param server   Server that will be injected by guice
      * @param mainCtrl Main controller that will be injected by guice
      */
     @Inject
@@ -46,7 +45,7 @@ public class AdminPasswordCtrl {
     /**
      * @param rb the resource bundle from which to take strings
      */
-    public void updateLanguage(ResourceBundle rb){
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         password.setPromptText(bundle.getString("password"));
         passwordEmptyWarning.setText(bundle.getString("passwordEmptyWarning"));
@@ -59,12 +58,13 @@ public class AdminPasswordCtrl {
      * Method to initialize the controller
      */
     @FXML
-    public void refresh(){
+    public void refresh() {
 
         password.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
                 handleAdmin(null);
-            }});
+            }
+        });
         password.setText("");
         passwordEmptyWarning.setVisible(false);
         passwordWrongWarning.setVisible(false);
@@ -106,7 +106,7 @@ public class AdminPasswordCtrl {
     /**
      * Method to navigate to the admin page
      */
-    private void navigateToAdminPage(){
+    private void navigateToAdminPage() {
         mainCtrl.showAdminScreen();
     }
 }

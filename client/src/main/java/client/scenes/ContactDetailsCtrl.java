@@ -45,9 +45,9 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     /**
-     * @param server Server that will be injected
+     * @param server   Server that will be injected
      * @param mainCtrl Main controller that will be injected
-     * @param config Server Config that will be injected
+     * @param config   Server Config that will be injected
      */
     @Inject
     public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
@@ -323,6 +323,7 @@ public class ContactDetailsCtrl implements EventSetter {
     public void setEdit(boolean edit) {
         this.edit = edit;
     }
+
     public Participant getParticipant() {
         return participant;
     }
