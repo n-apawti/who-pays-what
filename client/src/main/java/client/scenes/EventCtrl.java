@@ -467,8 +467,8 @@ public class EventCtrl {
         String newName = eventNameTextField.getText();
         event.setEventName(newName);
         server.updateEvent(event.getInviteCode(), event);
-        Stage stage = (Stage) backButton.getScene().getWindow();
-        stage.setTitle(newName);
+//        Stage stage = (Stage) backButton.getScene().getWindow();
+//        stage.setTitle(newName);
         eventNameLabel.setText(newName);
         eventNameLabel.setVisible(true);
         editText.setVisible(true);

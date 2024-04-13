@@ -55,12 +55,6 @@ public class DebtElementCtrl {
     private Label extraTextLabel;
 
     @FXML
-    private ImageView icon1;
-
-    @FXML
-    private ImageView icon2;
-
-    @FXML
     private HBox root;
 
     @FXML

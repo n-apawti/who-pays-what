@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Event;
 import commons.finance.Expense;
 import javafx.fxml.FXML;
+import javafx.geometry.Side;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;

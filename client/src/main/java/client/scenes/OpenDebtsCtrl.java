@@ -94,7 +94,6 @@ public class OpenDebtsCtrl implements Initializable {
      */
     @FXML
     public void refresh() {
-        var time = System.currentTimeMillis();
         scrollVbox.getChildren().clear();
         Map<List<Long>, Double> debts = new HashMap<>();
         event = server.getEvent(mainCtrl.getEventCode());
@@ -125,14 +124,16 @@ public class OpenDebtsCtrl implements Initializable {
                 }
             }
         }
-        debts.forEach((ids, debt) -> {
+        addDebtElements(debts);
+    }
+    private void addDebtElements(Map<List<Long>, Double> debtsToAdd) {
+        debtsToAdd.forEach((ids, debt) -> {
             if (debt < 0) {
                 addDebtElement(ids.get(0), ids.get(1), Math.abs(debt));
             } else if (debt > 0) {
                 addDebtElement(ids.get(1), ids.get(0), Math.abs(debt));
             }
         });
-        System.out.println(System.currentTimeMillis() - time);
     }
 
     /**
