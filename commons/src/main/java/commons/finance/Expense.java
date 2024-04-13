@@ -5,8 +5,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import commons.Participant;
 import jakarta.persistence.*;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -31,12 +33,14 @@ public class Expense {
 
     @ManyToOne
     protected Participant payer;
-    //The date of a transaction
+
     @JsonProperty("timestamp")
-    protected LocalDate date;
+    protected Date date;
     protected String description;
     private String category;
     private boolean transfer;
+
+    private static final SimpleDateFormat DATEFORMAT = new SimpleDateFormat("dd/MM/yyyy");
 
     /**
      * Constructor for an expense object
@@ -46,7 +50,7 @@ public class Expense {
      * @param date          date of an expense
      * @param beneficiaries people who are paying afterward in an expense
      */
-    public Expense(double euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, Date date
             , List<Participant> beneficiaries) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -54,7 +58,7 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = null;
     }
-    public Expense(double euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, Date date
             , List<Participant> beneficiaries, String description) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -62,7 +66,7 @@ public class Expense {
         this.beneficiaries = beneficiaries;
         this.description = description;
     }
-    public Expense(double euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, Date date
             , List<Participant> beneficiaries, String description, String category) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -71,7 +75,7 @@ public class Expense {
         this.description = description;
         this.category = category;
     }
-    public Expense(double euroCents, Participant payer, LocalDate date
+    public Expense(double euroCents, Participant payer, Date date
             , List<Participant> beneficiaries, boolean transfer) {
         this.euroCents = euroCents;
         this.payer = payer;
@@ -172,7 +176,7 @@ public class Expense {
      *
      * @return the date of a transaction
      */
-    public LocalDate getDate() {
+    public Date getDate() {
         return date;
     }
 
@@ -181,7 +185,7 @@ public class Expense {
      *
      * @param date the date of a transaction
      */
-    public void setDate(LocalDate date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
@@ -258,7 +262,7 @@ public class Expense {
                 included += participant.getName() + ",";
             }
         }
-        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
+        return DATEFORMAT.format(date) + " " +
                 getPayer().getName() + " " + bundle.getString("paid") + euroCents +" "+ bundle.getString("for") + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }
@@ -272,7 +276,7 @@ public class Expense {
                 included += participant.getName() + ",";
             }
         }
-        return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " " +
+        return DATEFORMAT.format(date) + " " +
                 getPayer().getName() + " paid " + euroCents + " for " + category
                 + "\n" + included.substring(0,included.length()-1) + ")";
     }

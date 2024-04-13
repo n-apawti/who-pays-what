@@ -16,7 +16,6 @@
 package client.scenes;
 
 import commons.Event;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -31,10 +30,10 @@ import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.*;
 
 public class MainCtrl {
     @FXML
@@ -358,6 +357,16 @@ public class MainCtrl {
             writeToConfig("EventCode" + i, temp);
             temp = eventCode;
         }
+    }
+
+    public static Date convertToDate(LocalDate localDate)  {
+        Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
+        return Date.from(instant);
+    }
+
+    public static LocalDate convertToLocalDate(Date date) {
+        Instant instant = date.toInstant();
+        return instant.atZone(ZoneId.systemDefault()).toLocalDate();
     }
 
     public static void writeToConfig(String attribute, String newValue) {

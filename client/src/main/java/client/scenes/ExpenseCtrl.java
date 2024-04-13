@@ -6,26 +6,20 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import jakarta.servlet.http.Part;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.MouseButton;
 import javafx.scene.text.Text;
-import javassist.NotFoundException;
 
-import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.stream.Collectors;
 
-import static com.google.inject.Guice.createInjector;
-import static java.util.List.*;
+import static client.scenes.MainCtrl.convertToDate;
+import static client.scenes.MainCtrl.convertToLocalDate;
 
 public class ExpenseCtrl {
 
@@ -391,12 +385,12 @@ public class ExpenseCtrl {
 
             String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
 
-//            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), LocalDate.now(), participantsList);
+//            Expense expense = new Expense(new Money(12.0, CurrencyEnum.EUR), participantsList.get(0), Date.now(), participantsList);
             Expense expense;
             if (expenseDescription != null) {
-                expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList, expenseDescription);
+                expense = new Expense(money, payerParticipant, convertToDate(expenseDate), selectedBeneficiariesList, expenseDescription);
             } else {
-                expense = new Expense(money, payerParticipant, expenseDate, selectedBeneficiariesList);
+                expense = new Expense(money, payerParticipant, convertToDate(expenseDate), selectedBeneficiariesList);
             }
             if (expenseType != null){
                 expense.setCategory(expenseType);
@@ -469,7 +463,7 @@ public class ExpenseCtrl {
         expenseDescriptionTextField.setText(expense.getDescription());
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
         currencyChoiceBox.setValue("EUR");
-        datePicker.setValue(expense.getDate());
+        datePicker.setValue(convertToLocalDate(expense.getDate()));
         if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
             everyoneRadioButton.setSelected(true);
             beneficiaryRadioButton.setSelected(false);
@@ -501,7 +495,7 @@ public class ExpenseCtrl {
             // Handle parsing error (e.g., show error message to the user)
         }
 
-        expense.setDate(datePicker.getValue());
+        expense.setDate(convertToDate(datePicker.getValue()));
 
         List<Participant> selectedBeneficiaries = new ArrayList<>();
         if(everyoneRadioButton.isSelected()) {

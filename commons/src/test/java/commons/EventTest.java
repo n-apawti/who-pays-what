@@ -1,28 +1,42 @@
 package commons;
 
-import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
-import commons.finance.Money;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.rmi.NoSuchObjectException;
-import java.time.LocalDate;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class EventTest {
     //instantiating
-    Event ev1 = new Event("Bowling");
-    Event ev2 = new Event("Vacation");
-    Event ev3 = new Event("Picknick");
-    Participant p1 = new Participant("p1", "p1.participant@gmail.com", "NL01INGB0123456789", "INGBNL1U");
-    Participant p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
-    Participant p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
-    Expense e1 = new Expense(9900, p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
-    Expense e2 = new Expense(500, p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
-    Expense e3 = new Expense(3500, p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
-    Expense e4 = new Expense(6900, p2, LocalDate.of(2020, 1,8), List.of(p1,p2));
+    private Event ev1, ev2, ev3;
+    private Participant p1, p2, p3;
+    private Expense e1, e2, e3, e4;
+
+    @BeforeEach
+    public void setUp() {
+        ev1 = new Event("Bowling");
+        ev2 = new Event("Vacation");
+        ev3 = new Event("Picknick");
+
+        p1 = new Participant("p1", "p1.participant@gmail.com", "NL01INGB0123456789", "INGBNL1U");
+        p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
+        p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
+
+        //Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.JANUARY, 8);
+        Date date = calendar.getTime();
+
+        e1 = new Expense(9900, p1, new Date(), List.of(p2, p3));
+        e2 = new Expense(500, p1, date, List.of(p1, p2, p3));
+        e3 = new Expense(3500, p2, date, List.of(p1, p3));
+        e4 = new Expense(6900, p2, date, List.of(p1, p2));
+    }
     @Test
     void getEventName() {
         assertEquals(ev1.getEventName(), "Bowling");
@@ -127,10 +141,15 @@ class EventTest {
 
     @Test
     void individualAllExpenses() {
-        Expense e1 = new Expense(5000, p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
-        Expense e2 = new Expense(2500, p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
-        Expense e3 = new Expense(2500, p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
-        Expense e4 = new Expense(2500, p2, LocalDate.of(2020, 1,8), List.of(p1,p2));
+        // Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.JANUARY, 8);
+        Date date = calendar.getTime();
+
+        Expense e1 = new Expense(5000, p1, date, List.of(p2,p3));
+        Expense e2 = new Expense(2500, p1, date, List.of(p1,p2,p3));
+        Expense e3 = new Expense(2500, p2, date, List.of(p1,p3));
+        Expense e4 = new Expense(2500, p2, date, List.of(p1,p2));
         ev1.addExpense(e1);
         ev1.addExpense(e2);
         ev1.addExpense(e3);

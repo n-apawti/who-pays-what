@@ -1,29 +1,44 @@
 package commons.finance;
 
 import commons.Participant;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExpenseTest {
     // valid participants
-    Participant p1 = new Participant("John Doe","johndoe@example.com","NL91ABNA0417164300","ABNANL2A",new HashMap<Long, Double>());
-    Participant p2 = new Participant("Alice","alice@gmail.com",null,null,new HashMap<Long, Double>());
-    Participant p3 = new Participant("Bob", "bob@example.com", "DE89370400440532013000", null, new HashMap<Long, Double>());
-    //invalid participant
-    Participant p4 = new Participant("","bob@example.com","DE89370400440532013000",null,new HashMap<Long, Double>());
-    //list of beneficiaries (valid, invalid)
-    List<Participant> b1 = List.of(p2,p3);
-    List<Participant> b2 = List.of(p2,p4);
+    private Participant p1, p2, p3, p4;
+    private List<Participant> b1, b2;
+    private Expense e1, e2;
 
-    //valid expenses at start
-    Expense e1 = new Expense(2000, p1, LocalDate.of(2020, 12, 12), b1, "Party", "Drinks");
-    Expense e2 = new Expense(1550, p2, LocalDate.of(2020, 1, 12), b2, "Holiday", "Travel");
+    @BeforeEach
+    public void setUp() {
+        p1 = new Participant("John Doe", "johndoe@example.com", "NL91ABNA0417164300", "ABNANL2A", new HashMap<Long, Double>());
+        p2 = new Participant("Alice", "alice@gmail.com", null, null, new HashMap<Long, Double>());
+        p3 = new Participant("Bob", "bob@example.com", "DE89370400440532013000", null, new HashMap<Long, Double>());
+        // Invalid participant
+        p4 = new Participant("", "bob@example.com", "DE89370400440532013000", null, new HashMap<Long, Double>());
+
+        // List of beneficiaries (valid, invalid)
+        b1 = List.of(p2, p3);
+        b2 = List.of(p2, p4);
+
+        // Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.DECEMBER, 12);
+        Date date1 = calendar.getTime();
+
+        calendar.set(2020, Calendar.JANUARY, 12);
+        Date date2 = calendar.getTime();
+
+        // Valid expenses at start
+        e1 = new Expense(2000, p1, date1, b1, "Party", "Drinks");
+        e2 = new Expense(1550, p2, date2, b2, "Holiday", "Travel");
+    }
 
     @Test
     void isValidExpense() {
@@ -88,13 +103,23 @@ class ExpenseTest {
 
     @Test
     void getDate() {
-        assertEquals(e1.getDate(), LocalDate.of(2020,12,12));
+        //Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.DECEMBER, 12);
+        Date date = calendar.getTime();
+
+        assertEquals(e1.getDate(), date);
     }
 
     @Test
     void setDate() {
-        e1.setDate(LocalDate.of(2000,2,23));
-        assertEquals(e1.getDate(), LocalDate.of(2000,2,23));
+        //Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2000, Calendar.FEBRUARY, 23);
+        Date date = calendar.getTime();
+
+        e1.setDate(date);
+        assertEquals(e1.getDate(), date);
     }
 
     @Test
@@ -106,7 +131,7 @@ class ExpenseTest {
     @Test
     void setBeneficiaries() {
         e1.setBeneficiaries(null);
-        assertEquals(e1.getBeneficiaries(), null);
+        assertNull(e1.getBeneficiaries());
         e1.setBeneficiaries(List.of(p4));
         assertEquals(e1.getBeneficiaries(),List.of(p4));
     }
@@ -121,23 +146,28 @@ class ExpenseTest {
     @Test
     void setDescription() {
         e1.setDescription(null);
-        assertEquals(e1.getDescription(), null);
+        assertNull(e1.getDescription());
         e2.setDescription("-");
         assertEquals(e2.getDescription(), "-");
     }
 
     @Test
     void testEquals() {
-        assertFalse(e1==e2);
+        assertNotSame(e1, e2);
         e1=e2;
         assertEquals(e1,e2);
     }
 
     @Test
     void testHashCode() {
+        // Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.DECEMBER, 12);
+        Date date = calendar.getTime();
+
         assertNotEquals(e1.hashCode(), e2.hashCode());
         //assign exact same values
-        Expense e3 = new Expense(2000, p1, LocalDate.of(2020, 12, 12), b1, "Party");
+        Expense e3 = new Expense(2000, p1, date, b1, "Party");
         assertEquals(e1.hashCode(), e3.hashCode());
     }
 

@@ -18,10 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import static com.google.inject.Guice.createInjector;
 
@@ -187,7 +184,7 @@ public class ExpenseElementCtrl {
     @FXML
     void settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
-        Expense transfer = new Expense(debt, participant1, LocalDate.now(),Arrays.asList(participant2), true);
+        Expense transfer = new Expense(debt, participant1, new Date(),Arrays.asList(participant2), true);
         server.addExpense(mainCtrl.getEventCode(), transfer);
         remove();
     }
