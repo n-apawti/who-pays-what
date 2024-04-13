@@ -293,9 +293,6 @@ public class ServerUtils {
 		EXEC.shutdownNow();
 	}
 
-
-
-
 	private StompSession session = connect("ws://localhost:8080/websocket");
 
 	private StompSession connect(String url){
@@ -325,9 +322,5 @@ public class ServerUtils {
 				consumer.accept((T) payload);
 			}
 		});
-	}
-
-	public void send(String url, Object o){
-		session.send(url, o);
 	}
 }

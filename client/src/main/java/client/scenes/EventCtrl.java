@@ -211,10 +211,6 @@ public class EventCtrl {
             }
         });
 
-
-
-
-
         toggleExpenseFilter = new ToggleGroup();
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
         toggleExpense2.setToggleGroup(toggleExpenseFilter);

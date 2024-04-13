@@ -353,10 +353,14 @@ public class MainCtrl {
         String temp = event.getInviteCode();
         for(int i = 1; i<7; i++) {
             eventCode = readConfigValue("EventCode" + i);
-            if(temp == null)break;
+            if(eventCode == null || temp.equals(eventCode)){
+                writeToConfig("EventCode" + i, temp);
+                break;
+            }
             writeToConfig("EventCode" + i, temp);
             temp = eventCode;
         }
+
     }
 
     public static Date convertToDate(LocalDate localDate)  {
