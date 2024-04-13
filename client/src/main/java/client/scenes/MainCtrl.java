@@ -15,6 +15,7 @@ import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
 import java.io.*;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -55,6 +56,8 @@ public class MainCtrl {
     private List<Scene> allScenes = new ArrayList<>();
     protected boolean isValidEmailCredentials;
     private Scene pieChartScreen;
+    protected static final SimpleDateFormat DATEFORMAT = new SimpleDateFormat("dd/MM/yyyy");
+
 
     /**
      * Getter for the event code

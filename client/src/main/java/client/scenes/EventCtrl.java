@@ -273,7 +273,7 @@ public class EventCtrl {
     public double calculateTotalExpense() {
         double totalExpense = 0;
         for (Expense expense : event.getExpenses()) {
-            LocalDate date = expense.getDate();
+            Date date = expense.getDate();
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
             if(cur.equals(CurrencyEnum.USD)) {

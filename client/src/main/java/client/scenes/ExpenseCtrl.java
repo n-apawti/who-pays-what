@@ -19,8 +19,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-import static client.scenes.MainCtrl.convertToDate;
-import static client.scenes.MainCtrl.convertToLocalDate;
+import static client.scenes.MainCtrl.*;
 
 public class ExpenseCtrl {
 
@@ -381,7 +380,7 @@ public class ExpenseCtrl {
      * @param date date
      * @return boolean true/false
      */
-    public boolean isValidDate(LocalDate date) {
+    public boolean isValidDate(Date date) {
         if (date == null) {
             dateWarning.setVisible(true);
             return false;
@@ -445,7 +444,7 @@ public class ExpenseCtrl {
         String expenseDescription = expenseDescriptionTextField.getText();
         String amountString = amountTextField.getText();
         String currencyString = currencyChoiceBox.getValue();
-        LocalDate expenseDate = datePicker.getValue();
+        Date expenseDate = convertToDate(datePicker.getValue());
         String expenseType = expenseTypeListView.getSelectionModel().getSelectedItem();
         if (isValidPayer(payer)
                 & isValidAmount(amountString)
@@ -467,14 +466,14 @@ public class ExpenseCtrl {
             CurrencyEnum currency = CurrencyEnum.valueOf(currencyString);
             double money = (double) amountDouble;
 
-            String formattedDate = expenseDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            String formattedDate = DATEFORMAT.format(expenseDate);
             
             Expense expense = makeExpense(expenseDescription,
                     money, payerParticipant, expenseDate, selectedBeneficiariesList, expenseType);
 
 //            ServerUtils.addExpense(eventCode, expense);
             //everytime we add expense to DB first convert to EUR the amount
-            String date = expenseDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            String date = DATEFORMAT.format(expenseDate);
             if (currency.equals(CurrencyEnum.USD)) {
                 money = (double) (amountDouble * server.uSDtoEURbyDate(date));
             } else if (currency.equals(CurrencyEnum.CHF)) {
@@ -498,7 +497,7 @@ public class ExpenseCtrl {
      * @return Expense
      */
     private static @NotNull Expense makeExpense(String expenseDescription
-            , double money, Participant payerParticipant, LocalDate expenseDate,
+            , double money, Participant payerParticipant, Date expenseDate,
                                                 List<Participant> selectedBeneficiariesList,
                                                 String expenseType) {
         Expense expense;
