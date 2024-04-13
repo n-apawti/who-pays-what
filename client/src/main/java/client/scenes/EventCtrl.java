@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
+import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -97,10 +98,23 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
-        server.registerWebSocketUpdate("/topic/expenses" + eventCode, Expense.class, x ->{
+
+        server.registerWebSocketUpdate("/topic/expenses", Expense.class, x ->{
+
             System.out.println("TEST");
+            Platform.runLater(() -> {
+                this.event = server.getEvent(mainCtrl.getEventCode());
+                if(event.getExpenses().contains(x)){
+                    System.out.println("TEST2");
+                    refresh();
+                }
+
+
+
+            });
             if(expenseListFilter == 0) updateExpensesListAll();
             else{ updateExpensesListParticipant(); }
+           // refresh();
         });
         System.out.println("EventCtrl initialized");
         participantComboBox2.setOnAction(this::handleEditParticipant);
