@@ -238,16 +238,18 @@ public class ContactDetailsCtrl implements EventSetter {
     public void deleteParticipant() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(bundle.getString("confirmDeletion"));
-        alert.setHeaderText(bundle.getString("deleteParticipant"));
-        alert.setContentText(bundle.getString("okOrCancel"));
+        alert.setHeaderText(bundle.getString("deleteParticipant?"));
+        alert.setContentText(bundle.getString("okOrCancelParticipant"));
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 server.removeParticipant(mainCtrl.getEventCode(), participant.getId());
                 clearTextFields();
                 edit = false;
                 create = false;
+                alert.close();
                 navigateToEventPage();
             } else {
+                alert.close();
                 System.out.println("Cancelled event deletion");
             }
         });

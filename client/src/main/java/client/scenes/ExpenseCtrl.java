@@ -533,10 +533,23 @@ public class ExpenseCtrl {
         Expense updatedExpense = server.editExpense(mainCtrl.getEventCode(), expense.getId(), expense);
         handleBackToEventPageExpense();
     }
-    @FXML
-    private void handleRemoveButton() {
-        server.deleteExpense(mainCtrl.getEventCode(), expense.getId());
-        handleBackToEventPageExpense();
+
+    public void handleRemoveButton() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(bundle.getString("confirmDeletion"));
+        alert.setHeaderText(bundle.getString("deleteExpense?"));
+        alert.setContentText(bundle.getString("okOrCancelExpense"));
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                server.deleteExpense(mainCtrl.getEventCode(), expense.getId());
+                alert.close();
+                handleBackToEventPageExpense();
+            } else {
+                alert.close();
+                System.out.println("Cancelled event deletion");
+            }
+        });
+
     }
 
     public ServerUtils getServer() {
