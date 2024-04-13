@@ -8,23 +8,23 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane fx:id="startPage" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
+<AnchorPane fx:id="startPage" prefHeight="480.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
    <children>
-      <Button fx:id="createButton" layoutX="313.0" layoutY="103.0" mnemonicParsing="false" onAction="#handleCreateClick" prefHeight="32.0" prefWidth="79.0" text="%createButton" />
-      <TextField fx:id="createTextField" layoutX="163.0" layoutY="106.0" prefHeight="26.0" prefWidth="137.0" promptText="%createTextField" />
-      <Label fx:id="createWarning" layoutX="163.0" layoutY="126.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%createWarning" />
-      <TextField fx:id="joinTextField" layoutX="163.0" layoutY="144.0" prefHeight="26.0" prefWidth="137.0" promptText="%joinTextField" />
-      <Label fx:id="joinEmptyWarning" layoutX="163.0" layoutY="164.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%joinEmptyWarning" />
-      <Label fx:id="joinInvalidWarning" layoutX="163.0" layoutY="164.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%joinInvalidWarning" />
-      <Button fx:id="joinButton" layoutX="313.0" layoutY="142.0" mnemonicParsing="false" onAction="#handleJoinClick" prefHeight="31.0" prefWidth="79.0" text="%joinButton" />
-      <ListView fx:id="recentEventsListView" layoutX="163.0" layoutY="200.0" onMouseClicked="#handleEventSelection" prefHeight="145.0" prefWidth="234.0" />
-      <Button fx:id="admin" layoutX="449.0" layoutY="62.0" mnemonicParsing="false" onAction="#handleAdmin" text="%adminButton" />
-      <Button fx:id="settings" layoutX="360.0" layoutY="62.0" mnemonicParsing="false" onAction="#handleSettings" prefHeight="25.0" prefWidth="63.0" text="%settingsButton" />
-       <ImageView fitHeight="58.0" fitWidth="63.0" layoutX="30.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+      <Button fx:id="createButton" layoutX="415.0" layoutY="118.0" mnemonicParsing="false" onAction="#handleCreateClick" prefHeight="32.0" prefWidth="126.0" text="%createButton" />
+      <TextField fx:id="createTextField" layoutX="241.0" layoutY="118.0" prefHeight="32.0" prefWidth="170.0" promptText="%createTextField" />
+      <Label fx:id="createWarning" layoutX="260.0" layoutY="91.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%createWarning" />
+      <TextField fx:id="joinTextField" layoutX="241.0" layoutY="171.0" prefHeight="32.0" prefWidth="170.0" promptText="%joinTextField" />
+      <Label fx:id="joinEmptyWarning" layoutX="260.0" layoutY="147.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%joinEmptyWarning" />
+      <Label fx:id="joinInvalidWarning" layoutX="251.0" layoutY="147.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%joinInvalidWarning" />
+      <Button fx:id="joinButton" layoutX="415.0" layoutY="171.0" mnemonicParsing="false" onAction="#handleJoinClick" prefHeight="31.0" prefWidth="126.0" text="%joinButton" />
+      <ListView fx:id="recentEventsListView" layoutX="241.0" layoutY="218.0" onMouseClicked="#handleEventSelection" prefHeight="146.0" prefWidth="300.0" />
+      <Button fx:id="admin" layoutX="678.0" layoutY="59.0" mnemonicParsing="false" onAction="#handleAdmin" prefHeight="32.0" prefWidth="108.0" text="%adminButton" />
+      <Button fx:id="settings" layoutX="678.0" layoutY="17.0" mnemonicParsing="false" onAction="#handleSettings" prefHeight="32.0" prefWidth="108.0" text="%settingsButton" />
+       <ImageView fitHeight="58.0" fitWidth="75.0" layoutX="30.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
            <Image url="@/icons/logo.png" />
        </ImageView>
-       <Button fx:id="testCredentials" layoutX="407.0" layoutY="291.0" mnemonicParsing="false" onAction="#handleETestCredentials" prefHeight="26.0" prefWidth="155.0" text="%testCredentials" />
-       <Label fx:id="validCredentials" layoutX="407.0" layoutY="317.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: green" text="%validCredentials" />
-       <Label fx:id="invalidCredentials" layoutX="407.0" layoutY="317.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: red" text="%invalidCredentials" />
+       <Button fx:id="testCredentials" layoutX="312.0" layoutY="376.0" mnemonicParsing="false" onAction="#handleETestCredentials" prefHeight="26.0" prefWidth="155.0" text="%testCredentials" />
+       <Label fx:id="validCredentials" layoutX="312.0" layoutY="412.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: green" text="%validCredentials" textAlignment="CENTER" />
+       <Label fx:id="invalidCredentials" layoutX="313.0" layoutY="412.0" prefHeight="26.0" prefWidth="155.0" style="-fx-text-fill: red" text="%invalidCredentials" textAlignment="CENTER" />
    </children>
 </AnchorPane>

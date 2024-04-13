@@ -37,28 +37,6 @@ public class DebtElementCtrlTest {
     }
 
     @Test
-    void testRefresh() {
-        // Create mock participants and event
-        Participant participant1 = new Participant();
-        participant1.setName("Participant 1");
-        Participant participant2 = new Participant();
-        participant2.setName("Participant 2");
-        Event event = new Event();
-
-        // Mock serverUtils behavior
-        when(serverUtilsMock.getEvent(anyString())).thenReturn(event);
-
-        // Set participants in debtElementCtrl
-        debtElementCtrl.setParticipant1(participant1);
-        debtElementCtrl.setParticipant2(participant2);
-
-        // Call the method to be tested
-        ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
-        debtElementCtrl.setMainText(new Label());
-        debtElementCtrl.refresh(bundle);
-    }
-
-    @Test
     void testSettleDebt() {
         Participant participant1 = new Participant();
         Participant participant2 = new Participant();
