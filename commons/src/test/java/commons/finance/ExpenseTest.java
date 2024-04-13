@@ -187,4 +187,12 @@ class ExpenseTest {
         e1.setCategory("Travel");
         assertEquals(e1.getCategory(), e2.getCategory());
     }
+
+    @Test
+    void setTransfer() {
+        e1.setTransfer(true);
+        assertTrue(e1.isTransfer());
+        e1.setTransfer(false);
+        assertFalse(e1.isTransfer());
+    }
 }

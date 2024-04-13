@@ -1,6 +1,5 @@
 package commons;
 
-import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
 import jakarta.persistence.*;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -43,6 +42,9 @@ public class Event {
         this.lastActivity = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
+    /**
+     * this is a constructor for the event class
+     */
     public Event() {
 
     }
@@ -361,6 +363,11 @@ public class Event {
         return Objects.hash(inviteCode);
     }
 
+    /**
+     * method to get the expenses of a participant
+     *  @param participantName the name of the participant
+     * @return a list of expenses
+     */
     public List<Expense> getExpensesFromParticipant(String participantName) {
         List<Expense> temp = new ArrayList<>();
 
@@ -371,7 +378,11 @@ public class Event {
         }
         return temp;
     }
-
+    /**
+     * method to get the expenses of a participant including him
+     * @param participantName the name of the participant
+     * @return a list of expenses
+     */
     public List<Expense> getExpensesIncludingParticipant(String participantName) {
         List<Expense> temp = new ArrayList<>();
         int participantSize = participants.size();

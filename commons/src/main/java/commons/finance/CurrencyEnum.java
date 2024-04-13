@@ -27,6 +27,18 @@ public enum CurrencyEnum {
      */
     @Override
     public String toString() {
-        return currencySign;
+        String res = "";
+        switch (this) {
+            case USD:
+                res = "USD";
+                break;
+            case EUR:
+                res = "EUR";
+                break;
+            case CHF:
+                res = "CHF";
+                break;
+        }
+        return res;
     }
 }

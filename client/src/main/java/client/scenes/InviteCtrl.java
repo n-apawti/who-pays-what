@@ -16,21 +16,24 @@ import org.simplejavamail.email.EmailBuilder;
 import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.ResourceBundle;
-import java.util.Timer;
 
 import static client.scenes.MainCtrl.readConfigValue;
 
 public class InviteCtrl {
 
     @FXML
-    public TextField emailTo;
+    private TextField emailTo;
     @FXML
-    public Label sentSuccessful;
+    private Label sentSuccessful;
     @FXML
-    public Label emailWarning;
+    private Label emailWarning;
 
+    /**
+     * Constructor for the InviteCtrl
+     * @param server ServerUtils object
+     * @param mainCtrl MainCtrl object
+     */
     @Inject
     public InviteCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -55,6 +58,10 @@ public class InviteCtrl {
     private Event event;
     private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language");
 
+    /**
+     * Method to update the language of the InviteCtrl
+     * @param rb ResourceBundle object
+     */
     public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         sendInvitesButton.setText(bundle.getString("sendInvitesButton"));
@@ -63,27 +70,40 @@ public class InviteCtrl {
         invitePeopleText.setText(bundle.getString("invitePeopleText"));
     }
 
+    /**
+     * Method to set the event
+     * @param event String object
+     */
     public void setEvent(Event event) {
         this.event = event;
     }
 
+    /**
+     * refresh method to clear the email field and hide the sentSuccessful label
+     */
     public void refresh() {
         emailTo.setText("");
         sentSuccessful.setVisible(false);
         emailWarning.setVisible(false);
         inviteLabel.setText(mainCtrl.getEventCode());
-        if(!mainCtrl.isValidEmailCredentials){
+        if (!mainCtrl.isValidEmailCredentials) {
             sendInvitesButton.setDisable(true);
             sendInvitesButton.setStyle("-fx-opacity: 0.5;");
         }
     }
 
-
+    /**
+     * Method to handle the back button
+     */
     @FXML
     private void handleBackToEventPage() {
         mainCtrl.showEventScreen();
     }
 
+    /**
+     * Method to handle the send invites button
+     * @param actionEvent ActionEvent object
+     */
     @FXML
     public void handleEmailInvite(ActionEvent actionEvent) {
         String serverUrl = readConfigValue("splitty.server.url");
@@ -94,14 +114,15 @@ public class InviteCtrl {
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
                 .to("", emailAddressTo)
                 .withSubject("Invitation to an Event")
-                .withPlainText("Hello,\nYou have been invited to join the following event. Use the invite code below to join\n"
+                .withPlainText("Hello,\nYou have been invited to join the following event." +
+                        " Use the invite code below to join\n"
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
         String host = readConfigValue("Host");
         String portString = readConfigValue("Port");
         int port;
-        try{
+        try {
             port = Integer.parseInt(portString);
         } catch (NumberFormatException e) {
             System.out.println("Invalid port number. Please enter a valid port.");
@@ -129,9 +150,8 @@ public class InviteCtrl {
                 sentSuccessful.setVisible(false);
             });
             timerThread.start();
-        } catch (MailInvalidAddressException e){
+        } catch (MailInvalidAddressException e) {
             emailWarning.setVisible(true);
         }
-
     }
 }

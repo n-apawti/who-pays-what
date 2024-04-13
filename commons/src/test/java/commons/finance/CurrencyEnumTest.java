@@ -14,8 +14,8 @@ class CurrencyEnumTest {
         String e1 = CurrencyEnum.USD.toString();
         String e2 = CurrencyEnum.CHF.toString();
         String e3 = CurrencyEnum.EUR.toString();
-        assertEquals(e1.toString(), "$");
-    //    assertEquals(e2.toString(), "₣");
-        assertEquals(e3.toString(), "€");
+        assertEquals(e1.toString(), "USD");
+        assertEquals(e2.toString(), "CHF");
+        assertEquals(e3.toString(), "EUR");
     }
 }
