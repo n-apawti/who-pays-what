@@ -24,7 +24,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
 
-import static client.scenes.MainCtrl.convertToLocalDate;
 
 public class EventCtrl {
     @FXML
@@ -143,32 +142,6 @@ public class EventCtrl {
             }
         });
     }
-//        expenseListView.setOnKeyPressed(event -> {
-//            if(event.getCode().equals(KeyCode.ENTER)){
-//
-//            }
-//        });
-//
-//        //double click in the listview will open the edit page
-//        expenseListView.setOnMouseClicked(event -> {
-//            if (event.getClickCount() == 2) {
-//                String selectedExpenseString =
-//                expenseListView.getSelectionModel().getSelectedItem();
-//                if (selectedExpenseString != null) {
-//                    openEditExpensePage();
-//                }
-//            }
-//        });
-//
-//        expenseListView.setOnKeyPressed(event ->{
-//            if(event.getCode().equals(KeyCode.ENTER)){
-//                String selectedExpenseString =
-//                expenseListView.getSelectionModel().getSelectedItem();
-//                if (selectedExpenseString != null) {
-//                    openEditExpensePage();
-//                }
-//            }
-//        });
 
 
     /**
@@ -296,7 +269,7 @@ public class EventCtrl {
         double totalExpense = 0;
         for (Expense expense : event.getExpenses()) {
             Date date = expense.getDate();
-            LocalDate localDate = convertToLocalDate(date);
+            LocalDate localDate = mainCtrl.convertToLocalDate(date);
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
             if(cur.equals(CurrencyEnum.USD)) {
@@ -403,7 +376,7 @@ public class EventCtrl {
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
             Date date = expense.getDate();
-            LocalDate localDate = convertToLocalDate(date);
+            LocalDate localDate = mainCtrl.convertToLocalDate(date);
             if(cur.equals(CurrencyEnum.USD)) {
                 rate = 1/server.uSDtoEURbyDate(localDate.toString());
             }else if(cur.equals(CurrencyEnum.CHF)){
@@ -417,8 +390,6 @@ public class EventCtrl {
             }
             expenses.add(expense.listExpense(all, bundle, rate, curSymbol));
         }
-
-//        expenseListView.setItems(expenses);
     }
 
     private void updateExpensesListAll() {
@@ -431,7 +402,7 @@ public class EventCtrl {
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
             Date date = expense.getDate();
-            LocalDate localDate = convertToLocalDate(date);
+            LocalDate localDate = mainCtrl.convertToLocalDate(date);
             if(cur.equals(CurrencyEnum.USD)) {
                 rate = 1/server.uSDtoEURbyDate(localDate.toString());
             }else if(cur.equals(CurrencyEnum.CHF)){
@@ -445,7 +416,6 @@ public class EventCtrl {
             }
             expenses.add(expense.listExpense(isAll, bundle, rate, curSymbol));
         }
-//        expenseListView.setItems(expenses);
     }
 
 

@@ -89,23 +89,4 @@ public class EventControllerTest {
         assertEquals(NOT_FOUND, notFound.getStatusCode());
     }
 
-//    @Test
-//    public void testExistsByInviteCode() {
-//
-//        TestEventRepository eventRepository = new TestEventRepository();
-//        EventController eventController = new EventController(eventRepository);
-//
-//        Event event = new Event("event1");
-//        String code = event.getInviteCode();
-//        eventController.add(event);
-//
-//        ResponseEntity<Boolean> result = eventController.existsByInviteCode(code);
-//        boolean exists = result.getBody() != null && result.getBody();
-//
-//        ResponseEntity<Boolean> falseResult = eventController.existsByInviteCode("Nope");
-//        boolean dne = falseResult.getBody() != null && falseResult.getBody();
-//
-//        assertTrue(exists);
-//        assertFalse(dne);
-//    }
 }

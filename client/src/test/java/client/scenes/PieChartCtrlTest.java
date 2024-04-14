@@ -51,7 +51,6 @@ public class PieChartCtrlTest {
         assertEquals(80.0, result.get("Food")); // Total of 3 expenses with "Food" category
         assertEquals(40.0, result.get("Travel")); // Total of 1 expense with "Travel" category
         assertEquals(40.0, result.get("Booking")); // Total of 1 expense with "Booking" category
-        //assertEquals(40.0, result.get("Other")); // Total of 1 expense with null category (mapped to "Other")
 
     }
 }

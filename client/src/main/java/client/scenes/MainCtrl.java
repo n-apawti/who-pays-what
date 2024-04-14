@@ -370,7 +370,7 @@ public class MainCtrl {
      * @param key the parameter
      * @return the value
      */
-    public static String readConfigValue(String key) {
+    public String readConfigValue(String key) {
         String value = null;
         try (BufferedReader br = new BufferedReader(new FileReader("client/config.txt"))) {
             String line;
@@ -402,7 +402,7 @@ public class MainCtrl {
      *
      * @param event an event in which you participate
      */
-    public static void writeConfigEvents(Event event) {
+    public void writeConfigEvents(Event event) {
         String newEventCode = event.getInviteCode();
         String eventCode;
         String temp = newEventCode;
@@ -424,7 +424,7 @@ public class MainCtrl {
      * @param localDate the date
      * @return the date as Date
      */
-    public static Date convertToDate(LocalDate localDate)  {
+    public Date convertToDate(LocalDate localDate)  {
         Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
         return Date.from(instant);
     }
@@ -434,7 +434,7 @@ public class MainCtrl {
      * @param date the date
      * @return the date as LocalDate
      */
-    public static LocalDate convertToLocalDate(Date date) {
+    public LocalDate convertToLocalDate(Date date) {
         Instant instant = date.toInstant();
         return instant.atZone(ZoneId.systemDefault()).toLocalDate();
     }
@@ -445,7 +445,7 @@ public class MainCtrl {
      * @param attribute the parameter (key)
      * @param newValue  the value
      */
-    public static void writeToConfig(String attribute, String newValue) {
+    public void writeToConfig(String attribute, String newValue) {
         try {
             File file = new File("client/config.txt");
             BufferedReader reader = new BufferedReader(new FileReader(file));
@@ -511,7 +511,7 @@ public class MainCtrl {
         pieChartCtrl.updateLanguage(resources);
     }
 
-    private static boolean testEmailCredentials() {
+    private boolean testEmailCredentials() {
         Email email = EmailBuilder.startingBlank()
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
                 .to("", "exemplaryRandomNon_Existent771@gmail.com")

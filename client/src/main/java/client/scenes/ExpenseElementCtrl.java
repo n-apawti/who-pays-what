@@ -19,11 +19,7 @@ import java.util.ResourceBundle;
 
 
 public class ExpenseElementCtrl {
-//    @Inject
-//    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
-//        this.server = server;
-//        this.mainCtrl = mainCtrl;
-//    }
+
 
     private ServerUtils server;
     private MainCtrl mainCtrl;

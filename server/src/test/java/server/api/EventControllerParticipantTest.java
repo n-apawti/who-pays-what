@@ -110,11 +110,6 @@ public class EventControllerParticipantTest {
         ResponseEntity<Participant> badResponse1 = controller.addParticipant(newParticipant, "randomCode");
         assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
 
-        /** Convenient testing add it later */
-//        // Invalid participant data
-//        Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-//        ResponseEntity<Participant> badResponse2 = controller.addParticipant(invalidParticipant, eventCode);
-//        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
     }
     @SuppressWarnings("MockitoStubbing")
     @Test
@@ -132,10 +127,6 @@ public class EventControllerParticipantTest {
         ResponseEntity<Participant> badResponse1 = controller.updateParticipant("randomCode", testParticipant.getId(), updatedParticipant);
         assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
 
-        // Test update with invalid participant data
-//        Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-//        ResponseEntity<Participant> badResponse2 = controller.updateParticipant(eventCode, testParticipant.getId(), invalidParticipant);
-//        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
 
         // Test update with non-existing participant ID
         ResponseEntity<Participant> badResponse3 = controller.updateParticipant(eventCode, 999L, updatedParticipant);

@@ -18,7 +18,6 @@ import org.simplejavamail.mailer.MailerBuilder;
 
 import java.util.ResourceBundle;
 
-import static client.scenes.MainCtrl.readConfigValue;
 
 public class InviteCtrl {
 
@@ -106,7 +105,7 @@ public class InviteCtrl {
      */
     @FXML
     public void handleEmailInvite(ActionEvent actionEvent) {
-        String serverUrl = readConfigValue("splitty.server.url");
+        String serverUrl = mainCtrl.readConfigValue("splitty.server.url");
         String emailAddressTo = emailTo.getText();
         emailWarning.setVisible(emailAddressTo.isEmpty());
 
@@ -119,8 +118,8 @@ public class InviteCtrl {
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
-        String host = readConfigValue("Host");
-        String portString = readConfigValue("Port");
+        String host = mainCtrl.readConfigValue("Host");
+        String portString = mainCtrl.readConfigValue("Port");
         int port;
         try {
             port = Integer.parseInt(portString);
@@ -128,8 +127,8 @@ public class InviteCtrl {
             System.out.println("Invalid port number. Please enter a valid port.");
             return;
         }
-        String username = readConfigValue("FromEmail");
-        String password = readConfigValue("EmailPassword");
+        String username = mainCtrl.readConfigValue("FromEmail");
+        String password = mainCtrl.readConfigValue("EmailPassword");
 
         Mailer mailer = MailerBuilder
                 .withSMTPServer(host, port, username, password)

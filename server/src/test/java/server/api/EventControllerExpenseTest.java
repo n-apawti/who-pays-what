@@ -112,16 +112,8 @@ public class EventControllerExpenseTest {
         });
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        // this test failed, since the event in the addexpense method has no participants list. So this doesn't test a
-        // scenario thats possible in the app, but we can fix this if needed.
-        // I changed it from a equals check on the expenses to a equals check on response type
         Expense newExpense = new Expense(500, p1, date, List.of(p1,p2,p3));
 
-        // i commented this test out because i can't understand why it would have to return a bad request
-        // if it is becaues p1 is payer and also in the beneficiary list, this is still valid, since this is how we even do it in the app
-
-//        ResponseEntity<Expense> badResponse1 = controller.addExpense(eventCode, newExpense);
-//        assertEquals(BAD_REQUEST, badResponse1.getStatusCode());
 
         // Checks if the expense can be accessed using getter
         ResponseEntity<Expense> okResponse2 = controller.getExpenseById(eventCode, testExpense.getId());
@@ -130,13 +122,6 @@ public class EventControllerExpenseTest {
         // Invalid event code
         ResponseEntity<Expense> badResponse2 = controller.addExpense("randomCode", newExpense);
         assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
-
-        /**Commented-out for convenient usage add it before submission*/
-//        // Invalid expense data
-//        Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-//        Expense invalidExpense = new Expense(new Money(-20, CurrencyEnum.EUR), invalidParticipant, LocalDate.of(19, 12,23), Collections.singletonList(invalidParticipant));
-//        ResponseEntity<Expense> badResponse2 = controller.addExpense(eventCode, invalidExpense);
-//        assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
     }
     @SuppressWarnings("MockitoStubbing")
     @Test
@@ -169,10 +154,6 @@ public class EventControllerExpenseTest {
 
         ResponseEntity<Expense> okResponse2 = controller.updateExpense(eventCode, testExpense.getId(), updatedExpense);
 
-        //This test fails, the difference between okresponse2 and updatedExpense is their ids, i think it is because the id of updatedExpense is not set?
-        // you would use the Expense object returned by okResponse2 to get the same object with the id given by the server?
-
-        //assertEquals(updatedExpense, okResponse2.getBody());
 
         // Check if the expense is updated correctly
         ResponseEntity<Expense> okResponse3 = controller.getExpenseById(eventCode, testExpense.getId());

@@ -39,7 +39,7 @@ public class Main {
      */
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
-         passwordCode =  RandomStringUtils.randomAlphanumeric(8);
+        passwordCode =  RandomStringUtils.randomAlphanumeric(8);
         System.out.println("the Admin password is: "+passwordCode);
     }
 
