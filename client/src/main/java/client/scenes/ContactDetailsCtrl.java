@@ -28,6 +28,9 @@ public class ContactDetailsCtrl implements EventSetter {
 
     private ServerConfig config;
 
+    /**
+     * @param rb The bundle from which to get strings
+     */
     public void updateLanguage(ResourceBundle rb) {
         // Load resource bundle based on the selected language
         bundle = rb;
@@ -46,6 +49,11 @@ public class ContactDetailsCtrl implements EventSetter {
         clearTextFields();
     }
 
+    /**
+     * @param server   Server that will be injected
+     * @param mainCtrl Main controller that will be injected
+     * @param config   Server Config that will be injected
+     */
     @Inject
     public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl, ServerConfig config) {
         this.server = server;
@@ -87,9 +95,14 @@ public class ContactDetailsCtrl implements EventSetter {
 
     private boolean edit = false;
     private long participantId;
-    Participant participant;
+
+    private Participant participant;
     private String origin = "";
 
+    /**
+     * Method to be called when navigating to this page to initialize
+     * or update variables
+     */
     @FXML
     public void refresh() {
         deleteButton.setVisible(edit);
@@ -102,6 +115,9 @@ public class ContactDetailsCtrl implements EventSetter {
         bicWarning.setVisible(false);
     }
 
+    /**
+     * @param event Event of which the participant is
+     */
     // Setter method for user input
     @Override
     public void setEvent(Event event) {
@@ -127,6 +143,9 @@ public class ContactDetailsCtrl implements EventSetter {
         this.origin = origin;
     }
 
+    /**
+     * @param participant The participant from which to fill in the contact detail fields
+     */
     public void setParticipantDetails(Participant participant) {
         nameTextField.setText(participant.getName());
         emailTextField.setText(participant.getEmail());
@@ -136,6 +155,9 @@ public class ContactDetailsCtrl implements EventSetter {
         edit = true;
     }
 
+    /**
+     * Creates or updates the participant, and can send an e-mail invite.
+     */
     @FXML
     public void handleOkButton() {
         String name = nameTextField.getText();
@@ -150,7 +172,6 @@ public class ContactDetailsCtrl implements EventSetter {
             bicWarning.setVisible(bic.isEmpty());
             return;
         }
-
 
         if (edit) {
             participant.setName(name);
@@ -193,17 +214,9 @@ public class ContactDetailsCtrl implements EventSetter {
                     }
                 }
             }
-
             join = false;
         }
-        System.out.println(name);
-        System.out.println(email);
-        System.out.println(iban);
-        System.out.println(bic);
-
         clearTextFields();
-
-        // All fields are filled, navigate to the Event page
         navigateToEventPage();
     }
 
@@ -249,6 +262,9 @@ public class ContactDetailsCtrl implements EventSetter {
         }
     }
 
+    /**
+     * Deletes the participant currently selected, after showing a confirmation dialog.
+     */
     public void deleteParticipant() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(bundle.getString("confirmDeletion"));
@@ -273,6 +289,9 @@ public class ContactDetailsCtrl implements EventSetter {
         mainCtrl.showEventScreen();
     }
 
+    /**
+     * Navigates to the page that the user arrived here from
+     */
     @FXML
     public void handleAbortButton() {
         // Close the current window and return to the StartPage
@@ -315,12 +334,15 @@ public class ContactDetailsCtrl implements EventSetter {
         this.join = join;
     }
 
-    public boolean isEdit() {
-        return edit;
-    }
-
     public void setEdit(boolean edit) {
         this.edit = edit;
     }
 
+    public Participant getParticipant() {
+        return participant;
+    }
+
+    public void setParticipant(Participant participant) {
+        this.participant = participant;
+    }
 }
