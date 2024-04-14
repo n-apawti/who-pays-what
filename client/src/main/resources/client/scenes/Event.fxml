@@ -35,8 +35,8 @@
         <Button fx:id="addExpenseButton" layoutX="491.0" layoutY="403.0" mnemonicParsing="false" onAction="#handleAddExpense" prefHeight="36.0" prefWidth="131.0" text="%addExpenseButtonEvent" />
         <Button fx:id="settleDebtsButton" layoutX="339.0" layoutY="403.0" mnemonicParsing="false" onAction="#handleOpenDebts" prefHeight="36.0" prefWidth="131.0" text="%settleDebtsButton" />
         <Button fx:id="addParticipantButton" layoutX="26.0" layoutY="233.0" mnemonicParsing="false" onAction="#handleAddParticipant" prefHeight="30.0" prefWidth="131.0" text="%addParticipantButton" />
-        <Label fx:id="inviteEmailSent" layoutX="42.0" layoutY="214.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%inviteEmailSent" />
-        <Label fx:id="inviteEmailFailed" layoutX="32.0" layoutY="214.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%invalidEmailWarning" />
+        <Label fx:id="inviteEmailSent" layoutX="29.0" layoutY="214.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%inviteEmailSent" />
+        <Label fx:id="inviteEmailFailed" layoutX="25.0" layoutY="214.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%invalidEmailWarning" />
         <ComboBox fx:id="participantComboBox" layoutX="181.0" layoutY="99.0" prefHeight="26.0" prefWidth="131.0" />
 
         <!-- HBox to contain buttons -->
