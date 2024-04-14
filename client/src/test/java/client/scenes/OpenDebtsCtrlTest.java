@@ -6,11 +6,7 @@ import commons.finance.Expense;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,7 +31,7 @@ public class OpenDebtsCtrlTest {
         Participant participant2 = new Participant("test2", "test2@mail.com", "test2Iban", "test2Bic");
         participant1.setId(1L);
         participant2.setId(2L);
-        Expense e = new Expense(800d, participant1, LocalDate.now(), List.of(participant2));
+        Expense e = new Expense(800d, participant1, new Date(), List.of(participant2));
         List<Expense> debtExpenses = List.of(e);
 
         Map<List<Long>, Double> debts = openDebtsCtrl.calculateDebts(debtExpenses);

@@ -15,9 +15,14 @@ import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
 import java.io.*;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.*;
 
 public class MainCtrl {
     @FXML
@@ -51,6 +56,8 @@ public class MainCtrl {
     private List<Scene> allScenes = new ArrayList<>();
     protected boolean isValidEmailCredentials;
     private Scene pieChartScreen;
+    protected static final SimpleDateFormat DATEFORMAT = new SimpleDateFormat("dd/MM/yyyy");
+
 
     /**
      * Getter for the event code
@@ -401,11 +408,25 @@ public class MainCtrl {
         String temp = newEventCode;
         for (int i = 1; i < 7; i++) {
             eventCode = readConfigValue("EventCode" + i);
-            if (temp == null) break;
+            if(eventCode == null || temp.equals(eventCode)){
+                writeToConfig("EventCode" + i, temp);
+                break;
+            }
             writeToConfig("EventCode" + i, temp);
             if (newEventCode.equals(eventCode)) break;
             temp = eventCode;
         }
+
+    }
+
+    public static Date convertToDate(LocalDate localDate)  {
+        Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
+        return Date.from(instant);
+    }
+
+    public static LocalDate convertToLocalDate(Date date) {
+        Instant instant = date.toInstant();
+        return instant.atZone(ZoneId.systemDefault()).toLocalDate();
     }
 
     /**

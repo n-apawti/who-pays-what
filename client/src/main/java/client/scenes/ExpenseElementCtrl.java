@@ -15,6 +15,7 @@ import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.ResourceBundle;
 
 
@@ -208,7 +209,7 @@ public class ExpenseElementCtrl {
     void settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
         Expense transfer =
-                new Expense(debt, participant1, LocalDate.now(),Arrays.asList(participant2), true);
+                new Expense(debt, participant1, new Date(),Arrays.asList(participant2), true);
         server.addExpense(mainCtrl.getEventCode(), transfer);
         remove();
     }
