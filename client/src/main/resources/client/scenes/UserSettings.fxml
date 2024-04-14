@@ -44,5 +44,6 @@
       <Text fx:id="connectionText" layoutX="325.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: green;" text="%connectionText" />
       <Text fx:id="noConnectionText" layoutX="324.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%noConnectionText" />
       <Text fx:id="changedConnectionText" layoutX="324.0" layoutY="327.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%changedConnectionText" />
+      <RadioButton fx:id="romanianRadioButton" layoutX="207.0" layoutY="159.0" mnemonicParsing="false" text="%romanianRadioButton" toggleGroup="$LanguageGroup" />
    </children>
 </AnchorPane>
