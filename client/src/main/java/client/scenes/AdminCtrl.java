@@ -73,7 +73,8 @@ public class AdminCtrl implements Initializable {
     private TableColumn<Event, LocalDateTime> activity;
 
     private ObservableList<Event> list = FXCollections.observableArrayList();
-    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+    private ResourceBundle bundle =
+            ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     /**
      * Method to initialize the controller
@@ -87,7 +88,9 @@ public class AdminCtrl implements Initializable {
         list.addAll(server.getEvents());
         name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
         date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
-        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
+        activity.setCellValueFactory(
+                new PropertyValueFactory<Event, LocalDateTime>("lastActivity")
+        );
         activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
         table.setItems(list);
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -123,9 +126,13 @@ public class AdminCtrl implements Initializable {
     public void refresh() {
         list.clear();
         list.addAll(server.getEvents());
-        name.setCellValueFactory(new PropertyValueFactory<Event, String>("eventName"));
+        name.setCellValueFactory(
+                new PropertyValueFactory<Event, String>("eventName")
+        );
         date.setCellValueFactory(new PropertyValueFactory<Event, LocalDate>("creationDate"));
-        activity.setCellValueFactory(new PropertyValueFactory<Event, LocalDateTime>("lastActivity"));
+        activity.setCellValueFactory(
+                new PropertyValueFactory<Event, LocalDateTime>("lastActivity")
+        );
         activity.setComparator(Comparator.nullsLast(Comparator.reverseOrder()));
         table.setItems(list);
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -147,7 +154,8 @@ public class AdminCtrl implements Initializable {
             File file = fileChooser.showOpenDialog(new Stage());
             try {
                 Event event = row.getSelectedItem();
-                String jsonText = objectMapper.writeValueAsString(event); // get json string of the event
+                String jsonText =
+                        objectMapper.writeValueAsString(event); // get json string of the event
                 PrintWriter writer = new PrintWriter(file, "UTF-8");
                 writer.print(jsonText);
                 writer.close();

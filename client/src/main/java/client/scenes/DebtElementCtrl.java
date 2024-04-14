@@ -190,34 +190,58 @@ public class DebtElementCtrl {
         return new String(Character.toChars(unicode));
     }
 
+    /**
+     * @param participant1 sets the participant that owes
+     */
     public void setParticipant1(Participant participant1) {
         this.participant1 = participant1;
     }
 
+    /**
+     * @return returns the participant that is owed to
+     */
     public Participant getParticipant2() {
         return participant2;
     }
 
+    /**
+     * @param participant2 sets participant that is owed to
+     */
     public void setParticipant2(Participant participant2) {
         this.participant2 = participant2;
     }
 
+    /**
+     * @param event sets the event this debt element belongs to
+     */
     public void setEvent(Event event) {
         this.event = event;
     }
 
+    /**
+     * @param server sets the server that this element can communicate with
+     */
     public void setServer(ServerUtils server) {
         this.server = server;
     }
 
+    /**
+     * @param mainCtrl sets the main controller
+     */
     public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
     }
 
+    /**
+     * @return returns the debt amount of this element
+     */
     public double getDebt() {
         return debt;
     }
 
+    /**
+     * @param debt sets the debt amount of this element
+     */
     public void setDebt(double debt) {
         this.debt = debt;
     }
@@ -232,8 +256,10 @@ public class DebtElementCtrl {
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
                 .to(participant1.getName(), participant1.getEmail())
                 .withSubject("Invitation to Pay")
-                .withPlainText("Hello,\nYou have been invited to pay " + debt + " to " + participant2.getName()
-                        + " for the expenses in the " + event.getEventName() + " event.\nIBAN of "
+                .withPlainText("Hello,\nYou have been invited to pay " + debt
+                        + " to " + participant2.getName()
+                        + " for the expenses in the " + event.getEventName()
+                        + " event.\nIBAN of "
                         + participant2.getName() + ": " + participant2.getIban()
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
@@ -274,10 +300,16 @@ public class DebtElementCtrl {
         }
     }
 
+    /**
+     * @return returns the main text of this element
+     */
     public Label getMainText() {
         return mainText;
     }
 
+    /**
+     * @param mainText sets the main text of this element
+     */
     public void setMainText(Label mainText) {
         this.mainText = mainText;
     }
