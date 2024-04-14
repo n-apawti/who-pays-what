@@ -80,9 +80,7 @@ public class EventCtrl {
     private ToggleGroup toggleExpenseFilter;
     private String chosenParticipant;
     private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
-
     List<Expense> shownExpenses;
-
     @FXML
     private TextField eventNameTextField;
     @FXML
@@ -102,24 +100,15 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
-
         server.registerWebSocketUpdate("/topic/expenses", Expense.class, x ->{
-
-            System.out.println("TEST");
             Platform.runLater(() -> {
-                this.event = server.getEvent(mainCtrl.getEventCode());
-                if(event.getExpenses().contains(x)){
-                    System.out.println("TEST2");
+                Event event2 = server.getEvent(mainCtrl.getEventCode());
+                if(event.getExpenses().contains(x) || event2.getExpenses().contains(x)){
                     refresh();
                 }
-
-
-
             });
-            if(expenseListFilter == 0) updateExpensesListAll();
-            else{ updateExpensesListParticipant(); }
-           // refresh();
         });
+
         System.out.println("EventCtrl initialized");
         participantComboBox2.setOnAction(this::handleEditParticipant);
 

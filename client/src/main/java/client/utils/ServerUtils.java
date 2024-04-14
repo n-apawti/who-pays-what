@@ -370,6 +370,7 @@ public class ServerUtils {
 			return stomp.connect(url, new StompSessionHandlerAdapter() {}).get();
 		} catch (InterruptedException e){
 			Thread.currentThread().interrupt();
+			System.out.println("Interrupted check for bugs");
 		} catch (ExecutionException e){
 			throw new RuntimeException(e);
 		}

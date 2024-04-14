@@ -87,6 +87,8 @@ public class EventController {
         } while (eventRepo.existsByInviteCode(event.getInviteCode()));
 
         Event saved = eventRepo.save(event);
+
+        messages.convertAndSend("/topic/events", "");
         return ResponseEntity.ok(saved);
     }
 
@@ -104,6 +106,7 @@ public class EventController {
 
             eventRepo.save(event);
 
+            messages.convertAndSend("/topic/events", "");
             return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
@@ -116,10 +119,13 @@ public class EventController {
      */
     @DeleteMapping("/{inviteCode}")
     public ResponseEntity<Event> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
-        if (eventRepo.existsById(inviteCode)) {
-            ResponseEntity<Event> response = getEvent(inviteCode);
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
             eventRepo.deleteById(inviteCode);
-            return response;
+
+            messages.convertAndSend("/topic/events", "");
+            return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
     }
@@ -317,7 +323,7 @@ public class EventController {
             event.getExpenses().add(expense);
             event = addExpenseDebts(event, expense);
 
-            eventRepo.save(event); //May not be needed
+            eventRepo.save(event);
 
             messages.convertAndSend("/topic/expenses", expense);
             listeners.values().forEach(listener -> listener.accept(inviteCode)); // this makes sure that the frontend gets updated th
@@ -361,6 +367,8 @@ public class EventController {
                 event = addExpenseDebts(event, oldExpense);
 
                 eventRepo.save(event);
+
+                messages.convertAndSend("/topic/expenses", expense);
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
             }
@@ -388,6 +396,8 @@ public class EventController {
 
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
+
+                    messages.convertAndSend("/topic/expenses", expense);
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
                     return ResponseEntity.noContent().build();
                 }
