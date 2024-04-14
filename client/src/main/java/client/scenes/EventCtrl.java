@@ -22,7 +22,6 @@ import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.*;
 
 public class EventCtrl {
@@ -100,7 +99,7 @@ public class EventCtrl {
 
     // Method to initialize the controller
     public void initialize(){
-        server.registerWebSocketUpdate("/topic/expenses", Expense.class, x ->{
+        server.registerExpenseUpdates("/topic/expenses", Expense.class, x ->{
             Platform.runLater(() -> {
                 Event event2 = server.getEvent(mainCtrl.getEventCode());
                 if(event.getExpenses().contains(x) || event2.getExpenses().contains(x)){

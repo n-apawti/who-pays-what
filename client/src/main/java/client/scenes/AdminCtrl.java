@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.inject.Inject;
 import commons.Event;
-import commons.finance.Expense;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -93,7 +92,7 @@ public class AdminCtrl implements Initializable {
         if(!lang.equals("English")){
             table.setPlaceholder(new Label(""));
         }
-        server.registerWebSocketUpdate("/topic/events", String.class, x ->{
+        server.registerEventUpdates("/topic/events", String.class, x ->{
             Platform.runLater(this::refresh);
         });
     }
