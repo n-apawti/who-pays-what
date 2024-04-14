@@ -110,8 +110,9 @@ public class DebtElementCtrl {
         sb.append(participant1.getName());
         sb.append(" ");
         sb.append(bundle.getString("gives"));
-        sb.append(debt);
-        sb.append(" ");
+        double openDebt = Math.round(debt * 100.0) / 100.0;
+        sb.append(openDebt);
+        sb.append("EUR ");
         sb.append(bundle.getString("to"));
         sb.append(participant2.getName());
 
@@ -228,11 +229,12 @@ public class DebtElementCtrl {
     public void inviteToPay(ActionEvent actionEvent) {
         String serverUrl = readConfigValue("splitty.server.url");
 
+        double openDebts = Math.round(debt * 100.0) / 100.0;
         Email email = EmailBuilder.startingBlank()
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
                 .to(participant1.getName(), participant1.getEmail())
                 .withSubject("Invitation to Pay")
-                .withPlainText("Hello,\nYou have been invited to pay " + debt + " to " + participant2.getName()
+                .withPlainText("Hello,\nYou have been invited to pay " + openDebts+"EUR" + " to " + participant2.getName()
                         + " for the expenses in the " + event.getEventName() + " event.\nIBAN of "
                         + participant2.getName() + ": " + participant2.getIban()
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
