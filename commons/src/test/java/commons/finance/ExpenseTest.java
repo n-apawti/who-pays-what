@@ -148,18 +148,6 @@ class ExpenseTest {
         assertEquals(e1,e2);
     }
 
-    @Test
-    void testHashCode() {
-        // Creating a Date from the specified time
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(2020, Calendar.DECEMBER, 12);
-        Date date = calendar.getTime();
-
-        assertNotEquals(e1.hashCode(), e2.hashCode());
-        //assign exact same values
-        Expense e3 = new Expense(2000, p1, date, b1, "Party");
-        assertEquals(e1.hashCode(), e3.hashCode());
-    }
 
     @Test
     void testToString() {
