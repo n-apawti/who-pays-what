@@ -263,6 +263,7 @@ public class DebtElementCtrl {
                         + " for the expenses in the " + event.getEventName()
                         + " event.\nIBAN of "
                         + participant2.getName() + ": " + participant2.getIban()
+                        + "\nEvent code: "
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
