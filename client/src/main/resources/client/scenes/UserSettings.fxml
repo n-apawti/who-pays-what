@@ -9,40 +9,40 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="root" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.UserSettingsCtrl">
+<AnchorPane fx:id="root" prefHeight="480.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.UserSettingsCtrl">
    <children>
-      <Text fx:id="userPreferencesText" layoutX="14.0" layoutY="56.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%userPreferencesText">
+      <Text fx:id="userPreferencesText" layoutX="212.0" layoutY="56.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%userPreferencesText">
          <font>
             <Font size="39.0" />
          </font>
       </Text>
-      <RadioButton fx:id="englishRadioButton" layoutX="88.0" layoutY="123.0" mnemonicParsing="false" text="%englishRadioButton">
+      <RadioButton fx:id="englishRadioButton" layoutX="207.0" layoutY="123.0" mnemonicParsing="false" text="%englishRadioButton">
          <toggleGroup>
             <ToggleGroup fx:id="LanguageGroup" />
          </toggleGroup></RadioButton>
-      <RadioButton fx:id="dutchRadioButton" layoutX="88.0" layoutY="141.0" mnemonicParsing="false" text="%dutchRadioButton" toggleGroup="$LanguageGroup" />
-      <Text fx:id="languageText" layoutX="90.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%languageText" underline="true" />
-      <Text fx:id="currencyText" layoutX="276.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%currencyText" underline="true" />
-      <Text fx:id="colorsText" layoutX="420.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%colorsText" underline="true" />
+      <RadioButton fx:id="dutchRadioButton" layoutX="207.0" layoutY="141.0" mnemonicParsing="false" text="%dutchRadioButton" toggleGroup="$LanguageGroup" />
+      <Text fx:id="languageText" layoutX="212.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%languageText" underline="true" />
+      <Text fx:id="currencyText" layoutX="361.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%currencyText" underline="true" />
+      <Text fx:id="colorsText" layoutX="500.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%colorsText" underline="true" />
       <Accordion layoutX="158.0" layoutY="121.0" />
-      <RadioButton fx:id="eurRadioButton" layoutX="276.0" layoutY="123.0" mnemonicParsing="false" text="EUR">
+      <RadioButton fx:id="eurRadioButton" layoutX="362.0" layoutY="123.0" mnemonicParsing="false" text="EUR">
          <toggleGroup>
             <ToggleGroup fx:id="CurrencyGroup" />
          </toggleGroup></RadioButton>
-      <RadioButton fx:id="usdRadioButton" layoutX="276.0" layoutY="141.0" mnemonicParsing="false" text="USD" toggleGroup="$CurrencyGroup" />
-      <RadioButton fx:id="chfRadioButton" layoutX="275.0" layoutY="159.0" mnemonicParsing="false" text="CHF" toggleGroup="$CurrencyGroup" />
-      <RadioButton fx:id="defaultRadioButton" layoutX="420.0" layoutY="123.0" mnemonicParsing="false" text="%defaultRadioButton">
+      <RadioButton fx:id="usdRadioButton" layoutX="362.0" layoutY="141.0" mnemonicParsing="false" text="USD" toggleGroup="$CurrencyGroup" />
+      <RadioButton fx:id="chfRadioButton" layoutX="361.0" layoutY="159.0" mnemonicParsing="false" text="CHF" toggleGroup="$CurrencyGroup" />
+      <RadioButton fx:id="defaultRadioButton" layoutX="500.0" layoutY="123.0" mnemonicParsing="false" text="%defaultRadioButton">
          <toggleGroup>
             <ToggleGroup fx:id="ColorSchemeGroup" />
          </toggleGroup></RadioButton>
-      <RadioButton fx:id="colorblindRadioButton" layoutX="420.0" layoutY="141.0" mnemonicParsing="false" text="%colorblindRadioButton" toggleGroup="$ColorSchemeGroup" />
-      <RadioButton fx:id="bnwRadioButton" layoutX="420.0" layoutY="159.0" mnemonicParsing="false" text="%bnwRadioButton" toggleGroup="$ColorSchemeGroup"/>
-      <Button fx:id="saveButton" layoutX="277.0" layoutY="360.0" mnemonicParsing="false" onAction="#handleSave" text="%saveButton" />
-      <TextField fx:id="serverUrlText" layoutX="223.0" layoutY="239.0" promptText="localhost:8080" />
-      <Text fx:id="domainText" layoutX="79.0" layoutY="256.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%domainText" />
-      <Button fx:id="connectButton" layoutX="409.0" layoutY="239.0" mnemonicParsing="false" onAction="#connectUrl" text="%connectButton" />
-      <Text fx:id="connectionText" layoutX="184.0" layoutY="235.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: green;" text="%connectionText" />
-      <Text fx:id="noConnectionText" layoutX="184.0" layoutY="278.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%noConnectionText" />
-      <Text fx:id="changedConnectionText" layoutX="208.0" layoutY="356.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%changedConnectionText" />
+      <RadioButton fx:id="colorblindRadioButton" layoutX="500.0" layoutY="141.0" mnemonicParsing="false" text="%colorblindRadioButton" toggleGroup="$ColorSchemeGroup" />
+      <RadioButton fx:id="bnwRadioButton" layoutX="500.0" layoutY="159.0" mnemonicParsing="false" text="%bnwRadioButton" toggleGroup="$ColorSchemeGroup" />
+      <Button fx:id="saveButton" layoutX="357.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleSave" text="%saveButton" />
+      <TextField fx:id="serverUrlText" layoutX="325.0" layoutY="280.0" promptText="localhost:8080" />
+      <Text fx:id="domainText" layoutX="326.0" layoutY="265.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%domainText" />
+      <Button fx:id="connectButton" layoutX="524.0" layoutY="280.0" mnemonicParsing="false" onAction="#connectUrl" text="%connectButton" />
+      <Text fx:id="connectionText" layoutX="325.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: green;" text="%connectionText" />
+      <Text fx:id="noConnectionText" layoutX="324.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%noConnectionText" />
+      <Text fx:id="changedConnectionText" layoutX="324.0" layoutY="327.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%changedConnectionText" />
    </children>
 </AnchorPane>
