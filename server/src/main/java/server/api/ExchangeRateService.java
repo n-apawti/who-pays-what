@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ExchangeRateService {
 
     public double converter(String cur) {
-        String apiKey = "0675204ed5f04c26a9469a5510af6a08";
+        String apiKey = "fb30bedcff0940c68d2b18dc69a6e150";
         String apiUrl = "https://openexchangerates.org/api/latest.json?app_id=" + apiKey;
 
         try {
