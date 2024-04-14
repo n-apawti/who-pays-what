@@ -222,6 +222,8 @@ public class StartScreenCtrl {
                 // Navigate to the Event page, passing information about the selected event
                 String inviteCode = recentEventsList.get(recentEventsListView
                         .getSelectionModel().getSelectedIndex()).getInviteCode();
+                Event event1 = server.getEvent(inviteCode);
+                writeConfigEvents(event1);
                 mainCtrl.setEventCode(inviteCode);
                 mainCtrl.showEventScreen();
             }

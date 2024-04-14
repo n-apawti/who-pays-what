@@ -27,7 +27,7 @@ public class ExchangeRateService {
      * @throws IllegalArgumentException If the specified currency is not supported.
      */
     public double converter(String cur) {
-        String apiKey = "0675204ed5f04c26a9469a5510af6a08";
+        String apiKey = "f09c094b7e264f538990d93a441cd0b8";
         String apiUrl = "https://openexchangerates.org/api/latest.json?app_id=" + apiKey;
 
         try {
@@ -100,7 +100,7 @@ public class ExchangeRateService {
      * @throws IllegalArgumentException If the specified currency is not supported.
      */
     public double converter(String cur, LocalDate date) {
-        String apiKey = "0675204ed5f04c26a9469a5510af6a08";
+        String apiKey = "f09c094b7e264f538990d93a441cd0b8";
         String formattedDate = date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         String apiUrl = "https://openexchangerates.org/api/historical/" + formattedDate + ".json?app_id=" + apiKey+"&base=USD";
 
