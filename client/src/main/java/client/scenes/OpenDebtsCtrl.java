@@ -94,13 +94,18 @@ public class OpenDebtsCtrl implements Initializable {
      */
     @FXML
     public void refresh() {
-        var time = System.currentTimeMillis();
         scrollVbox.getChildren().clear();
-        Map<List<Long>, Double> debts = new HashMap<>();
         event = server.getEvent(mainCtrl.getEventCode());
         if (event == null || event.getExpenses() == null) return;
         expenses = event.getExpenses();
-        for (Expense e : expenses) {
+        Map<List<Long>, Double> debts = calculateDebts(expenses);
+        addDebtElements(debts);
+    }
+
+    public Map<List<Long>, Double> calculateDebts(List<Expense> debtExpenses) {
+        Map<List<Long>, Double> debts = new HashMap<>();
+
+        for (Expense e : debtExpenses) {
             Participant payer = e.getPayer();
             long pID = payer.getId();
             double cost = e.getEuroCents();
@@ -125,14 +130,17 @@ public class OpenDebtsCtrl implements Initializable {
                 }
             }
         }
-        debts.forEach((ids, debt) -> {
+        return debts;
+    }
+
+    private void addDebtElements(Map<List<Long>, Double> debtsToAdd) {
+        debtsToAdd.forEach((ids, debt) -> {
             if (debt < 0) {
                 addDebtElement(ids.get(0), ids.get(1), Math.abs(debt));
             } else if (debt > 0) {
                 addDebtElement(ids.get(1), ids.get(0), Math.abs(debt));
             }
         });
-        System.out.println(System.currentTimeMillis() - time);
     }
 
     /**
@@ -143,11 +151,21 @@ public class OpenDebtsCtrl implements Initializable {
      * @param debt amount owed
      */
     public void addDebtElement(long id1, long id2, double debt) {
-        Participant p1 = event.getParticipants().stream().filter(p -> p.getId() == id1)
-                .toList().getFirst();
-        Participant p2 = event.getParticipants().stream().filter(p -> p.getId() == id2)
-                .toList().getFirst();
-
+        Participant p1;
+        Participant p2;
+        try {
+            p1 = event.getParticipants().stream().filter(p -> p.getId() == id1)
+                    .toList().getFirst();
+        } catch (Exception e) {
+            return;
+        }
+        try {
+            p2 = event.getParticipants().stream().filter(p -> p.getId() == id2)
+                    .toList().getFirst();
+        } catch (Exception e) {
+            return;
+        }
+        if (p1 == null || p2 == null) return;
         FXMLLoader loader = new FXMLLoader(getClass()
                 .getResource("/client/scenes/DebtElement.fxml"), bundle);
         Parent debtElementRoot;

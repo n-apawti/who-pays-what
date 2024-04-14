@@ -26,9 +26,9 @@ import java.util.*;
 
 public class EventCtrl {
     @FXML
-    public Label inviteEmailSent;
+    private Label inviteEmailSent;
     @FXML
-    public Label inviteEmailFailed;
+    private Label inviteEmailFailed;
 
     @Inject
     public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -40,11 +40,11 @@ public class EventCtrl {
     private final MainCtrl mainCtrl;
 
     @FXML
-    public ToggleButton toggleExpense1;
+    private ToggleButton toggleExpense1;
     @FXML
-    public ToggleButton toggleExpense2;
+    private ToggleButton toggleExpense2;
     @FXML
-    public ToggleButton toggleExpense3;
+    private ToggleButton toggleExpense3;
     @FXML
     private Button backButton;
     @FXML
@@ -54,7 +54,7 @@ public class EventCtrl {
     @FXML
     private ScrollPane expenseScrollPane;
     @FXML
-    public VBox scrollVbox;
+    private VBox scrollVbox;
     @FXML
     private Button sendInviteButton;
     @FXML
@@ -78,9 +78,10 @@ public class EventCtrl {
     private List<Participant> participants;
     private ToggleGroup toggleExpenseFilter;
     private String chosenParticipant;
-    private int expenseListFilter;//0 indicates all expenses 1-> including a participant 2->from a Participant
+    private int expenseListFilter;
+    //0 indicates all expenses 1-> including a participant 2->from a Participant
 
-    List<Expense> shownExpenses;
+    private List<Expense> shownExpenses;
 
     @FXML
     private TextField eventNameTextField;
@@ -92,15 +93,18 @@ public class EventCtrl {
     private Label sumExpenseLabel;
     @FXML
     private Button editText;
-    ObservableList<String> participantNames = FXCollections.observableArrayList();
+    private ObservableList<String> participantNames = FXCollections.observableArrayList();
 
 
+    private ResourceBundle bundle =
+            ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
-    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
-
-    // Method to initialize the controller
-    public void initialize(){
+    /**
+     * Method that is called when the controller is initialized,
+     * it creates and updates the class' fields.
+     */
+    public void initialize() {
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
         inviteEmailFailed.setVisible(false);
@@ -112,7 +116,8 @@ public class EventCtrl {
             } else if (event.getCode().equals(KeyCode.Q)) {
 
                 participantComboBox.hide();
-            }});
+            }
+        });
 
         participantComboBox2.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -120,7 +125,8 @@ public class EventCtrl {
             } else if (event.getCode().equals(KeyCode.Q)) {
 
                 participantComboBox2.hide();
-            }});
+            }
+        });
 
 //        expenseListView.setOnKeyPressed(event -> {
 //            if(event.getCode().equals(KeyCode.ENTER)){
@@ -149,7 +155,10 @@ public class EventCtrl {
 
     }
 
-    public void emailSentSuccesful(){
+    /**
+     * Shows the 'email sent' text for 2.5 seconds.
+     */
+    public void emailSentSuccesful() {
         inviteEmailSent.setVisible(true);
         Thread timerThread = new Thread(() -> {
             try {
@@ -162,7 +171,10 @@ public class EventCtrl {
         timerThread.start();
     }
 
-    public void emailSentFailed(){
+    /**
+     * Shows the 'email failed' text for 2.5 seconds
+     */
+    public void emailSentFailed() {
         inviteEmailFailed.setVisible(true);
         Thread timerThread = new Thread(() -> {
             try {
@@ -174,7 +186,11 @@ public class EventCtrl {
         });
         timerThread.start();
     }
-    public void updateLanguage(ResourceBundle rb){
+
+    /**
+     * @param rb Resource bundle to take strings from.
+     */
+    public void updateLanguage(ResourceBundle rb) {
         bundle = rb;
         backButton.setText(bundle.getString("backToStartScreenButton"));
         participant.setText(bundle.getString("participantsText"));
@@ -202,16 +218,11 @@ public class EventCtrl {
         // Update the label text directly
         eventNameLabel.setText(bundle.getString("label"));
     }
+
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
-
-        // Retrieve participant names from the database
-
         this.participants = event.getParticipants();
-
         eventNameLabel.setText(event.getEventName());
-
-
         CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
         double rate = 1;
         if(cur.equals(CurrencyEnum.USD)) {
@@ -221,9 +232,7 @@ public class EventCtrl {
         }
         double totalExpense = calculateTotalExpense();
         totalExpense = Math.round(totalExpense * 100.0) / 100.0;
-        sumExpenseLabel.setText(Double.toString(totalExpense)+ " " +cur.toString());
-
-
+        sumExpenseLabel.setText(Double.toString(totalExpense) + " " + cur.toString());
         eventNameTextField.setText(event.getEventName());
         eventNameTextField.setVisible(false);
         editName.setVisible(false);
@@ -232,7 +241,7 @@ public class EventCtrl {
 
         participantComboBox2.getItems().clear();
 
-        for (Participant participant : participants){
+        for (Participant participant : participants) {
             participantNames.add(participant.getName());
         }
         // Populate the ListView with participant names
@@ -244,7 +253,7 @@ public class EventCtrl {
             public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
                 // updates the list if all button is not selected
                 chosenParticipant = name;
-                if(expenseListFilter != 0) updateExpensesListParticipant();
+                if (expenseListFilter != 0) updateExpensesListParticipant();
                 updateExpensesChooseBox(name);
 
             }
@@ -275,12 +284,12 @@ public class EventCtrl {
             }else if(cur.equals(CurrencyEnum.CHF)){
                 rate = 1/server.cHFtoEURbyDate(date.toString());
             }
-            totalExpense += expense.getEuroCents()*rate;
+            totalExpense += expense.getEuroCents() * rate;
         }
         return totalExpense;
     }
 
-//    @FXML
+    //    @FXML
     private void handleEditParticipant(javafx.event.Event fxEvent) {
         System.out.println(fxEvent);
         int selectedIndex = participantComboBox2.getSelectionModel().getSelectedIndex();
@@ -294,7 +303,7 @@ public class EventCtrl {
             contactDetailsCtrl.setParticipantDetails(selectedParticipant);
             contactDetailsCtrl.setOrigin("Event");
             contactDetailsCtrl.setEdit(true);
-            contactDetailsCtrl.participant = selectedParticipant;
+            contactDetailsCtrl.setParticipant(selectedParticipant);
 //            contactDetailsCtrl.refresh();
             mainCtrl.showContactDetailsScreen();
         } else {
@@ -303,8 +312,9 @@ public class EventCtrl {
             return;
         }
     }
+
     private void updateExpensesChooseBox(String name) {
-        if(name == null) name = "..";
+        if (name == null) name = "..";
         toggleExpense2.setText(bundle.getString("from") + name);
         toggleExpense2.setDisable(false);
         toggleExpense3.setText(bundle.getString("including") + name);
@@ -322,7 +332,8 @@ public class EventCtrl {
     }
 
     public void addExpenseToScrollpane(Expense expense) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/client/scenes/ExpenseElement.fxml"), bundle);
+        FXMLLoader loader =
+                new FXMLLoader(getClass().getResource("/client/scenes/ExpenseElement.fxml"), bundle);
         Parent debtElementRoot;
 
         try {
@@ -344,7 +355,7 @@ public class EventCtrl {
         ObservableList<String> expenses = FXCollections.observableArrayList();
         List<Expense> participantExpenses;
 
-        if(expenseListFilter == 1) {
+        if (expenseListFilter == 1) {
             shownExpenses = event.getExpensesIncludingParticipant(chosenParticipant);
         } else {
             shownExpenses = event.getExpensesFromParticipant(chosenParticipant);
@@ -370,9 +381,9 @@ public class EventCtrl {
                 rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
             }
             String curSymbol = "€";
-            if(cur.equals(CurrencyEnum.USD)){
+            if (cur.equals(CurrencyEnum.USD)) {
                 curSymbol = "$";
-            }else if(cur.equals(CurrencyEnum.CHF)){
+            } else if (cur.equals(CurrencyEnum.CHF)) {
                 curSymbol = "ƒ";
             }
             expenses.add(expense.listExpense(all, bundle, rate, curSymbol));
@@ -394,16 +405,15 @@ public class EventCtrl {
                 rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
             }
             String curSymbol = "€";
-            if(cur.equals(CurrencyEnum.USD)){
+            if (cur.equals(CurrencyEnum.USD)) {
                 curSymbol = "$";
-            }else if(cur.equals(CurrencyEnum.CHF)){
+            } else if (cur.equals(CurrencyEnum.CHF)) {
                 curSymbol = "₣";
             }
             expenses.add(expense.listExpense(isAll, bundle, rate, curSymbol));
         }
 //        expenseListView.setItems(expenses);
     }
-
 
 
     @FXML
@@ -416,6 +426,9 @@ public class EventCtrl {
         mainCtrl.showInviteScreen();
     }
 
+    /**
+     * Go to the contact details screen, without an existing participant.
+     */
     @FXML
     public void handleAddParticipant() {
         ContactDetailsCtrl contactDetailsCtrl = mainCtrl.getContactDetailsCtrl();
@@ -435,34 +448,6 @@ public class EventCtrl {
         mainCtrl.showOpenDebtsScreen();
     }
 
-//    private void handleButton(String file, String title, Class<? extends EventSetter> className) {
-//        Stage stage = (Stage) backButton.getScene().getWindow();
-//
-//        try {
-//            var screenRoot = FXML.load(className, "client", "scenes", file);
-//
-//            EventSetter controller = screenRoot.getKey();
-//
-//            controller.setEventCode(event.getInviteCode());
-//            controller.setEventName(event.getEventName());
-//            controller.setEvent(event);
-//
-//
-//            var screenScene = new Scene(screenRoot.getValue());
-//            screenScene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-//
-//            stage.setScene(screenScene);
-//
-//            stage.setTitle(title);
-//
-//            // Show the stage
-//            stage.show();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }
-
-
     public void filterAllExpenses() {
         expenseListFilter = 0;
         updateExpensesListAll();
@@ -478,12 +463,12 @@ public class EventCtrl {
         updateExpensesListParticipant();
     }
 
-    public void handleEditEventName(){
+    public void handleEditEventName() {
         String newName = eventNameTextField.getText();
         event.setEventName(newName);
         server.updateEvent(event.getInviteCode(), event);
-        Stage stage = (Stage) backButton.getScene().getWindow();
-        stage.setTitle(newName);
+//        Stage stage = (Stage) backButton.getScene().getWindow();
+//        stage.setTitle(newName);
         eventNameLabel.setText(newName);
         eventNameLabel.setVisible(true);
         editText.setVisible(true);
@@ -491,6 +476,9 @@ public class EventCtrl {
         editName.setVisible(false);
     }
 
+    /**
+     * Show the buttons and textfield for editing the event name
+     */
     public void handeEditText() {
         eventNameLabel.setVisible(false);
         editText.setVisible(false);
@@ -499,7 +487,7 @@ public class EventCtrl {
     }
 
     public void openEditExpensePage(Expense selectedExpense) {
-            ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
+        ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
 
             expenseCtrl.setEvent(event);
             expenseCtrl.setExpenseDetails(selectedExpense);
@@ -509,7 +497,7 @@ public class EventCtrl {
 
     }
 
-    public void handleOpenStatistics(){
+    public void handleOpenStatistics() {
         mainCtrl.showPieChartScreen();
     }
 }

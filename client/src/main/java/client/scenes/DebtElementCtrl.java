@@ -1,10 +1,8 @@
 package client.scenes;
 
-import client.MyFXML;
-import client.MyModule;
+
 import client.utils.ServerUtils;
-import com.google.inject.Inject;
-import com.google.inject.Injector;
+
 import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
@@ -12,8 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
+
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.simplejavamail.api.email.Email;
@@ -24,29 +21,20 @@ import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.ResourceBundle;
 
 import static client.scenes.MainCtrl.readConfigValue;
-import static com.google.inject.Guice.createInjector;
 
 public class DebtElementCtrl {
     @FXML
-    public Button inviteToPay;
+    private Button inviteToPay;
     @FXML
-    public Label sentSuccessful;
+    private Label sentSuccessful;
     @FXML
-    public Label sentFailed;
+    private Label sentFailed;
     @FXML
-    public Label invalidEmailWarning;
-//    @Inject
-//    public DebtElementCtrl(ServerUtils server, MainCtrl mainCtrl) {
-//        this.server = server;
-//        this.mainCtrl = mainCtrl;
-//    }
-
+    private Label invalidEmailWarning;
     private ServerUtils server;
     private MainCtrl mainCtrl;
     private Participant participant1;
@@ -66,31 +54,31 @@ public class DebtElementCtrl {
     private Label extraTextLabel;
 
     @FXML
-    private ImageView icon1;
-
-    @FXML
-    private ImageView icon2;
-
-    @FXML
     private HBox root;
 
     @FXML
     private Button settleButton;
 
+
     @FXML
     private Label mainText;
 
+    /**
+     * Method called when this controller is first instantiated
+     */
     @FXML
-    public void initialize(){
+    public void initialize() {
         sentFailed.setVisible(false);
         sentSuccessful.setVisible(false);
         invalidEmailWarning.setVisible(false);
     }
-    ResourceBundle currentBundle;
-    public void DebtElementCtrl(){
 
-    }
+    private ResourceBundle currentBundle;
 
+    /**
+     * @param bundle Bundle to take strings from
+     *               This method instantiated or updates all variables of the controller
+     */
     public void refresh(ResourceBundle bundle) {
         if (settleButton != null) settleButton.setText(bundle.getString("settleDebt"));
         if (server == null || mainCtrl == null) return;
@@ -98,62 +86,67 @@ public class DebtElementCtrl {
 //        server = new ServerUtils();
         if (participant1 == null
                 || participant2 == null
-                || participant1.getDebts() == null
-                || participant2.getDebts() == null
                 || participant1.getName() == null
                 || participant2.getName() == null) {
             return;
         }
 
-            StringBuilder sb = new StringBuilder();
-            sb.append(participant1.getName());
+        setMainText(bundle);
+
+        setExtraText(bundle);
+
+        if (mainCtrl.isValidEmailCredentials &&
+                Participant.isValidEmail(participant1.getEmail())) {
+
+            invalidEmailWarning.setVisible(false);
+        } else {
+            inviteToPay.setDisable(true);
+            inviteToPay.setStyle("-fx-opacity: 0.5;");
+            invalidEmailWarning.setVisible(true);
+        }
+    }
+
+    private void setMainText(ResourceBundle bundle) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(participant1.getName());
+        sb.append(" ");
+        sb.append(bundle.getString("gives"));
+        sb.append(debt);
+        sb.append(" ");
+        sb.append(bundle.getString("to"));
+        sb.append(participant2.getName());
+
+        mainText.setText(sb.toString());
+        extraTextLabel.setText(" ");
+    }
+
+    private void setExtraText(ResourceBundle bundle) {
+        StringBuilder sb = new StringBuilder();
+
+        if (participant2.getIban() != null) {
+            sb.append(bundle.getString("bankInfo"));
             sb.append(" ");
-            sb.append(bundle.getString("gives"));
-            sb.append(debt);
-            sb.append(" ");
-            sb.append(bundle.getString("to"));
             sb.append(participant2.getName());
+            sb.append("\n");
+            sb.append("IBAN: ");
+            sb.append(participant2.getIban());
+        }
 
-            mainText.setText(sb.toString());
-            extraTextLabel.setText(" ");
-
-            sb = new StringBuilder();
-
-            if (participant2.getIban() != null) {
-                sb.append(bundle.getString("bankInfo"));
-                sb.append(" ");
-                sb.append(participant2.getName());
-                sb.append("\n");
-                sb.append("IBAN: ");
-                sb.append(participant2.getIban());
-            }
-
-            if (participant2.getBic() != null) {
-                sb.append("\n");
-                sb.append("Bic: ");
-                sb.append(participant2.getBic());
-            }
+        if (participant2.getBic() != null) {
+            sb.append("\n");
+            sb.append("Bic: ");
+            sb.append(participant2.getBic());
+        }
 
 
-            if (participant1.getEmail() != null) {
-                sb.append("\n");
-                sb.append("E-mail: ");
-                sb.append(participant2.getEmail());
-            }
+        if (participant1.getEmail() != null) {
+            sb.append("\n");
+            sb.append("E-mail: ");
+            sb.append(participant2.getEmail());
+        }
 
-            extraTextLabel.setText(sb.toString());
-            expandButton.setText(fromUnicode(0x25B8));
-
-
-            if(mainCtrl.isValidEmailCredentials &&
-                    Participant.isValidEmail(participant1.getEmail())){
-
-                invalidEmailWarning.setVisible(false);
-            } else{
-                inviteToPay.setDisable(true);
-                inviteToPay.setStyle("-fx-opacity: 0.5;");
-                invalidEmailWarning.setVisible(true);
-            }
+        extraTextLabel.setText(sb.toString());
+        expandButton.setText(fromUnicode(0x25B8));
     }
 
     @FXML
@@ -166,12 +159,13 @@ public class DebtElementCtrl {
     }
 
     private void remove() {
-        if (root ==  null) return;
+        if (root == null) return;
         var parent = root.getParent();
         if (parent instanceof VBox vbox) {
             vbox.getChildren().remove(root);
         }
     }
+
     @FXML
     void expandElement(ActionEvent event) {
         expandedTextVBox.setVisible(!expandedTextVBox.isVisible());
@@ -197,11 +191,6 @@ public class DebtElementCtrl {
         return new String(Character.toChars(unicode));
     }
 
-
-    public Participant getParticipant1() {
-        return participant1;
-    }
-
     public void setParticipant1(Participant participant1) {
         this.participant1 = participant1;
     }
@@ -212,74 +201,6 @@ public class DebtElementCtrl {
 
     public void setParticipant2(Participant participant2) {
         this.participant2 = participant2;
-    }
-
-    public Button getExpandButton() {
-        return expandButton;
-    }
-
-    public void setExpandButton(Button expandButton) {
-        this.expandButton = expandButton;
-    }
-
-    public VBox getexpandedTextVbox() {
-        return expandedTextVBox;
-    }
-
-    public void setExpandedTextVBox(VBox expandedTextVbox) {
-        this.expandedTextVBox = expandedTextVbox;
-    }
-
-    public Label getExtraTextLabel() {
-        return extraTextLabel;
-    }
-
-    public void setExtraTextLabel(Label extraTextLabel) {
-        this.extraTextLabel = extraTextLabel;
-    }
-
-    public ImageView getIcon1() {
-        return icon1;
-    }
-
-    public void setIcon1(ImageView icon1) {
-        this.icon1 = icon1;
-    }
-
-    public ImageView getIcon2() {
-        return icon2;
-    }
-
-    public void setIcon2(ImageView icon2) {
-        this.icon2 = icon2;
-    }
-
-    public HBox getRoot() {
-        return root;
-    }
-
-    public void setRoot(HBox root) {
-        this.root = root;
-    }
-
-    public Button getSettleButton() {
-        return settleButton;
-    }
-
-    public void setSettleButton(Button settleButton) {
-        this.settleButton = settleButton;
-    }
-
-    public Label getTextLabel() {
-        return mainText;
-    }
-
-    public void setTextLabel(String labelText) {
-        this.mainText = new Label(labelText);
-    }
-
-    public void setTextLabel(Label textLabel) {
-        this.mainText = textLabel;
     }
 
     public void setEvent(Event event) {
@@ -293,6 +214,7 @@ public class DebtElementCtrl {
     public void setMainCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
     }
+
     public double getDebt() {
         return debt;
     }
@@ -301,6 +223,9 @@ public class DebtElementCtrl {
         this.debt = debt;
     }
 
+    /**
+     * @param actionEvent This method sends an e-mail to the person that needs to pay debt.
+     */
     public void inviteToPay(ActionEvent actionEvent) {
         String serverUrl = readConfigValue("splitty.server.url");
 
@@ -310,14 +235,14 @@ public class DebtElementCtrl {
                 .withSubject("Invitation to Pay")
                 .withPlainText("Hello,\nYou have been invited to pay " + debt + " to " + participant2.getName()
                         + " for the expenses in the " + event.getEventName() + " event.\nIBAN of "
-                        + participant2.getName() +": " + participant2.getIban()
+                        + participant2.getName() + ": " + participant2.getIban()
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
         String host = readConfigValue("Host");
         String portString = readConfigValue("Port");
         int port;
-        try{
+        try {
             port = Integer.parseInt(portString);
         } catch (NumberFormatException e) {
             System.out.println("Invalid port number. Please enter a valid port.");
@@ -345,8 +270,16 @@ public class DebtElementCtrl {
                 sentSuccessful.setVisible(false);
             });
             timerThread.start();
-        } catch (MailInvalidAddressException e){
+        } catch (MailInvalidAddressException e) {
             sentFailed.setVisible(true);
         }
+    }
+
+    public Label getMainText() {
+        return mainText;
+    }
+
+    public void setMainText(Label mainText) {
+        this.mainText = mainText;
     }
 }
