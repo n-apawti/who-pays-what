@@ -30,13 +30,25 @@ public class Main {
      * Main method for the server
      * @param args
      */
-    public static String passwordCode;
+    private static String passwordCode;
+
+    /**
+     * Main method of the server
+     *
+     * @param args Command line arguments
+     */
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
          passwordCode =  RandomStringUtils.randomAlphanumeric(8);
         System.out.println("the Admin password is: "+passwordCode);
     }
 
-
-
+    /**
+     * Getter for password
+     *
+     * @return the password for the AdminCtrl
+     */
+    public static String getPasswordCode() {
+        return passwordCode;
+    }
 }
