@@ -2,10 +2,10 @@
 ColorScheme=/client/scenes/AppStyleSheet.css
 Currency=EUR
 Language=English
-EventCode1=null
-EventCode2=null
-EventCode3=null
-EventCode4=null
+EventCode1=xt1MxV
+EventCode2=EK4dub
+EventCode3=ACgM6e
+EventCode4=t3suV9
 EventCode5=null
 EventCode6=null
 Host=smtp.gmail.com
