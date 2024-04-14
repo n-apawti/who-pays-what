@@ -39,6 +39,6 @@
     <Button fx:id="cancelButton" layoutX="215.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleBackToEventPageExpense" text="%cancelButton" />
     <Button fx:id="expenseTypeButton" layoutX="325.0" layoutY="369.0" mnemonicParsing="false" onAction="#addExpenseType" text="%addExpenseTypeButton" />
     <Button fx:id="deleteExpenseButton" layoutX="327.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleRemoveButton" text="%deleteExpenseButton" />
-    <ListView fx:id="expenseTypeListView" layoutX="277.0" layoutY="303.0" prefHeight="92.0" prefWidth="200.0" visible="false" />
+    <ListView fx:id="expenseTypeListView" layoutX="300.0" layoutY="335.0" prefHeight="92.0" prefWidth="200.0" visible="false" />
     <Label fx:id="typeWarning" layoutX="361.0" layoutY="404.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%typeWarning" />
 </AnchorPane>

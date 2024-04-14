@@ -43,7 +43,14 @@ public class PieChartCtrl {
     private ResourceBundle bundle = ResourceBundle
             .getBundle("bundles.language", Locale.getDefault());
 
-
+    /**
+     * @param rb resource bundle from which to take strings
+     */
+    public void updateLanguage(ResourceBundle rb) {
+        bundle = rb;
+        backButton.setText(bundle.getString("backButton"));
+        noExpenses.setText(bundle.getString("noExpensesFound"));
+    }
     /**
      * Refresher for the pie chart page
      */
@@ -63,8 +70,10 @@ public class PieChartCtrl {
         }
         if (pieChartData.isEmpty()) {
             noExpenses.setVisible(true);
+            noExpenses.setText(bundle.getString("noExpensesFound"));
         } else {
             PieChart pieChart = new PieChart(pieChartData);
+            pieChart.setTitle(bundle.getString("statisticsText"));
             pieChart.setMaxHeight(300);
             pieChart.setMaxWidth(500);
             pieChart.setLegendSide(Side.LEFT);
