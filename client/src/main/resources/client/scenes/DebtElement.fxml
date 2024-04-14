@@ -52,13 +52,13 @@
           <Label fx:id="sentSuccessful" layoutX="21.0" layoutY="1.0" prefHeight="44.0" prefWidth="128.0" style="-fx-text-fill: green;" text="%inviteToPaySent" />
       </children>
    </AnchorPane>
-    <Button fx:id="inviteToPay" onAction="#inviteToPay" prefHeight="40.0" prefWidth="109.0" text="%paymentInvitation" wrapText="true">
+    <Button fx:id="inviteToPay" onAction="#inviteToPay" prefHeight="40.0" prefWidth="188.0" text="%paymentInvitation" wrapText="true">
         <HBox.margin>
             <Insets right="3.0" top="5.0" />
         </HBox.margin></Button>
 
     <!-- Button -->
-    <Button fx:id="settleButton" onAction="#settleDebt" prefHeight="40.0" prefWidth="90.0" text="%Settle" wrapText="true">
+    <Button fx:id="settleButton" onAction="#settleDebt" prefHeight="40.0" prefWidth="158.0" text="%Settle" wrapText="true">
       <HBox.margin>
          <Insets top="5.0" />
       </HBox.margin></Button>

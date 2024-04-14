@@ -15,7 +15,7 @@
 <AnchorPane prefHeight="480.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.EventCtrl">
     <children>
         <!-- Add a button for navigating back to the StartScreen -->
-        <Button fx:id="backButton" layoutX="18.0" layoutY="19.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" prefHeight="36.0" prefWidth="166.0" text="%backToStartScreenButton" />
+        <Button fx:id="backButton" layoutX="18.0" layoutY="19.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" prefHeight="36.0" prefWidth="150.0" text="%backToStartScreenButton" />
         <Text fx:id="participant" layoutX="26.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%participantsText" wrappingWidth="131.0">
             <font>
                 <Font size="18.0" />
@@ -58,6 +58,6 @@
               <!-- Button to change the text in the TextField -->
         <Button fx:id="editName" layoutX="491.0" layoutY="24.0" onAction="#handleEditEventName" prefHeight="26.0" prefWidth="90.0" styleClass="image-button" text="%confirmButtonText" />
         <Label fx:id="eventNameLabel" alignment="CENTER" layoutX="333.0" layoutY="22.0" prefHeight="30.0" prefWidth="126.0" style="-fx-font-size: 16px;" text="%label" wrapText="true" />
-        <Button fx:id="editText" layoutX="470.0" layoutY="24.0" mnemonicParsing="false" onAction="#handeEditText" prefHeight="26.0" prefWidth="90.0" text="%edit" />
+        <Button fx:id="editText" layoutX="470.0" layoutY="24.0" mnemonicParsing="false" onAction="#handeEditText" prefHeight="26.0" prefWidth="118.0" text="%edit" />
     </children>
 </AnchorPane>
