@@ -62,6 +62,10 @@ public class UserSettingsCtrl {
 
     @FXML
     private RadioButton dutchRadioButton;
+    @FXML
+    private RadioButton romanianRadioButton;
+    @FXML
+    private RadioButton otherRadioButton;
 
     @FXML
     private RadioButton eurRadioButton;
@@ -144,6 +148,7 @@ public class UserSettingsCtrl {
         colorsText.setText(bundle.getString("colorsText"));
         englishRadioButton.setText(bundle.getString("englishRadioButton"));
         dutchRadioButton.setText(bundle.getString("dutchRadioButton"));
+        romanianRadioButton.setText(bundle.getString("romanianRadioButton"));
         defaultRadioButton.setText(bundle.getString("defaultRadioButton"));
         colorblindRadioButton.setText(bundle.getString("colorblindRadioButton"));
         bnwRadioButton.setText(bundle.getString("bnwRadioButton"));
@@ -208,12 +213,28 @@ public class UserSettingsCtrl {
             language = "English";
         } else if (dutchRadioButton.isSelected()) {
             language = "Dutch";
+        } else if (romanianRadioButton.isSelected()) {
+            language = "Romanian";
+        } else if(otherRadioButton.isSelected()){
+            language = "Other";
         }
         currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
         updateSelectedSchema();
     }
 
     private void handleLocaleUpdate() {
+        if(language.equals("Romanian")){
+            Locale locale = Locale.forLanguageTag("ro-RO");
+            ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
+            mainCtrl.updateLanguage(resourceBundle);
+            return;
+        }
+        if(language.equals("Other")){
+            Locale locale = Locale.forLanguageTag("fr-FR");
+            ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
+            mainCtrl.updateLanguage(resourceBundle);
+            return;
+        }
         Locale locale = language.equals("Dutch") ? Locale.forLanguageTag("nl-NL") : Locale.ENGLISH;
         ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
         mainCtrl.updateLanguage(resourceBundle);
