@@ -104,13 +104,14 @@
 #totalExpenses{
     -fx-fill: white; /* Sets the text color to white */
 }
-
-#expenseScrollPane{
-    -fx-background-color: black;
-    -fx-fill: black;
+#name,
+#date,
+#activity{
+    -fx-text-fill: black; /* Sets the text color to black */
 }
-#scrollVbox{
 
+#scrollVbox,
+#expenseScrollPane{
     -fx-background-color: black;
     -fx-fill: black;
 }
