@@ -11,13 +11,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import server.database.EventRepository;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -38,13 +38,19 @@ public class EventControllerExpenseTest {
     private Participant p1;
     private Participant p2;
     private Participant p3;
+    private Date date;
     private Expense testExpense;
     private String eventCode;
 
     @BeforeEach
     void setup() {
         testEvent = new Event("event1");
-        controller = new EventController(mockEventRepository);
+        controller = new EventController(mockEventRepository, new SimpMessagingTemplate(new MessageChannel() {
+            @Override
+            public boolean send(Message<?> message, long timeout) {
+                return false;
+            }
+        }));
 
         eventCode = testEvent.getInviteCode();
         controller.addEvent(testEvent);
@@ -52,7 +58,12 @@ public class EventControllerExpenseTest {
         p2 = new Participant("p2", "p2.participant@gmail.com", "NL02INGB0123456789", "INGBNL2U");
         p3 = new Participant("p3", "p3.participant@gmail.com", "NL03INGB0123456789", "INGBNL3U");
 
-        testExpense = new Expense(5000, p1, LocalDate.of(2020, 1,8), List.of(p2,p3));
+        // Creating a Date from the specified time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2020, Calendar.JANUARY, 8);
+        date = calendar.getTime();
+
+        testExpense = new Expense(5000, p1, date, List.of(p2,p3));
         testExpense.setId(1L);
         controller.addExpense(eventCode, testExpense);
 
@@ -93,7 +104,7 @@ public class EventControllerExpenseTest {
     }
 
     @Test
-    public void testAddParticipant() {
+    public void testAddExpense() {
         // Test successful addition of expense
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);
@@ -103,8 +114,8 @@ public class EventControllerExpenseTest {
 
         // this test failed, since the event in the addexpense method has no participants list. So this doesn't test a
         // scenario thats possible in the app, but we can fix this if needed.
-        // i changed it from a equals check on the expenses to a equals check on response type
-        Expense newExpense = new Expense(500, p1, LocalDate.of(2020, 1,8), List.of(p1,p2,p3));
+        // I changed it from a equals check on the expenses to a equals check on response type
+        Expense newExpense = new Expense(500, p1, date, List.of(p1,p2,p3));
 
         // i commented this test out because i can't understand why it would have to return a bad request
         // if it is becaues p1 is payer and also in the beneficiary list, this is still valid, since this is how we even do it in the app
@@ -129,14 +140,14 @@ public class EventControllerExpenseTest {
     }
     @SuppressWarnings("MockitoStubbing")
     @Test
-    public void testUpdateParticipant() {
+    public void testUpdateExpense() {
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);
             return codeArgument.equals(eventCode);
         });
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
-        Expense updatedExpense = new Expense(3500, p2, LocalDate.of(2020, 1,8), List.of(p1,p3));
+        Expense updatedExpense = new Expense(3500, p2, date, List.of(p1,p3));
 
         // Test update with invalid event code
         ResponseEntity<Expense> badResponse1 = controller.updateExpense("randomCode", testExpense.getId(), updatedExpense);
@@ -144,7 +155,7 @@ public class EventControllerExpenseTest {
 
         // Test update with invalid expense data
         Participant invalidParticipant = new Participant("Invalid", "invalidEmail", "invalidIBAN", "invalidBIC");
-        Expense invalidExpense = new Expense(-2000, invalidParticipant, LocalDate.of(-19, 12,23), Collections.singletonList(invalidParticipant));
+        Expense invalidExpense = new Expense(-2000, invalidParticipant, date, Collections.singletonList(invalidParticipant));
         ResponseEntity<Expense> badResponse2 = controller.updateExpense(eventCode, testExpense.getId(), invalidExpense);
         //assertEquals(BAD_REQUEST, badResponse2.getStatusCode());
 
@@ -170,7 +181,7 @@ public class EventControllerExpenseTest {
 
     @SuppressWarnings("MockitoStubbing")
     @Test
-    public void testDeleteParticipant() {
+    public void testDeleteExpense() {
         // Test successful deletion of expense
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);

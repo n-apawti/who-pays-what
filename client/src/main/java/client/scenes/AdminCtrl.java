@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.inject.Inject;
 import commons.Event;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -23,6 +24,8 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+
+import static client.scenes.MainCtrl.readConfigValue;
 
 
 public class AdminCtrl implements Initializable {
@@ -93,10 +96,13 @@ public class AdminCtrl implements Initializable {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         deleteWarning.setVisible(false);
         deleteSuccessful.setVisible(false);
-        String lang = mainCtrl.readConfigValue("Language");
+        String lang = readConfigValue("Language");
         if (!lang.equals("English")) {
             table.setPlaceholder(new Label(""));
         }
+        server.registerEventUpdates("/topic/events", String.class, x ->{
+            Platform.runLater(this::refresh);
+        });
     }
 
     /**

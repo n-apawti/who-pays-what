@@ -1,8 +1,6 @@
 package client.scenes;
 
-
 import client.utils.ServerUtils;
-
 import commons.Event;
 import commons.Participant;
 import commons.finance.Expense;
@@ -10,7 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.simplejavamail.api.email.Email;
@@ -22,6 +20,7 @@ import org.simplejavamail.mailer.MailerBuilder;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.ResourceBundle;
 
 import static client.scenes.MainCtrl.readConfigValue;
@@ -152,8 +151,7 @@ public class DebtElementCtrl {
     @FXML
     Expense settleDebt(ActionEvent actionEvent) {
         Event currentEvent = server.getEvent(mainCtrl.getEventCode());
-        Expense transfer =
-                new Expense(debt, participant1, LocalDate.now(), Arrays.asList(participant2), true);
+        Expense transfer = new Expense(debt, participant1, new Date(), Arrays.asList(participant2), true);
         server.addExpense(mainCtrl.getEventCode(), transfer);
         remove();
         return transfer;

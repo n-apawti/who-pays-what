@@ -6,6 +6,7 @@ import commons.Event;
 import commons.Participant;
 import commons.finance.CurrencyEnum;
 import commons.finance.Expense;
+import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -22,6 +23,8 @@ import javafx.scene.control.Button;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
+
+import static client.scenes.MainCtrl.convertToLocalDate;
 
 public class EventCtrl {
     @FXML
@@ -107,7 +110,16 @@ public class EventCtrl {
      * Method that is called when the controller is initialized,
      * it creates and updates the class' fields.
      */
-    public void initialize() {
+   public void initialize(){
+        server.registerExpenseUpdates("/topic/expenses", Expense.class, x ->{
+            Platform.runLater(() -> {
+                Event event2 = server.getEvent(mainCtrl.getEventCode());
+                if(event.getExpenses().contains(x) || event2.getExpenses().contains(x)){
+                    refresh();
+                }
+            });
+        });
+
         participantComboBox2.setOnAction(this::handleEditParticipant);
 
         inviteEmailFailed.setVisible(false);
@@ -283,13 +295,14 @@ public class EventCtrl {
     public double calculateTotalExpense() {
         double totalExpense = 0;
         for (Expense expense : event.getExpenses()) {
-            LocalDate date = expense.getDate();
+            Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if (cur.equals(CurrencyEnum.USD)) {
-                rate = 1 / server.uSDtoEURbyDate(date.toString());
-            } else if (cur.equals(CurrencyEnum.CHF)) {
-                rate = 1 / server.cHFtoEURbyDate(date.toString());
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             totalExpense += expense.getEuroCents() * rate;
         }
@@ -389,10 +402,12 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if (cur.equals(CurrencyEnum.USD)) {
-                rate = 1 / server.uSDtoEURbyDate(expense.getDate().toString());
-            } else if (cur.equals(CurrencyEnum.CHF)) {
-                rate = 1 / server.cHFtoEURbyDate(expense.getDate().toString());
+            Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {
@@ -413,10 +428,12 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if (cur.equals(CurrencyEnum.USD)) {
-                rate = 1 / server.uSDtoEURbyDate(expense.getDate().toString());
-            } else if (cur.equals(CurrencyEnum.CHF)) {
-                rate = 1 / server.cHFtoEURbyDate(expense.getDate().toString());
+            Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
+            if(cur.equals(CurrencyEnum.USD)) {
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
+            }else if(cur.equals(CurrencyEnum.CHF)){
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {

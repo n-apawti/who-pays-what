@@ -6,13 +6,12 @@ import commons.finance.Expense;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.async.DeferredResult;
-import server.Main;
 import server.database.EventRepository;
 
 
-import java.rmi.NoSuchObjectException;
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -28,14 +27,17 @@ public class EventController {
     protected final EventRepository eventRepo;
 
     private Map<Object, Consumer<String>> listeners = new HashMap<>();
+    private SimpMessagingTemplate messages;
 
     /**
      * Constructor for the EventController
      *
+     * @param messages the message template to send back messages via Websockets
      * @param eventRepo the repository for the events
      */
-    public EventController(EventRepository eventRepo) {
+    public EventController(EventRepository eventRepo, SimpMessagingTemplate messages) {
         this.eventRepo = eventRepo;
+        this.messages = messages;
     }
 
     /**
@@ -82,9 +84,22 @@ public class EventController {
         } while (eventRepo.existsByInviteCode(event.getInviteCode()));
 
         Event saved = eventRepo.save(event);
+
+        try{
+            messages.convertAndSend("/topic/events", "");
+        } catch(Exception ignored){
+            System.out.println("If you are not testing check your websocket connection");
+        }
         return ResponseEntity.ok(saved);
     }
 
+    /**
+     * Updates the event in the repository
+     *
+     * @param inviteCode the invite code of the event
+     * @param updatedEvent new Event
+     * @return Event with its updated attributes
+     */
     @PutMapping("/{inviteCode}")
     public ResponseEntity<Event> updateEvent(@PathVariable("inviteCode") String inviteCode,
                                              @RequestBody Event updatedEvent) {
@@ -99,6 +114,11 @@ public class EventController {
 
             eventRepo.save(event);
 
+            try{
+                messages.convertAndSend("/topic/events", "");
+            } catch(Exception ignored){
+                System.out.println("If you are not testing check your websocket connection");
+            }
             return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
@@ -111,10 +131,17 @@ public class EventController {
      */
     @DeleteMapping("/{inviteCode}")
     public ResponseEntity<Event> deleteEventByInviteCode(@PathVariable("inviteCode") String inviteCode) {
-        if (eventRepo.existsById(inviteCode)) {
-            ResponseEntity<Event> response = getEvent(inviteCode);
+        Optional<Event> eventOptional = eventRepo.findById(inviteCode);
+        if (eventOptional.isPresent()) {
+            Event event = eventOptional.get();
             eventRepo.deleteById(inviteCode);
-            return response;
+
+            try{
+                messages.convertAndSend("/topic/events", "");
+            } catch(Exception ignored){
+                System.out.println("If you are not testing check your websocket connection");
+            }
+            return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
     }
@@ -302,6 +329,13 @@ public class EventController {
         return ResponseEntity.notFound().build();
     }
 
+    /**
+     * Adds an expense to the event in the event repository
+     *
+     * @param inviteCode the invite code of the event
+     * @param expense the expense to be added
+     * @return the expense that is added
+     */
     @PostMapping("/{inviteCode}/expenses")
     public ResponseEntity<Expense> addExpense(@PathVariable("inviteCode") String inviteCode,
                                               @RequestBody Expense expense) {
@@ -310,9 +344,11 @@ public class EventController {
 
             event.getExpenses().add(expense);
 
-            eventRepo.save(event); //May not be needed
+            eventRepo.save(event);
 
-            listeners.values().forEach(listener -> listener.accept(inviteCode)); // this makes sure that the frontend gets updated th
+            messages.convertAndSend("/topic/expenses", expense);
+            listeners.values().forEach(listener -> listener.accept(inviteCode));
+            // this makes sure that the frontend gets updated th
 
             return ResponseEntity.ok(expense);
         }
@@ -349,6 +385,12 @@ public class EventController {
                 oldExpense.setCategory(expense.getCategory());
 
                 eventRepo.save(event);
+
+                try{
+                    messages.convertAndSend("/topic/expenses", expense);
+                } catch(Exception ignored){
+                    System.out.println("If you are not testing check your websocket connection");
+                }
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
             }
@@ -356,6 +398,13 @@ public class EventController {
         return ResponseEntity.badRequest().build();
     }
 
+    /**
+     * Deletes and expense from the event in the event repository
+     *
+     * @param inviteCode inviteCode of the event that expense is in
+     * @param expenseId the id of the expense that is going to be deleted
+     * @return expense that is deleted
+     */
     @DeleteMapping("/{inviteCode}/expenses/{expenseId}")
     public ResponseEntity<Expense> deleteExpense(@PathVariable("inviteCode") String inviteCode,
                                                  @PathVariable("expenseId") Long expenseId) {
@@ -371,9 +420,15 @@ public class EventController {
 
                 if (expenseOptional.isPresent()) {
                     Expense expense = expenseOptional.get();
-                    
+
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
+
+                    try{
+                        messages.convertAndSend("/topic/expenses", expense);
+                    } catch(Exception ignored){
+                        System.out.println("If you are not testing check your websocket connection");
+                    }
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
                     return ResponseEntity.noContent().build();
                 }
@@ -382,11 +437,17 @@ public class EventController {
         return ResponseEntity.badRequest().build();
     }
 
-
+    /**
+     * Retrieves updates for a specific invite code.
+     *
+     * @param inviteCode The invite code for which updates are requested.
+     * @return A DeferredResult containing a ResponseEntity with the updates.
+     *         If no updates are available within the specified timeout it can be returned with no_content.
+     */
     @GetMapping("/{inviteCode}/updates")
     public DeferredResult<ResponseEntity<String>> getUpdates(@PathVariable("inviteCode") String inviteCode) {
-        var no_content = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-        DeferredResult<ResponseEntity<String>> res = new DeferredResult<>(5000L,no_content);
+        var noContent = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        DeferredResult<ResponseEntity<String>> res = new DeferredResult<>(5000L,noContent);
         Object key = new Object();
 
         listeners.put(key, str -> {
