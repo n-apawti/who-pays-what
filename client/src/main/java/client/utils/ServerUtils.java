@@ -22,10 +22,19 @@ import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
 import jakarta.ws.rs.core.Response;
+import org.springframework.messaging.converter.MappingJackson2MessageConverter;
+import org.springframework.messaging.simp.stomp.StompFrameHandler;
+import org.springframework.messaging.simp.stomp.StompHeaders;
+import org.springframework.messaging.simp.stomp.StompSession;
+import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
+import org.springframework.web.socket.client.standard.StandardWebSocketClient;
+import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.net.URISyntaxException;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
@@ -40,6 +49,8 @@ public class ServerUtils {
 
 	private Client client;
 	private  ServerConfig config;
+	private StompSession session;
+	//private StompSession session;
 
 	/**
 	 * Method to get quotes the hard way
@@ -338,4 +349,55 @@ public class ServerUtils {
 		EXEC.shutdownNow();
 	}
 
+
+
+	private StompSession connect(String url){
+		var client = new StandardWebSocketClient();
+		var stomp = new WebSocketStompClient(client);
+		stomp.setMessageConverter(new MappingJackson2MessageConverter());
+
+		try{
+			return stomp.connect(url, new StompSessionHandlerAdapter() {}).get();
+		} catch (InterruptedException e){
+			Thread.currentThread().interrupt();
+			System.out.println("Interrupted check for bugs");
+		} catch (ExecutionException e){
+			throw new RuntimeException(e);
+		}
+		throw new IllegalStateException();
+	}
+
+	public <T> void registerExpenseUpdates(String destination, Class<T> type, Consumer<T> consumer){
+		if(session == null){
+			session = connect("ws://"+config.getServer()+"/websocket");
+		}
+		session.subscribe(destination, new StompFrameHandler() {
+			@Override
+			public Type getPayloadType(StompHeaders headers) {
+				return type;
+			}
+
+			@Override
+			public void handleFrame(StompHeaders headers, Object payload) {
+				consumer.accept((T) payload);
+			}
+		});
+	}
+
+	public <T> void registerEventUpdates(String destination, Class<T> type, Consumer<T> consumer){
+		if(session == null){
+			session = connect("ws://"+config.getServer()+"/websocket");
+		}
+		session.subscribe(destination, new StompFrameHandler() {
+			@Override
+			public Type getPayloadType(StompHeaders headers) {
+				return type;
+			}
+
+			@Override
+			public void handleFrame(StompHeaders headers, Object payload) {
+				consumer.accept((T) payload);
+			}
+		});
+	}
 }

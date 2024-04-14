@@ -6,11 +6,11 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AdminCtrl">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.AdminCtrl">
     <children>
-        <Button fx:id="export" layoutX="465.0" layoutY="321.0" mnemonicParsing="false" onAction="#ExportEvent" text="%exportButton" />
-        <Button fx:id="backButton" layoutX="78.0" layoutY="321.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="%backButton" />
-        <TableView fx:id="table" layoutX="73.0" layoutY="55.0" prefHeight="236.0" prefWidth="452.0">
+        <Button fx:id="export" layoutX="548.0" layoutY="322.0" mnemonicParsing="false" onAction="#exportEvent" text="%exportButton" />
+        <Button fx:id="backButton" layoutX="161.0" layoutY="322.0" mnemonicParsing="false" onAction="#handleBackToStartScreen" text="%backButton" />
+        <TableView fx:id="table" layoutX="156.0" layoutY="56.0" prefHeight="236.0" prefWidth="452.0">
             <columns>
                 <TableColumn fx:id="name" prefWidth="150.0" text="%eventNameLabel" />
                 <TableColumn fx:id="date" prefWidth="150.0" text="%creationDateLabel" />
@@ -20,9 +20,9 @@
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
             </columnResizePolicy>
         </TableView>
-        <Button fx:id="importEvent" layoutX="387.0" layoutY="321.0" mnemonicParsing="false" onAction="#importEvent" text="%importButton" />
-        <Label fx:id="deleteWarning" layoutX="245.0" layoutY="291.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%deleteWarning" />
-        <Button fx:id="delete" layoutX="252.0" layoutY="321.0" mnemonicParsing="false" onAction="#deleteEvents" text="%deleteButton" />
-        <Label fx:id="deleteSuccessful" layoutX="245.0" layoutY="291.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%deleteSuccessful" />
+        <Button fx:id="importEvent" layoutX="470.0" layoutY="322.0" mnemonicParsing="false" onAction="#importEvent" text="%importButton" />
+        <Label fx:id="deleteWarning" layoutX="328.0" layoutY="292.0" prefHeight="26.0" style="-fx-text-fill: red;" text="%deleteWarning" />
+        <Button fx:id="delete" layoutX="335.0" layoutY="322.0" mnemonicParsing="false" onAction="#deleteEvents" text="%deleteButton" />
+        <Label fx:id="deleteSuccessful" layoutX="328.0" layoutY="292.0" prefHeight="26.0" style="-fx-text-fill: green;" text="%deleteSuccessful" />
     </children>
 </AnchorPane>

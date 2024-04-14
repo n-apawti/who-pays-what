@@ -63,3 +63,7 @@ body {
     -fx-border-color: #007acc; /* Bright blue border */
     -fx-border-width: 1px; /* Border width */
 }
+
+.chart-legend {
+    -fx-background-color: rgba(0, 0, 0, 0);
+}

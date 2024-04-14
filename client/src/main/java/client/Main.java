@@ -81,6 +81,7 @@ public class Main extends Application {
 
         mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings, statistics);
         mainCtrl.updateLanguage(bundle);
+        primaryStage.setResizable(false);
         primaryStage.setOnCloseRequest(e -> {
                 openDebts.getKey().stop();
 

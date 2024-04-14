@@ -37,9 +37,6 @@ public class Participant {
     private String iban;
     private String bic;
 
-    @ElementCollection
-    private Map<Long, Double> debts;
-
     /**
      * Constructor for the participant without debts Hashmap
      * @param name participants name which is unique per event
@@ -52,7 +49,7 @@ public class Participant {
         this.email = email;
         this.iban = iban;
         this.bic = bic;
-        this.debts = new HashMap<>();
+//        this.debts = new HashMap<>();
     }
 
     /**
@@ -69,7 +66,7 @@ public class Participant {
         this.email = email;
         this.iban = iban;
         this.bic = bic;
-        this.debts = debts;
+//        this.debts = debts;
     }
 
     /**
@@ -77,33 +74,6 @@ public class Participant {
      */
     public Participant() {
 
-    }
-
-    /**
-     * Adds a new debtor with amount if the debtor is not yet in the map,
-     * updates the value otherwise
-     * @param debtorId ID of the other participant
-     * @param amount amount of debt they have with this participant
-     */
-    public void putDebt(Long debtorId, double amount){
-        debts.put(debtorId, amount);
-    }
-
-    /**
-     * Removes the key value pair that has the given key,
-     * or does nothing if the given key was not in the map
-     * @param debtorName name of the debtor whose name to remove
-     */
-    public void removeDebt(String debtorName){
-        debts.remove(debtorName);
-    }
-
-    /**
-     * @param debtorName name of the participants whose debt to retrieve
-     * @return The debt with the given person
-     */
-    public double getDebt(String debtorName){
-        return debts.get(debtorName);
     }
 
     /**
@@ -175,22 +145,6 @@ public class Participant {
         Matcher matcher = pattern.matcher(bic);
 
         return matcher.matches();
-    }
-
-    /**
-     * getter for the debts
-     * @return hashmap with name strings as keys and debt values as values
-     */
-    public Map<Long, Double> getDebts() {
-        return debts;
-    }
-
-    /**
-     * setter for the debts
-     * @param debts hashmap with debts
-     */
-    public void setDebts(Map<Long, Double> debts) {
-        this.debts = debts;
     }
 
     /**

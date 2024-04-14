@@ -227,7 +227,7 @@ public class StartScreenCtrl {
                 mainCtrl.setEventCode(inviteCode);
                 mainCtrl.showEventScreen();
             }
-        } catch (Exception e) {
+        } catch (Exception ignored) {
         }
     }
 
