@@ -104,7 +104,7 @@ public class EventControllerExpenseTest {
     }
 
     @Test
-    public void testAddParticipant() {
+    public void testAddExpense() {
         // Test successful addition of expense
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);
@@ -140,7 +140,7 @@ public class EventControllerExpenseTest {
     }
     @SuppressWarnings("MockitoStubbing")
     @Test
-    public void testUpdateParticipant() {
+    public void testUpdateExpense() {
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);
             return codeArgument.equals(eventCode);
@@ -181,7 +181,7 @@ public class EventControllerExpenseTest {
 
     @SuppressWarnings("MockitoStubbing")
     @Test
-    public void testDeleteParticipant() {
+    public void testDeleteExpense() {
         // Test successful deletion of expense
         when(mockEventRepository.existsById(anyString())).thenAnswer(invocation -> {
             String codeArgument = invocation.getArgument(0);

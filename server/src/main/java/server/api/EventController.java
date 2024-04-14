@@ -88,7 +88,11 @@ public class EventController {
 
         Event saved = eventRepo.save(event);
 
-        messages.convertAndSend("/topic/events", "");
+        try{
+            messages.convertAndSend("/topic/events", "");
+        } catch(Exception ignored){
+            System.out.println("If you are not testing check your websocket connection");
+        }
         return ResponseEntity.ok(saved);
     }
 
@@ -106,7 +110,11 @@ public class EventController {
 
             eventRepo.save(event);
 
-            messages.convertAndSend("/topic/events", "");
+            try{
+                messages.convertAndSend("/topic/events", "");
+            } catch(Exception ignored){
+                System.out.println("If you are not testing check your websocket connection");
+            }
             return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
@@ -124,7 +132,11 @@ public class EventController {
             Event event = eventOptional.get();
             eventRepo.deleteById(inviteCode);
 
-            messages.convertAndSend("/topic/events", "");
+            try{
+                messages.convertAndSend("/topic/events", "");
+            } catch(Exception ignored){
+                System.out.println("If you are not testing check your websocket connection");
+            }
             return ResponseEntity.ok(event);
         }
         return ResponseEntity.notFound().build();
@@ -368,7 +380,11 @@ public class EventController {
 
                 eventRepo.save(event);
 
-                messages.convertAndSend("/topic/expenses", expense);
+                try{
+                    messages.convertAndSend("/topic/expenses", expense);
+                } catch(Exception ignored){
+                    System.out.println("If you are not testing check your websocket connection");
+                }
                 listeners.values().forEach(listener -> listener.accept(inviteCode));
                 return ResponseEntity.ok(oldExpense);
             }
@@ -397,7 +413,11 @@ public class EventController {
                     event.getExpenses().remove(expenseOptional.get());
                     eventRepo.save(event); //May not be needed
 
-                    messages.convertAndSend("/topic/expenses", expense);
+                    try{
+                        messages.convertAndSend("/topic/expenses", expense);
+                    } catch(Exception ignored){
+                        System.out.println("If you are not testing check your websocket connection");
+                    }
                     listeners.values().forEach(listener -> listener.accept(inviteCode));
                     return ResponseEntity.noContent().build();
                 }

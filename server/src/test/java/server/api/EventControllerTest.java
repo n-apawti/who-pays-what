@@ -78,7 +78,6 @@ public class EventControllerTest {
 
     @Test
     void mockTestDeleteEvent() {
-        when(mockEventRepository.existsById(eventCode)).thenReturn(true);
         when(mockEventRepository.findById(eventCode)).thenReturn(Optional.of(testEvent));
 
         ResponseEntity<Event> response = controller.deleteEventByInviteCode(eventCode);
