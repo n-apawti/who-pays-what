@@ -8,7 +8,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.simplejavamail.api.email.Email;
@@ -18,7 +17,6 @@ import org.simplejavamail.email.EmailBuilder;
 import org.simplejavamail.mailer.MailInvalidAddressException;
 import org.simplejavamail.mailer.MailerBuilder;
 
-import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.ResourceBundle;

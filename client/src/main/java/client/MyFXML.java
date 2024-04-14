@@ -63,7 +63,10 @@ public class MyFXML {
             throw new RuntimeException(e);
         }
     }
-
+    /**
+     * Method to get the language from the config file chosen by the user
+     * @return a String with the language
+     */
     public String getLanguage() {
         String language = "en";
         Properties properties = new Properties();

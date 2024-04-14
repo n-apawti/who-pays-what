@@ -419,11 +419,21 @@ public class MainCtrl {
 
     }
 
+    /**
+     * Method to convert LocalDate to Date
+     * @param localDate the date
+     * @return the date as Date
+     */
     public static Date convertToDate(LocalDate localDate)  {
         Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
         return Date.from(instant);
     }
 
+    /**
+     * Method to convert Date to LocalDate
+     * @param date the date
+     * @return the date as LocalDate
+     */
     public static LocalDate convertToLocalDate(Date date) {
         Instant instant = date.toInstant();
         return instant.atZone(ZoneId.systemDefault()).toLocalDate();
@@ -583,6 +593,7 @@ public class MainCtrl {
         return openDebtsCtrl;
     }
 
+
     private AdminPasswordCtrl getAdminPasswordCtrl() {
         return adminPasswordCtrl;
     }
@@ -594,10 +605,19 @@ public class MainCtrl {
     private AdminCtrl getAdminCtrl() {
         return adminCtrl;
     }
+    /**
+     * Getter for the pie chart controller
+     *
+     * @return the controller
+     */
     public PieChartCtrl getPieChartCtrl() {
         return pieChartCtrl;
     }
-
+    /**
+     * Setter for the pie chart controller
+     *
+     * @param pieChartCtrl the controller
+     */
     public void setPieChartCtrl(PieChartCtrl pieChartCtrl) {
         this.pieChartCtrl = pieChartCtrl;
     }
