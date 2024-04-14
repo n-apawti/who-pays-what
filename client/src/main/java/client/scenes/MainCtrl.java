@@ -475,6 +475,9 @@ public class MainCtrl {
 
         UserSettingsCtrl userSettingsCtrl = getUserSettingsCtrl();
         userSettingsCtrl.updateLanguage(resources);
+
+        PieChartCtrl pieChartCtrl = getPieChartCtrl();
+        pieChartCtrl.updateLanguage(resources);
     }
 
     private static boolean testEmailCredentials() {
@@ -569,6 +572,13 @@ public class MainCtrl {
 
     private AdminCtrl getAdminCtrl() {
         return adminCtrl;
+    }
+    public PieChartCtrl getPieChartCtrl() {
+        return pieChartCtrl;
+    }
+
+    public void setPieChartCtrl(PieChartCtrl pieChartCtrl) {
+        this.pieChartCtrl = pieChartCtrl;
     }
 
     /**
