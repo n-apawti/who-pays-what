@@ -22,7 +22,10 @@ import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.*;
+
+import static client.scenes.MainCtrl.convertToLocalDate;
 
 public class EventCtrl {
     @FXML
@@ -286,12 +289,13 @@ public class EventCtrl {
         double totalExpense = 0;
         for (Expense expense : event.getExpenses()) {
             Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
             if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(date.toString());
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
             }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(date.toString());
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             totalExpense += expense.getEuroCents() * rate;
         }
@@ -384,10 +388,12 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
+            Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
             if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
             }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {
@@ -408,10 +414,12 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
+            Date date = expense.getDate();
+            LocalDate localDate = convertToLocalDate(date);
             if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
+                rate = 1/server.uSDtoEURbyDate(localDate.toString());
             }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+                rate = 1/server.cHFtoEURbyDate(localDate.toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {

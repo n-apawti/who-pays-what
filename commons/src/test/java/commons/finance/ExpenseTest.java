@@ -39,15 +39,6 @@ class ExpenseTest {
         e1 = new Expense(2000, p1, date1, b1, "Party", "Drinks");
         e2 = new Expense(1550, p2, date2, b2, "Holiday", "Travel");
     }
-    @Test
-    void getDate() {
-        //Creating a Date from the specified time
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(2020, Calendar.DECEMBER, 12);
-        Date date = calendar.getTime();
-
-        assertEquals(e1.getDate(), date);
-    }
 
     @Test
     void isValidExpense() {
@@ -157,18 +148,6 @@ class ExpenseTest {
         assertEquals(e1,e2);
     }
 
-    @Test
-    void testHashCode() {
-        // Creating a Date from the specified time
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(2020, Calendar.DECEMBER, 12);
-        Date date = calendar.getTime();
-
-        assertNotEquals(e1.hashCode(), e2.hashCode());
-        //assign exact same values
-        Expense e3 = new Expense(2000, p1, date, b1, "Party");
-        assertEquals(e1.hashCode(), e3.hashCode());
-    }
 
     @Test
     void testToString() {

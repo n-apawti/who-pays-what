@@ -474,10 +474,11 @@ public class ExpenseCtrl {
 //            ServerUtils.addExpense(eventCode, expense);
             //everytime we add expense to DB first convert to EUR the amount
             String date = DATEFORMAT.format(expenseDate);
+            LocalDate localDate = convertToLocalDate(expenseDate);
             if (currency.equals(CurrencyEnum.USD)) {
-                money = (double) (amountDouble * server.uSDtoEURbyDate(date));
+                money = (double) (amountDouble * server.uSDtoEURbyDate(localDate.toString()));
             } else if (currency.equals(CurrencyEnum.CHF)) {
-                money = (double) (amountDouble * server.cHFtoEURbyDate(date));
+                money = (double) (amountDouble * server.cHFtoEURbyDate(localDate.toString()));
             }
             expense.setEuroCents(money);
             server.addExpense(mainCtrl.getEventCode(), expense);
