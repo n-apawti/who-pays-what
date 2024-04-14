@@ -17,7 +17,6 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
 import java.io.IOException;
@@ -30,6 +29,10 @@ public class EventCtrl {
     @FXML
     private Label inviteEmailFailed;
 
+    /**
+     * @param server   The Server object that is injected by guice
+     * @param mainCtrl The Main controller that is injected by guicee
+     */
     @Inject
     public EventCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
@@ -127,7 +130,7 @@ public class EventCtrl {
                 participantComboBox2.hide();
             }
         });
-
+    }
 //        expenseListView.setOnKeyPressed(event -> {
 //            if(event.getCode().equals(KeyCode.ENTER)){
 //
@@ -137,7 +140,8 @@ public class EventCtrl {
 //        //double click in the listview will open the edit page
 //        expenseListView.setOnMouseClicked(event -> {
 //            if (event.getClickCount() == 2) {
-//                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+//                String selectedExpenseString =
+//                expenseListView.getSelectionModel().getSelectedItem();
 //                if (selectedExpenseString != null) {
 //                    openEditExpensePage();
 //                }
@@ -146,14 +150,14 @@ public class EventCtrl {
 //
 //        expenseListView.setOnKeyPressed(event ->{
 //            if(event.getCode().equals(KeyCode.ENTER)){
-//                String selectedExpenseString = expenseListView.getSelectionModel().getSelectedItem();
+//                String selectedExpenseString =
+//                expenseListView.getSelectionModel().getSelectedItem();
 //                if (selectedExpenseString != null) {
 //                    openEditExpensePage();
 //                }
 //            }
 //        });
 
-    }
 
     /**
      * Shows the 'email sent' text for 2.5 seconds.
@@ -219,16 +223,19 @@ public class EventCtrl {
         eventNameLabel.setText(bundle.getString("label"));
     }
 
+    /**
+     * Refreshes the controller to set all fields and lists to the correct values
+     */
     public void refresh() {
         this.event = server.getEvent(mainCtrl.getEventCode());
         this.participants = event.getParticipants();
         eventNameLabel.setText(event.getEventName());
         CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
         double rate = 1;
-        if(cur.equals(CurrencyEnum.USD)) {
-            rate = 1/server.uSDToEUR();
-        }else if(cur.equals(CurrencyEnum.CHF)){
-            rate = 1/server.cHFToEUR();
+        if (cur.equals(CurrencyEnum.USD)) {
+            rate = 1 / server.uSDToEUR();
+        } else if (cur.equals(CurrencyEnum.CHF)) {
+            rate = 1 / server.cHFToEUR();
         }
         double totalExpense = calculateTotalExpense();
         totalExpense = Math.round(totalExpense * 100.0) / 100.0;
@@ -238,7 +245,6 @@ public class EventCtrl {
         editName.setVisible(false);
 
         filterAllExpenses();
-
         participantComboBox2.getItems().clear();
 
         for (Participant participant : participants) {
@@ -247,10 +253,11 @@ public class EventCtrl {
         // Populate the ListView with participant names
         participantComboBox.setItems(participantNames);
         participantComboBox2.setItems(participantNames);
-
-        participantComboBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        participantComboBox.getSelectionModel().selectedItemProperty()
+                .addListener(new ChangeListener<String>() {
             @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String name) {
+            public void changed(ObservableValue<? extends String> observable,
+                                String oldValue, String name) {
                 // updates the list if all button is not selected
                 chosenParticipant = name;
                 if (expenseListFilter != 0) updateExpensesListParticipant();
@@ -263,26 +270,26 @@ public class EventCtrl {
         toggleExpense1.setToggleGroup(toggleExpenseFilter);
         toggleExpense2.setToggleGroup(toggleExpenseFilter);
         toggleExpense3.setToggleGroup(toggleExpenseFilter);
-
         toggleExpense1.setSelected(true);
-
         toggleExpense2.setDisable(true);
         toggleExpense3.setDisable(true);
-
         shownExpenses = event.getExpenses();
         updateExpensesScrollPane();
     }
 
+    /**
+     * @return Calculate the total cost of expenses with currency adjustment
+     */
     public double calculateTotalExpense() {
         double totalExpense = 0;
         for (Expense expense : event.getExpenses()) {
             LocalDate date = expense.getDate();
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(date.toString());
-            }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(date.toString());
+            if (cur.equals(CurrencyEnum.USD)) {
+                rate = 1 / server.uSDtoEURbyDate(date.toString());
+            } else if (cur.equals(CurrencyEnum.CHF)) {
+                rate = 1 / server.cHFtoEURbyDate(date.toString());
             }
             totalExpense += expense.getEuroCents() * rate;
         }
@@ -321,6 +328,9 @@ public class EventCtrl {
         toggleExpense3.setDisable(false);
     }
 
+    /**
+     * Updates the shown expenses in the scrollpane
+     */
     public void updateExpensesScrollPane() {
         scrollVbox.getChildren().clear();
         event = server.getEvent(mainCtrl.getEventCode());
@@ -331,9 +341,13 @@ public class EventCtrl {
         }
     }
 
+    /**
+     * @param expense expense from which to create an expense element
+     */
     public void addExpenseToScrollpane(Expense expense) {
         FXMLLoader loader =
-                new FXMLLoader(getClass().getResource("/client/scenes/ExpenseElement.fxml"), bundle);
+                new FXMLLoader(getClass()
+                        .getResource("/client/scenes/ExpenseElement.fxml"), bundle);
         Parent debtElementRoot;
 
         try {
@@ -375,10 +389,10 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
-            }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+            if (cur.equals(CurrencyEnum.USD)) {
+                rate = 1 / server.uSDtoEURbyDate(expense.getDate().toString());
+            } else if (cur.equals(CurrencyEnum.CHF)) {
+                rate = 1 / server.cHFtoEURbyDate(expense.getDate().toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {
@@ -399,10 +413,10 @@ public class EventCtrl {
 
             CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
             double rate = 1;
-            if(cur.equals(CurrencyEnum.USD)) {
-                rate = 1/server.uSDtoEURbyDate(expense.getDate().toString());
-            }else if(cur.equals(CurrencyEnum.CHF)){
-                rate = 1/server.cHFtoEURbyDate(expense.getDate().toString());
+            if (cur.equals(CurrencyEnum.USD)) {
+                rate = 1 / server.uSDtoEURbyDate(expense.getDate().toString());
+            } else if (cur.equals(CurrencyEnum.CHF)) {
+                rate = 1 / server.cHFtoEURbyDate(expense.getDate().toString());
             }
             String curSymbol = "€";
             if (cur.equals(CurrencyEnum.USD)) {
@@ -438,6 +452,9 @@ public class EventCtrl {
         mainCtrl.showContactDetailsScreen();
     }
 
+    /**
+     * Navigate to the expense screen with the context of adding one.
+     */
     @FXML
     public void handleAddExpense() {
         mainCtrl.showAddExpenseScreen();
@@ -448,21 +465,33 @@ public class EventCtrl {
         mainCtrl.showOpenDebtsScreen();
     }
 
+    /**
+     * Sets the expense filter to all
+     */
     public void filterAllExpenses() {
         expenseListFilter = 0;
         updateExpensesListAll();
     }
 
+    /**
+     * Sets the expense filter to including
+     */
     public void filterIncludingExpenses() {
         expenseListFilter = 1;
         updateExpensesListParticipant();
     }
 
+    /**
+     * Sets the expense filter to from
+     */
     public void filterFromExpenses() {
         expenseListFilter = 2;
         updateExpensesListParticipant();
     }
 
+    /**
+     * Sets the new event name and changes the ui back
+     */
     public void handleEditEventName() {
         String newName = eventNameTextField.getText();
         event.setEventName(newName);
@@ -486,17 +515,23 @@ public class EventCtrl {
         editName.setVisible(true);
     }
 
+    /**
+     * @param selectedExpense the expense to edit
+     */
     public void openEditExpensePage(Expense selectedExpense) {
         ExpenseCtrl expenseCtrl = mainCtrl.getEditExpenseCtrl();
 
-            expenseCtrl.setEvent(event);
-            expenseCtrl.setExpenseDetails(selectedExpense);
-            expenseCtrl.setOrigin("Event");
-            expenseCtrl.setExpense(selectedExpense);
-            mainCtrl.showEditExpenseScreen();
+        expenseCtrl.setEvent(event);
+        expenseCtrl.setExpenseDetails(selectedExpense);
+        expenseCtrl.setOrigin("Event");
+        expenseCtrl.setExpense(selectedExpense);
+        mainCtrl.showEditExpenseScreen();
 
     }
 
+    /**
+     * Navigates to the statistics screen
+     */
     public void handleOpenStatistics() {
         mainCtrl.showPieChartScreen();
     }

@@ -21,10 +21,11 @@ import static client.scenes.MainCtrl.*;
 public class ContactDetailsCtrl implements EventSetter {
 
     @FXML
-    public Button existingParticipantButton;
+    private Button existingParticipantButton;
     @FXML
-    public Label existingParticipantText;
-    private ResourceBundle bundle = ResourceBundle.getBundle("bundles.language", Locale.getDefault());
+    private Label existingParticipantText;
+    private ResourceBundle bundle =
+            ResourceBundle.getBundle("bundles.language", Locale.getDefault());
 
     private ServerConfig config;
 
@@ -126,12 +127,18 @@ public class ContactDetailsCtrl implements EventSetter {
         System.out.println(event);
     }
 
+    /**
+     * @param userInput The eventname the user filled in in the startscreen
+     */
     @Override
     public void setEventName(String userInput) {
         this.eventName = userInput;
         // You can use this.userInput to access the user input in other methods of this controller
     }
 
+    /**
+     * @param userInput The eventcode the user selected
+     */
     @Override
     public void setEventCode(String userInput) {
         this.eventCode = userInput;
@@ -139,6 +146,9 @@ public class ContactDetailsCtrl implements EventSetter {
         System.out.println(eventCode);
     }
 
+    /**
+     * @param origin The origin that the user opened this page from
+     */
     public void setOrigin(String origin) {
         this.origin = origin;
     }
@@ -172,7 +182,6 @@ public class ContactDetailsCtrl implements EventSetter {
             bicWarning.setVisible(bic.isEmpty());
             return;
         }
-
         if (edit) {
             participant.setName(name);
             participant.setEmail(email);
@@ -220,6 +229,9 @@ public class ContactDetailsCtrl implements EventSetter {
         navigateToEventPage();
     }
 
+    /**
+     * @param actionEvent opens an event via invite code
+     */
     public void joinExistingEvent(ActionEvent actionEvent) {
         mainCtrl.setEventCode(eventCode);
         join = false;
@@ -233,7 +245,9 @@ public class ContactDetailsCtrl implements EventSetter {
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
                 .to("", emailTo)
                 .withSubject("Invitation to an Event")
-                .withPlainText("Hello " + name + ",\nYou have been invited to join the following event. Use the invite code below to join\n"
+                .withPlainText("Hello " + name +
+                        ",\nYou have been invited to join the following event."
+                        + " Use the invite code below to join\n"
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
@@ -322,26 +336,44 @@ public class ContactDetailsCtrl implements EventSetter {
         mainCtrl.showStartScreen();
     }
 
+    /**
+     * @return returns if creation is true
+     */
     public boolean isCreate() {
         return create;
     }
 
+    /**
+     * @param create creation
+     */
     public void setCreate(boolean create) {
         this.create = create;
     }
 
+    /**
+     * @param join sets join
+     */
     public void setJoin(boolean join) {
         this.join = join;
     }
 
+    /**
+     * @param edit sets edit
+     */
     public void setEdit(boolean edit) {
         this.edit = edit;
     }
 
+    /**
+     * @return returns current participant
+     */
     public Participant getParticipant() {
         return participant;
     }
 
+    /**
+     * @param participant sets current participant
+     */
     public void setParticipant(Participant participant) {
         this.participant = participant;
     }
