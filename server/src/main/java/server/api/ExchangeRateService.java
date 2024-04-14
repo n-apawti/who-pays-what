@@ -7,7 +7,6 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -20,6 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/exchange")
 public class ExchangeRateService {
 
+    /**
+     * Converts a specified currency to its equivalent value in EUR.
+     *
+     * @param cur the chosen currency
+     * @return The equivalent value of the specified currency in EUR.
+     * @throws IllegalArgumentException If the specified currency is not supported.
+     */
     public double converter(String cur) {
         String apiKey = "f09c094b7e264f538990d93a441cd0b8";
         String apiUrl = "https://openexchangerates.org/api/latest.json?app_id=" + apiKey;
@@ -64,18 +70,35 @@ public class ExchangeRateService {
         return 0;
     }
 
+    /**
+     * Converter for USD to EUR
+     *
+     * @return The equivalent amount of USD in EUR
+     */
     @GetMapping("/usd")
-    public double USDToEUR() {
+    public double convertUSDToEUR() {
         return converter("USD");
     }
 
+    /**
+     * Converter for CHF
+     *
+     * @return The equivalent amount of CHF in EUR
+     */
     @GetMapping("/chf")
-    public double CHFToEUR() {
+    public double convertCHFToEUR() {
         return converter("CHF");
     }
 
 
-
+    /**
+     * Converts a specified currency to its equivalent value in EUR in the given date.
+     *
+     * @param cur the chosen currency
+     * @param date the date of the exchange rate
+     * @return The equivalent value of the specified currency in EUR.
+     * @throws IllegalArgumentException If the specified currency is not supported.
+     */
     public double converter(String cur, LocalDate date) {
         String apiKey = "f09c094b7e264f538990d93a441cd0b8";
         String formattedDate = date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
@@ -123,12 +146,25 @@ public class ExchangeRateService {
         return 0;
     }
 
+    /**
+     * Converter for USD to EUR in the given date
+     *
+     * @param date the date as a String of the exchange rate
+     * @return The equivalent amount of USD in EUR
+     */
     @GetMapping("/usd/{date}")
-    public double USDtoEURbyDate(@PathVariable String date) {
+    public double convertUSDtoEURbyDate(@PathVariable String date) {
         return converter("USD", LocalDate.parse(date));
     }
+
+    /**
+     * Converter for CHF to EUR in the given date
+     *
+     * @param date the date as a String of the exchange rate
+     * @return The equivalent amount of CHF in EUR
+     */
     @GetMapping("/chf/{date}")
-    public double CHFToEURbyDate(@PathVariable String date) {
+    public double convertCHFToEURbyDate(@PathVariable String date) {
         return converter("CHF", LocalDate.parse(date));
     }
 }
