@@ -409,6 +409,8 @@ public class EventCtrl {
 
     private void updateExpensesListAll() {
         ObservableList<String> expenses = FXCollections.observableArrayList();
+        shownExpenses = event.getExpenses();
+        updateExpensesScrollPane();
         for (Expense expense : event.getExpenses()) {
             boolean isAll = event.getParticipants().size() == expense.getBeneficiaries().size();
 
