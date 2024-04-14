@@ -62,7 +62,10 @@ public class UserSettingsCtrl {
 
     @FXML
     private RadioButton dutchRadioButton;
-    @FXML RadioButton romanianRadioButton;
+    @FXML
+    private RadioButton romanianRadioButton;
+    @FXML
+    private RadioButton otherRadioButton;
 
     @FXML
     private RadioButton eurRadioButton;
@@ -212,6 +215,8 @@ public class UserSettingsCtrl {
             language = "Dutch";
         } else if (romanianRadioButton.isSelected()) {
             language = "Romanian";
+        } else if(otherRadioButton.isSelected()){
+            language = "Other";
         }
         currency = ((RadioButton) currencyGroup.getSelectedToggle()).getText();
         updateSelectedSchema();
@@ -220,6 +225,12 @@ public class UserSettingsCtrl {
     private void handleLocaleUpdate() {
         if(language.equals("Romanian")){
             Locale locale = Locale.forLanguageTag("ro-RO");
+            ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
+            mainCtrl.updateLanguage(resourceBundle);
+            return;
+        }
+        if(language.equals("Other")){
+            Locale locale = Locale.forLanguageTag("fr-FR");
             ResourceBundle resourceBundle = ResourceBundle.getBundle("bundles.language", locale);
             mainCtrl.updateLanguage(resourceBundle);
             return;

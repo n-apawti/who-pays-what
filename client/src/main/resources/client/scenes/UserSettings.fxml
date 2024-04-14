@@ -36,7 +36,7 @@
             <ToggleGroup fx:id="ColorSchemeGroup" />
          </toggleGroup></RadioButton>
       <RadioButton fx:id="colorblindRadioButton" layoutX="500.0" layoutY="141.0" mnemonicParsing="false" text="%colorblindRadioButton" toggleGroup="$ColorSchemeGroup" />
-      <RadioButton fx:id="bnwRadioButton" layoutX="500.0" layoutY="159.0" mnemonicParsing="false" text="%bnwRadioButton" toggleGroup="$ColorSchemeGroup" />
+      <RadioButton fx:id="bnwRadioButton" layoutX="500.0" layoutY="160.0" mnemonicParsing="false" text="%bnwRadioButton" toggleGroup="$ColorSchemeGroup" />
       <Button fx:id="saveButton" layoutX="357.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleSave" text="%saveButton" />
       <TextField fx:id="serverUrlText" layoutX="325.0" layoutY="280.0" promptText="localhost:8080" />
       <Text fx:id="domainText" layoutX="326.0" layoutY="265.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%domainText" />
@@ -45,5 +45,6 @@
       <Text fx:id="noConnectionText" layoutX="324.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%noConnectionText" />
       <Text fx:id="changedConnectionText" layoutX="324.0" layoutY="327.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: red;" text="%changedConnectionText" />
       <RadioButton fx:id="romanianRadioButton" layoutX="207.0" layoutY="159.0" mnemonicParsing="false" text="%romanianRadioButton" toggleGroup="$LanguageGroup" />
+      <RadioButton fx:id="otherRadioButton" layoutX="207.0" layoutY="178.0" mnemonicParsing="false" text="%otherRadioButton" toggleGroup="$LanguageGroup" />
    </children>
 </AnchorPane>
