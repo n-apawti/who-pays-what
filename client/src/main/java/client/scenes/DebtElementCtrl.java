@@ -21,7 +21,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.ResourceBundle;
 
-import static client.scenes.MainCtrl.readConfigValue;
 
 public class DebtElementCtrl {
     @FXML
@@ -93,7 +92,7 @@ public class DebtElementCtrl {
         setExtraText(bundle);
 
         if (mainCtrl.isValidEmailCredentials &&
-                Participant.isValidEmail(participant1.getEmail())) {
+                participant1.isValidEmail(participant1.getEmail())) {
 
             invalidEmailWarning.setVisible(false);
         } else {
@@ -249,7 +248,7 @@ public class DebtElementCtrl {
      * @param actionEvent This method sends an e-mail to the person that needs to pay debt.
      */
     public void inviteToPay(ActionEvent actionEvent) {
-        String serverUrl = readConfigValue("splitty.server.url");
+        String serverUrl = mainCtrl.readConfigValue("splitty.server.url");
 
         double openDebt = Math.round(debt * 100.0) / 100.0;
         Email email = EmailBuilder.startingBlank()
@@ -265,8 +264,8 @@ public class DebtElementCtrl {
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
-        String host = readConfigValue("Host");
-        String portString = readConfigValue("Port");
+        String host = mainCtrl.readConfigValue("Host");
+        String portString = mainCtrl.readConfigValue("Port");
         int port;
         try {
             port = Integer.parseInt(portString);
@@ -274,8 +273,8 @@ public class DebtElementCtrl {
             System.out.println("Invalid port number. Please enter a valid port.");
             return;
         }
-        String username = readConfigValue("FromEmail");
-        String password = readConfigValue("EmailPassword");
+        String username = mainCtrl.readConfigValue("FromEmail");
+        String password = mainCtrl.readConfigValue("EmailPassword");
 
         Mailer mailer = MailerBuilder
                 .withSMTPServer(host, port, username, password)

@@ -33,7 +33,6 @@ public class Main extends Application {
 
     private static final Injector INJECTOR = createInjector(new MyModule());
     private static final MyFXML FXML = new MyFXML(INJECTOR);
-    private static ResourceBundle bundle;
     @Inject
     private ServerUtils server;
 
@@ -46,8 +45,6 @@ public class Main extends Application {
      * @throws IOException
      */
     public static void main(String[] args) throws URISyntaxException, IOException {
-//        Configuration configuration = INJECTOR.getInstance(Configuration.class);
-//        bundle = ResourceBundle.getBundle("bundle");
         launch();
     }
 
@@ -87,11 +84,5 @@ public class Main extends Application {
                 openDebts.getKey().stop();
 
         });
-
-//        var scene = new Scene(overview.getValue());
-//        scene.getStylesheets().add(StartScreenCtrl.class.getResource("AppStyleSheet.css").toExternalForm());
-//        primaryStage.setScene(scene);
-//        primaryStage.setTitle("My Event App");
-//        primaryStage.show();
     }
 }

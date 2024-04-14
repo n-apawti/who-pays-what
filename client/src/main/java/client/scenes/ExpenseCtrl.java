@@ -269,13 +269,11 @@ public class ExpenseCtrl {
         dateWarning.setVisible(false);
         beneficiaryWarning.setVisible(false);
 
-//        payerChoiceBox.setOnAction(this::getPayer);
 
 //        gets all currencies into the options of currencyChoiceBox
         currencyChoiceBox.getItems().clear();
         currencyChoiceBox.setValue("EUR");
         currencyChoiceBox.requestLayout();
-//        currencyChoiceBox.setOnAction(this::getCurrency);
 
 //        Adds all participants of event to the list of beneficiaries
         beneficiaryListView.getItems().clear();
@@ -444,7 +442,7 @@ public class ExpenseCtrl {
         String expenseDescription = expenseDescriptionTextField.getText();
         String amountString = amountTextField.getText();
         String currencyString = currencyChoiceBox.getValue();
-        Date expenseDate = convertToDate(datePicker.getValue());
+        Date expenseDate = mainCtrl.convertToDate(datePicker.getValue());
         String expenseType = expenseTypeListView.getSelectionModel().getSelectedItem();
         if (isValidPayer(payer)
                 & isValidAmount(amountString)
@@ -474,7 +472,7 @@ public class ExpenseCtrl {
 //            ServerUtils.addExpense(eventCode, expense);
             //everytime we add expense to DB first convert to EUR the amount
             String date = DATEFORMAT.format(expenseDate);
-            LocalDate localDate = convertToLocalDate(expenseDate);
+            LocalDate localDate = mainCtrl.convertToLocalDate(expenseDate);
             if (currency.equals(CurrencyEnum.USD)) {
                 money = (double) (amountDouble * server.uSDtoEURbyDate(localDate.toString()));
             } else if (currency.equals(CurrencyEnum.CHF)) {
@@ -497,7 +495,7 @@ public class ExpenseCtrl {
      * @param expenseType type
      * @return Expense
      */
-    private static @NotNull Expense makeExpense(String expenseDescription
+    private @NotNull Expense makeExpense(String expenseDescription
             , double money, Participant payerParticipant, Date expenseDate,
                                                 List<Participant> selectedBeneficiariesList,
                                                 String expenseType) {
@@ -586,7 +584,7 @@ public class ExpenseCtrl {
         amountTextField.setText(String.valueOf(expense.getEuroCents()));
         CurrencyEnum cur = CurrencyEnum.valueOf(server.getConfig().getCurrency());
         currencyChoiceBox.setValue(cur.toString());
-        datePicker.setValue(convertToLocalDate(expense.getDate()));
+        datePicker.setValue(mainCtrl.convertToLocalDate(expense.getDate()));
         if(expense.getBeneficiaries().size() == event.getParticipants().size()) {
             everyoneRadioButton.setSelected(true);
             beneficiaryRadioButton.setSelected(false);
@@ -631,7 +629,7 @@ public class ExpenseCtrl {
             // Handle parsing error (e.g., show error message to the user)
         }
 
-        expense.setDate(convertToDate(datePicker.getValue()));
+        expense.setDate(mainCtrl.convertToDate(datePicker.getValue()));
 
         List<Participant> selectedBeneficiaries = new ArrayList<>();
         selectedBeneficiaries = handleBeneficiars(selectedBeneficiaries);

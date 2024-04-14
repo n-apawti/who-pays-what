@@ -86,7 +86,7 @@ public class Participant {
      * @param email email address string
      * @return if the string is a valid email address
      */
-    public static boolean isValidEmail(String email){
+    public boolean isValidEmail(String email){
         if (email == null){
             return false;
         }
@@ -104,7 +104,7 @@ public class Participant {
      * @param name name string
      * @return if the string is not empty and less than 25 characters
      */
-    public static boolean isValidName(String name){
+    public boolean isValidName(String name){
         return (name != null && !name.isEmpty() && name.length() < 25);
     }
 
@@ -113,7 +113,7 @@ public class Participant {
      * @param iban iban string
      * @return if the input string is a valid iban number
      */
-    public static boolean isValidIban(String iban){
+    public boolean isValidIban(String iban){
         if (iban == null){
             return true;
         }
@@ -133,7 +133,7 @@ public class Participant {
      * @param bic bic string
      * @return if the input string is a valid bic number
      */
-    public static boolean isValidBic(String bic){
+    public boolean isValidBic(String bic){
         if (bic == null){
             return true;
         }

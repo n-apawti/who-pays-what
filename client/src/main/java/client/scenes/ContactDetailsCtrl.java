@@ -193,7 +193,7 @@ public class ContactDetailsCtrl implements EventSetter {
             Map<Long, Double> debts = new HashMap<>();
             Participant newParticipant = new Participant(name, email, iban, bic, debts);
             Event newEvent = server.addEvent(new Event(eventName));
-            writeConfigEvents(newEvent);
+            mainCtrl.writeConfigEvents(newEvent);
             server.addParticipant(newEvent.getInviteCode(), newParticipant);
             mainCtrl.setEventCode(newEvent.getInviteCode());
             create = false;
@@ -215,7 +215,7 @@ public class ContactDetailsCtrl implements EventSetter {
                 Participant newParticipant = new Participant(name, email, iban, bic, debts);
                 server.addParticipant(eventCode, newParticipant);
                 if (!join && mainCtrl.isValidEmailCredentials) {
-                    if (Participant.isValidEmail(email)
+                    if (newParticipant.isValidEmail(email)
                             && sendInviteEmail(name, email)) {
                         mainCtrl.getEventCtrl().emailSentSuccesful();
                     } else {
@@ -239,7 +239,7 @@ public class ContactDetailsCtrl implements EventSetter {
     }
 
     private boolean sendInviteEmail(String name, String emailTo) {
-        String serverUrl = readConfigValue("splitty.server.url");
+        String serverUrl = mainCtrl.readConfigValue("splitty.server.url");
 
         Email email = EmailBuilder.startingBlank()
                 .from("OOPP-Team-60", "ooppteam60@gmail.com")
@@ -251,8 +251,8 @@ public class ContactDetailsCtrl implements EventSetter {
                         + mainCtrl.getEventCode() + "\nServer url: " + serverUrl)
                 .buildEmail();
 
-        String host = readConfigValue("Host");
-        String portString = readConfigValue("Port");
+        String host = mainCtrl.readConfigValue("Host");
+        String portString = mainCtrl.readConfigValue("Port");
         int port;
         try {
             port = Integer.parseInt(portString);
@@ -260,8 +260,8 @@ public class ContactDetailsCtrl implements EventSetter {
             System.out.println("Invalid port number. Please enter a valid port.");
             return false;
         }
-        String username = readConfigValue("FromEmail");
-        String password = readConfigValue("EmailPassword");
+        String username = mainCtrl.readConfigValue("FromEmail");
+        String password = mainCtrl.readConfigValue("EmailPassword");
 
         Mailer mailer = MailerBuilder
                 .withSMTPServer(host, port, username, password)
@@ -309,7 +309,6 @@ public class ContactDetailsCtrl implements EventSetter {
     @FXML
     public void handleAbortButton() {
         // Close the current window and return to the StartPage
-        //ServerUtils.removeEvent(userInput);
         clearTextFields();
 
         if (edit) {

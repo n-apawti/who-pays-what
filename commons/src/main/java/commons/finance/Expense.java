@@ -26,8 +26,6 @@ public class Expense {
     private List<Participant> beneficiaries;
 
     private double euroCents;
-    //int money;
-    //The person who paid in the transaction
 
     @ManyToOne
     protected Participant payer;

@@ -25,7 +25,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-import static client.scenes.MainCtrl.readConfigValue;
 
 
 public class AdminCtrl implements Initializable {
@@ -96,7 +95,7 @@ public class AdminCtrl implements Initializable {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         deleteWarning.setVisible(false);
         deleteSuccessful.setVisible(false);
-        String lang = readConfigValue("Language");
+        String lang = mainCtrl.readConfigValue("Language");
         if (!lang.equals("English")) {
             table.setPlaceholder(new Label(""));
         }

@@ -3,23 +3,15 @@ package client.scenes;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import client.scenes.DebtElementCtrl;
-import client.scenes.MainCtrl;
 import client.utils.ServerUtils;
-import commons.Event;
+
 import commons.Participant;
 import commons.finance.Expense;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
-import java.util.ResourceBundle;
 
 public class DebtElementCtrlTest {
 

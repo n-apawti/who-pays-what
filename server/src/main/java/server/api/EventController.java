@@ -234,10 +234,6 @@ public class EventController {
         Optional<Event> eventOptional = eventRepo.findById(inviteCode);
         if (eventOptional.isPresent()) {
             Event event = eventOptional.get();
-//            if (participant.getDebts() != null
-//                    && isValidEmail(participant.getEmail())
-//                    && isValidIban(participant.getIban())
-//                    && isValidBic(participant.getBic())) {
                 ResponseEntity<Participant> participantResponse = getParticipantById(inviteCode, participantId);
 
                 if (participantResponse.getStatusCode() == OK) {

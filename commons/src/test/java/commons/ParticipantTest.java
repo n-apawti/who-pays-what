@@ -99,35 +99,39 @@ class ParticipantTest {
 
     @Test
     void testIsValidEmail() {
-        assertTrue(Participant.isValidEmail("zevsemail@bmail.nl"));
-        assertTrue(Participant.isValidEmail("zev2004@yahoo.com"));
-        assertFalse(Participant.isValidEmail("Thisisnotanemail@"));
-        assertFalse(Participant.isValidEmail(null));
+        Participant participant = new Participant();
+        assertTrue(participant.isValidEmail("zevsemail@bmail.nl"));
+        assertTrue(participant.isValidEmail("zev2004@yahoo.com"));
+        assertFalse(participant.isValidEmail("Thisisnotanemail@"));
+        assertFalse(participant.isValidEmail(null));
     }
 
     @Test
     void testIsValidIban() {
-        assertTrue(Participant.isValidIban("NL20INGB0001234567"));
-        assertTrue(Participant.isValidIban("NL67INGB1345229471"));
-        assertFalse(Participant.isValidIban("NL34IBAN1133"));
-        assertFalse(Participant.isValidIban("email@gmail.com"));
-        assertFalse(Participant.isValidIban("NL20IGB0236"));
-        assertTrue(Participant.isValidIban(null));
+        Participant participant = new Participant();
+        assertTrue(participant.isValidIban("NL20INGB0001234567"));
+        assertTrue(participant.isValidIban("NL67INGB1345229471"));
+        assertFalse(participant.isValidIban("NL34IBAN1133"));
+        assertFalse(participant.isValidIban("email@gmail.com"));
+        assertFalse(participant.isValidIban("NL20IGB0236"));
+        assertTrue(participant.isValidIban(null));
     }
 
     @Test
     void testIsValidName(){
-        assertTrue(Participant.isValidName("Zev"));
-        assertFalse(Participant.isValidName(""));
-        assertFalse(Participant.isValidName("thisnameisgettingwaytoolongsoitshouldntbevalid"));
-        assertFalse(Participant.isValidName(null));
+        Participant participant = new Participant();
+        assertTrue(participant.isValidName("Zev"));
+        assertFalse(participant.isValidName(""));
+        assertFalse(participant.isValidName("thisnameisgettingwaytoolongsoitshouldntbevalid"));
+        assertFalse(participant.isValidName(null));
     }
 
     @Test
     void testIsValidBic(){
-        assertTrue(Participant.isValidBic("HKBAAU2SXXX"));
-        assertTrue(Participant.isValidBic("OSDDDE81"));
-        assertFalse(Participant.isValidBic("NL20INGB0001234567"));
-        assertTrue(Participant.isValidBic(null));
+        Participant participant = new Participant();
+        assertTrue(participant.isValidBic("HKBAAU2SXXX"));
+        assertTrue(participant.isValidBic("OSDDDE81"));
+        assertFalse(participant.isValidBic("NL20INGB0001234567"));
+        assertTrue(participant.isValidBic(null));
     }
 }

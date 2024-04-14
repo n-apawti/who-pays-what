@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import static client.scenes.MainCtrl.*;
 
 public class StartScreenCtrl {
     @FXML
@@ -141,7 +140,7 @@ public class StartScreenCtrl {
     public List<Event> getRecentEvents() {
         List<Event> events = new ArrayList<>();
         for (int i = 1; i < 7; i++) {
-            String eventCode = readConfigValue("EventCode" + i);
+            String eventCode = mainCtrl.readConfigValue("EventCode" + i);
             if (eventCode == "null") {
                 break;
             }
@@ -223,7 +222,7 @@ public class StartScreenCtrl {
                 String inviteCode = recentEventsList.get(recentEventsListView
                         .getSelectionModel().getSelectedIndex()).getInviteCode();
                 Event event1 = server.getEvent(inviteCode);
-                writeConfigEvents(event1);
+                mainCtrl.writeConfigEvents(event1);
                 mainCtrl.setEventCode(inviteCode);
                 mainCtrl.showEventScreen();
             }

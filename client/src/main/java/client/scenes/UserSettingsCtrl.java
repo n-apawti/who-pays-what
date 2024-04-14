@@ -16,7 +16,6 @@ import java.util.Locale;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
-import static client.scenes.MainCtrl.writeToConfig;
 
 public class UserSettingsCtrl {
     @FXML
@@ -193,9 +192,9 @@ public class UserSettingsCtrl {
             updateSelectedSchema();
             updateLanguageAndColorScheme();
             saveStyleSheet(selectedScheme);
-            writeToConfig("Language", language);
-            writeToConfig("Currency", currency);
-            writeToConfig("ColorScheme", colorScheme);
+            mainCtrl.writeToConfig("Language", language);
+            mainCtrl.writeToConfig("Currency", currency);
+            mainCtrl.writeToConfig("ColorScheme", colorScheme);
             handleLocaleUpdate();
             handleBackToStartPage();
             logSettings();
