@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="root" centerShape="false" prefHeight="40.0" prefWidth="425.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseElementCtrl">
+<HBox fx:id="root" centerShape="false" prefHeight="40.0" prefWidth="433.0" scaleShape="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseElementCtrl">
     <!-- Arrow pointing right -->
-    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="37.0" prefWidth="34.0" text="▸" textOverrun="CLIP">
+    <Button fx:id="expandButton" onAction="#expandElement" prefHeight="30.0" prefWidth="32.0" text="▸" textOverrun="CLIP">
       <HBox.margin>
-         <Insets left="5.0" top="7.5" />
+         <Insets left="5.0" top="1.0" />
       </HBox.margin>
       <font>
          <Font size="16.0" />

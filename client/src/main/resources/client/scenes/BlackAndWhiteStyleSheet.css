@@ -97,6 +97,20 @@
 #changedConnectionText,
 #pageTitle,
 #domainText,
+#participant,
+#expenses,
+#eventNameLabel,
+#invitePeopleText,
 #totalExpenses{
     -fx-fill: white; /* Sets the text color to white */
+}
+
+#expenseScrollPane{
+    -fx-background-color: black;
+    -fx-fill: black;
+}
+#scrollVbox{
+
+    -fx-background-color: black;
+    -fx-fill: black;
 }

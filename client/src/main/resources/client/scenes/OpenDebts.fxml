@@ -21,7 +21,7 @@
       <VBox alignment="TOP_CENTER" layoutY="46.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="434.0" prefWidth="800.0">
       
           <children>
-            <ScrollPane fx:id="debtScrollPane" maxWidth="650.0" prefHeight="310.0" prefWidth="650.0" VBox.vgrow="NEVER">
+            <ScrollPane fx:id="debtScrollPane" hbarPolicy="NEVER" maxWidth="650.0" prefHeight="310.0" prefWidth="650.0" vbarPolicy="ALWAYS" VBox.vgrow="NEVER">
               <content>
                   <VBox fx:id="scrollVbox">
                       <children>
