@@ -102,6 +102,11 @@ public class OpenDebtsCtrl implements Initializable {
         addDebtElements(debts);
     }
 
+    /**
+     * Method to calculate the debts for each participant
+     * @param debtExpenses list of expenses
+     * @return a map of ids of participants and the amount owed
+     */
     public Map<List<Long>, Double> calculateDebts(List<Expense> debtExpenses) {
         Map<List<Long>, Double> debts = new HashMap<>();
 

@@ -662,7 +662,9 @@ public class ExpenseCtrl {
         }
         return selectedBeneficiaries;
     }
-
+    /**
+     * handle remove button to remove the expense
+     */
     public void handleRemoveButton() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(bundle.getString("confirmDeletion"));

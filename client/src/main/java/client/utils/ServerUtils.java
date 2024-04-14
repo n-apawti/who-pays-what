@@ -366,7 +366,13 @@ public class ServerUtils {
 		}
 		throw new IllegalStateException();
 	}
-
+	/**
+	 * Method to register expense updates
+	 * @param destination destination
+	 * @param type type
+	 * @param consumer consumer
+	 * @param <T> type
+	 */
 	public <T> void registerExpenseUpdates(String destination, Class<T> type, Consumer<T> consumer){
 		if(session == null){
 			session = connect("ws://"+config.getServer()+"/websocket");
@@ -383,7 +389,13 @@ public class ServerUtils {
 			}
 		});
 	}
-
+	/**
+	 * Method to register event updates
+	 * @param destination destination
+	 * @param type type
+	 * @param consumer consumer
+	 * @param <T> type
+	 */
 	public <T> void registerEventUpdates(String destination, Class<T> type, Consumer<T> consumer){
 		if(session == null){
 			session = connect("ws://"+config.getServer()+"/websocket");

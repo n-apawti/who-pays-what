@@ -35,7 +35,7 @@ public class Main extends Application {
     private static final MyFXML FXML = new MyFXML(INJECTOR);
     private static ResourceBundle bundle;
     @Inject
-    ServerUtils server;
+    private ServerUtils server;
 
 
 
@@ -79,7 +79,8 @@ public class Main extends Application {
 
 
 
-        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense, openDebts, contactDetails, admin, adminPassword, invite, userSettings, statistics);
+        mainCtrl.initialize(primaryStage, overview, eventPageRoot, addExpense, editExpense,
+                openDebts, contactDetails, admin, adminPassword, invite, userSettings, statistics);
         mainCtrl.updateLanguage(bundle);
         primaryStage.setResizable(false);
         primaryStage.setOnCloseRequest(e -> {
